@@ -13,11 +13,15 @@ La [bible intégrée](bible/BIBLE_ARMAX_INTEGREE.md) relie les **68 rubriques** 
 - [Campagnes et scènes](bible/CAMPAGNES_ET_SCENES.md) : six routes pilotes, 30 combats de route, 36 plans à produire ; campagne globale distincte en deux volumes et douze chapitres.
 - [Fiches A–J et liaisons](bible/FICHES_ET_LIAISONS.md), [sources et décisions](bible/SOURCES_ET_DECISIONS.md).
 
-**Portée de la bible : conception documentaire.** Les 36 briefs narratifs initiaux et les 32 nouveaux briefs du lot 18 restent des plans à produire ; leur écriture ne prouve aucune image ni aucun parcours jouable. Le suivi artistique courant est celui du lot 23 ci-dessous ; les anciens lots conservent leurs comptes historiques. Ce suivi de manquants ne contient pas tous les kits et récupérations précédents.
+**Portée de la bible : conception documentaire.** Les 36 briefs narratifs initiaux et les 32 nouveaux briefs du lot 18 restent des plans à produire ; leur écriture ne prouve aucune image ni aucun parcours jouable. Le suivi artistique courant est celui du lot 24 ci-dessous. Les anciens lots conservent leurs comptes historiques. Ce suivi de manquants ne contient pas tous les kits et récupérations précédents.
+
+## Lot 24 — Duel local, arènes et défis de Nacre
+
+Le [bilan courant](lot24/README.md) explique comment jouer à deux, interrompre Halek et affronter Iven. Le [complément du catalogue](lot24/production-catalog-delta.json) et le [classeur](lot24/Armax_Nacre_Lot24.xlsx) documentent les 31 raccordements supplémentaires du prototype. Les 20 accessoires et 11 effets utilisent les images existantes. Les 45 visuels manquants du périmètre historique restent à produire.
 
 ## Lot 23 — Répertoire Nacre
 
-Le [bilan courant](lot23/README.md) présente les commandes, le tournoi, les dix décisions, l’entraînement et le triage de Halek. Le [complément du catalogue](lot23/production-catalog-delta.json) et le [classeur](lot23/Armax_Nacre_Lot23.xlsx) conservent les identifiants du lot 22. L’ajout du dernier visuel original porte le total à 281 images candidates sur 326 fiches. Les 45 visuels historiques manquants et la fidélité 1:1 restent ouverts.
+Le [bilan du lot 23](lot23/README.md) présente les commandes, le tournoi, les dix décisions, l’entraînement et le triage de Halek. Le [complément du catalogue](lot23/production-catalog-delta.json) et le [classeur](lot23/Armax_Nacre_Lot23.xlsx) conservent les identifiants du lot 22. L’ajout du dernier visuel original porte le total à 281 images candidates sur 326 fiches. Les 45 visuels historiques manquants et la fidélité 1:1 restent ouverts.
 
 ## Lot 22 — Les Dettes de Nacre et prototype de duel
 

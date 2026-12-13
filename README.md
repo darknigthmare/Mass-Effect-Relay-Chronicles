@@ -62,11 +62,17 @@ Les conversations sont des adaptations françaises condensées ; les profils et 
 
 ## Armax Relay Clash — mode annexe de combat
 
+### Duel local et défis de Nacre — lot 24
+
+Depuis le titre ou la pause, choisir **Armax · duel 2D → Mode → Duel local · J1 contre J2** pour jouer sur le même écran. On peut partager le clavier, associer une manette au joueur 2 ou brancher deux manettes. Chaque joueur a son guide de commandes et d’enchaînements. Les deux jeux de règles, les dix combattants et les vingt arènes sont disponibles.
+
+Le [lot 24](docs/armax/lot24/README.md) ajoute les contres de Halek Orr, les trois phases thermiques d’Iven Marr, les signaux sonores et la parallaxe des arènes. Le [classeur courant](docs/armax/lot24/Armax_Nacre_Lot24.xlsx) recense les 110 créations de Nacre utilisées par le prototype, dont 20 accessoires de décor et 20 effets. Les poses restent fixes. Il manque encore 45 visuels historiques et la fidélité artistique reste à vérifier.
+
 ### Répertoire Nacre — lot 23
 
 Depuis le titre ou la pause, ouvrir **Armax · duel 2D → Règles → Répertoire Nacre**. Les dix combattants de l’extension originale ont chacun seize actions, dont quatre spéciaux et une super. Le [lot 23](docs/armax/lot23/README.md) ajoute le tournoi à huit, l’enregistrement de la cible en entraînement, la manette standard, le défi de Halek Orr et les choix de conclusion des dix routes. Les règles classiques restent disponibles.
 
-Le [classeur courant](docs/armax/lot23/Armax_Nacre_Lot23.xlsx) recense 281 images candidates sur 326 fiches, dont les 110 créations de Nacre. Les 45 visuels manquants concernent le périmètre historique. Les poses restent fixes et la fidélité intégrale reste à vérifier. Le [lot 22](docs/armax/lot22/README.md) documente la première intégration jouable.
+Le [classeur du lot 23](docs/armax/lot23/Armax_Nacre_Lot23.xlsx) recense 281 images candidates sur 326 fiches, dont les 110 créations de Nacre. Les 45 visuels manquants concernent le périmètre historique. Les poses restent fixes et la fidélité intégrale reste à vérifier. Le [lot 22](docs/armax/lot22/README.md) documente la première intégration jouable.
 
 ### Historique — lot 21
 
