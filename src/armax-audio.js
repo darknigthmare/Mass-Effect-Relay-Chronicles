@@ -1,0 +1,139 @@
+import { triageSignals } from './armax-triage.js';
+
+// Short, local motifs over the game's effects bus. Time follows the simulation
+// for warnings and contacts, Web Audio for the envelopes within a single cue.
+function impact(group, blocked, shielded) {
+  if (blocked) {
+    group.tone(880, 0.13, { gain: 0.1, to: 660 });
+    group.tone(1320, 0.085, { delay: 0.018, gain: 0.045 });
+  } else {
+    group.tone(shielded ? 180 : 125, 0.17, { gain: 0.24, type: 'triangle', to: 44 });
+    group.tone(shielded ? 1080 : 510, 0.065, { gain: 0.065, to: 140 });
+  }
+}
+
+function roundCue(group, result) {
+  if (!result) {
+    group.tone(110, 0.25, { gain: 0.14, type: 'triangle', to: 55 });
+    group.tone(330, 0.16, { gain: 0.08, to: 660, delay: 0.055 });
+    return;
+  }
+  const notes = result.winner === null ? [330, 330] : result.winner === 0 ? [330, 440, 660] : [330, 247, 165];
+  notes.forEach((note, i) => group.tone(note, 0.32, { gain: 0.1, delay: 0.08 + i * 0.1 }));
+}
+
+const sectorNotes = [440, 554.37, 659.26];
+
+function valve(group, number) {
+  // Mechanical latch, brief pressure release and a distinct resonance for
+  // each of the two numbered valves.
+  const pitch = number === 1 ? 294 : 392;
+  group.tone(172, 0.09, { gain: 0.15, to: 76, type: 'triangle' });
+  group.tone(1870, 0.22, { gain: 0.028, to: 490, type: 'sawtooth', delay: 0.025 });
+  group.tone(pitch, 0.26, { gain: 0.12, to: pitch * 1.5, delay: 0.045 });
+}
+
+function sustain(group, current, frequency, gain) {
+  if (current?.playing() && current.frequency === frequency) return current;
+  current?.stop();
+  return frequency ? group.hold(frequency, { gain, type: 'triangle' }) : null;
+}
+
+/** Call sync after each simulation step, including pause/resume and round changes.
+ * The observer never advances the match or stores anything in its snapshots. */
+export function createArmaxAudio(audio) {
+  const group = audio?.createEffectGroup?.();
+  let match, round, result, cable, probe, previousSignal;
+  let disposed = false;
+  const contacts = [];
+
+  function silence() {
+    group?.stop();
+    cable = probe = null;
+  }
+
+  function reset() {
+    silence();
+    match = round = result = previousSignal = null;
+    contacts.length = 0;
+  }
+
+  function signal(opponent, audible) {
+    const action = opponent.action;
+    if (!action?.triage) {
+      cable?.stop();
+      probe?.stop();
+      cable = probe = null;
+      const eject = action?.ejectionFrame > 0;
+      const id = action?.thermal && (eject || action.thermal === 'reload') ? `${action.id}:${eject ? 'vent' : 'valve'}` : null;
+      if (audible && id && id !== previousSignal) {
+        if (eject) {
+          group.tone(730, 0.28, { gain: 0.075, to: 82, type: 'triangle' });
+          group.tone(285, 0.11, { gain: 0.13, to: 62, delay: 0.14 });
+        } else valve(group, opponent.encounterState.thermal.valve);
+      }
+      previousSignal = id;
+      return;
+    }
+    const zones = triageSignals(action);
+    const module = zones.length === 2 && zones.find((z) => z.number);
+    const connected = module && !action.beaconBroken;
+    const scanning = connected && action.probe && !action.probe.disabled;
+    if (audible) {
+      // The live module changes pitch when the physical connection switches.
+      cable = sustain(group, cable, connected && (module.number === 1 ? 165 : 220), 0.085);
+      probe = sustain(group, probe, scanning && 880, 0.04);
+    }
+
+    // Each action carries its own timing. Read the same zones as the renderer,
+    // so hitstop, interruptions and pauses never advance the sequence early.
+    const active = zones.find((z) => z.active);
+    const warning = !module && zones.find((z) => z.highlight);
+    const broken = action.beaconBroken;
+    const ejection = action.ejectionFrame > 0;
+    const cue = broken ? 'break' : ejection ? 'eject' : active ? 'pulse' : warning ? 'warn' : scanning ? 'scan' : null;
+    const sector = active?.number ?? warning?.number;
+    const id = cue && `${action.id}:${cue}:${sector ?? 0}`;
+    if (audible && id && id !== previousSignal) {
+      if (cue === 'scan') group.tone(1320, 0.18, { gain: 0.07, to: 880 });
+      if (cue === 'break') group.tone(760, 0.18, { gain: 0.095, type: 'triangle', to: 90 });
+      if (cue === 'warn') group.tone(sectorNotes[sector - 1], 0.19, { gain: 0.095 });
+      if (cue === 'pulse') {
+        group.tone(sectorNotes[sector - 1] * 2, 0.115, { gain: 0.11, type: 'triangle', to: 155 });
+        group.tone(125, 0.12, { gain: 0.11, to: 55 });
+      }
+      if (cue === 'eject') {
+        group.tone(1100, 0.06, { gain: 0.06, type: 'triangle', to: 560 });
+        group.tone(690, 0.09, { gain: 0.06, delay: 0.065, to: 310 });
+      }
+    }
+    previousSignal = id;
+  }
+
+  function sync(state) {
+    if (!group || disposed) return;
+    if (!state) return reset();
+    const audible = !state.paused && group.audible();
+    if (state !== match || state.round !== round) {
+      reset();
+      match = state;
+      round = state.round;
+      if (audible && state.phase === 'playing') roundCue(group);
+    }
+    if (!audible) silence();
+    for (let i = 0; i < state.players.length; i++) {
+      const p = state.players[i], previous = contacts[i];
+      if (audible && previous && state.frame !== previous.frame && p.effectFrames > 0 &&
+        (p.effectFrames > previous.frames || p.lastHit !== previous.kind ||
+          (state.hitstop && p.effectFrames === previous.frames))) {
+        impact(group, p.lastHit === 'block', previous.shield > 0);
+      }
+      contacts[i] = { frame: state.frame, frames: p.effectFrames, kind: p.lastHit, shield: p.shield };
+    }
+    signal(state.players[1], audible);
+    if (audible && state.roundResult && !result) roundCue(group, state.roundResult);
+    result = state.roundResult;
+  }
+
+  return { sync, reset, dispose() { reset(); disposed = true; } };
+}

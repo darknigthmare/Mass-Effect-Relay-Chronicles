@@ -1,6 +1,7 @@
 import { ARMAX_FIGHTERS, ARMAX_STAGES } from './armax-data.js';
 import { ARMAX_BOSSES, ARMAX_ENEMIES } from './armax-expansion-data.js';
 import { esc } from './armax-guide.js';
+import { localKeyGuide } from './armax-local.js';
 import { armaxCampaignEncounter, createArmaxCampaign } from './armax-campaign.js';
 import { armaxTournamentEncounter, createArmaxTournament } from './armax-tournament.js';
 
@@ -11,6 +12,7 @@ const modes = [
   ['boss', 'Défi de boss', 'Défier le boss'],
   ['enemy', 'Avant-poste', 'Engager le combat'],
   ['campaign', 'Route personnelle', 'Commencer la route'],
+  ['local', 'Duel local · J1 contre J2', 'Jouer à deux'],
 ];
 const rulesList = [
   ['classic', 'Classique'],
@@ -48,6 +50,7 @@ export function selectedDuel(selection) {
 
 export function lobbyMarkup(selection, saved, notice) {
   const { mode, rules, player } = selection;
+  const local = mode === 'local';
   const { opponents, opponent, stageId } = selectedDuel(selection);
   const launch = modes.find(([id]) => id === mode)[2];
   const resumed = saved && ARMAX_FIGHTERS.find((p) => p.id === saved.fighterId);
@@ -61,7 +64,10 @@ export function lobbyMarkup(selection, saved, notice) {
           <strong data-stage></strong>
         </div>
         <div class="armax-profiles"><div data-profile="player"></div><div data-profile="opponent"></div></div>
-        <button class="secondary" data-armax="guide">Guide des coups</button>
+        ${local ? `<div class="armax-local-guides">
+          <button class="secondary" data-armax="guide">Guide de J1</button>
+          <button class="secondary" data-armax="guide-p2">Guide de J2</button>
+        </div>` : '<button class="secondary" data-armax="guide">Guide des coups</button>'}
         ${saved ? `<button class="secondary" data-armax="campaign-resume">${saved.status === 'completed' ? (saved.decision ? 'Revoir la conclusion' : 'Choisir la conclusion') : 'Reprendre la route'} · ${esc(resumed.name)} · ${saved.index}/8</button>` : ''}
       </article>
       <form class="armax-setup">
@@ -71,9 +77,10 @@ export function lobbyMarkup(selection, saved, notice) {
           modes.map(([id, title]) => [id, title]),
           mode,
         )}${field('rules', 'Règles', rulesList, rules)}</div>
-        ${field('player', 'Votre combattant', selectable(ARMAX_FIGHTERS), player)}
-        ${field('opponent', opponents ? 'Adversaire' : 'Premier adversaire', selectable(opponents ?? [opponent]), opponent.id, !opponents)}
-        ${field('stage', 'Arène', selectable(ARMAX_STAGES), stageId, !['training', 'cpu'].includes(mode))}
+        ${field('player', local ? 'Joueur 1' : 'Votre combattant', selectable(ARMAX_FIGHTERS), player)}
+        ${field('opponent', local ? 'Joueur 2' : opponents ? 'Adversaire' : 'Premier adversaire', selectable(opponents ?? [opponent]), opponent.id, !opponents)}
+        ${field('stage', 'Arène', selectable(ARMAX_STAGES), stageId, !['training', 'cpu', 'local'].includes(mode))}
+        ${local ? '<p class="armax-profile">Deux joueurs sur le même écran. Partagez le clavier ou activez une ou deux manettes avant le duel.</p>' : ''}
         ${mode === 'training' ? field('dummy', 'Cible d’entraînement', targets, selection.dummy) : ''}
         ${mode === 'campaign' ? '<p class="armax-profile">Huit combats avec sauvegarde automatique séparée. Une nouvelle route remplace la précédente.</p>' : ''}
         ${mode === 'tournament' ? '<p class="armax-profile">Trois victoires pour le titre. Une défaite vous élimine. Le tableau reste en mémoire jusqu’au retour à la sélection.</p>' : ''}
@@ -81,8 +88,12 @@ export function lobbyMarkup(selection, saved, notice) {
         <p class="armax-message" role="status">${esc(notice)}</p>
       </form>
     </div>
-    <footer class="armax-help"><span>Flèches / ZQSD · Haut pour sauter · Bas pour s’accroupir · Arrière ou Maj pour bloquer · Échap pour la pause</span>
-      <span>J léger · K moyen · L lourd · U spécial · I super · O prise · Manette standard prise en charge</span></footer>
+    <footer class="armax-help">${
+      local
+        ? localKeyGuide(rules === 'repertoire')
+        : `<span>Flèches / ZQSD · Haut pour sauter · Bas pour s’accroupir · Arrière ou Maj pour bloquer · Échap pour la pause</span>
+      <span>J léger · K moyen · L lourd · U spécial · I super · O prise · Manette standard prise en charge</span>`
+    }</footer>
   </section>`;
 }
 

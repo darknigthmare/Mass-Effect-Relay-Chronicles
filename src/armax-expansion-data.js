@@ -3048,6 +3048,42 @@ export const ARMAX_EFFECTS=Object.freeze([
     ]
   },
   {
+    "id": "nacre_fx_02",
+    "kind": "burst",
+    "facingSign": 1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_02.png",
+    "visualBounds": [
+      682,
+      276,
+      1622,
+      439
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      2172,
+      724
+    ]
+  },
+  {
+    "id": "nacre_fx_03",
+    "kind": "flare",
+    "facingSign": -1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_03.png",
+    "visualBounds": [
+      569,
+      285,
+      1177,
+      638
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      1774,
+      887
+    ]
+  },
+  {
     "id": "nacre_fx_04",
     "kind": "overload",
     "facingSign": 1,
@@ -3120,6 +3156,24 @@ export const ARMAX_EFFECTS=Object.freeze([
     ]
   },
   {
+    "id": "nacre_fx_08",
+    "kind": "capsule",
+    "facingSign": 1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_08.png",
+    "visualBounds": [
+      510,
+      207,
+      1562,
+      524
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      2172,
+      724
+    ]
+  },
+  {
     "id": "nacre_fx_09",
     "kind": "frost",
     "facingSign": 1,
@@ -3135,6 +3189,78 @@ export const ARMAX_EFFECTS=Object.freeze([
     "nativeSize": [
       1536,
       1024
+    ]
+  },
+  {
+    "id": "nacre_fx_10",
+    "kind": "cutter",
+    "facingSign": -1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_10.png",
+    "visualBounds": [
+      747,
+      243,
+      1416,
+      476
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      2172,
+      724
+    ]
+  },
+  {
+    "id": "nacre_fx_11",
+    "kind": "heat",
+    "facingSign": -1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_11.png",
+    "visualBounds": [
+      128,
+      180,
+      1879,
+      524
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      2172,
+      724
+    ]
+  },
+  {
+    "id": "nacre_fx_12",
+    "kind": "smoke",
+    "facingSign": 1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_12.png",
+    "visualBounds": [
+      51,
+      23,
+      1723,
+      849
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      1774,
+      887
+    ]
+  },
+  {
+    "id": "nacre_fx_13",
+    "kind": "scan",
+    "facingSign": 1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_13.png",
+    "visualBounds": [
+      223,
+      79,
+      1587,
+      826
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      1774,
+      887
     ]
   },
   {
@@ -3174,6 +3300,60 @@ export const ARMAX_EFFECTS=Object.freeze([
     ]
   },
   {
+    "id": "nacre_fx_16",
+    "kind": "hook",
+    "facingSign": -1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_16.png",
+    "visualBounds": [
+      193,
+      172,
+      1941,
+      543
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      2172,
+      724
+    ]
+  },
+  {
+    "id": "nacre_fx_17",
+    "kind": "shard",
+    "facingSign": 1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_17.png",
+    "visualBounds": [
+      332,
+      220,
+      1344,
+      733
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      1774,
+      887
+    ]
+  },
+  {
+    "id": "nacre_fx_18",
+    "kind": "steam",
+    "facingSign": 1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_18.png",
+    "visualBounds": [
+      279,
+      51,
+      1895,
+      649
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      2172,
+      724
+    ]
+  },
+  {
     "id": "nacre_fx_19",
     "kind": "anchor",
     "facingSign": 1,
@@ -3183,6 +3363,24 @@ export const ARMAX_EFFECTS=Object.freeze([
       251,
       1382,
       933
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "id": "nacre_fx_20",
+    "kind": "proof",
+    "facingSign": 1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_20.png",
+    "visualBounds": [
+      398,
+      141,
+      1123,
+      849
     ],
     "assetAvailable": true,
     "sourceVariant": "base",

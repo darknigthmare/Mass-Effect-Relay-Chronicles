@@ -57,14 +57,14 @@ test('Nacre loads only FX used by the selected fighters and ruleset', () => {
   const fx = (a, b, repertoire = true) => armaxEffectDefinitions(
     [ARMAX_FIGHTERS[a], ARMAX_FIGHTERS[b]], repertoire
   ).map(item => item.kind).sort();
-  assert.deepEqual(fx(0, 1, false), ['guard', 'impact', 'kinetic']);
-  assert.deepEqual(fx(0, 1), ['guard', 'impact', 'kinetic', 'overload']);
+  assert.deepEqual(fx(0, 1, false), ['burst', 'flare', 'guard', 'impact', 'kinetic']);
+  assert.deepEqual(fx(0, 1), ['burst', 'flare', 'guard', 'impact', 'kinetic', 'overload']);
   assert.deepEqual(fx(2, 3), ['biotic', 'guard', 'impact', 'overload', 'trap']);
   assert.deepEqual(fx(4, 7), ['anchor', 'guard', 'impact']);
   assert.deepEqual(fx(6, 8), ['frost', 'guard', 'impact', 'recharge', 'trap']);
-  assert.deepEqual(fx(5, 9), ['anchor', 'guard', 'impact', 'kinetic']);
+  assert.deepEqual(fx(5, 9), ['anchor', 'burst', 'flare', 'guard', 'impact', 'kinetic', 'smoke']);
   const halek = ARMAX_BOSSES.find(p => p.id === 'nacre_boss_03');
-  assert.deepEqual(armaxEffectDefinitions([ARMAX_FIGHTERS[7], halek], true).map(x => x.kind), ['guard', 'impact']);
+  assert.deepEqual(armaxEffectDefinitions([ARMAX_FIGHTERS[7], halek], true).map(x => x.kind), ['guard', 'scan', 'impact', 'probe']);
   const boss = ARMAX_BOSSES.find(p => p.encounter.phases.some(move => move.action === 'shield'));
   assert.ok(armaxEffectDefinitions([ARMAX_FIGHTERS[7], boss], false).some(x => x.kind === 'recharge'));
 });

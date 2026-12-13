@@ -1,34 +1,13 @@
 import * as THREE from 'three';
-import { ARMAX_EFFECTS } from './armax-expansion-data.js';
-import { armaxRepertoire } from './armax-moves.js';
-import { HALEK_ID, triageSignals } from './armax-triage.js';
+import { createArmaxStage } from './armax-stage.js';
+import { createEncounterView } from './armax-encounter-view.js';
+import { armaxShotKind, paintArmaxEffects } from './armax-fx.js';
+
+export { armaxEffectDefinitions } from './armax-fx.js';
 
 const FLOOR = 1.8;
 const EDGE = 7.9;
 const clamp = THREE.MathUtils.clamp;
-
-const shotKind = profile => profile.species.toLowerCase().includes('asari') ? 'biotic' : 'kinetic';
-
-// Only request optional art for the two selected profiles and ruleset.
-// Halek's numbered triage signals are rendered separately from projectiles.
-export function armaxEffectDefinitions(profiles, repertoire) {
-  const needed = new Set(['guard', 'impact']);
-  for (const profile of profiles) {
-    if (profile.id === HALEK_ID) continue;
-    const kit = repertoire && armaxRepertoire(profile.id);
-    const moves = profile.encounter?.phases.map(p => p.action) ??
-      (kit ? kit.specials.map(s => s.kind) : [profile.specialKind]);
-    for (const move of moves) {
-      if (['projectile', 'angled_projectile', 'biotic_projectile', 'retreat_shot'].includes(move)) needed.add(shotKind(profile));
-      if (['trap', 'drone'].includes(move) || profile.encounter && ['zone', 'pulse', 'sweep'].includes(move)) needed.add('trap');
-      if (move === 'shield_disrupt') needed.add('overload');
-      if (move === 'shield') needed.add('recharge');
-      if (move === 'slow') needed.add('frost');
-      if (move === 'stance' || move === 'marker') needed.add('anchor');
-    }
-  }
-  return ARMAX_EFFECTS.filter(fx => fx.assetAvailable && needed.has(fx.kind));
-}
 
 // The artist's alpha bounds exclude the transparent border. Leave a small
 // sampling gutter around them, but anchor the feet at the last opaque row.
@@ -65,7 +44,7 @@ export function armaxPortraitPositions(players, layouts) {
   return [ax, bx];
 }
 
-export function createView(container, profiles, textures, effects = {}) {
+export function createView(container, profiles, textures, effects = {}, stage, propTexture) {
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-8, 8, 9, 0, .1, 50);
   camera.position.z = 15;
@@ -103,6 +82,7 @@ export function createView(container, profiles, textures, effects = {}) {
   const backdrop = mesh(plane, 0, { map: textures[2], transparent: false });
   const aspect = textures[2].image.width / textures[2].image.height;
   backdrop.position.set(0, 4.5, -2);
+  const scenery = createArmaxStage({stageId: stage?.id, propTexture, mesh, backdrop, resources});
   function resize() {
     const { width, height } = container.getBoundingClientRect();
     if (!width || !height) return;
@@ -113,7 +93,7 @@ export function createView(container, profiles, textures, effects = {}) {
     camera.top = 4.5 + h / 2;
     camera.bottom = 4.5 - h / 2;
     camera.updateProjectionMatrix();
-    backdrop.scale.set(Math.max(w, h * aspect), Math.max(h, w / aspect), 1);
+    backdrop.scale.set(Math.max(w, h * aspect) * 1.016, Math.max(h, w / aspect) * 1.016, 1);
     renderer.setSize(width, height, false);
   }
   const observer = new ResizeObserver(resize);
@@ -128,7 +108,7 @@ export function createView(container, profiles, textures, effects = {}) {
       clear() {
         for (const layer of layers.values()) layer.visible = false;
       },
-      show(kind, x, y, width, opacity, facing = 1) {
+      show(kind, x, y, width, opacity, facing = 1, rotation = 0) {
         const fx = effects[kind];
         if (!fx) return;
         let layer = layers.get(kind);
@@ -138,7 +118,8 @@ export function createView(container, profiles, textures, effects = {}) {
         }
         layer.visible = true;
         layer.position.set(x, y, .75);
-        layer.scale.set(width * facing, width / fx.aspect, 1);
+        layer.scale.set(width * facing * fx.facingSign, width / fx.aspect, 1);
+        layer.rotation.z = rotation;
         layer.material.opacity = opacity * intensity;
       },
     };
@@ -167,53 +148,9 @@ export function createView(container, profiles, textures, effects = {}) {
     };
   });
 
-  // Use the same locked sector centres and pulse schedule as collision checks.
-  const triage = profiles.some(p => p.id === HALEK_ID);
-  const labels = triage ? ['×','1','2','3'].map(text => {
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 96;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#07121a';
-    ctx.beginPath();
-    ctx.arc(48, 48, 46, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 74px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(text, 48, 51);
-    const map = new THREE.CanvasTexture(canvas);
-    resources.add(map);
-    return map;
-  }) : [];
-  const beacons = triage ? Array.from({length: 3}, () => ({
-    zone: mesh(plane, 4, {}), badge: mesh(plane, 7, {map: labels[0]}), cable: mesh(plane, 5, {}),
-  })) : [];
-  function paintTriage(boss) {
-    const signals = triageSignals(boss.action);
-    beacons.forEach(({zone, badge, cable}, i) => {
-      const signal = signals[i];
-      zone.visible = badge.visible = !!signal;
-      cable.visible = !!signal?.number && signals.length === 2;
-      if (!signal) return;
-      const { x, number, highlight, active } = signal;
-      const colour = active ? '#fff2a8' : highlight ? '#ffad39' : number ? '#ff7662' : '#8ba2b5';
-      const height = active ? 1.3 : highlight ? .36 : .18;
-      zone.position.set(x, FLOOR + height / 2, .73);
-      zone.scale.set(2 * boss.action.areaRadius, height, 1);
-      zone.material.color.set(colour);
-      zone.material.opacity = active ? .88 : .72;
-      badge.position.set(x, FLOOR - .88, .74);
-      badge.scale.setScalar(active || highlight ? .86 : .68);
-      badge.material.map = labels[number];
-      badge.material.color.set(colour);
-      if (cable.visible) {
-        cable.position.set((boss.x + x) / 2, FLOOR - .12, .72);
-        cable.scale.set(Math.abs(boss.x - x), .07, 1);
-        cable.material.color.set(colour);
-      }
-    });
-  }
+  const encounter = createEncounterView({
+    profile: profiles[1], effects, mesh, plane, disk, ring, resources, floor: FLOOR, layer: overlayLayer(),
+  });
 
   function paintFighter(p, index, x, opponentX, reduced) {
     const { width, height, foot } = layouts[index];
@@ -240,6 +177,7 @@ export function createView(container, profiles, textures, effects = {}) {
     const move = p.action;
     warning.visible = !!move?.area && !move.triage && move.frame <= move.startup;
     if (warning.visible) {
+      warning.material.color.set(move.thermal ? '#6cd8ff' : '#ffc66d');
       warning.position.set(move.targetX, FLOOR + .02, .6);
       warning.scale.set(move.areaRadius, .11, 1);
     }
@@ -263,7 +201,7 @@ export function createView(container, profiles, textures, effects = {}) {
       guard.position.set(x + direction * width * .14, y + height * (low ? .24 : .58), .7);
       guard.scale.set(direction * width * .37, height * (low ? .25 : .38), 1);
     }
-    action.visible = !!move && !move.reactive && !move.area && move.frame <= move.startup + move.active;
+    action.visible = !!move && !move.thermal && !move.reactive && !move.area && move.frame <= move.startup + move.active;
     if (action.visible) {
       const progress = reduced ? 1 : Math.min(1, move.frame / Math.max(1, move.startup));
       const reach = width * .46 + (move.ranged ? 0 : .36) * progress;
@@ -288,6 +226,7 @@ export function createView(container, profiles, textures, effects = {}) {
     const overlays = fighters[index].overlays;
     overlays.clear();
     if (reduced) return;
+    paintArmaxEffects(p, overlays, x, FLOOR, width, height);
     if (guard.visible) {
       overlays.show('guard', x + direction * width * .35, guard.position.y, low ? 1.08 : 1.68, .62, direction);
     }
@@ -317,14 +256,15 @@ export function createView(container, profiles, textures, effects = {}) {
   }
   function paint(state) {
     const reduced = motion.matches || document.body.classList.contains('reduced-motion') || intensity === 0;
+    scenery.paint(state, reduced, intensity);
     const positions = armaxPortraitPositions(state.players, layouts);
     state.players.forEach((p, i) => paintFighter(p, i, positions[i], positions[1 - i], reduced));
-    if (triage) paintTriage(state.players[1]);
+    encounter?.paint(state.players[1], positions[1], reduced);
     const live = new Set(state.projectiles.map(shot => shot.id));
     for (const [id, object] of shots) if (!live.has(id)) removeShot(id, object);
     for (const shot of state.projectiles) {
       const profile = profiles[shot.owner];
-      const effect = effects[shot.trap ? 'trap' : shotKind(profile)];
+      const effect = effects[armaxShotKind(shot, profile)];
       let object = shots.get(shot.id);
       if (!object) {
         object = effect ? mesh(plane, 6, { map: effect.texture, alphaTest: 32 / 255 })

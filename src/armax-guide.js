@@ -1,5 +1,6 @@
-import { armaxRepertoire } from './armax-moves.js';
-import { ARMAX_PAD_HELP } from './armax-gamepad.js';
+import { ARMAX_RULES, createArmaxMatch, stepArmaxMatch } from './armax-engine.js';
+import { armaxRepertoire, specialButtons } from './armax-moves.js';
+import { ARMAX_LOCAL_PADS } from './armax-local.js';
 
 export const esc = (value) =>
   String(value).replace(
@@ -14,44 +15,133 @@ const heights = {
   throw: 'Prise',
 };
 const directions = { 2: 'Bas + ', 4: 'Arrière + ', 5: '', 6: 'Avant + ', j: 'En saut + ' };
-const keys = { L: 'J', M: 'K', H: 'L' };
+const keyboards = [
+  { L: 'J', M: 'K', H: 'L', S: 'U', S2: 'P', S3: 'G', S4: 'H', super: 'I', throw: 'O' },
+  { L: '1', M: '2', H: '3', S: '4', S2: '5', S3: '6', S4: '7', super: '8', throw: '9' },
+];
+const pad = { L: 'X', M: 'Y', H: 'B', S: 'A', S2: 'RT + X', S3: 'RT + Y', S4: 'RT + B', super: 'LT', throw: 'RB' };
 
 const tips = {
-  nacre_mara_vey:
-    'Vous disposez de trois salves. H réarme les trois après la récupération. Une interruption annule la recharge.',
-  nacre_tavin_rhex:
-    'P pose un couvert temporaire. Il absorbe un projectile léger. G permet de dévier un tir au bon moment.',
-  nacre_ilyra_senn:
-    'P soulève une cible privée de protection. La stase de G immobilise la cible et la préserve des dégâts.',
-  nacre_keela_vess:
-    'Un seul appareil à la fois. Le drone de P verrouille la position adverse lors de son lancement. H rappelle l’appareil.',
-  nacre_ghoran_brakk:
-    'Bloquez un coup lourd pour accumuler un ancrage, jusqu’à deux. G utilise un ancrage pour absorber un projectile léger.',
-  nacre_neral_vesh: 'P réduit votre visibilité pendant 45 pas. Une attaque ou un coup reçu vous révèle.',
-  nacre_selek_dhan: 'U peut poser deux balises. G déclenche la plus ancienne une fois armée. H retire les deux.',
-  nacre_varek_hesk:
-    'P contre une frappe frontale à mi-hauteur. La lecture qui en résulte augmente la portée et la durée d’impact du prochain U.',
-  nacre_dalo_ruun:
-    'Deux réserves par manche. U rend jusqu’à 120 points de protection après récupération. Une interruption consomme la réserve.',
-  nacre_nyra_korr:
-    'P repère la position adverse pendant deux secondes. Le prochain tir consomme la marque et conserve sa trajectoire droite.',
+  nacre_mara_vey: (k) =>
+    `Trois salves. Une fois à court, utilisez ${k.S2} ou rechargez avec ${k.S4}. Une interruption annule la recharge.`,
+  nacre_tavin_rhex: (k) =>
+    `${k.S2} pose un couvert temporaire qui absorbe un projectile léger. ${k.S3} permet de dévier un tir léger au bon moment.`,
+  nacre_ilyra_senn: (k) =>
+    `${k.S2} soulève une cible mobile privée de protection. Avec ${k.S3}, la stase immobilise la cible et la préserve des dégâts.`,
+  nacre_keela_vess: (k) =>
+    `Un seul appareil à la fois. Lancez le drone avec ${k.S2} pour viser la position actuelle de la cible. ${k.S4} rappelle l’appareil. Utilisez ${k.S3} pour frapper directement.`,
+  nacre_ghoran_brakk: (k) =>
+    `Bloquez un coup lourd pour gagner un ancrage, jusqu’à deux. ${k.S3} peut en dépenser un pour absorber un projectile léger. La super est une prise. Attendez que la cible puisse agir et restez au contact.`,
+  nacre_neral_vesh: (k) =>
+    `${k.S2} réduit votre visibilité pendant 45 pas. Une attaque ou un coup reçu vous révèle.`,
+  nacre_selek_dhan: (k) =>
+    `${k.S} pose jusqu’à deux balises. ${k.S3} déclenche la plus ancienne une fois armée. ${k.S4} retire les deux. ${k.S2} ralentit les déplacements.`,
+  nacre_varek_hesk: (k) =>
+    `${k.S2} contre une frappe frontale à mi-hauteur. En cas de réussite, votre prochain coup d’arrêt (${k.S}) gagne en portée et étourdit plus longtemps.`,
+  nacre_dalo_ruun: (k) =>
+    `Deux réserves par manche. ${k.S} rend jusqu’à 120 points de protection après récupération. Une interruption consomme la réserve. Pour repousser la cible, utilisez ${k.S4}.`,
+  nacre_nyra_korr: (k) =>
+    `${k.S2} repère la position adverse pendant deux secondes. Tirez avec ${k.S} pour consommer la marque. Le tir garde sa trajectoire droite.`,
 };
 
-function moveRow(move, key) {
+function routes(fighter, repertoire) {
+  const opening = ['L', 'M'];
+  if (!repertoire) {
+    if (fighter.specialKind === 'shield') return [opening, ['2L', 'M']];
+    // A classic trap arms too late to follow M without a break in hitstun.
+    const special = fighter.specialKind === 'trap' ? ['H', 'S'] : [...opening, 'S'];
+    return [opening, special, ['H', 'S', 'super']];
+  }
+  // Use an immediate attack instead of a trap, delayed device or shield.
+  const special = { nacre_keela_vess: 'S3', nacre_selek_dhan: 'S2', nacre_dalo_ruun: 'S4' }[fighter.id] ?? 'S';
+  const short = fighter.id === 'nacre_mara_vey' ? 'S2' : special;
+  const finish = fighter.id === 'nacre_ghoran_brakk' ? ['S4'] : [special, 'super'];
+  return [[...opening, 'H'], ['H', short], [...opening, 'H', ...finish]];
+}
+
+// Rehearse once on opening the guide. Keep the actual match and its inputs
+// untouched. A blocked, late or out-of-range hit must never appear as a combo.
+function rehearse(fighter, repertoire, seat, sequence) {
+  const match = createArmaxMatch({ fighters: [fighter, fighter], repertoire, mode: 'training' });
+  match.players[0].x = -0.34;
+  match.players[1].x = 0.34;
+  const player = match.players[seat], dummy = match.players[1 - seat];
+  const cost = sequence.includes('super') ? ARMAX_RULES.superCost : 0;
+  player.meter = cost;
+  let sent = 0;
+  for (let tick = 0; tick < 4 * ARMAX_RULES.hz; tick++) {
+    const inputs = [{}, {}];
+    if (sent === 0 || dummy.combo?.count === sent) {
+      const command = sequence[sent++];
+      inputs[seat] = command === '2L' ? { attack: 'L', down: true } : { attack: command };
+    }
+    stepArmaxMatch(match, inputs);
+    if (dummy.combo?.count === sequence.length) {
+      return { sequence, cost, damage: dummy.combo.damage };
+    }
+  }
+  return null;
+}
+
+export function armaxGuideCombos(fighter, repertoire, seat = 0) {
+  return routes(fighter, repertoire).map((route) => rehearse(fighter, repertoire, seat, route)).filter(Boolean);
+}
+
+function comboMarkup(fighter, repertoire, seat) {
+  const rows = armaxGuideCombos(fighter, repertoire, seat).map(({ sequence, cost, damage }) => {
+    const controls = (keys) => sequence.map((button) => button === '2L' ? '↓ + ' + keys.L : keys[button]).join(' → ');
+    return `<div class="armax-combo">
+      <div><kbd>${controls(keyboards[seat])}</kbd><small>Manette · ${controls(pad)}</small></div>
+      <div><strong>${damage} dégâts</strong><small>${cost ? cost + ' de jauge' : 'Sans jauge'}</small></div>
+    </div>`;
+  });
+  return `<section class="armax-combos">
+    <h2>Enchaînements au contact</h2>
+    ${rows.join('')}
+    <p>Au sol, relâchez chaque touche et pressez la suivante dès l’impact. Sur garde, la chaîne s’arrête. Dégâts cumulés sur une cible immobile, protection comprise, avec les ressources de début de manche et la jauge indiquée.</p>
+  </section>`;
+}
+
+function moveRow(move, button, keys, prefix = '') {
   return `<li>
-    <div><kbd>${esc(key)}</kbd><small>${esc(move.input)}</small></div>
-    <div><strong>${esc(move.name)}</strong><small>${esc(heights[move.guard] ?? move.guard)}</small></div>
+    <div><kbd>${prefix}${keys[button]}</kbd><small>${prefix}${pad[button]}</small></div>
+    <div><strong>${esc(move.name)}</strong><small>${esc(move.input)} · ${esc(move.damage || move.kind === 'stasis' ? heights[move.guard] : 'Soutien')}</small></div>
     <div><b>${move.damage}</b><small>dégâts</small></div>
     <div><b>${move.startupFrames} / ${move.activeFrames} / ${move.recoveryFrames}</b><small>début / actif / récup.</small></div>
   </li>`;
 }
 
-export function guideMarkup(fighter, repertoire, baseUrl) {
+function commands(fighter, repertoire, keys) {
+  if (!repertoire) {
+    const special = fighter.specialKind === 'shield'
+      ? 'Deux réserves par manche. Chaque utilisation rend jusqu’à 120 points de protection. Lancez la super séparément.'
+      : fighter.specialKind === 'trap'
+        ? 'Le piège demande un délai pour s’armer. Enchaînez-le après une frappe lourde et attendez son impact avant la super.'
+        : 'Après une frappe moyenne ou lourde qui touche, passez au spécial. S’il touche pendant votre action, vous pouvez enchaîner la super.';
+    return `<h2>Commandes classiques</h2>
+      <p>${keys.L} léger · ${keys.M} moyen · ${keys.H} lourd · ${keys.S} ${esc(fighter.specialName)} · ${keys.super} super.</p>
+      <p class="armax-prototype">${special}</p>
+      <p>Ajoutez Bas pour une frappe basse. Pour accéder aux quatre spéciaux de ${esc(fighter.name)}, choisissez « Répertoire Nacre » à la sélection.</p>`;
+  }
   const kit = armaxRepertoire(fighter.id);
-  const specials = [...kit.specials, kit.super];
+  return `<h2>Spéciaux et super</h2>
+    <p class="armax-prototype">${esc(tips[fighter.id](keys))}</p>
+    <p>Au sol, utilisez les raccourcis clavier ou manette, ou composez les directions puis pressez ${keys.S} (A à la manette). Dans les codes terminés par S, les chiffres indiquent les directions, avec 2 pour bas, 3 pour bas avant, 6 pour avant, 4 pour arrière et 1 pour bas arrière.</p>
+    <ul>${kit.specials.map((move, i) => moveRow(move, specialButtons[i], keys)).join('')}${moveRow(kit.super, 'super', keys)}</ul>
+    <p>Valeurs de base à 60 pas par seconde. Les dégâts diminuent à chaque coup de la chaîne.</p>
+    <h2>Coups et prises</h2>
+    <ul>${[kit.command, ...kit.normalMoves].map((move) => moveRow(move, move.input[1], keys, directions[move.input[0]])).join('')}${moveRow(kit.throw, 'throw', keys)}</ul>
+    <p>Avec une direction arrière, ${keys.throw} inverse la prise contre une cible mobile.</p>`;
+}
+
+export function guideMarkup(fighter, repertoire, baseUrl, seat = 0, local = false) {
+  const keys = keyboards[seat];
+  const movement = seat === 1
+    ? 'Déplacez-vous avec les flèches. Haut pour sauter, Maj droite pour bloquer. Utilisez les chiffres du haut ou le pavé numérique.'
+    : `Déplacez-vous avec ${local ? '' : 'les flèches, '}ZQSD ou WASD. ${local ? 'Z, W' : 'Haut'} ou Espace pour sauter, ${local ? 'Maj gauche' : 'Maj'} pour bloquer.`;
   return `<section class="armax-screen armax-guide" role="dialog" aria-modal="true" aria-label="Guide des coups">
     <header class="armax-header">
-      <div><p class="armax-eyebrow">${repertoire ? 'RÉPERTOIRE NACRE' : 'RÈGLES CLASSIQUES'}</p><h1>${esc(fighter.name)}</h1></div>
+      <div><p class="armax-eyebrow">${local ? 'JOUEUR ' + (seat + 1) + ' · ' : ''}${repertoire ? 'RÉPERTOIRE NACRE' : 'RÈGLES CLASSIQUES'}</p><h1>${esc(fighter.name)}</h1></div>
       <button class="secondary" data-armax="guide-close">Retour</button>
     </header>
     <div class="armax-guide-body">
@@ -59,29 +149,19 @@ export function guideMarkup(fighter, repertoire, baseUrl) {
         <img alt="" src="${esc(baseUrl + fighter.sprite)}">
         <h2>${esc(fighter.role)}</h2>
         <p>${fighter.life} PV · ${fighter.shield} de protection</p>
-        <p>Flèches ou ZQSD pour se déplacer. Haut pour sauter. Reculez ou maintenez Maj pour bloquer. Ajoutez Bas pour une garde basse.</p>
-        <p>O ou J + K pour saisir ou se dégager. La super coûte 100 points de jauge. F propose une neutralisation après un KO final compatible.</p>
-        <h3>Manette standard</h3><p>${esc(ARMAX_PAD_HELP)}</p>
+        <h3>Clavier${local ? ' · J' + (seat + 1) : ''}</h3>
+        <p>${movement} Reculez pour garder ou ajoutez Bas pour une garde basse.</p>
+        <p>${keys.throw} ou ${keys.L} + ${keys.M} pour saisir ou se dégager. La super coûte ${ARMAX_RULES.superCost} points de jauge. F propose une neutralisation après un KO final compatible.</p>
+        <h3>Manette standard</h3>
+        ${local ? `<p>${esc(ARMAX_LOCAL_PADS)}</p>` : ''}
+        <p>Croix ou stick gauche pour se déplacer, ↑ pour sauter, LB pour bloquer. X / Y / B pour les frappes, A pour le spécial${repertoire ? ', RT + X / Y / B pour les spéciaux 2 à 4' : ''}, RB pour la prise, LT pour la super et Start pour la pause. Faites défiler le guide au stick droit.</p>
       </aside>
-      <article>${
-        repertoire
-          ? `
-        <h2>Spéciaux et super</h2>
-        <p class="armax-prototype">${esc(tips[fighter.id])}</p>
-        <p>Au sol, utilisez les touches indiquées ou les directions suivies de U. Imaginez un pavé numérique avec l’adversaire à droite. 2 = bas, 3 = bas avant, 6 = avant, 4 = arrière et 1 = bas arrière.</p>
-        <ul>${specials.map((move, i) => moveRow(move, ['U', 'P', 'G', 'H', 'I'][i])).join('')}</ul>
-        <p>Valeurs de base de la fiche à 60 pas par seconde. La protection, les enchaînements et les ressources modifient le résultat. Les effets sont adaptés au prototype.</p>
-        <h2>Coups et prises</h2>
-        <ul>${[kit.command, ...kit.normalMoves].map((move) => moveRow(move, directions[move.input[0]] + keys[move.input[1]])).join('')}${moveRow(kit.throw, 'O')}</ul>
-        <p>Avec une direction arrière, O inverse la prise contre une cible mobile. Après une touche, enchaînez les coups légers, moyens et lourds ou passez au spécial, puis à la super.</p>`
-          : `
-        <h2>Commandes classiques</h2>
-        <p>J léger · K moyen · L lourd · U ${esc(fighter.specialName)} · I super.</p>
-        <p>Enchaînez J puis K sur une touche confirmée. K ou L permet ensuite un spécial, suivi de la super si la jauge le permet.</p>
-        <p>Revenez à la sélection et choisissez « Répertoire Nacre » pour les quatre spéciaux et la super de ${esc(fighter.name)}.</p>`
-      }
-        <h2>Entraînement</h2>
+      <article>
+        ${comboMarkup(fighter, repertoire, seat)}
+        ${commands(fighter, repertoire, keys)}
+        ${local ? '' : `<h2>Entraînement</h2>
         <p>« Au contact » réinitialise le duel à portée de prise. « Jauge max » prépare la super. « Enregistrer » vous donne le contrôle de la cible pendant cinq secondes au maximum. « Boucle » répète ces commandes et vous rend votre personnage. « Arrêter » rétablit la cible choisie.</p>
+        <p>À la manette, maintenez View (Select) et appuyez sur X pour le contact, Y pour la jauge max, A pour enregistrer, B pour la boucle ou RB pour arrêter.</p>`}
       </article>
     </div>
   </section>`;

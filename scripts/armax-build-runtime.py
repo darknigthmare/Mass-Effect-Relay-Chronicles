@@ -128,11 +128,13 @@ for f in roster['fighters']:
 
 stage_info = [dict(id=s['id'], name=s['name'], brief=s['visualBrief'], bossId=s['bossId']) for s in world['stages']]
 effect_kinds = {
-    'nacre_fx_01': 'kinetic', 'nacre_fx_04': 'overload', 'nacre_fx_05': 'biotic',
-    'nacre_fx_06': 'guard', 'nacre_fx_07': 'recharge', 'nacre_fx_09': 'frost',
-    'nacre_fx_14': 'impact', 'nacre_fx_15': 'trap', 'nacre_fx_19': 'anchor',
+    f'nacre_fx_{i:02d}': kind for i, kind in enumerate([
+        'kinetic', 'burst', 'flare', 'overload', 'biotic', 'guard', 'recharge', 'capsule',
+        'frost', 'cutter', 'heat', 'smoke', 'scan', 'impact', 'trap', 'hook', 'shard',
+        'steam', 'anchor', 'proof',
+    ], 1)
 }
-effects = [dict(id=id, kind=kind, facingSign=-1 if kind == 'biotic' else 1, **art('fx', id))
+effects = [dict(id=id, kind=kind, facingSign=-1 if kind in ('biotic', 'flare', 'cutter', 'heat', 'hook') else 1, **art('fx', id))
            for id, kind in effect_kinds.items()]
 fighter_art = {f['id']: art('fighters', f['id']) for f in roster['fighters']}
 stage_art = []

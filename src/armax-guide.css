@@ -1,0 +1,35 @@
+.armax-guide .armax-header > div { min-width: 0; }
+.armax-guide .armax-header button { flex: none; }
+.armax-guide-body { overflow-wrap: anywhere; }
+.armax-guide-body > * { min-width: 0; }
+.armax-guide-body .armax-combos {
+  padding: clamp(12px, 2vw, 22px);
+  background: linear-gradient(110deg, #102f41, #0d2131);
+  border: 1px solid #33566a;
+  border-left: 3px solid #7cd2dd;
+}
+.armax-combos h2 { margin-top: 0; font-size: clamp(18px, 2vw, 23px); }
+.armax-combo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid #33566a;
+}
+.armax-combo > div:last-child { text-align: right; flex: none; }
+.armax-combo strong { color: #a6e0d6; font-size: 14px; font-variant-numeric: tabular-nums; }
+.armax-combo kbd { font-size: 16px; }
+.armax-combo small { font-size: 12px; color: #bdd0dc; }
+.armax-combos p { font-size: 13px; margin: 6px 0 0; }
+@media (max-width: 760px) {
+  .armax-guide .armax-header { top: -14px; }
+  .armax-guide-body aside { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; }
+  .armax-guide-body aside > * { grid-column: 1 / -1; margin: 0; }
+  .armax-guide-body aside h2, .armax-guide-body aside h3 { font-size: 16px; }
+  .armax-guide-body aside h3 { margin-top: 6px; }
+  .armax-combo strong { font-size: 12px; }
+  .armax-combo small { font-size: 11px; }
+  .armax-combos h2 { font-size: 17px; }
+  .armax-guide-body li { grid-template-columns: 1fr 1.55fr .75fr 1.1fr; }
+}

@@ -20,7 +20,10 @@ import { ARMAX_FIGHTERS } from './src/armax-data.js';
 import { ARMAX_BOSSES, ARMAX_ENEMIES, ARMAX_EFFECTS, ARMAX_STAGE_ART } from './src/armax-expansion-data.js';
 import { armaxRepertoire } from './src/armax-moves.js';
 import { armaxDecisions } from './src/armax-decisions.js';
-const profiles=[...ARMAX_FIGHTERS,...ARMAX_BOSSES,...ARMAX_ENEMIES,...ARMAX_EFFECTS,...ARMAX_STAGE_ART];
+// Later lots add more effects to the shared runtime. Keep this snapshot at lot 23.
+const effects = ARMAX_EFFECTS.filter(fx => ['kinetic', 'overload', 'biotic', 'guard', 'recharge',
+  'frost', 'impact', 'trap', 'anchor'].includes(fx.kind));
+const profiles=[...ARMAX_FIGHTERS,...ARMAX_BOSSES,...ARMAX_ENEMIES,...effects,...ARMAX_STAGE_ART];
 console.log(JSON.stringify({
   wired:profiles.filter(p=>p.assetAvailable).map(p=>p.id),
   boss:ARMAX_BOSSES.find(p=>p.id==='nacre_boss_03'),

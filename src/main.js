@@ -144,7 +144,7 @@ async function openArmax(){
   if(ui.busy||battle||['armax','armax-loading'].includes(ui.screen))return;
   armaxReturn=running?'pause':'title';clearActiveInput();simulationClock.reset(performance.now());
   ui.screen='armax-loading';renderScreen();const ticket=++armaxLoadId;
-  try{const module=await import('./armax-ui.js');if(ticket!==armaxLoadId||ui.screen!=='armax-loading')return;ui.screen='armax';syncMode();armaxController=module.mountArmax($('#overlay'),{onExit:closeArmax});}
+  try{const module=await import('./armax-ui.js');if(ticket!==armaxLoadId||ui.screen!=='armax-loading')return;ui.screen='armax';syncMode();armaxController=module.mountArmax($('#overlay'),{onExit:closeArmax,audio});}
   catch{if(ticket===armaxLoadId){closeArmax();toast('Le mode Armax ne peut pas être chargé. Réessayez.',true);}}
 }
 function closeArmax(){armaxLoadId++;armaxController?.dispose();armaxController=null;clearActiveInput();simulationClock.reset(performance.now());ui.screen=armaxReturn;renderScreen();document.querySelector('[data-do="armax"]')?.focus();}

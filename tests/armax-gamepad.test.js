@@ -298,3 +298,100 @@ test('Armax View shortcuts activate available training controls once, never stri
   assert.equal(pad.consume().attack, 'L');
   assert.equal(pad.screen.controls[0].clicks, 1);
 });
+
+test('a single standard controller is P2 locally, then P1 in a solo match', () => {
+  const pad = harness();
+  pad.state.mode = 'local';
+  pad.poll();
+  pad.press([2, 14]);
+  assert.deepEqual(pad.consume(), { attack: null, jump: false });
+  assert.equal(pad.consume(1).attack, 'L');
+  assert.equal(pad.consume(1).left, true);
+  pad.state.mode = 'cpu';
+  pad.press([2]);
+  assert.equal(pad.consume().attack, null);
+  pad.poll();
+  pad.press([2]);
+  assert.equal(pad.consume().attack, 'L');
+  assert.deepEqual(pad.consume(1), { attack: null, jump: false });
+});
+
+test('two local controllers deliver independent movements and single-step attacks in browser index order', () => {
+  const pad = harness();
+  pad.state.mode = 'local';
+  pad.state.repertoire = true;
+  const poll = (a, b) =>
+    pad.poll([controller(b, [], { index: 2 }), controller(a), null, controller([9], [], { index: 3 })]);
+  poll([], []);
+  poll([12, 15, 2], [4, 7, 3, 14]);
+  assert.deepEqual(pad.consume(), {
+    left: false,
+    right: true,
+    down: false,
+    guard: false,
+    attack: 'L',
+    jump: true,
+  });
+  assert.deepEqual(pad.consume(1), {
+    left: true,
+    right: false,
+    down: false,
+    guard: true,
+    attack: 'S3',
+    jump: false,
+    holdSpecial: true,
+  });
+  poll([12, 15, 2], [7, 3]);
+  assert.equal(pad.consume().jump, false);
+  assert.equal(pad.consume(1).attack, null);
+  assert.equal(pad.consume(1).holdSpecial, true);
+  assert.deepEqual(pad.pauses, []);
+});
+
+test('both local players can pause and resume without replaying the other player’s input', () => {
+  const pad = harness();
+  pad.state.mode = 'local';
+  const poll = (a, b) => pad.poll([controller(a), controller(b, [], { index: 1 })]);
+  for (const side of [0, 1]) {
+    const start = side === 0 ? [[9], [1]] : [[1], [9]];
+    poll([], []);
+    poll(...start);
+    assert.equal(pad.state.paused, true);
+    assert.equal(pad.consume().attack, null);
+    assert.equal(pad.consume(1).attack, null);
+    poll(...start);
+    assert.equal(pad.state.paused, true);
+    poll([], []);
+    poll(...start);
+    assert.equal(pad.state.paused, false);
+    poll(...start);
+    assert.equal(pad.consume(side ? 0 : 1).attack, null);
+  }
+});
+
+test('a disconnected local player retains their side after pause, restart of inputs and reconnection', () => {
+  for (const lost of [0, 1]) {
+    const pad = harness();
+    pad.state.mode = 'local';
+    const two = (buttons) => [controller(buttons), controller(buttons, [], { index: 1 })];
+    const one = (buttons) => [controller(buttons, [], { index: 1 - lost })];
+    pad.poll(two([]));
+    pad.poll(two([2]));
+    pad.poll(one([2]));
+    assert.deepEqual(pad.pauses, [true]);
+    assert.equal(pad.consume().attack, null);
+    assert.equal(pad.consume(1).attack, null);
+    pad.poll(one([]));
+    pad.poll(one([9]));
+    pad.poll(one([]));
+    pad.poll(one([3]));
+    assert.equal(pad.consume(1 - lost).attack, 'M');
+    assert.equal(pad.consume(lost).attack, null);
+    pad.poll(two([2]));
+    assert.equal(pad.consume(lost).attack, null, 'reconnected device is not neutral yet');
+    pad.poll(two([]));
+    pad.poll(two([2]));
+    assert.equal(pad.consume(lost).attack, 'L');
+    assert.deepEqual(pad.pauses, [true, false]);
+  }
+});

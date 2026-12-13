@@ -99,3 +99,44 @@
   .armax-match>.armax-header{padding-bottom:6px}
   .armax-match .armax-eyebrow{display:none}
 }
+.armax-local-guides{display:flex;gap:8px}
+.armax-local-guides button{flex:1}
+@media(max-width:760px){
+  .armax-name strong{overflow-wrap:anywhere}
+}
+.armax-thermal{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 18px;color:#d2e8f3;font-size:12px;font-variant-numeric:tabular-nums}
+.armax-thermal progress{vertical-align:middle;width:clamp(56px,12vw,160px);height:12px;accent-color:#e99956}
+.armax-thermal [data-pressure]{accent-color:#79dafa}
+.armax-thermal [data-valve]:empty{display:none}
+.armax-confirmed{display:flex;align-items:center;gap:8px;color:#ffcf8e;font-size:14px}
+.armax-confirmed img{width:68px;height:48px;object-fit:contain}
+.armax-match:has(.armax-thermal) .armax-arena-wrap{width:min(100%,1180px,max(440px,calc((100dvh - 425px)*16/9)))}
+.armax-local .armax-p0 strong,.armax-local-keys :is(th,td):nth-child(2){color:#82dfff}
+.armax-local .armax-p1 strong,.armax-local-keys :is(th,td):nth-child(3){color:#ffbe80}
+.armax-local-keys{font-size:12px;color:#cfdeeb;line-height:1.45;text-align:left}
+.armax-local-keys table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}
+.armax-local-keys th,.armax-local-keys td{font:inherit;padding:3px 6px}
+.armax-local-keys thead th{font-weight:650}
+.armax-local-keys tbody tr{border-top:1px solid #254454}
+.armax-local-keys p{margin:8px 0 0;color:#a4bdce;line-height:1.5}
+.armax-match-overlay:has(.armax-local-keys){background:rgba(2,9,15,.91)}
+@media(min-width:1100px){
+  .armax-help .armax-local-keys{display:grid;grid-template-columns:minmax(0,1fr) minmax(215px,25%);gap:28px;align-items:center}
+  .armax-help .armax-local-keys table{display:grid;grid-template-columns:repeat(7,1fr)}
+  .armax-help .armax-local-keys :is(thead,tbody){display:contents}
+  .armax-help .armax-local-keys tr{display:grid;border-top:1px solid #315061}
+  .armax-help .armax-local-keys th,.armax-help .armax-local-keys td{padding:5px 2px}
+}
+@media(max-width:400px){
+  .armax-local-keys{font-size:11px}
+  .armax-local-keys th,.armax-local-keys td{padding-inline:3px}
+}
+/* A portrait arena alone is too short to fit the commands and resume controls. */
+@media(max-width:760px){
+  .armax-match:has(.armax-match-overlay:not([hidden])) :is(.armax-touch,.armax-help,.armax-encounter,.armax-thermal,.armax-live){display:none}
+  .armax-arena-wrap:has(.armax-match-overlay:not([hidden])){aspect-ratio:auto}
+  .armax-match-overlay{position:relative;grid-template-rows:auto;min-height:220px;padding:16px 10px}
+  .armax-match-overlay>div{max-height:none;width:min(100%,440px);overflow:visible}
+  .armax-match-overlay .armax-local-keys p{margin:12px 0}
+  .armax-local-guides .secondary{padding-inline:6px}
+}

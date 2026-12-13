@@ -56,7 +56,81 @@ try {
   const initial = await stored();
   await el('[data-do="armax"]').click();
   await el('.armax-lobby').waitFor();
-  assert.equal(await page.locator('[name="mode"] option:enabled').count(), 6);
+  assert.equal(await page.locator('[name="mode"] option:enabled').count(), 7);
+  await choose('mode', 'local');
+  assert.ok(!(await el('.armax-local-keys').textContent()).includes('4 · 5 · 6 · 7'));
+  await choose('rules', 'repertoire');
+  assert.ok((await el('.armax-local-keys').textContent()).includes('4 · 5 · 6 · 7'));
+  await button('guide-p2').click();
+  assert.equal(await el('.armax-guide h1').textContent(), 'Tavin Rhex');
+  assert.match(await el('.armax-guide .armax-eyebrow').textContent(), /JOUEUR 2/);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.armax), 'guide-p2');
+  await capture('local-selection');
+  await launch();
+  await ready();
+  assert.match(await el('[data-player="1"] strong').textContent(), /^J2/);
+  const shieldBelow = (seat, value) =>
+    page.waitForFunction(
+      ([i, limit]) => parseInt(document.querySelector('[data-shield-value="' + i + '"]').textContent) < limit,
+      [seat, value],
+    );
+  await page.keyboard.press('4');
+  await shieldBelow(0, 220);
+  assert.match(await el('[data-shield-value="1"]').textContent(), /^280 /);
+  await page.keyboard.press('Escape');
+  await button('guide-p2').click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await capture('local-guide-mobile');
+  await button('guide-close').click();
+  assert.ok(await button('resume').isVisible());
+  await capture('local-pause-mobile');
+  const fits = await el('.armax-match-overlay > div').evaluate(
+    (panel) => panel.scrollHeight <= panel.clientHeight + 1 && panel.scrollWidth <= panel.clientWidth + 1,
+  );
+  assert.ok(fits, 'The controls and the two guides must fit the mobile pause menu');
+  await page.setViewportSize({ width: 1280, height: 850 });
+  await button('resume').click();
+  // Wait out the previous hit stun before launching J1's projectile.
+  await page.waitForFunction(
+    (clock) => Number(document.querySelector('[data-clock]').textContent) <= clock - 2,
+    Number(await el('[data-clock]').textContent()),
+  );
+  await page.keyboard.press('u');
+  await shieldBelow(1, 280);
+  await capture('local-duel');
+  await button('selection').click();
+  assert.deepEqual(await stored(), initial);
+  check('Local duel, independent J1 and J2 keyboard projectiles, guide focus and mobile pause');
+
+  // Only the external Gamepad API is simulated. Armax runs its normal poll and clock.
+  await page.evaluate(() => {
+    const pads = [0, 1].map((index) => ({
+      id: 'Standard ' + index,
+      index,
+      mapping: 'standard',
+      connected: true,
+      axes: [0, 0, 0, 0],
+      buttons: Array.from({ length: 16 }, () => ({ value: 0, pressed: false })),
+    }));
+    Object.defineProperty(navigator, 'getGamepads', { configurable: true, value: () => pads });
+  });
+  await launch();
+  await ready();
+  await page.waitForFunction(() => document.querySelector('[data-clock]').textContent === '98');
+  await page.evaluate(() => {
+    for (const pad of navigator.getGamepads()) pad.buttons[0].pressed = true;
+  });
+  await Promise.all([shieldBelow(1, 280), shieldBelow(0, 220)]);
+  await page.evaluate(() => {
+    navigator.getGamepads()[0] = null;
+  });
+  await button('resume').waitFor();
+  await page.evaluate(() => {
+    delete navigator.getGamepads;
+  });
+  await button('selection').click();
+  check('Two simulated gamepads confirm simultaneous hits and automatic pause on disconnect');
   await choose('mode', 'training');
   await choose('rules', 'repertoire');
   await page.waitForFunction(() =>
@@ -116,6 +190,28 @@ try {
   await page.waitForFunction(() => document.querySelector('[data-shield-value="0"]').textContent.startsWith('100 '));
   await button('selection').click();
   check('Halek selected on stage 03, announced and resolved the first pulse');
+  await launch();
+  await ready();
+  await page.waitForFunction(() => document.querySelector('[data-encounter-status]')?.textContent.includes('ANNONCE'));
+  await page.keyboard.down('ArrowDown');
+  await page.keyboard.press('j');
+  await page.keyboard.up('ArrowDown');
+  await page.waitForFunction(() => document.querySelector('.armax-live').textContent.includes('Balise détruite'));
+  await capture('halek-break');
+  assert.match(await el('[data-shield-value="0"]').textContent(), /^220 /);
+  await button('selection').click();
+  check('A crouching strike destroys the connected beacon without losing protection');
+  await choose('opponent', 'nacre_boss_17');
+  await launch();
+  await ready();
+  await page.waitForFunction(() => document.querySelector('[data-valve]')?.textContent === 'Marche ralentie');
+  assert.equal(await el('[data-heat]').evaluate((node) => node.value), 50);
+  assert.match(await el('[data-shield-value="0"]').textContent(), /^100 /);
+  await capture('iven-frost');
+  await page.waitForFunction(() => document.querySelector('[data-valve]').textContent === '');
+  await button('selection').click();
+  assert.deepEqual(await stored(), initial);
+  check('Iven locks his capsule, lands one hit and the cold field expires');
   await choose('mode', 'campaign');
   await choose('player', 'nacre_selek_dhan');
   await launch();
@@ -156,6 +252,7 @@ try {
   await button('campaign-resume').click();
   assert.equal(await el('.armax-story h2').textContent(), ending);
   assert.equal(await page.locator('[data-decision]').count(), 0);
+  await page.waitForFunction(() => document.querySelector('.armax-confirmed img')?.naturalWidth > 0);
   await capture('decision');
   check('Completed fixture keeps its chosen outcome across reload');
   assert.deepEqual(report.errors, []);

@@ -1,5 +1,13 @@
 // Deterministic local-only 60 Hz duel; no campaign, Chronicle or storage import.
-import { HALEK_ID, planTriage, triageHit, triageProfile } from './armax-triage.js';
+import {
+  IVEN_ID,
+  createThermalState,
+  stepThermalAction,
+  thermalMove,
+  thermalProfile,
+  updateThermalField,
+} from './armax-thermal.js';
+import { HALEK_ID, breakTriageDevice, planTriage, triageHit, triageProfile } from './armax-triage.js';
 import { armaxRepertoire, createArmaxKit, repertoireCancel, repertoireMove, specialButtons } from './armax-moves.js';
 import {
   activateRepertoireMove,
@@ -48,6 +56,11 @@ function fighter(profile, side, repertoire) {
   )
     throw new TypeError('Profil Armax invalide');
   const copy = structuredClone(profile);
+  const encounterState = profile.encounter ? { phase: 0, cooldown: 45, noticeFrames: 90 } : null;
+  if (profile.id === IVEN_ID && encounterState) {
+    thermalProfile(copy);
+    encounterState.thermal = createThermalState();
+  }
   if (profile.id === HALEK_ID && profile.encounter) triageProfile(copy);
   return {
     kit: repertoire ? createArmaxKit(profile.id) : null,
@@ -72,12 +85,13 @@ function fighter(profile, side, repertoire) {
     lastMove: 'Prêt',
     effectFrames: 0,
     lastHit: '',
-    encounterState: profile.encounter ? { phase: 0, cooldown: 45, noticeFrames: 90 } : null,
+    encounterState,
   };
 }
 export function createArmaxMatch({ fighters, mode = 'cpu', repertoire = false } = {}) {
   if (!Array.isArray(fighters) || fighters.length !== 2) throw new TypeError('Deux combattants requis');
-  if (!['cpu', 'training'].includes(mode)) throw new TypeError('Mode Armax invalide');
+  if (!['cpu', 'training', 'local'].includes(mode)) throw new TypeError('Mode Armax invalide');
+  if (mode === 'local' && fighters.some((p) => p.encounter)) throw new TypeError('Duel local réservé aux combattants');
   const encounter = !!fighters[1].encounter;
   return {
     ruleSetId: 'RC-ARMAX-0.1',
@@ -112,6 +126,7 @@ function clearActions(state) {
   for (const p of state.players) {
     p.buffer = null;
     p.action = null;
+    if (p.encounterState?.thermal) p.encounterState.thermal = createThermalState();
     p.guarding = null;
   }
   state.projectiles = [];
@@ -170,6 +185,7 @@ function moveFor(p, kind, input) {
     ranged: false,
   };
   if (kind === 'encounter' && p.encounterState) {
+    if (p.encounterState.thermal) return thermalMove(p, common);
     const phase = p.profile.encounter.phases[p.encounterState.phase],
       type = phase.action === 'shield' && (!p.specialCharges || p.shield >= p.profile.shield) ? 'melee' : phase.action;
     return {
@@ -321,7 +337,7 @@ function startAction(state, index, kind, input) {
           ? clamp(p.x + p.action.facing * 1.5, -BOUNDS, BOUNDS)
           : p.x;
   if (move.encounter && p.profile.id === HALEK_ID) {
-    planTriage(p.action, p.encounterState, BOUNDS);
+    planTriage(p.action, p.encounterState, BOUNDS, p.x);
   }
   p.facing = p.action.facing;
   p.guarding = null;
@@ -329,7 +345,7 @@ function startAction(state, index, kind, input) {
   p.buffer = null;
   if (move.encounter) {
     p.encounterState.cooldown = move.startup + p.action.active + move.recovery + 36;
-    event(state, `${p.profile.name} · ${move.name} annoncé`);
+    event(state, `${p.profile.name} · Préparation · ${move.name}`);
   }
   return true;
 }
@@ -510,6 +526,7 @@ function encounterTick(state) {
     while (next + 1 < phases.length && p.hp * 100 <= p.profile.life * phases[next + 1].threshold) next++;
     if (next !== routine.phase) {
       routine.phase = next;
+      if (routine.thermal) routine.thermal = createThermalState();
       routine.cooldown = 90;
       routine.noticeFrames = 90;
       p.action = null;
@@ -520,6 +537,11 @@ function encounterTick(state) {
       event(state, `${p.profile.name} · phase ${next + 1} : ${phases[next].name} · ${phases[next].actionName}`);
     }
   }
+}
+function interceptTriage(state, circuit, move, shot) {
+  if (!breakTriageDevice(circuit, state.players[0], move, shot)) return false;
+  event(state, circuit.probe ? 'Sonde neutralisée · reconnexion manuelle' : 'Balise détruite · décharge annulée');
+  return true;
 }
 export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
   if (state.paused) return state;
@@ -556,6 +578,10 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
   }
   encounterTick(state);
   const contacts = [];
+  // Snapshot the warning window once, before either player advances. Ground
+  // strikes and projectiles have the same final step to prevent a discharge.
+  const warning = state.players[1].action;
+  const circuit = warning?.beaconBroken === false && warning.frame < warning.startup ? warning : null;
   for (let i = 0; i < 2; i++) {
     const p = state.players[i],
       target = state.players[1 - i],
@@ -577,8 +603,11 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
       direction = input.guard ? -p.facing : Number(!!input.right) - Number(!!input.left);
     p.guarding = !p.action && !p.hitstun && p.y === 0 && direction === -p.facing ? (input.down ? 'low' : 'high') : null;
     if (!locked) {
-      if (!input.down && !input.guard)
-        p.x = clamp(p.x + (direction * finite(p.profile.speed, 2.5) * (p.kit?.slow ? 0.5 : 1)) / 60, -BOUNDS, BOUNDS);
+      if (!input.down && !input.guard) {
+        const slowed = p.kit?.slow || target.encounterState?.thermal?.slowed;
+        const speed = finite(p.profile.speed, 2.5) * (slowed ? 0.5 : 1);
+        p.x = clampX(p.x + (direction * speed) / ARMAX_RULES.hz);
+      }
       if (input.jump && p.y === 0) {
         p.vy = 0.22;
         p.guarding = null;
@@ -595,6 +624,15 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
     // Air attacks finish their active window normally, then recover on landing.
     if (action.landing && action.frame >= action.startup + action.active && p.y > 0) continue;
     action.frame++;
+    if (action.thermal) {
+      if (stepThermalAction(p, target, clampX)) contacts.push({ owner: i, move: { ...action } });
+      if (action.ejectionFrame === 1) event(state, 'Surchauffe · cartouche éjectée');
+      if (action.frame >= action.startup + action.active + action.recovery) p.action = null;
+      continue;
+    }
+    if (action.triage && action.ejectionFrame !== undefined && action.frame > action.startup + action.active) {
+      if (++action.ejectionFrame === 1) event(state, 'Cartouche éjectée · Halek est exposé');
+    }
     if (custom) moveRepertoirePlayer(p, action, clampX);
     if (action.frame > action.startup && action.frame <= action.startup + action.active) {
       if (action.triage) {
@@ -627,6 +665,10 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
         action.emitted = true;
         event(state, `${p.profile.name} · réserve de bouclier +120 maximum · ${p.specialCharges} charge restante`);
       } else if (!action.ranged && !action.trap && !action.area && !action.shieldRestore && !action.contacted) {
+        if (i === 0 && circuit && interceptTriage(state, circuit, action)) {
+          action.contacted = true;
+          continue;
+        }
         const dx = (target.x - p.x) * action.facing;
         const elevated = action.effect === 'anti_air' || action.effect === 'launcher';
         const vertical = elevated
@@ -665,6 +707,10 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
     if (shot.life <= 0) continue;
     shot.life--;
     shot.armed = Math.max(0, shot.armed - 1);
+    if (shot.owner === 0 && circuit && interceptTriage(state, circuit, shot.move, shot)) {
+      shot.life = 0;
+      continue;
+    }
     const hits =
       !shot.armed &&
       Math.abs(target.x - shot.x) < (shot.radius ?? 0.48) &&
@@ -683,13 +729,15 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
   const resolved = state.repertoire ? contacts.map((hit) => reactToRepertoireHit(state, hit)) : contacts;
   for (const hit of resolved) if (hit) contact(state, hit);
   if (state.repertoire) countRepertoireDevices(state);
+  if (state.players[1].encounterState?.thermal) updateThermalField(state.players[1], state.players[0]);
   if (state.throwPending && state.players[state.throwPending.owner].hitstun) state.throwPending = null;
   state.projectiles = state.projectiles.filter((shot) => shot.life > 0);
   resolveRound(state);
   return state;
 }
 export function armaxCPUInput(state) {
-  if (state.phase !== 'playing' || state.paused || state.hitstop || state.throwPending) return {};
+  if (state.mode === 'local' || state.phase !== 'playing' || state.paused || state.hitstop || state.throwPending)
+    return {};
   const p = state.players[1],
     target = state.players[0],
     distance = Math.abs(target.x - p.x);
@@ -700,7 +748,7 @@ export function armaxCPUInput(state) {
       stationary = p.profile.encounter.stationary;
     if (routine.noticeFrames || routine.cooldown) return {};
     const close = ['melee', 'throw', 'charge'].includes(phase.action),
-      range = phase.action === 'throw' ? 0.65 : phase.action === 'charge' ? 2.6 : 1.9;
+      range = phase.action === 'throw' ? 0.65 : phase.action === 'charge' ? 2.6 : routine.thermal ? 1.55 : 1.9;
     if (close && distance > range && !stationary) return { left: target.x < p.x, right: target.x > p.x };
     if (phase.action === 'shield' && (!p.specialCharges || p.shield >= p.profile.shield)) {
       // The support reserve is finite. When unavailable, only a normal physical
