@@ -171,9 +171,18 @@ export const ARMAX_BOSSES=Object.freeze([
     "fullKitImplemented": false,
     "animationStatus": "pose_fixe",
     "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_03.png",
-    "visualBounds": null,
-    "assetAvailable": false,
+    "visualBounds": [
+      73,
+      11,
+      916,
+      1519
+    ],
+    "assetAvailable": true,
     "sourceVariant": "base",
+    "nativeSize": [
+      1024,
+      1536
+    ],
     "encounter": {
       "kind": "boss",
       "stationary": false,
@@ -2640,7 +2649,7 @@ export const ARMAX_CAMPAIGNS=Object.freeze([
     "finalBossId": "nacre_boss_20",
     "ending": "Mara évacue les passagers dont elle a retrouvé la trace et remet les copies intactes des contrats aux familles. Elle rend sa licence d’escorte le temps de l’enquête, puis reprend du service avec un protocole où chaque personne confirme son arrivée. Les disparus non retrouvés restent une responsabilité, pas une victoire effacée du registre.",
     "canonScope": "Branche narrative alternative du même incident local ; les dix routes ne prétendent pas se dérouler dix fois à la suite.",
-    "choiceImplemented": false,
+    "choiceImplemented": true,
     "storyIllustrationsComplete": false,
     "scope": "Route prototype de huit duels : rival au quatrième combat, défis condensés aux autres étapes."
   },
@@ -2668,7 +2677,7 @@ export const ARMAX_CAMPAIGNS=Object.freeze([
     "finalBossId": "nacre_boss_20",
     "ending": "Il livre les clés du réseau de sûreté à une équipe indépendante de travailleurs et fournit le journal de ses anciennes autorisations. Une voie d’évacuation reste tenue jusqu’au dernier transport. Il accepte de témoigner contre son employeur, même si l’enquête examine aussi ses décisions passées.",
     "canonScope": "Branche narrative alternative du même incident local ; les dix routes ne prétendent pas se dérouler dix fois à la suite.",
-    "choiceImplemented": false,
+    "choiceImplemented": true,
     "storyIllustrationsComplete": false,
     "scope": "Route prototype de huit duels : rival au quatrième combat, défis condensés aux autres étapes."
   },
@@ -2696,7 +2705,7 @@ export const ARMAX_CAMPAIGNS=Object.freeze([
     "finalBossId": "nacre_boss_20",
     "ending": "Elle organise un choix explicite entre refuge local, départ et témoignage protégé. Son dernier dialogue n’impose pas le pardon à ses anciens collègues. Les familles reprennent possession de leurs dossiers ; le récit s’achève sur un lieu où l’on peut rester sans dette fabriquée.",
     "canonScope": "Branche narrative alternative du même incident local ; les dix routes ne prétendent pas se dérouler dix fois à la suite.",
-    "choiceImplemented": false,
+    "choiceImplemented": true,
     "storyIllustrationsComplete": false,
     "scope": "Route prototype de huit duels : rival au quatrième combat, défis condensés aux autres étapes."
   },
@@ -2724,7 +2733,7 @@ export const ARMAX_CAMPAIGNS=Object.freeze([
     "finalBossId": "nacre_boss_20",
     "ending": "Elle sépare les fonctions de sûreté des fonctions de dette, remet les journaux aux témoins et garde un exemplaire chiffré de son travail. Son futur présent à la Flotte sera un protocole d’audit et des pièces réellement réparées, jamais une arme miraculeuse ni une IA volée.",
     "canonScope": "Branche narrative alternative du même incident local ; les dix routes ne prétendent pas se dérouler dix fois à la suite.",
-    "choiceImplemented": false,
+    "choiceImplemented": true,
     "storyIllustrationsComplete": false,
     "scope": "Route prototype de huit duels : rival au quatrième combat, défis condensés aux autres étapes."
   },
@@ -2752,7 +2761,7 @@ export const ARMAX_CAMPAIGNS=Object.freeze([
     "finalBossId": "nacre_boss_20",
     "ending": "Les ouvriers quittent la mine avec leurs effets et une copie des paies récupérées. Brakk reste le temps d’assurer la dernière rotation, puis accepte une place dans une coopérative de fret. Son clan n’est ni le nouveau dirigeant de Tuchanka ni l’instrument d’un changement du génophage.",
     "canonScope": "Branche narrative alternative du même incident local ; les dix routes ne prétendent pas se dérouler dix fois à la suite.",
-    "choiceImplemented": false,
+    "choiceImplemented": true,
     "storyIllustrationsComplete": false,
     "scope": "Route prototype de huit duels : rival au quatrième combat, défis condensés aux autres étapes."
   },
@@ -2780,7 +2789,7 @@ export const ARMAX_CAMPAIGNS=Object.freeze([
     "finalBossId": "nacre_boss_20",
     "ending": "Il remet des preuves corroborées et anonymisées aux personnes que les témoins ont choisies. Les itinéraires sûrs restent secrets. Son dernier trajet est payé par ceux qu’il escorte, avec un contrat qu’il lit en entier avant de le signer.",
     "canonScope": "Branche narrative alternative du même incident local ; les dix routes ne prétendent pas se dérouler dix fois à la suite.",
-    "choiceImplemented": false,
+    "choiceImplemented": true,
     "storyIllustrationsComplete": false,
     "scope": "Route prototype de huit duels : rival au quatrième combat, défis condensés aux autres étapes."
   },
@@ -2808,7 +2817,7 @@ export const ARMAX_CAMPAIGNS=Object.freeze([
     "finalBossId": "nacre_boss_20",
     "ending": "Les données de maintenance, les heures de transfert et les contrats sont réunis sans altérer leurs originaux. Il transmet une méthode de contrôle aux techniciens de Nacre et refuse un contrat qui exige le silence sur les causes de panne.",
     "canonScope": "Branche narrative alternative du même incident local ; les dix routes ne prétendent pas se dérouler dix fois à la suite.",
-    "choiceImplemented": false,
+    "choiceImplemented": true,
     "storyIllustrationsComplete": false,
     "scope": "Route prototype de huit duels : rival au quatrième combat, défis condensés aux autres étapes."
   },
@@ -2836,7 +2845,7 @@ export const ARMAX_CAMPAIGNS=Object.freeze([
     "finalBossId": "nacre_boss_20",
     "ending": "Il confronte les registres aux témoignages de l’équipe et laisse chaque ancien agent répondre de ses choix. Une garde commune protège le départ des civils, sans se transformer en nouvelle milice du Concordat. Varek y tient un poste soumis au même contrôle que les autres.",
     "canonScope": "Branche narrative alternative du même incident local ; les dix routes ne prétendent pas se dérouler dix fois à la suite.",
-    "choiceImplemented": false,
+    "choiceImplemented": true,
     "storyIllustrationsComplete": false,
     "scope": "Route prototype de huit duels : rival au quatrième combat, défis condensés aux autres étapes."
   },
@@ -2864,7 +2873,7 @@ export const ARMAX_CAMPAIGNS=Object.freeze([
     "finalBossId": "nacre_boss_20",
     "ending": "Il fait geler les garanties frauduleuses de cette opération avec les preuves obtenues ; il ne réécrit pas le droit galactique. Les fonds réellement disponibles financent les traversées promises. Une ligne demeure à son nom : les frais qu’il accepte de ne pas faire supporter aux évacués.",
     "canonScope": "Branche narrative alternative du même incident local ; les dix routes ne prétendent pas se dérouler dix fois à la suite.",
-    "choiceImplemented": false,
+    "choiceImplemented": true,
     "storyIllustrationsComplete": false,
     "scope": "Route prototype de huit duels : rival au quatrième combat, défis condensés aux autres étapes."
   },
@@ -2892,7 +2901,7 @@ export const ARMAX_CAMPAIGNS=Object.freeze([
     "finalBossId": "nacre_boss_20",
     "ending": "Les itinéraires de secours sont copiés sur des appareils détenus par les équipes de quai, avec des procédures manuelles si le réseau tombe. Nyra accompagne le dernier transport et laisse une voie sûre derrière elle, sans devenir la nouvelle autorité sur les routes de Nacre.",
     "canonScope": "Branche narrative alternative du même incident local ; les dix routes ne prétendent pas se dérouler dix fois à la suite.",
-    "choiceImplemented": false,
+    "choiceImplemented": true,
     "storyIllustrationsComplete": false,
     "scope": "Route prototype de huit duels : rival au quatrième combat, défis condensés aux autres étapes."
   }
@@ -3039,6 +3048,24 @@ export const ARMAX_EFFECTS=Object.freeze([
     ]
   },
   {
+    "id": "nacre_fx_04",
+    "kind": "overload",
+    "facingSign": 1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_04.png",
+    "visualBounds": [
+      229,
+      215,
+      1962,
+      485
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      2172,
+      724
+    ]
+  },
+  {
     "id": "nacre_fx_05",
     "kind": "biotic",
     "facingSign": -1,
@@ -3057,6 +3084,78 @@ export const ARMAX_EFFECTS=Object.freeze([
     ]
   },
   {
+    "id": "nacre_fx_06",
+    "kind": "guard",
+    "facingSign": 1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_06.png",
+    "visualBounds": [
+      384,
+      61,
+      1134,
+      968
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "id": "nacre_fx_07",
+    "kind": "recharge",
+    "facingSign": 1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_07.png",
+    "visualBounds": [
+      431,
+      278,
+      1106,
+      830
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "id": "nacre_fx_09",
+    "kind": "frost",
+    "facingSign": 1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_09.png",
+    "visualBounds": [
+      447,
+      315,
+      1101,
+      768
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "id": "nacre_fx_14",
+    "kind": "impact",
+    "facingSign": 1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_14.png",
+    "visualBounds": [
+      434,
+      229,
+      1024,
+      745
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      1536,
+      1024
+    ]
+  },
+  {
     "id": "nacre_fx_15",
     "kind": "trap",
     "facingSign": 1,
@@ -3072,6 +3171,24 @@ export const ARMAX_EFFECTS=Object.freeze([
     "nativeSize": [
       1254,
       1254
+    ]
+  },
+  {
+    "id": "nacre_fx_19",
+    "kind": "anchor",
+    "facingSign": 1,
+    "sprite": "assets/armax/lot22/originals/fx/nacre_fx_19.png",
+    "visualBounds": [
+      155,
+      251,
+      1382,
+      933
+    ],
+    "assetAvailable": true,
+    "sourceVariant": "base",
+    "nativeSize": [
+      1536,
+      1024
     ]
   }
 ]);

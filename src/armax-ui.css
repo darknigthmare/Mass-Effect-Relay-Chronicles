@@ -13,3 +13,89 @@
   .armax-lobby>.armax-header>div{flex:1;min-width:0}
   .armax-lobby>.armax-header>.secondary{flex:none;white-space:nowrap}
 }
+
+/* Preview and controls share the same selection and stage as the duel. */
+.armax-lobby>.armax-header,.armax-guide>.armax-header,.armax-lobby>.armax-help{max-width:1280px;margin-inline:auto}
+.armax-lobby-body{max-width:1280px;grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr);gap:clamp(24px,4vw,64px);margin:clamp(20px,5vh,64px) auto;align-items:center}
+.armax-field-row,.armax-profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.armax-field-row label,.armax-setup,.armax-setup label{min-width:0}
+.armax-setup select{font-size:14px;text-overflow:ellipsis}
+.armax-setup .armax-message:empty{display:none}
+.armax-launch{padding:14px 18px}
+.armax-versus{position:relative;aspect-ratio:16/9;isolation:isolate;overflow:hidden;border:1px solid #365163;border-radius:5px}
+.armax-versus [data-backdrop],.armax-versus:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.armax-versus:before{content:"";z-index:-1;background:linear-gradient(180deg,#010b1455,transparent 45%,#07131d66 75%,#05111df5)}
+.armax-versus [data-sprite]{position:absolute;bottom:9%;height:84%;width:44%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 7px #06101ecc)}
+.armax-versus [data-sprite="player"]{left:4%}
+.armax-versus [data-sprite="opponent"]{right:4%;transform:scaleX(-1)}
+.armax-versus strong{position:absolute;bottom:3%;text-align:center;left:3%;right:3%;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(10px,1vw,14px);color:#ffdcad;text-shadow:0 2px 4px #000}
+.armax-profiles{margin:18px auto 22px}
+.armax-profiles>div{display:grid;gap:5px;align-content:start;font-size:14px;color:#bcd6e6}
+.armax-profiles>div+div{text-align:right}
+.armax-profiles strong{font-size:clamp(17px,1.5vw,23px);color:#f1f7fa}
+.armax-profiles small{font-variant-numeric:tabular-nums;color:#8ec6dc}
+.armax-preview button{margin:4px 4px 0 0}
+.armax-guide{z-index:72;background:#071622}
+.armax-guide-body{max-width:1140px;margin:28px auto;display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,2.2fr);gap:5vw}
+.armax-guide-body img{height:clamp(160px,30vh,340px);width:100%;object-fit:contain;background:radial-gradient(ellipse,#183549,transparent 68%)}
+.armax-guide-body p{color:#b8cddc;font-size:15px;line-height:1.55}
+.armax-guide-body h2{font-weight:550;margin:22px 0 12px}
+.armax-guide-body ul{list-style:none;padding:0}
+.armax-guide-body li{display:grid;grid-template-columns:1fr 2fr .68fr 1.1fr;align-items:center;gap:10px;border-bottom:1px solid #263d50;padding:12px 5px;line-height:1.35;font-size:15px;font-variant-numeric:tabular-nums}
+.armax-guide-body small{display:block;color:#96b2c7;font-size:11px;margin-top:3px}
+.armax-guide-body kbd{font:600 14px system-ui;color:#edba78}
+.armax-match .armax-touch button{touch-action:none;user-select:none}
+.armax-arena-wrap{width:min(100%,1180px,max(520px,calc((100dvh - 370px)*16/9)));min-width:0;max-height:none}
+.armax-match-overlay{grid-template-rows:minmax(0,1fr)}
+.armax-match-overlay>div{padding:4px;overscroll-behavior:contain}
+.armax-match-overlay button{flex-shrink:0}
+.armax-health [data-resource]{font-size:12px;color:#edba78;display:block;margin-top:3px}
+.armax-health [data-resource]:empty{display:none}
+.armax-practice{width:min(100%,1180px);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
+.armax-practice output{width:100%;font-size:12px;font-variant-numeric:tabular-nums;color:#9cd5e9;text-align:center}
+.armax-practice .secondary{font-size:13px;padding:8px 12px}
+.armax-practice button:disabled{opacity:.45}
+.armax-attacks{justify-content:flex-end}
+@media(max-width:1000px){
+  .armax-touch{flex-direction:column}
+  .armax-attacks{justify-content:center}
+  .armax-field-row{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .armax-lobby-body,.armax-guide-body{grid-template-columns:minmax(0,1fr);margin:18px auto;gap:16px}
+  .armax-preview button{font-size:13px}
+  .armax-profiles{margin:12px 0;gap:6px}
+  .armax-profiles>div{font-size:12px}
+  .armax-profiles strong{font-size:15px}
+  .armax-profiles small{font-size:11px}
+  .armax-setup{padding:14px;gap:10px}
+  .armax-setup select{padding:8px;font-size:13px}
+  .armax-guide-body img{display:none}
+  .armax-guide-body li{font-size:13px;gap:6px;grid-template-columns:1fr 1.55fr .7fr 1fr;overflow-wrap:anywhere}
+  .armax-guide-body small{font-size:10px}
+  .armax-guide-body kbd{font-size:12px}
+  .armax-guide-body p{font-size:13px}
+  .armax-match>.armax-header{flex-wrap:wrap;gap:3px;padding-bottom:6px}
+  .armax-match .armax-header nav{flex-wrap:nowrap}
+  .armax-match .armax-eyebrow{display:none}
+  .armax-match .armax-header h1{font-size:15px}
+  .armax-match .armax-header button,.armax-practice .secondary{font-size:11px;padding:6px 9px}
+  .armax-health [data-resource],.armax-practice output{font-size:10px}
+  .armax-match{gap:7px}
+  .armax-touch button{min-width:45px}
+  .armax-touch .armax-attacks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .armax-encounter{max-height:60px;overflow:auto}
+}
+@media(min-width:400px) and (max-width:760px){
+  .armax-field-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.armax-guide .armax-header{position:sticky;top:-18px;background:#071622;z-index:2;padding-top:12px}
+.armax-guide-body{align-items:start}
+.armax-match:has(.armax-practice) .armax-help{display:none}
+.armax-match:has(.armax-practice){gap:8px}
+.armax-match:has(.armax-practice) .armax-arena-wrap{width:min(100%,1180px,max(440px,calc((100dvh - 400px)*16/9)))}
+@media(max-height:800px) and (min-width:761px){
+  .armax-match{padding-block:10px}
+  .armax-match>.armax-header{padding-bottom:6px}
+  .armax-match .armax-eyebrow{display:none}
+}

@@ -1,0 +1,210 @@
+// The RPG's own controller stays blocked. Armax sends menu actions to its own
+// visible controls only, and gives the fixed-step simulation plain input data.
+import {
+  createGamepadSampler,
+  gamepadFocusables,
+  getGamepadScrollTarget,
+  isGamepadFocusable,
+} from './gamepad-controls.js';
+
+export const ARMAX_PAD_HELP =
+  'Manette · ↑↓ choisir, ←→ régler, A valider, B retour, stick droit défiler · Duel avec croix ou stick gauche, ↑ saut, X/Y/B léger/moyen/lourd, A spécial, RT + X/Y/B spéciaux 2/3/4 du Répertoire, LB garde, RB prise, LT super, Start pause ou reprise. En entraînement, maintenez View (Select) et appuyez sur X pour le contact, Y pour la jauge max, A pour enregistrer, B pour la boucle ou RB pour arrêter.';
+
+const buttons = {
+  A: 0,
+  B: 1,
+  X: 2,
+  Y: 3,
+  LB: 4,
+  RB: 5,
+  LT: 6,
+  RT: 7,
+  View: 8,
+  Start: 9,
+  Up: 12,
+  Down: 13,
+  Left: 14,
+  Right: 15,
+};
+const practiceShortcuts = { X: 'close', Y: 'meter', A: 'record', B: 'play', RB: 'stop' };
+function combatButtons(pad) {
+  const held = new Set();
+  for (const [name, index] of Object.entries(buttons)) {
+    const button = pad.buttons?.[index];
+    if (button?.pressed || (button?.value ?? button) > 0.5) held.add(name);
+  }
+  const [x, y] = pad.axes || [];
+  // Prefer the cross when both input sources are in use on the same axis.
+  if (!held.has('Left') && !held.has('Right') && Math.abs(x) >= 0.45) held.add(x < 0 ? 'Left' : 'Right');
+  if (!held.has('Up') && !held.has('Down') && Math.abs(y) >= 0.45) held.add(y < 0 ? 'Up' : 'Down');
+  return held;
+}
+
+function attackFor(held, pressed, repertoire) {
+  if (pressed('RB') || (held.has('X') && held.has('Y') && (pressed('X') || pressed('Y')))) return 'throw';
+  if (pressed('LT')) return 'super';
+  if (pressed('A')) return 'S';
+  const alternate = repertoire && held.has('RT');
+  if (pressed('X')) return alternate ? 'S2' : 'L';
+  if (pressed('Y')) return alternate ? 'S3' : 'M';
+  if (pressed('B')) return alternate ? 'S4' : 'H';
+  return null;
+}
+
+function changeOption(select, delta) {
+  const options = [...select.options].filter((option) => !option.disabled && !option.parentElement?.disabled);
+  if (!options.length) return;
+  const current = options.findIndex((option) => option.value === select.value);
+  const next = options[(current + delta + options.length) % options.length];
+  if (next.value === select.value) return;
+  select.value = next.value;
+  for (const type of ['input', 'change']) select.dispatchEvent(new Event(type, { bubbles: true }));
+}
+
+export function mountArmaxGamepad(root, { getMode, getState, pause }) {
+  const doc = root.ownerDocument,
+    win = doc.defaultView,
+    sampler = createGamepadSampler();
+  let disposed = false,
+    device = null,
+    screen = null,
+    frame,
+    lastTime = 0,
+    marked = null;
+  let previous = new Set(),
+    movement = {},
+    attack = null,
+    jump = false;
+
+  function markFocus(element) {
+    marked?.removeAttribute('data-gamepad-focus');
+    marked = element;
+    marked?.setAttribute('data-gamepad-focus', '');
+  }
+
+  function reset() {
+    sampler.reset();
+    markFocus(null);
+    previous.clear();
+    device = null;
+    movement = {};
+    attack = null;
+    jump = false;
+    lastTime = 0;
+  }
+
+  function menuAction(panel, mode, action) {
+    const controls = gamepadFocusables(panel);
+    const current = controls.includes(doc.activeElement) ? doc.activeElement : controls[0];
+    if (action.type === 'back' || action.type === 'pause') {
+      if (getState()?.paused && mode === 'match') return pause(false);
+      if (action.type === 'pause') return;
+      const back = mode === 'guide' ? 'guide-close' : mode === 'lobby' ? 'exit' : 'selection';
+      controls.find((element) => element.dataset.armax === back)?.click();
+      return;
+    }
+    if (!current) return;
+    const delta = ['up', 'left'].includes(action.direction) ? -1 : 1;
+    if (current.tagName === 'SELECT' && ['left', 'right'].includes(action.direction)) {
+      changeOption(current, delta);
+    } else if (action.type === 'confirm') {
+      current.click();
+    } else {
+      // Use tab order to reach controls in every column, even when horizontal
+      // directions are reserved for changing a selection.
+      const next = controls[(controls.indexOf(current) + delta + controls.length) % controls.length];
+      next.focus({ preventScroll: true });
+      next.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+    }
+    if (!disposed && panel.contains(doc.activeElement)) markFocus(doc.activeElement);
+  }
+
+  function update(now) {
+    if (disposed) return;
+    frame = win.requestAnimationFrame(update);
+    if (doc.hidden || !doc.hasFocus()) return reset();
+    const state = getState(),
+      mode = getMode();
+    const context = mode === 'match' ? (state.paused ? 'pause' : state.phase) : mode;
+    if (context !== screen) {
+      reset();
+      screen = context;
+    }
+    if (marked && doc.activeElement !== marked) markFocus(null);
+    if (mode === 'loading') return;
+
+    let pads = [];
+    try {
+      pads = Array.from(win.navigator.getGamepads?.() || []);
+    } catch {
+      /* Gamepad API unavailable. */
+    }
+    const playing = context === 'playing';
+    // Reuse the RPG sampler for device selection, neutral lock and menu repeat.
+    // In a fight it only arms the device, without interpreting any menu buttons.
+    const input = sampler.sample(pads, now, playing ? 'blocked' : 'menu');
+    const identity = input.connected ? `${input.index}:${input.id}` : null;
+    if (device && identity !== device) {
+      reset();
+      if (playing) pause(true);
+      return;
+    }
+    device = identity;
+    if (!input.ready) return;
+    if (playing) {
+      const held = combatButtons(pads.find((pad) => pad?.index === input.index));
+      const pressed = (name) => held.has(name) && !previous.has(name);
+      if (pressed('Start')) return pause(true);
+      if (state.mode === 'training' && held.has('View')) {
+        const key = Object.keys(practiceShortcuts).find(pressed);
+        previous = held;
+        movement = {};
+        jump = false;
+        attack = null;
+        if (key) {
+          const button = root.querySelector(`[data-armax="practice-${practiceShortcuts[key]}"]`);
+          if (isGamepadFocusable(button)) button.click();
+        }
+        return;
+      }
+      const left = held.has('Left'),
+        right = held.has('Right');
+      movement = { left: left && !right, right: right && !left, down: held.has('Down'), guard: held.has('LB') };
+      jump ||= pressed('Up') && !movement.down;
+      attack = attackFor(held, pressed, state.repertoire) || attack;
+      previous = held;
+      return;
+    }
+    const elapsed = lastTime ? Math.min(now - lastTime, 100) : 0;
+    lastTime = now;
+    const method = doc.documentElement.dataset;
+    if (input.actions.length || input.scroll) method.inputMethod = 'gamepad';
+    if (method.inputMethod !== 'gamepad') return;
+    const panel = root.querySelector(mode === 'match' ? '.armax-match-overlay' : '.armax-screen');
+    if (!panel) return;
+    if (!marked && panel.contains(doc.activeElement)) markFocus(doc.activeElement);
+    if (!input.actions.length && !input.scroll) return;
+    if (input.actions.length) menuAction(panel, mode, input.actions[0]);
+    else
+      getGamepadScrollTarget(panel, doc.activeElement)?.scrollBy({
+        top: input.scroll * elapsed * 0.52,
+        behavior: 'instant',
+      });
+  }
+
+  // A render may contain zero, one or several simulation steps. Keep a tap
+  // until a step consumes it, while directions persist until released.
+  function consume() {
+    const result = { ...movement, jump, attack };
+    jump = false;
+    attack = null;
+    return result;
+  }
+  function dispose() {
+    disposed = true;
+    win.cancelAnimationFrame(frame);
+    reset();
+  }
+  frame = win.requestAnimationFrame(update);
+  return { consume, reset, dispose };
+}

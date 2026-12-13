@@ -1,0 +1,300 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mountArmaxGamepad } from '../src/armax-gamepad.js';
+
+function controller(pressed = [], axes = [], extra = {}) {
+  return {
+    id: 'Pad',
+    index: 0,
+    connected: true,
+    mapping: 'standard',
+    axes,
+    buttons: Array.from({ length: 17 }, (_, i) => ({
+      pressed: pressed.includes(i),
+      value: pressed.includes(i) ? 1 : 0,
+    })),
+    ...extra,
+  };
+}
+
+function harness(mode = 'match') {
+  let callback,
+    now = 0,
+    pads;
+  const win = {
+    requestAnimationFrame(fn) {
+      callback = fn;
+      return 1;
+    },
+    cancelAnimationFrame() {
+      callback = null;
+    },
+    navigator: {
+      getGamepads() {
+        if (pads instanceof Error) throw pads;
+        return pads;
+      },
+    },
+  };
+  const doc = { defaultView: win, documentElement: { dataset: {} }, hasFocus: () => true };
+  const ui = { mode, state: { phase: 'playing', paused: false, repertoire: false }, doc, pauses: [] };
+  const panel = (controls) => ({
+    controls,
+    querySelectorAll: () => controls,
+    contains: (element) => controls.includes(element),
+  });
+  ui.overlay = panel([]);
+  ui.screen = panel([]);
+  ui.button = (name, props = {}) => ({
+    dataset: { armax: name },
+    tagName: 'BUTTON',
+    clicks: 0,
+    attrs: new Set(),
+    tabIndex: 0,
+    focus() {
+      doc.activeElement = this;
+    },
+    scrollIntoView() {},
+    setAttribute(name) {
+      this.attrs.add(name);
+    },
+    removeAttribute(name) {
+      this.attrs.delete(name);
+    },
+    click() {
+      this.clicks++;
+    },
+    ...props,
+  });
+  const root = {
+    ownerDocument: doc,
+    querySelector(s) {
+      if (s === '.armax-screen') return ui.screen;
+      if (s === '.armax-match-overlay') return ui.overlay;
+      return ui.screen.controls.find((item) => s === `[data-armax="${item.dataset.armax}"]`);
+    },
+  };
+  const pad = mountArmaxGamepad(root, {
+    getMode: () => ui.mode,
+    getState: () => ui.state,
+    pause(value) {
+      ui.pauses.push(value);
+      ui.state.paused = value;
+      pad.reset();
+    },
+  });
+  ui.poll = (devices = [controller()]) => {
+    pads = devices;
+    callback((now += 16));
+  };
+  ui.press = (buttons, axes) => ui.poll([controller(buttons, axes)]);
+  ui.running = () => !!callback;
+  return Object.assign(ui, pad);
+}
+
+test('Armax keeps one jump and one attack until the next simulation step, without auto-repeat', () => {
+  const pad = harness();
+  pad.poll();
+  pad.press([2], [0.8, -0.7]);
+  pad.press([2], [0.8, -0.7]);
+  assert.deepEqual(pad.consume(), { left: false, right: true, down: false, guard: false, attack: 'L', jump: true });
+  pad.press([2], [0.8, -0.7]);
+  assert.deepEqual(pad.consume(), { left: false, right: true, down: false, guard: false, attack: null, jump: false });
+  pad.press([4, 13, 14], [1, -1]);
+  assert.deepEqual(pad.consume(), { left: true, right: false, down: true, guard: true, attack: null, jump: false });
+  pad.press([12, 14, 15]);
+  pad.press([], [0.1, -0.1]);
+  assert.deepEqual(pad.consume(), { left: false, right: false, down: false, guard: false, attack: null, jump: true });
+});
+
+test('Armax maps all attacks including repertoire variants, throw shortcut and analog triggers', () => {
+  const pad = harness();
+  for (const [buttons, attack] of [
+    [[0], 'S'],
+    [[1], 'H'],
+    [[2], 'L'],
+    [[3], 'M'],
+    [[5], 'throw'],
+    [[2, 3], 'throw'],
+    [[6], 'super'],
+    [[7, 1], 'H'],
+  ]) {
+    pad.poll();
+    pad.press(buttons);
+    assert.equal(pad.consume().attack, attack);
+    assert.equal(pad.consume().attack, null);
+  }
+  pad.state.repertoire = true;
+  for (const [button, action] of [
+    [2, 'S2'],
+    [3, 'S3'],
+    [1, 'S4'],
+  ]) {
+    pad.poll();
+    const device = controller([button]);
+    device.buttons[7] = { value: 0.77, pressed: false };
+    pad.poll([device]);
+    assert.equal(pad.consume().attack, action);
+  }
+});
+
+test('Armax menus wrap, skip unavailable options and navigate story, tournament and guide locally', () => {
+  const pad = harness('lobby'),
+    events = [];
+  const select = pad.button('player', {
+    tagName: 'SELECT',
+    value: 'A',
+    options: [{ value: 'A' }, { value: 'B', disabled: true }, { value: 'C' }],
+    dispatchEvent(event) {
+      events.push([event.type, event.bubbles]);
+    },
+  });
+  const launch = pad.button('launch'),
+    exit = pad.button('exit');
+  pad.screen.controls.push(exit, select, pad.button('disabled', { disabled: true }), launch);
+  select.focus();
+  pad.press([0]);
+  assert.equal(select.value, 'A', 'a press from the RPG cannot change the player');
+  pad.poll();
+  pad.press([15]);
+  assert.equal(select.value, 'C');
+  assert.deepEqual(events, [
+    ['input', true],
+    ['change', true],
+  ]);
+  pad.poll();
+  pad.press([13]);
+  assert.equal(pad.doc.activeElement, launch);
+  assert.ok(launch.attrs.has('data-gamepad-focus'));
+  pad.press([0]);
+  pad.press([0]);
+  assert.equal(launch.clicks, 1);
+  pad.poll();
+  pad.press([13]);
+  assert.equal(pad.doc.activeElement, exit);
+  pad.press([1]);
+  assert.equal(exit.clicks, 1);
+  for (const mode of ['story', 'tournament', 'guide']) {
+    const back = pad.button(mode === 'guide' ? 'guide-close' : 'selection');
+    pad.screen.controls.splice(0, Infinity, exit, back);
+    pad.mode = mode;
+    pad.press([1]);
+    assert.equal(back.clicks, 0);
+    pad.poll();
+    pad.press([1]);
+    assert.equal(back.clicks, 1);
+    assert.equal(exit.clicks, 1);
+  }
+});
+
+test('Armax Start takes priority, pause and result navigation stay inside their overlays', () => {
+  const pad = harness(),
+    resume = pad.button('resume'),
+    header = pad.button('exit');
+  pad.screen.controls.push(header);
+  pad.overlay.controls.push(resume);
+  header.focus();
+  pad.poll();
+  pad.press([9, 2]);
+  assert.deepEqual(pad.pauses, [true]);
+  assert.equal(pad.consume().attack, null);
+  pad.press([9]);
+  assert.deepEqual(pad.pauses, [true]);
+  pad.poll();
+  pad.press([0]);
+  assert.equal(resume.clicks, 1);
+  assert.equal(header.clicks, 0);
+  pad.poll();
+  pad.press([9]);
+  assert.deepEqual(pad.pauses, [true, false]);
+  pad.press([0]);
+  assert.equal(pad.consume().attack, null, 'held confirm must not become a special');
+  pad.poll();
+  pad.press([0]);
+  assert.equal(pad.consume().attack, 'S');
+  pad.state.phase = 'match-over';
+  const finish = pad.button('finish');
+  pad.overlay.controls.splice(0, 1, finish);
+  pad.press([0]);
+  assert.equal(finish.clicks, 0);
+  pad.poll();
+  pad.press([0]);
+  assert.equal(finish.clicks, 1);
+});
+
+test('Armax disconnect, hot swap or browser revocation suspend once and discard queued input', () => {
+  for (const missing of [
+    [],
+    [null],
+    [controller([], [], { connected: false })],
+    [controller([2], [], { index: 1 })],
+    new Error('Access denied'),
+  ]) {
+    const pad = harness();
+    pad.poll();
+    pad.press([12, 15, 2]);
+    pad.poll(missing);
+    assert.deepEqual(pad.consume(), { jump: false, attack: null });
+    pad.poll(missing);
+    pad.press([9]);
+    assert.deepEqual(pad.pauses, [true]);
+    pad.poll();
+    pad.press([1]);
+    assert.deepEqual(pad.pauses, [true, false]);
+  }
+});
+
+test('Armax ignores unrecognized, secondary, unfocused and loading inputs, then releases its loop', () => {
+  const pad = harness('loading');
+  pad.poll(new Error('blocked'));
+  pad.poll();
+  pad.press([0]);
+  pad.mode = 'match';
+  pad.poll([controller([0], [], { mapping: '' })]);
+  pad.poll([controller(), controller([0], [], { index: 1 })]);
+  pad.poll([controller([0], [], { index: 1 }), controller()]);
+  assert.equal(pad.consume().attack, null);
+  pad.press([0, 12, 15]);
+  pad.doc.hidden = true;
+  pad.poll();
+  pad.doc.hidden = false;
+  pad.press([0, 12, 15]);
+  assert.deepEqual(pad.consume(), { jump: false, attack: null });
+  assert.deepEqual(pad.pauses, []);
+  pad.poll();
+  pad.press([1, 15]);
+  pad.dispose();
+  assert.equal(pad.running(), false);
+  assert.deepEqual(pad.consume(), { jump: false, attack: null });
+});
+
+test('Armax View shortcuts activate available training controls once, never striking the dummy', () => {
+  const pad = harness();
+  pad.state.mode = 'training';
+  for (const [key, action] of [
+    [2, 'close'],
+    [3, 'meter'],
+    [0, 'record'],
+    [1, 'play'],
+    [5, 'stop'],
+  ]) {
+    const control = pad.button('practice-' + action);
+    pad.screen.controls.push(control);
+    pad.poll();
+    pad.press([8, key, 12]);
+    pad.press([8, key, 12]);
+    pad.press([key]);
+    assert.equal(control.clicks, 1);
+    assert.equal(pad.consume().attack, null);
+    control.disabled = true;
+    pad.poll();
+    pad.press([8, key]);
+    assert.equal(control.clicks, 1);
+  }
+  pad.poll();
+  pad.state.mode = 'cpu';
+  pad.screen.controls[0].disabled = false;
+  pad.press([8, 2]);
+  assert.equal(pad.consume().attack, 'L');
+  assert.equal(pad.screen.controls[0].clicks, 1);
+});

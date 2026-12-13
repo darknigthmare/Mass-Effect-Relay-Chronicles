@@ -122,12 +122,18 @@ for f in roster['fighters']:
     campaigns.append(dict(fighterId=f['id'], intro=c['intro'], rivalId=c['rivalId'],
         rivalReason=c['rivalReason'], rivalDialogue=c['rivalDialogue'], rivalOutcome=c['rivalOutcome'],
         stageIds=c['stageIds'], rivalIndex=3, finalBossId=c['finalBossId'],
-        ending=c['ending'], canonScope=c['canonScope'], choiceImplemented=False,
+        ending=c['ending'], canonScope=c['canonScope'], choiceImplemented=True,
         storyIllustrationsComplete=False,
         scope='Route prototype de huit duels : rival au quatrième combat, défis condensés aux autres étapes.'))
 
 stage_info = [dict(id=s['id'], name=s['name'], brief=s['visualBrief'], bossId=s['bossId']) for s in world['stages']]
-effects = [dict(id=id, kind=kind, facingSign=-1 if kind == 'biotic' else 1, **art('fx', id)) for id, kind in [('nacre_fx_01', 'kinetic'), ('nacre_fx_05', 'biotic'), ('nacre_fx_15', 'trap')]]
+effect_kinds = {
+    'nacre_fx_01': 'kinetic', 'nacre_fx_04': 'overload', 'nacre_fx_05': 'biotic',
+    'nacre_fx_06': 'guard', 'nacre_fx_07': 'recharge', 'nacre_fx_09': 'frost',
+    'nacre_fx_14': 'impact', 'nacre_fx_15': 'trap', 'nacre_fx_19': 'anchor',
+}
+effects = [dict(id=id, kind=kind, facingSign=-1 if kind == 'biotic' else 1, **art('fx', id))
+           for id, kind in effect_kinds.items()]
 fighter_art = {f['id']: art('fighters', f['id']) for f in roster['fighters']}
 stage_art = []
 for stage in world['stages']:

@@ -62,7 +62,13 @@ Les conversations sont des adaptations françaises condensées ; les profils et 
 
 ## Armax Relay Clash — mode annexe de combat
 
-### Continuation courante — lot 21
+### Répertoire Nacre — lot 23
+
+Depuis le titre ou la pause, ouvrir **Armax · duel 2D → Règles → Répertoire Nacre**. Les dix combattants de l’extension originale ont chacun seize actions, dont quatre spéciaux et une super. Le [lot 23](docs/armax/lot23/README.md) ajoute le tournoi à huit, l’enregistrement de la cible en entraînement, la manette standard, le défi de Halek Orr et les choix de conclusion des dix routes. Les règles classiques restent disponibles.
+
+Le [classeur courant](docs/armax/lot23/Armax_Nacre_Lot23.xlsx) recense 281 images candidates sur 326 fiches, dont les 110 créations de Nacre. Les 45 visuels manquants concernent le périmètre historique. Les poses restent fixes et la fidélité intégrale reste à vérifier. Le [lot 22](docs/armax/lot22/README.md) documente la première intégration jouable.
+
+### Historique — lot 21
 
 Le [lot21](docs/armax/lot21/README.md) actualise les sprites fixes et la bible. **216 fiches : 171 avec image candidate et 45 sans**. Le lot21 conserve 196 identités et en ajoute 20. Il livre **10 PNG : 7 récupérés et 3 générés**, pour 2 anciennes fiches complétées et 8 nouvelles identités illustrées. Dans le périmètre hérité, les manquants passent de 35 à 33. La fidélité 1:1 et l’intégration moteur restent non certifiées. La [bible complémentaire](docs/armax/lot21/BIBLE_COMPLEMENTS_LOT21.md) distingue personnages narratifs, ennemis, armes, accessoires et pistes de réemploi. Le [lot20](docs/armax/lot20/README.md) reste historique.
 
