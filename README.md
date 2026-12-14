@@ -62,13 +62,21 @@ Les conversations sont des adaptations françaises condensées ; les profils et 
 
 ## Armax Relay Clash — mode annexe de combat
 
+### Combat en plein écran et guide des coups — lot 27
+
+Ouvrez **Armax · duel 2D** depuis le titre ou la pause du RPG. Dès le début du combat, l’arène remplit la fenêtre. Les portraits, la vie et la protection encadrent le chronomètre. Chaque côté conserve sa jauge de super en bas de l’image. Les compteurs de coups et les réactions apparaissent à l’impact.
+
+**Échap**, **Start** ou le bouton sous le chrono ouvrent **Pause**. Le **Guide des coups** détaille les techniques et les combos du combattant actif. En local, choisissez **Guide de J1** ou **Guide de J2**. Activez **Plein écran** pour masquer les barres du navigateur s’il le permet. En entraînement, ouvrez le **Labo** avec **F2**. En relecture, **H** replie le lecteur.
+
+Le [guide illustré](docs/armax/lot27/README.md) explique les commandes et les indicateurs. Le [classeur courant](docs/armax/lot27/Armax_Nacre_Lot27.xlsx) inclut les 59 exemples d’enchaînements proposés par le jeu.
+
 ### Défis, jeu en équipe et relecture — lot 26
 
-Dans **Armax · duel 2D → Défis bonus**, essayez les gardes annoncées, les cibles mobiles, l’évacuation du quai ou la couverture croisée. Pour apprendre les commandes, choisissez **Entraînement → Format → Hybride → Exercices**. Avec le même partenaire, **E** appelle un soutien et **R** passe le relais. Au contact, **Y** lance la super duo à partir de 200 points de coordination.
+Dans **Armax · duel 2D → Défis bonus**, essayez les gardes annoncées, les cibles mobiles, l’évacuation du quai ou la couverture croisée. Pour apprendre les commandes, choisissez **Entraînement → Format → Hybride**, puis **Labo → Exercices** dans l’arène. Avec le même partenaire, **E** appelle un soutien et **R** passe le relais. Au contact, **Y** lance la super duo à partir de 200 points de coordination.
 
 Après un duel libre contre l’IA ou un autre joueur, choisissez **Revoir le duel** pour examiner une manche au ralenti ou avancer pas à pas. Le dernier duel terminé reste disponible jusqu’à la sortie d’Armax, dans la limite de quinze minutes de jeu enregistrées.
 
-Le [guide du lot 26](docs/armax/lot26/README.md) détaille les commandes des deux joueurs, le drone de Keela et les ripostes des boss. Le [classeur courant](docs/armax/lot26/Armax_Nacre_Lot26.xlsx) recense les quatre défis, les treize exercices solo et les trois exercices d’équipe.
+Le [guide du lot 26](docs/armax/lot26/README.md) détaille les commandes des deux joueurs, le drone de Keela et les ripostes des boss. Le [classeur du lot 26](docs/armax/lot26/Armax_Nacre_Lot26.xlsx) recense les quatre défis, les treize exercices solo et les trois exercices d’équipe.
 
 ### Relais, assistances et séries de boss de Nacre — lot 25
 

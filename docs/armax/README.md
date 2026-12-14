@@ -13,11 +13,15 @@ La [bible intégrée](bible/BIBLE_ARMAX_INTEGREE.md) relie les **68 rubriques** 
 - [Campagnes et scènes](bible/CAMPAGNES_ET_SCENES.md) : six routes pilotes, 30 combats de route, 36 plans à produire ; campagne globale distincte en deux volumes et douze chapitres.
 - [Fiches A–J et liaisons](bible/FICHES_ET_LIAISONS.md), [sources et décisions](bible/SOURCES_ET_DECISIONS.md).
 
-**Portée de la bible : conception documentaire.** Les 36 briefs narratifs initiaux et les 32 nouveaux briefs du lot 18 restent des plans à produire ; leur écriture ne prouve aucune image ni aucun parcours jouable. Le suivi artistique courant est celui du lot 26 ci-dessous. Les anciens lots conservent leurs comptes historiques. Ce suivi de manquants ne contient pas tous les kits et récupérations précédents.
+**Portée de la bible : conception documentaire.** Les 36 briefs narratifs initiaux et les 32 nouveaux briefs du lot 18 restent des plans à produire ; leur écriture ne prouve aucune image ni aucun parcours jouable. Le suivi artistique courant est celui du lot 27 ci-dessous. Les anciens lots conservent leurs comptes historiques. Ce suivi de manquants ne contient pas tous les kits et récupérations précédents.
+
+## Lot 27 — Combat en plein écran et guide des coups
+
+Le [guide actuel](lot27/README.md) explique le cadrage des duels, les indicateurs de combat, les guides de J1 et J2 dans la pause, le laboratoire et la relecture. Le [complément du catalogue](lot27/production-catalog-delta.json) et le [classeur à 19 feuilles](lot27/Armax_Nacre_Lot27.xlsx) associent les commandes aux 59 exemples d’enchaînements. Les [vérifications](lot27/qa/verification.json) distinguent les essais en jeu du suivi artistique. Les 326 fiches conservent leur statut.
 
 ## Lot 26 — Équipes hybrides, défis bonus et relecture
 
-Le [guide actuel](lot26/README.md) présente l’équipe hybride, la super duo, la neutralisation coordonnée, la relecture des duels libres et les quatre défis de Nacre. En entraînement, treize exercices solo et trois exercices d’équipe sont disponibles selon la sélection. Le [complément du catalogue](lot26/production-catalog-delta.json) et le [classeur](lot26/Armax_Nacre_Lot26.xlsx) conservent les 326 fiches. Les [vérifications](lot26/qa/verification.json) couvrent aussi la destruction du drone de Keela, les [simulations de séries](lot26/qa/rush-balance.json) et les [relectures de duels hybrides](lot26/qa/replay-check.json).
+Le [guide du lot 26](lot26/README.md) présente l’équipe hybride, la super duo, la neutralisation coordonnée, la relecture des duels libres et les quatre défis de Nacre. En entraînement, treize exercices solo et trois exercices d’équipe sont disponibles selon la sélection. Le [complément du catalogue](lot26/production-catalog-delta.json) et le [classeur](lot26/Armax_Nacre_Lot26.xlsx) conservent les 326 fiches. Les [vérifications](lot26/qa/verification.json) couvrent aussi la destruction du drone de Keela, les [simulations de séries](lot26/qa/rush-balance.json) et les [relectures de duels hybrides](lot26/qa/replay-check.json).
 
 ## Lot 25 — Équipes, entraînement et séries de boss
 
