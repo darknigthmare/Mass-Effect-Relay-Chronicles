@@ -4,15 +4,15 @@ Un RPG de fan en français : **personnages en sprites 2D, décors 3D, groupe de 
 
 **Version 0.3.0 : atelier de personnalisation du personnage, de l’armure et des armes.** La campagne ME1 condensée, ses 15 assignations, l’inventaire à neuf emplacements, les animations de Shepard et les Chroniques indépendantes restent présents. Ce dépôt contient le jeu, ses assets, son catalogue de production et son classeur Excel. La reconstitution intégrale de Mass Effect avec fidélité 1:1 reste un objectif de production ; les cartes, dialogues et rencontres actuels sont des adaptations explicitement suivies dans le catalogue.
 
-## Avancement et gameplay · lot 29
+## Avancement et gameplay · lot 30
 
-Le **Catalogue de production**, depuis le titre ou la pause, classe les domaines les plus avancés. **En route vers 100 %** affiche directement leurs critères restants. Les 28 catalogues comptent **441 critères validés sur 6 711 (6,6 %)**, soit 38 de plus. Les **6 270 fiches ouvertes** se répartissent entre 523 P0, 5 633 P1 et 114 P2. Le taux comprend les contrôles et les références documentaires.
+Les 28 catalogues comptent **469 critères validés sur 6 711 (7,0 %)**. Quatre catégories viennent d’atteindre 100 % sur leurs critères actuels. Les contrôles artistiques sont détaillés séparément dans la [revue visuelle](docs/lot30/visuels.md).
 
-- Les **65 critères de systèmes du principal** sont validés. À bord du Normandy, ouvrir **Votre commando** avec **C** pour suivre les [amitiés et invitations](docs/lot29/relations.md).
-- Les [Chroniques](docs/lot29/README.md) proposent une enquête à deux approches, un répertoire par récit, personnage et période, deux nouveaux essais biotiques et trois vitesses d’escarmouche.
-- **Journal → Progression** suit les 24 quêtes et les objectifs de votre propre sauvegarde.
+- **Campagne** · Les 36 critères de dialogues sont validés. Dans **Votre commando** avec **C**, retrouver les [échanges à bord](docs/lot30/commando.md), [suspendre une question](docs/lot30/reprise.md) et découvrir les [rapports après Virmire](docs/lot30/deuil.md).
+- **Chroniques** · Sélectionner **Galaxy** ou **Infiltrator** puis **Opération de terrain** pour rejoindre [trois parcours originaux](docs/lot30/operations.md). Dans **Library Edition**, [comparer les dates et les sources](docs/lot30/archives.md).
+- **Catalogue de production → En route vers 100 %** classe les catégories encore ouvertes. **Journal → Progression** suit les 24 quêtes et les objectifs de votre partie.
 
-[Bilan détaillé](docs/lot29/avancement.md) · [Classeur filtrable](docs/lot29/Progression_Relay_Chronicles.xlsx) · [Guides et vérifications](docs/lot29/README.md) · [Lot 28](docs/lot28/README.md)
+[Bilan détaillé](docs/lot30/avancement.md) · [Classeur filtrable](docs/lot30/Progression_Relay_Chronicles.xlsx) · [Guides et vérifications](docs/lot30/README.md) · [Lot précédent](docs/lot29/README.md)
 
 ## Historique de la vérification des P0
 

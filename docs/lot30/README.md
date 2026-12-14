@@ -31,6 +31,8 @@ Le suivi évalue les critères écrits dans chaque fiche. Ces quatre résultats 
 
 ## Où poursuivre
 
+Le classement passe de **26 à 30 catégories entièrement validées**. [Voir le catalogue en jeu](qa/registre.png) ou [la reprise sur écran étroit](qa/reprise-mobile.png).
+
 - Le principal atteint **236 validations sur 1 385**. Les contrôles qualité restent à **61/64 (95,3 %)**. La [revue visuelle](visuels.md) détaille les mesures obtenues, la provenance des tenues et les comparaisons artistiques encore à faire.
 - Les connaissances de Redemption atteignent **9/10**, celles de Blasto **6/7**, de He Who Laughs Best **5/6** et d’Invasion **8/10**. Cinq segments manquent encore de sources assez précises. Les contrôles qualité de Library Edition atteignent **15/17**. L’examen des exemplaires physiques reste ouvert.
 - Au total, **6 242 fiches restent ouvertes**, dont **517 P0**. Répartition des 6 711 fiches par statut — 5 618 Défini · 624 Prototype · 0 Intégré · 469 Validé.

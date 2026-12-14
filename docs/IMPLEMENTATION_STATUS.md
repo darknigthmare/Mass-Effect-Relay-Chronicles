@@ -2,9 +2,9 @@
 
 ## Bilan consolidé · 14 décembre 2026
 
-Sur les 28 catalogues, **441 critères sur 6 711 sont validés (6,6 %)**. Les **6 270 fiches ouvertes** comprennent **523 P0**, 5 633 P1 et 114 P2. Le principal compte 837 Défini, 325 Prototype, 0 Intégré, 223 Validé. Le [bilan par œuvre et catégorie](lot29/avancement.md) et le [classeur filtrable](lot29/Progression_Relay_Chronicles.xlsx) proviennent des mêmes identifiants.
+Sur les 28 catalogues, **469 critères sur 6 711 sont validés (7,0 %)**. Les **6 242 fiches ouvertes** comprennent **517 P0**, 5 611 P1 et 114 P2. Le principal compte 827 Défini, 322 Prototype, 0 Intégré, 236 Validé.
 
-Le [lot 29](lot29/README.md) ajoute 38 validations et neuf prototypes de pouvoirs. Les 65 critères de systèmes du principal sont validés. Les [registres annexes](lot29/perimetre.md) ont leurs propres unités de mesure. Le taux comprend les références documentaires. La fidélité intégrale reste à évaluer.
+Le [lot 30](lot30/README.md) ajoute 28 validations. Les dialogues du principal atteignent 36/36, les systèmes de Galaxy et d’Infiltrator 5/5 chacun et les connaissances de Conviction 6/6. Les [mesures artistiques](lot30/visuels.md) laissent trois contrôles qualité du principal ouverts. Le [bilan consolidé](lot30/avancement.md) et le [classeur](lot30/Progression_Relay_Chronicles.xlsx) mesurent les critères de production. La [méthode](lot30/perimetre.md) précise les limites de cette mesure.
 
 ## Historique du lot Resolve
 
