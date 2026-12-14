@@ -185,9 +185,10 @@ function overview(view) {
       ${breakdownTable('work', 'Par catalogue', byCatalogue)}
       ${breakdownTable('category', 'Par catégorie', byCategory)}
     </div>
+    <p class="small production-disclaimer">Une fiche décrite, une adaptation jouable et une représentation fidèle sont des livrables distincts.</p>
     <details class="production-method"><summary>Lecture des chiffres · ${view.sourceCount} références</summary>
       <p>Défini indique un travail décrit, Prototype une réalisation partielle, Intégré un raccord vérifié et Validé un critère contrôlé. Chaque fiche compte une fois dans son catalogue d’origine.</p>
-      <p>Une fiche décrite, une adaptation jouable et une représentation fidèle sont des livrables distincts. Le taux comprend les archives, les hypothèses et les contrôles qualité. Les registres Simulation et Armax sont suivis séparément. Pour votre partie, consultez l’onglet Progression du journal.</p>
+      <p>Le taux comprend les archives, les hypothèses et les contrôles qualité. Les registres Simulation et Armax sont suivis séparément. Pour votre partie, consultez l’onglet Progression du journal.</p>
       <p>Les raccourcis ci-dessus remplacent tous les filtres. Le taux du périmètre tient compte du catalogue, de la catégorie et de la priorité.</p>
     </details>
   </div>`;
