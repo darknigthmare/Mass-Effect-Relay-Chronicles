@@ -11,10 +11,12 @@ import {
   PRODUCTION_CATEGORIES as categories,
   countProduction,
   productionBreakdown,
+  productionTracks,
   productionRate,
 } from './production-progress.js';
 
 const breakdown = productionBreakdown(UNIVERSE_RECORDS, UNIVERSE_WORKS);
+const tracks = productionTracks(UNIVERSE_RECORDS);
 const integer = new Intl.NumberFormat('fr-FR').format;
 const defaultProductionFilters = () => ({
   workId: 'all',
@@ -30,6 +32,11 @@ export function productionShortcut(type, id) {
   if (type === 'production-priority' && priorities.includes(id)) return { ...filters, status: 'open', priority: id };
   if (type === 'production-category' && Object.hasOwn(categories, id)) return { ...filters, category: id };
   if (type === 'production-work' && UNIVERSE_WORKS.some((work) => work.id === id)) return { ...filters, workId: id };
+  if (type === 'production-track') {
+    const track = tracks.find((track) => track.id === id);
+    if (track)
+      return { ...filters, workId: track.workId, category: track.category, status: track.open ? 'open' : 'Validé' };
+  }
   return filters;
 }
 const normalize = (value) =>
@@ -184,6 +191,19 @@ function overview(view) {
     <div class="production-tables">
       ${breakdownTable('work', 'Par catalogue', byCatalogue)}
       ${breakdownTable('category', 'Par catégorie', byCategory)}
+    </div>
+    <p class="small">Par catalogue et catégorie, du taux le plus élevé au plus bas. Ouvrez une ligne pour voir les critères restants ou les validations du domaine terminé.</p>
+    <div class="production-tables">
+      ${breakdownTable(
+        'track',
+        'En route vers 100 %',
+        tracks.filter((t) => t.open),
+      )}
+      ${breakdownTable(
+        'track',
+        'À 100 %',
+        tracks.filter((t) => !t.open),
+      )}
     </div>
     <p class="small production-disclaimer">Une fiche décrite, une adaptation jouable et une représentation fidèle sont des livrables distincts.</p>
     <details class="production-method"><summary>Lecture des chiffres · ${view.sourceCount} références</summary>

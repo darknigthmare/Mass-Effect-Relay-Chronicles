@@ -45,6 +45,12 @@ function domain(index) {
     sections.add(`edition:${edition.id}`);
     for (const work of edition.works) { ids.add(work.id); owners.set(work.id, work.id); aliases.set(work.linkId, work.id); }
   }
+  if (index.report) {
+    sections.add('appearances');
+    for (const row of index.report.rows) for (const entry of row.appearances) {
+      if (owners.get(entry.target) === row.workId) aliases.set(entry.linkId, entry.target);
+    }
+  }
   return { ids, aliases, owners, sections };
 }
 const canonical = (id, scope) => typeof id === 'string' ? scope.ids.has(id) ? id : scope.aliases.get(id) || null : null;

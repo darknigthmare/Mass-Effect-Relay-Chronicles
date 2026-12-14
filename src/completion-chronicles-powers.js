@@ -118,7 +118,7 @@ export function planSignatureAction({ battle, actor, actionId, targets = [] } = 
   }
   if (actionId === 'tacticalCloak') {
     plan.selfStatus.tacticalCloak = 5;
-    plan.events.push(event(actor, actionId, { duration: 5, message: `${actor.name} se dissimule pendant cinq secondes ATB.` }));
+    plan.events.push(event(actor, actionId, { duration: 5, message: `${actor.name} se dissimule pendant 5 s. Sa jauge ATB accélère de 25 %.` }));
     return plan;
   }
   if (actionId === 'techArmor') {
@@ -191,6 +191,9 @@ export function signatureATBTime(actor, dt) {
   if (!statuses) return dt;
   if (statuses.neuralShock > EPSILON) return Math.max(0, dt - statuses.neuralShock);
   if (statuses.adrenalineRush > EPSILON && signatureActionAllowed(actor, 'adrenalineRush')) return dt + Math.min(dt, statuses.adrenalineRush);
+  // At base speed a full gauge took all five seconds of concealment. Leave a
+  // one-second decision window without changing the other clocks or duration.
+  if (statuses.tacticalCloak > EPSILON && signatureActionAllowed(actor, 'tacticalCloak')) return dt + .25 * Math.min(dt, statuses.tacticalCloak);
   if (statuses.defenseMatrix > EPSILON && signatureActionAllowed(actor, 'defenseMatrix')) return dt - .2 * Math.min(dt, statuses.defenseMatrix);
   return dt;
 }
@@ -221,7 +224,7 @@ export function chronicleSignatureStatus(actor) {
   if (signatureActionAllowed(actor, 'adrenalineRush') && actor.statuses?.adrenalineRush > EPSILON) facts.push(`Adrénaline · ATB ×2, prochain tir +50 % : ${Math.ceil(actor.statuses.adrenalineRush)} s`);
   if (signatureActionAllowed(actor, 'gethShieldBoost') && actor.statuses?.gethShieldBoost > EPSILON) facts.push(`Renfort geth · régénération +6/s : ${Math.ceil(actor.statuses.gethShieldBoost)} s`);
   if (signatureActionAllowed(actor, 'defenseMatrix') && actor.statuses?.defenseMatrix > EPSILON) facts.push(`Matrice · dégâts −30 %, ATB −20 % : ${Math.ceil(actor.statuses.defenseMatrix)} s`);
-  if (signatureActionAllowed(actor, 'tacticalCloak') && actor.statuses?.tacticalCloak > EPSILON) facts.push(`Camouflage : ${Math.ceil(actor.statuses.tacticalCloak)} s`);
+  if (signatureActionAllowed(actor, 'tacticalCloak') && actor.statuses?.tacticalCloak > EPSILON) facts.push(`Camouflage : ${Math.ceil(actor.statuses.tacticalCloak - EPSILON)} s · ATB +25 %`);
   if (signatureActionAllowed(actor, 'techArmor') && actor.statuses?.techArmor > EPSILON) facts.push(`Technoblindage ${actor.mediaId} : ${Math.ceil(actor.statuses.techArmor)} s`);
   if (signatureActionAllowed(actor, 'bioticCharge') && actor.statuses?.chargeExposure > EPSILON) facts.push(`${actor.chargePositionContact === true ? 'Contact de position ATB' : 'Contact rapproché abstrait'} · exposition +15 % : ${Math.ceil(actor.statuses.chargeExposure)} s`);
   return facts;

@@ -1,0 +1,633 @@
+{
+  "baseCommit": "06a3dc20732506213d69cbdc59f27cd68739392b",
+  "scope": "Contrôle des critères individuels pour les adaptations originales de Relay Chronicles. Aucune consultation de volume relié, aucune certification de fidélité visuelle.",
+  "command": "node --test --test-reporter=tap tests/audio.test.js tests/library-directory.test.js tests/comic-library-appearances.test.js tests/library-chronicles.test.js",
+  "passed": true,
+  "native": [
+    "audio is lazy and cannot sound or schedule music before a gesture unlock",
+    "saved audio-off setting stays silent after unlock and can be enabled without a second context",
+    "concurrent unlocks share one context/resume and interrupted audio can resume",
+    "zone changes keep one scheduler and event spam never exceeds the oscillator budget",
+    "hidden documents stop ambience and reject new sounds, then resume with one scheduler",
+    "volume stays bounded and zero volume suppresses sound effects",
+    "UI result aliases produce the same cues as canonical event names",
+    "dispose clears timers/listeners/nodes, closes the context, and is idempotent",
+    "disposing during asynchronous unlock cannot restart music afterward",
+    "unsupported Web Audio degrades to silence without throwing",
+    "le répertoire distingue ouverture et retour, et respecte la coupure du son",
+    "LIB-QA-RED and LIB-DEDUP-RED · compare owner, unique units and editorial references",
+    "LIB-QA-EVO and LIB-DEDUP-EVO · compare owner, unique units and editorial references",
+    "LIB-QA-INV and LIB-DEDUP-INV · compare owner, unique units and editorial references",
+    "LIB-QA-HOM and LIB-DEDUP-HOM · compare owner, unique units and editorial references",
+    "LIB-QA-INC and LIB-DEDUP-INC · compare owner, unique units and editorial references",
+    "LIB-QA-INQ and LIB-DEDUP-INQ · compare owner, unique units and editorial references",
+    "LIB-QA-CON and LIB-DEDUP-CON · compare owner, unique units and editorial references",
+    "LIB-QA-FOU and LIB-DEDUP-FOU · compare owner, unique units and editorial references",
+    "LIB-QA-HWB and LIB-DEDUP-HWB · compare owner, unique units and editorial references",
+    "LIB-QA-BLA and LIB-DEDUP-BLA · compare owner, unique units and editorial references",
+    "unconfirmed inclusions keep their original reservations and resolve to the same owner as the digital pair",
+    "Foundation volumes partition the same thirteen units and open the right first issue",
+    "editorial links share preferences, never migrate aliases to disk and reject false associations",
+    "the visible report keeps exactly 34 unit rows and separates the four bonus notices and their original provenance",
+    "LIB délègue ses 34 unités à leur propriétaire. Seuls les quatre numéros RED ouvrent le même essai",
+    "LIB-SYS-GROUP conserve les emplacements choisis et refuse les recrues étrangères après reprise",
+    "LIB-DOMAIN-ALLY_MOVES réutilise les commandes ATB de RED/red sans capacité ni acteur importé",
+    "LIB-SYS-ATB montre la préparation, le choix de cible et la pause sans requérir de son",
+    "LIB-SYS-ATB · wait · trois vitesses, même raccord documentaire et aucune récompense de campagne",
+    "LIB-SYS-ATB · active · trois vitesses, même raccord documentaire et aucune récompense de campagne",
+    "LIB-BONUS-CREDITS et LIB-DOMAIN-CHOICES · les dates restent attachées à leur édition et les éditions non datées terminent la liste",
+    "LIB-DOMAIN-CHARACTERS et NPCS · les variantes de récit conservent leur rôle et leur propre contexte",
+    "LIB-DOMAIN-WORLDS et ENEMIES · les références locales restent rattachées aux récits propriétaires",
+    "EVO-SC-MONOLITH-REF · notice au numéro, source du scénariste et degré de certitude contrôlés",
+    "LIB-SYS-CANON et LIB-DOMAIN-DIALOGUES · la provenance couvre chaque fiche sans importer les textes dans la campagne",
+    "LIB-DOMAIN-POWERS · filtrer un projet de règle ne crée aucun pouvoir, aucune attribution et aucun déblocage",
+    "LIB-CNT-NO-CUT · un catalogue, une couverture et une auto-attestation ne suffisent jamais comme preuve primaire"
+  ],
+  "sha256": {
+    "docs/lot29/qa/directory.json": "69219ba74e0c9f8df5761029c77914f1aa19f4a100547058385fcddddce535a4",
+    "docs/lot29/qa/library.json": "c3b4aca46103c9b12b7148bfb2a229488cbb081edac80128d8625c1bd484c6e6",
+    "docs/lot29/qa/sources.json": "bea12e13b461a0ece94924e0c74cf77449942f0b0ba03d64566f49982787e3ae",
+    "scripts/build-universe-runtime.mjs": "1b08c5a9d960d6402e7f16061bf3874f270ca59785b081ec6481012a86b25d1d",
+    "scripts/library-integrity.mjs": "3f9d849dddc95362e5a416a7b8e619b82aab0dc7d115b73a5da1b1e47d07f29c",
+    "src/audio.js": "93b22dc8b3ebede7d2b5ee753e876dd5dd549f2c8764323d7b1e198c7573a6cc",
+    "src/chronicle-tempo.js": "20ce28df95ddc618aa74041b4045a5c198c8aff46a85fd52db59c785f4ec6dc9",
+    "src/chronicles.js": "673a9e73ec1b682b947d9f38f21568f87e7231af4b8e417f765166b3c0f049f7",
+    "src/comic-library-appearances.js": "abd318ee95ca5ef20a0343bf16319280eeb57871de5a2832d02abbde23c15642",
+    "src/comic-library.js": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed",
+    "src/library-directory-data.js": "b4ce1eedddffd84b0600bb4dabbd843c1e6a1dd55158c5e5e1041bfb3a0534aa",
+    "src/library-directory.css": "25d0a755772cf99851494d6d5f2644b873dcfda27c0be90fba17fb207958c2e9",
+    "src/library-directory.js": "e7344ce5117b9fa7745804187cff68869e4fb44e02e020515eb80effdf8c7346",
+    "src/main.js": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd",
+    "src/universe-ui.js": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd",
+    "tests/audio.test.js": "99c25b6e5afb74880037cf822edc0f2294e42706f5c72a7819e523715a827b0a",
+    "tests/comic-library-appearances.test.js": "504a8544d94221057dea8fdbffa4817cac3c2c8f7f4e008e66a5943d6086cf1f",
+    "tests/library-chronicles.test.js": "889aaa383d866199e2ec300a29c4b8662dd2641ab25b6a0036555ff6503b241e",
+    "tests/library-directory.test.js": "0e79779159fc5a0f1cbb9d9df2c671c0ec68d8f4bb01508ece5f7c9cd7a2d096"
+  },
+  "checks": [
+    {
+      "id": "LIB-QA-RED",
+      "passed": true,
+      "exactDescription": "Comparer l’intitulé Redemption et la portée #1–4 dans le volume 1 avec le catalogue propriétaire.",
+      "exactCriterion": "Une seule ligne par unité narrative dans le relevé; les pages renseignées portent l’édition exacte et une preuve de consultation.",
+      "observation": "Titre et portée de RED confrontés au catalogue propriétaire. Une ligne par unité, pagination vide. Aucun exemplaire relié consulté.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-appearances.js"
+      ],
+      "evidence": [
+        "tests/comic-library-appearances.test.js",
+        "docs/lot29/qa/library.json"
+      ]
+    },
+    {
+      "id": "LIB-DEDUP-EVO",
+      "passed": true,
+      "exactDescription": "Ne pas recompter Incursion/Inquisition quand ils sont également inclus dans un recueil Evolution.",
+      "exactCriterion": "Le rapport compte EVO une seule fois comme œuvre et conserve séparément ses apparitions éditoriales.",
+      "observation": "Un seul récit EVO dans le relevé. Les différentes parutions renvoient aux unités du même propriétaire.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-appearances.js"
+      ],
+      "evidence": [
+        "tests/comic-library-appearances.test.js",
+        "docs/lot29/qa/library.json"
+      ]
+    },
+    {
+      "id": "LIB-QA-EVO",
+      "passed": true,
+      "exactDescription": "Comparer l’intitulé Evolution et la portée #1–4 dans le volume 1 avec le catalogue propriétaire.",
+      "exactCriterion": "Une seule ligne par unité narrative dans le relevé; les pages renseignées portent l’édition exacte et une preuve de consultation.",
+      "observation": "Titre et portée de EVO confrontés au catalogue propriétaire. Une ligne par unité, pagination vide. Aucun exemplaire relié consulté.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-appearances.js"
+      ],
+      "evidence": [
+        "tests/comic-library-appearances.test.js",
+        "docs/lot29/qa/library.json"
+      ]
+    },
+    {
+      "id": "LIB-QA-INV",
+      "passed": true,
+      "exactDescription": "Comparer l’intitulé Invasion et la portée #1–4 dans le volume 1 avec le catalogue propriétaire.",
+      "exactCriterion": "Une seule ligne par unité narrative dans le relevé; les pages renseignées portent l’édition exacte et une preuve de consultation.",
+      "observation": "Titre et portée de INV confrontés au catalogue propriétaire. Une ligne par unité, pagination vide. Aucun exemplaire relié consulté.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-appearances.js"
+      ],
+      "evidence": [
+        "tests/comic-library-appearances.test.js",
+        "docs/lot29/qa/library.json"
+      ]
+    },
+    {
+      "id": "LIB-QA-HOM",
+      "passed": true,
+      "exactDescription": "Comparer l’intitulé Homeworlds et la portée #1–4 dans le volume 1 avec le catalogue propriétaire.",
+      "exactCriterion": "Une seule ligne par unité narrative dans le relevé; les pages renseignées portent l’édition exacte et une preuve de consultation.",
+      "observation": "Titre et portée de HOM confrontés au catalogue propriétaire. Une ligne par unité, pagination vide. Aucun exemplaire relié consulté.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-appearances.js"
+      ],
+      "evidence": [
+        "tests/comic-library-appearances.test.js",
+        "docs/lot29/qa/library.json"
+      ]
+    },
+    {
+      "id": "LIB-DEDUP-INC",
+      "passed": true,
+      "exactDescription": "Une présence en duo numérique avec Inquisition ne crée ni une nouvelle version narrative ni deux copies de la même mission.",
+      "exactCriterion": "Le rapport compte INC une seule fois comme œuvre et conserve séparément ses apparitions éditoriales.",
+      "observation": "Un seul récit INC dans le relevé. Les différentes parutions renvoient aux unités du même propriétaire.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-appearances.js"
+      ],
+      "evidence": [
+        "tests/comic-library-appearances.test.js",
+        "docs/lot29/qa/library.json"
+      ]
+    },
+    {
+      "id": "LIB-QA-INC",
+      "passed": true,
+      "exactDescription": "Comparer l’intitulé Incursion et la portée récit court dans le volume 1 avec le catalogue propriétaire.",
+      "exactCriterion": "Une seule ligne par unité narrative dans le relevé; les pages renseignées portent l’édition exacte et une preuve de consultation.",
+      "observation": "Titre et portée de INC confrontés au catalogue propriétaire. Une ligne par unité, pagination vide. Aucun exemplaire relié consulté.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-appearances.js"
+      ],
+      "evidence": [
+        "tests/comic-library-appearances.test.js",
+        "docs/lot29/qa/library.json"
+      ]
+    },
+    {
+      "id": "LIB-DEDUP-INQ",
+      "passed": true,
+      "exactDescription": "Le récit possède une identité indépendante du duo numérique et du recueil Evolution.",
+      "exactCriterion": "Le rapport compte INQ une seule fois comme œuvre et conserve séparément ses apparitions éditoriales.",
+      "observation": "Un seul récit INQ dans le relevé. Les différentes parutions renvoient aux unités du même propriétaire.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-appearances.js"
+      ],
+      "evidence": [
+        "tests/comic-library-appearances.test.js",
+        "docs/lot29/qa/library.json"
+      ]
+    },
+    {
+      "id": "LIB-QA-INQ",
+      "passed": true,
+      "exactDescription": "Comparer l’intitulé Inquisition et la portée récit court dans le volume 1 avec le catalogue propriétaire.",
+      "exactCriterion": "Une seule ligne par unité narrative dans le relevé; les pages renseignées portent l’édition exacte et une preuve de consultation.",
+      "observation": "Titre et portée de INQ confrontés au catalogue propriétaire. Une ligne par unité, pagination vide. Aucun exemplaire relié consulté.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-appearances.js"
+      ],
+      "evidence": [
+        "tests/comic-library-appearances.test.js",
+        "docs/lot29/qa/library.json"
+      ]
+    },
+    {
+      "id": "LIB-DEDUP-CON",
+      "passed": true,
+      "exactDescription": "L’inclusion éventuelle dans Invasion et dans Library Edition référence la même histoire.",
+      "exactCriterion": "Le rapport compte CON une seule fois comme œuvre et conserve séparément ses apparitions éditoriales.",
+      "observation": "Un seul récit CON dans le relevé. Les différentes parutions renvoient aux unités du même propriétaire.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-appearances.js"
+      ],
+      "evidence": [
+        "tests/comic-library-appearances.test.js",
+        "docs/lot29/qa/library.json"
+      ]
+    },
+    {
+      "id": "LIB-QA-CON",
+      "passed": true,
+      "exactDescription": "Comparer l’intitulé Conviction et la portée récit court dans le volume 1 avec le catalogue propriétaire.",
+      "exactCriterion": "Une seule ligne par unité narrative dans le relevé; les pages renseignées portent l’édition exacte et une preuve de consultation.",
+      "observation": "Titre et portée de CON confrontés au catalogue propriétaire. Une ligne par unité, pagination vide. Aucun exemplaire relié consulté.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-appearances.js"
+      ],
+      "evidence": [
+        "tests/comic-library-appearances.test.js",
+        "docs/lot29/qa/library.json"
+      ]
+    },
+    {
+      "id": "LIB-DEDUP-FOU",
+      "passed": true,
+      "exactDescription": "Les trois recueils #1–4, #5–8, #9–13 et l’intégrale réutilisent les mêmes treize numéros.",
+      "exactCriterion": "Le rapport compte FOU une seule fois comme œuvre et conserve séparément ses apparitions éditoriales.",
+      "observation": "Un seul récit FOU dans le relevé. Les différentes parutions renvoient aux unités du même propriétaire.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-appearances.js"
+      ],
+      "evidence": [
+        "tests/comic-library-appearances.test.js",
+        "docs/lot29/qa/library.json"
+      ]
+    },
+    {
+      "id": "LIB-QA-FOU",
+      "passed": true,
+      "exactDescription": "Comparer l’intitulé Foundation et la portée #1–13 dans le volume 2 avec le catalogue propriétaire.",
+      "exactCriterion": "Une seule ligne par unité narrative dans le relevé; les pages renseignées portent l’édition exacte et une preuve de consultation.",
+      "observation": "Titre et portée de FOU confrontés au catalogue propriétaire. Une ligne par unité, pagination vide. Aucun exemplaire relié consulté.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-appearances.js"
+      ],
+      "evidence": [
+        "tests/comic-library-appearances.test.js",
+        "docs/lot29/qa/library.json"
+      ]
+    },
+    {
+      "id": "LIB-QA-HWB",
+      "passed": true,
+      "exactDescription": "Comparer l’intitulé He Who Laughs Best et la portée récit FCBD 2013 dans le volume 2 avec le catalogue propriétaire.",
+      "exactCriterion": "Une seule ligne par unité narrative dans le relevé; les pages renseignées portent l’édition exacte et une preuve de consultation.",
+      "observation": "Titre et portée de HWB confrontés au catalogue propriétaire. Une ligne par unité, pagination vide. Aucun exemplaire relié consulté.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-appearances.js"
+      ],
+      "evidence": [
+        "tests/comic-library-appearances.test.js",
+        "docs/lot29/qa/library.json"
+      ]
+    },
+    {
+      "id": "LIB-QA-BLA",
+      "passed": true,
+      "exactDescription": "Comparer l’intitulé Blasto: Eternity is Forever et la portée récit autonome dans le volume 2 avec le catalogue propriétaire.",
+      "exactCriterion": "Une seule ligne par unité narrative dans le relevé; les pages renseignées portent l’édition exacte et une preuve de consultation.",
+      "observation": "Titre et portée de BLA confrontés au catalogue propriétaire. Une ligne par unité, pagination vide. Aucun exemplaire relié consulté.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-appearances.js"
+      ],
+      "evidence": [
+        "tests/comic-library-appearances.test.js",
+        "docs/lot29/qa/library.json"
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-CHARACTERS",
+      "passed": true,
+      "exactDescription": "Relier les variantes d’un même personnage aux fiches de leurs récits propriétaires.",
+      "exactCriterion": "Une identité unique peut avoir plusieurs variantes temporelles; aucune fusion aveugle de costumes ou de savoirs.",
+      "observation": "Les identifiants de récit distinguent les variantes. Six identités partagées ont des renvois explicites. Les deux Jack restent séparés.",
+      "implementationPaths": [
+        "src/library-directory-data.js",
+        "src/library-directory.js",
+        "src/library-directory.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-directory.test.js",
+        "docs/lot29/qa/directory.json",
+        "docs/lot29/qa/sources.json"
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-NPCS",
+      "passed": true,
+      "exactDescription": "Conserver la fonction locale de chaque interlocuteur.",
+      "exactCriterion": "Le registre stocke œuvre, rôle et période séparément de l’identité.",
+      "observation": "Chaque rôle conserve la fiche, le récit et son contexte temporel. Les périodes non attestées portent une réserve.",
+      "implementationPaths": [
+        "src/library-directory-data.js",
+        "src/library-directory.js",
+        "src/library-directory.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-directory.test.js",
+        "docs/lot29/qa/directory.json",
+        "docs/lot29/qa/sources.json"
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-WORLDS",
+      "passed": true,
+      "exactDescription": "Renvoyer les lieux aux catalogues qui les décrivent.",
+      "exactCriterion": "Le clic sur un monde liste des références datées qualitativement, sans ouvrir une aventure Library.",
+      "observation": "Le répertoire des lieux renvoie aux fiches des récits avec contexte et incertitudes. Les cinq repères d’Oméga restent distincts.",
+      "implementationPaths": [
+        "src/library-directory-data.js",
+        "src/library-directory.js",
+        "src/library-directory.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-directory.test.js",
+        "docs/lot29/qa/directory.json",
+        "docs/lot29/qa/sources.json"
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-PROPS",
+      "passed": true,
+      "exactDescription": "Prévoir des métadonnées de couverture, tranche et marque-page pour une interface de collection.",
+      "exactCriterion": "L’inventaire de campagne reste inchangé lorsque le lecteur choisit un volume.",
+      "observation": "La fiche indique la couverture, la tranche et le repère de lecture. Le changement de volume préserve la sauvegarde ME1.",
+      "implementationPaths": [
+        "src/library-directory-data.js",
+        "src/library-directory.js",
+        "src/library-directory.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-directory.test.js",
+        "docs/lot29/qa/directory.json",
+        "docs/lot29/qa/sources.json"
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-ENEMIES",
+      "passed": true,
+      "exactDescription": "Référencer les profils d’ennemis des œuvres propriétaires.",
+      "exactCriterion": "Un ennemi référencé plusieurs fois n’augmente pas le nombre d’espèces canoniques.",
+      "observation": "Les deux occurrences des Soleils Bleus partagent un libellé, avec deux fiches locales et aucun ajout d’espèce.",
+      "implementationPaths": [
+        "src/library-directory-data.js",
+        "src/library-directory.js",
+        "src/library-directory.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-directory.test.js",
+        "docs/lot29/qa/directory.json",
+        "docs/lot29/qa/sources.json"
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-CHOICES",
+      "passed": true,
+      "exactDescription": "Permettre l’ordre par volume, par publication ou par personnage.",
+      "exactCriterion": "Le lecteur peut revenir au sommaire original et voir le critère de tri actif.",
+      "observation": "Ordre du volume, date de l’édition citée et regroupement par personnage sont indiqués. La réinitialisation rétablit le sommaire.",
+      "implementationPaths": [
+        "src/library-directory-data.js",
+        "src/library-directory.js",
+        "src/library-directory.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-directory.test.js",
+        "docs/lot29/qa/directory.json",
+        "docs/lot29/qa/sources.json"
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-DIALOGUES",
+      "passed": true,
+      "exactDescription": "Distinguer propos d’auteur, texte promotionnel et répliques de personnages.",
+      "exactCriterion": "Aucune annotation n’est importée dans un arbre de dialogue du jeu comme réplique canon.",
+      "observation": "Les intentions de dialogue restent des propositions. Les annonces et le commentaire d’auteur restent dans les notices.",
+      "implementationPaths": [
+        "src/library-directory-data.js",
+        "src/library-directory.js",
+        "src/library-directory.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-directory.test.js",
+        "docs/lot29/qa/directory.json",
+        "docs/lot29/qa/sources.json"
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-CINEMATICS",
+      "passed": true,
+      "exactDescription": "Prévoir une ouverture de volume et des transitions courtes dans l’interface.",
+      "exactCriterion": "Toutes les transitions peuvent être désactivées sans perdre le sommaire ni le focus.",
+      "observation": "Ouverture du répertoire et transitions courtes des fiches. En mouvement réduit, la sélection, le sommaire et le focus restent accessibles.",
+      "implementationPaths": [
+        "src/library-directory-data.js",
+        "src/library-directory.js",
+        "src/library-directory.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-directory.test.js",
+        "docs/lot29/qa/directory.json",
+        "docs/lot29/qa/sources.json"
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-POWERS",
+      "passed": true,
+      "exactDescription": "Référencer les pouvoirs sourcés et les règles proposées sans les fusionner.",
+      "exactCriterion": "Le chargement de LIB ne modifie aucune table globale de pouvoirs.",
+      "observation": "Les dix propositions locales sont filtrables séparément. La vue des pouvoirs établis reste vide, sans mutation des attributions globales.",
+      "implementationPaths": [
+        "src/library-directory-data.js",
+        "src/library-directory.js",
+        "src/library-directory.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-directory.test.js",
+        "docs/lot29/qa/directory.json",
+        "docs/lot29/qa/sources.json"
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-ALLY_MOVES",
+      "passed": true,
+      "exactDescription": "Aucune nouvelle action de groupe n’appartient au recueil.",
+      "exactCriterion": "Les actions sont chargées uniquement depuis le catalogue propriétaire et sa période.",
+      "observation": "Les 34 renvois pointent vers les récits et leurs périodes. Seul RED propose ici un banc ATB, avec les actions de ses profils.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/chronicles.js",
+        "src/chronicle-tempo.js",
+        "src/universe-ui.js",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-chronicles.test.js"
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-SPRITES",
+      "passed": true,
+      "exactDescription": "Prévoir des icônes de volume et de récit sans distribuer de reproductions de planches.",
+      "exactCriterion": "Chaque vignette reste lisible à petite taille et possède un libellé texte.",
+      "observation": "La vignette typographique portant volume et identifiant de récit reste lisible à 360 px. Un libellé texte accompagne la sélection.",
+      "implementationPaths": [
+        "src/library-directory-data.js",
+        "src/library-directory.js",
+        "src/library-directory.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-directory.test.js",
+        "docs/lot29/qa/directory.json",
+        "docs/lot29/qa/sources.json"
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-VFX",
+      "passed": true,
+      "exactDescription": "Utiliser une bordure et un soulignement pour la sélection et le filtre.",
+      "exactCriterion": "La sélection reste visible sans couleur et en mouvement réduit.",
+      "observation": "Bordure doublée et soulignement de la sélection, libellés de filtre soulignés. Contrôle du rendu sans mouvement.",
+      "implementationPaths": [
+        "src/library-directory-data.js",
+        "src/library-directory.js",
+        "src/library-directory.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-directory.test.js",
+        "docs/lot29/qa/directory.json",
+        "docs/lot29/qa/sources.json"
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-AUDIO",
+      "passed": true,
+      "exactDescription": "Prévoir des sons optionnels de navigation, sans prétendre qu’une bande son accompagne le livre.",
+      "exactCriterion": "Chaque information sonore est aussi textuelle ou visuelle; aucune musique commerciale fournie.",
+      "observation": "Deux signaux synthétiques optionnels accompagnent l’ouverture et le retour. Sélection et état sont visibles, y compris son coupé.",
+      "implementationPaths": [
+        "src/library-directory-data.js",
+        "src/library-directory.js",
+        "src/library-directory.css",
+        "src/main.js",
+        "src/audio.js"
+      ],
+      "evidence": [
+        "tests/library-directory.test.js",
+        "docs/lot29/qa/directory.json",
+        "docs/lot29/qa/sources.json",
+        "tests/audio.test.js"
+      ]
+    },
+    {
+      "id": "LIB-BONUS-CREDITS",
+      "passed": true,
+      "exactDescription": "Préparer un relevé séparant créateurs du récit, contributions de couverture et fabrication du recueil.",
+      "exactCriterion": "La fiche identifie le type de bonus, sa provenance et sa portée; une interprétation n’est pas présentée comme déclaration de l’auteur.",
+      "observation": "Crédits du récit, couverture, fabrication et bonus sont séparés. Les dates désignent la publication citée. Les attributions inconnues restent à relever.",
+      "implementationPaths": [
+        "src/library-directory-data.js",
+        "src/library-directory.js",
+        "src/library-directory.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-directory.test.js",
+        "docs/lot29/qa/directory.json",
+        "docs/lot29/qa/sources.json"
+      ]
+    },
+    {
+      "id": "LIB-SYS-CANON",
+      "passed": true,
+      "exactDescription": "Dans Library Edition, séparer faits attestés, données à contrôler et événements issus des règles du fan game.",
+      "exactCriterion": "Chaque entrée de journal porte sa provenance; un résultat de combat ne change jamais le niveau de certitude du fait source.",
+      "observation": "Le filtre de provenance sépare les faits, les points à vérifier et les règles proposées. Une victoire ATB locale ne modifie aucun fait de la notice.",
+      "implementationPaths": [
+        "src/library-directory-data.js",
+        "src/library-directory.js",
+        "src/library-directory.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-directory.test.js",
+        "docs/lot29/qa/directory.json",
+        "docs/lot29/qa/sources.json",
+        "tests/library-chronicles.test.js"
+      ]
+    },
+    {
+      "id": "LIB-SYS-GROUP",
+      "passed": true,
+      "exactDescription": "Aucun groupe propre à Library Edition. Réutiliser uniquement le groupe prévu par le récit sélectionné; l’index des personnages n’est pas une liste de recrutements.",
+      "exactCriterion": "Recharger un chapitre restitue uniquement son groupe autorisé, ses positions et ses commandes proposées.",
+      "observation": "Les places du duo RED, leur ordre et les six commandes des profils sont restaurés au chargement. Aucun groupe propre au recueil.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/chronicles.js",
+        "src/chronicle-tempo.js",
+        "src/universe-ui.js",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-chronicles.test.js"
+      ]
+    },
+    {
+      "id": "LIB-SYS-ATB",
+      "passed": true,
+      "exactDescription": "Aucun système ATB propre au livre. Une éventuelle interface de collection ouvre des modules existants sans changer leurs règles.",
+      "exactCriterion": "Un lecteur peut suivre chaque préparation sans son; la vitesse réglable ne modifie pas les conditions du raccord narratif.",
+      "observation": "Essai RED silencieux. Les deux modes et trois vitesses conservent les mêmes conditions de lecture et de raccord. Douze résolutions natives.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/chronicles.js",
+        "src/chronicle-tempo.js",
+        "src/universe-ui.js",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-chronicles.test.js"
+      ]
+    },
+    {
+      "id": "LIB-CNT-NO-CUT",
+      "passed": true,
+      "exactDescription": "Aucune rumeur de scène coupée n’est intégrée à Library Edition.",
+      "exactCriterion": "Une future fiche Coupé attesté ou Concept abandonné devra citer une preuve primaire spécifique.",
+      "observation": "Le générateur refuse tout classement en scène coupée ou concept abandonné sans contrôle primaire précis. Aucun cas admis dans cette édition.",
+      "implementationPaths": [
+        "src/library-directory-data.js",
+        "scripts/library-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/library-directory.test.js"
+      ]
+    },
+    {
+      "id": "EVO-SC-MONOLITH-REF",
+      "passed": true,
+      "exactDescription": "L’Arca Monolith est l’artefact central commenté par l’auteur. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Le commentaire de John Jackson Miller identifie l’Arca Monolith dans Evolution nº 1. Le répertoire cite cette notice avec son numéro.",
+      "implementationPaths": [
+        "src/library-directory-data.js",
+        "src/library-directory.js",
+        "src/library-directory.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/library-directory.test.js",
+        "docs/lot29/qa/directory.json",
+        "docs/lot29/qa/sources.json"
+      ]
+    }
+  ]
+}

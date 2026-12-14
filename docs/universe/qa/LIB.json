@@ -1,16 +1,17 @@
 {
   "id": "LIB",
   "title": "Mass Effect Library Edition",
+  "generatedAt": "2026-12-14T03:00:47.594Z",
   "records": 80,
   "sheets": 28,
   "sourceCount": 6,
   "formulaScan": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}",
   "statusMutation": {
-    "before": 0,
-    "after": 1,
-    "restored": "Défini"
+    "before": 1,
+    "after": 0,
+    "restored": "Validé"
   },
-  "dashboard": "{\"kind\":\"table\",\"sheet\":\"Dashboard\",\"address\":\"A37:M37\",\"rows\":1,\"cols\":13,\"values\":[[\"TOTAL\",80,80,0,0,0,5,13,62,0,0,0,15]]}",
+  "dashboard": "{\"kind\":\"table\",\"sheet\":\"Dashboard\",\"address\":\"A37:M37\",\"rows\":1,\"cols\":13,\"values\":[[\"TOTAL\",80,10,0,0,70,5,13,62,0,0,0,15]]}",
   "counts": {
     "characters": 1,
     "npcs": 1,
@@ -39,34 +40,2261 @@
     "qa": 17,
     "continuity": 16
   },
-  "rendered": [
-    "Dashboard",
-    "Personnages",
-    "PNJ",
-    "Especes_factions",
-    "Mondes",
-    "Zones",
-    "Liaisons",
-    "Decors",
-    "Props",
-    "Ennemis_boss",
-    "Missions",
-    "Secondaires_DLC",
-    "Choix_relations",
-    "Dialogues",
-    "Cinematiques",
-    "Armes",
-    "Armures_equipement",
-    "Pouvoirs",
-    "Movesets_allies",
-    "Movesets_ennemis",
-    "Animations",
-    "Sprites",
-    "VFX",
-    "Audio",
-    "UI_systemes",
-    "QA",
-    "Continuite",
-    "Guide"
-  ]
+  "statusCounts": {
+    "Défini": 10,
+    "Prototype": 0,
+    "Intégré": 0,
+    "Validé": 70
+  },
+  "implementationProofs": [
+    {
+      "id": "LIB-REF-COLLECTION",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "LIB-REF-VOL2",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "LIB-STORY-RED",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DEDUP-RED",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-QA-RED",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/comic-library-appearances.js",
+          "sha256": "abd318ee95ca5ef20a0343bf16319280eeb57871de5a2832d02abbde23c15642"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/comic-library-appearances.test.js",
+          "sha256": "504a8544d94221057dea8fdbffa4817cac3c2c8f7f4e008e66a5943d6086cf1f"
+        },
+        {
+          "path": "docs/lot29/qa/library.json",
+          "sha256": "c3b4aca46103c9b12b7148bfb2a229488cbb081edac80128d8625c1bd484c6e6"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-STORY-EVO",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DEDUP-EVO",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/comic-library-appearances.js",
+          "sha256": "abd318ee95ca5ef20a0343bf16319280eeb57871de5a2832d02abbde23c15642"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/comic-library-appearances.test.js",
+          "sha256": "504a8544d94221057dea8fdbffa4817cac3c2c8f7f4e008e66a5943d6086cf1f"
+        },
+        {
+          "path": "docs/lot29/qa/library.json",
+          "sha256": "c3b4aca46103c9b12b7148bfb2a229488cbb081edac80128d8625c1bd484c6e6"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-QA-EVO",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/comic-library-appearances.js",
+          "sha256": "abd318ee95ca5ef20a0343bf16319280eeb57871de5a2832d02abbde23c15642"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/comic-library-appearances.test.js",
+          "sha256": "504a8544d94221057dea8fdbffa4817cac3c2c8f7f4e008e66a5943d6086cf1f"
+        },
+        {
+          "path": "docs/lot29/qa/library.json",
+          "sha256": "c3b4aca46103c9b12b7148bfb2a229488cbb081edac80128d8625c1bd484c6e6"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-STORY-INV",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DEDUP-INV",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-QA-INV",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/comic-library-appearances.js",
+          "sha256": "abd318ee95ca5ef20a0343bf16319280eeb57871de5a2832d02abbde23c15642"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/comic-library-appearances.test.js",
+          "sha256": "504a8544d94221057dea8fdbffa4817cac3c2c8f7f4e008e66a5943d6086cf1f"
+        },
+        {
+          "path": "docs/lot29/qa/library.json",
+          "sha256": "c3b4aca46103c9b12b7148bfb2a229488cbb081edac80128d8625c1bd484c6e6"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-STORY-HOM",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DEDUP-HOM",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-QA-HOM",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/comic-library-appearances.js",
+          "sha256": "abd318ee95ca5ef20a0343bf16319280eeb57871de5a2832d02abbde23c15642"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/comic-library-appearances.test.js",
+          "sha256": "504a8544d94221057dea8fdbffa4817cac3c2c8f7f4e008e66a5943d6086cf1f"
+        },
+        {
+          "path": "docs/lot29/qa/library.json",
+          "sha256": "c3b4aca46103c9b12b7148bfb2a229488cbb081edac80128d8625c1bd484c6e6"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-STORY-INC",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DEDUP-INC",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/comic-library-appearances.js",
+          "sha256": "abd318ee95ca5ef20a0343bf16319280eeb57871de5a2832d02abbde23c15642"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/comic-library-appearances.test.js",
+          "sha256": "504a8544d94221057dea8fdbffa4817cac3c2c8f7f4e008e66a5943d6086cf1f"
+        },
+        {
+          "path": "docs/lot29/qa/library.json",
+          "sha256": "c3b4aca46103c9b12b7148bfb2a229488cbb081edac80128d8625c1bd484c6e6"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-QA-INC",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/comic-library-appearances.js",
+          "sha256": "abd318ee95ca5ef20a0343bf16319280eeb57871de5a2832d02abbde23c15642"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/comic-library-appearances.test.js",
+          "sha256": "504a8544d94221057dea8fdbffa4817cac3c2c8f7f4e008e66a5943d6086cf1f"
+        },
+        {
+          "path": "docs/lot29/qa/library.json",
+          "sha256": "c3b4aca46103c9b12b7148bfb2a229488cbb081edac80128d8625c1bd484c6e6"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-STORY-INQ",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DEDUP-INQ",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/comic-library-appearances.js",
+          "sha256": "abd318ee95ca5ef20a0343bf16319280eeb57871de5a2832d02abbde23c15642"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/comic-library-appearances.test.js",
+          "sha256": "504a8544d94221057dea8fdbffa4817cac3c2c8f7f4e008e66a5943d6086cf1f"
+        },
+        {
+          "path": "docs/lot29/qa/library.json",
+          "sha256": "c3b4aca46103c9b12b7148bfb2a229488cbb081edac80128d8625c1bd484c6e6"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-QA-INQ",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/comic-library-appearances.js",
+          "sha256": "abd318ee95ca5ef20a0343bf16319280eeb57871de5a2832d02abbde23c15642"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/comic-library-appearances.test.js",
+          "sha256": "504a8544d94221057dea8fdbffa4817cac3c2c8f7f4e008e66a5943d6086cf1f"
+        },
+        {
+          "path": "docs/lot29/qa/library.json",
+          "sha256": "c3b4aca46103c9b12b7148bfb2a229488cbb081edac80128d8625c1bd484c6e6"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-STORY-CON",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DEDUP-CON",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/comic-library-appearances.js",
+          "sha256": "abd318ee95ca5ef20a0343bf16319280eeb57871de5a2832d02abbde23c15642"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/comic-library-appearances.test.js",
+          "sha256": "504a8544d94221057dea8fdbffa4817cac3c2c8f7f4e008e66a5943d6086cf1f"
+        },
+        {
+          "path": "docs/lot29/qa/library.json",
+          "sha256": "c3b4aca46103c9b12b7148bfb2a229488cbb081edac80128d8625c1bd484c6e6"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-QA-CON",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/comic-library-appearances.js",
+          "sha256": "abd318ee95ca5ef20a0343bf16319280eeb57871de5a2832d02abbde23c15642"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/comic-library-appearances.test.js",
+          "sha256": "504a8544d94221057dea8fdbffa4817cac3c2c8f7f4e008e66a5943d6086cf1f"
+        },
+        {
+          "path": "docs/lot29/qa/library.json",
+          "sha256": "c3b4aca46103c9b12b7148bfb2a229488cbb081edac80128d8625c1bd484c6e6"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-STORY-FOU",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DEDUP-FOU",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/comic-library-appearances.js",
+          "sha256": "abd318ee95ca5ef20a0343bf16319280eeb57871de5a2832d02abbde23c15642"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/comic-library-appearances.test.js",
+          "sha256": "504a8544d94221057dea8fdbffa4817cac3c2c8f7f4e008e66a5943d6086cf1f"
+        },
+        {
+          "path": "docs/lot29/qa/library.json",
+          "sha256": "c3b4aca46103c9b12b7148bfb2a229488cbb081edac80128d8625c1bd484c6e6"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-QA-FOU",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/comic-library-appearances.js",
+          "sha256": "abd318ee95ca5ef20a0343bf16319280eeb57871de5a2832d02abbde23c15642"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/comic-library-appearances.test.js",
+          "sha256": "504a8544d94221057dea8fdbffa4817cac3c2c8f7f4e008e66a5943d6086cf1f"
+        },
+        {
+          "path": "docs/lot29/qa/library.json",
+          "sha256": "c3b4aca46103c9b12b7148bfb2a229488cbb081edac80128d8625c1bd484c6e6"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-STORY-HWB",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DEDUP-HWB",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-QA-HWB",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/comic-library-appearances.js",
+          "sha256": "abd318ee95ca5ef20a0343bf16319280eeb57871de5a2832d02abbde23c15642"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/comic-library-appearances.test.js",
+          "sha256": "504a8544d94221057dea8fdbffa4817cac3c2c8f7f4e008e66a5943d6086cf1f"
+        },
+        {
+          "path": "docs/lot29/qa/library.json",
+          "sha256": "c3b4aca46103c9b12b7148bfb2a229488cbb081edac80128d8625c1bd484c6e6"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-STORY-BLA",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DEDUP-BLA",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-QA-BLA",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/comic-library-appearances.js",
+          "sha256": "abd318ee95ca5ef20a0343bf16319280eeb57871de5a2832d02abbde23c15642"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/comic-library-appearances.test.js",
+          "sha256": "504a8544d94221057dea8fdbffa4817cac3c2c8f7f4e008e66a5943d6086cf1f"
+        },
+        {
+          "path": "docs/lot29/qa/library.json",
+          "sha256": "c3b4aca46103c9b12b7148bfb2a229488cbb081edac80128d8625c1bd484c6e6"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-CHARACTERS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "b4ce1eedddffd84b0600bb4dabbd843c1e6a1dd55158c5e5e1041bfb3a0534aa"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "e7344ce5117b9fa7745804187cff68869e4fb44e02e020515eb80effdf8c7346"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "25d0a755772cf99851494d6d5f2644b873dcfda27c0be90fba17fb207958c2e9"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-directory.test.js",
+          "sha256": "0e79779159fc5a0f1cbb9d9df2c671c0ec68d8f4bb01508ece5f7c9cd7a2d096"
+        },
+        {
+          "path": "docs/lot29/qa/directory.json",
+          "sha256": "69219ba74e0c9f8df5761029c77914f1aa19f4a100547058385fcddddce535a4"
+        },
+        {
+          "path": "docs/lot29/qa/sources.json",
+          "sha256": "bea12e13b461a0ece94924e0c74cf77449942f0b0ba03d64566f49982787e3ae"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-NPCS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "b4ce1eedddffd84b0600bb4dabbd843c1e6a1dd55158c5e5e1041bfb3a0534aa"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "e7344ce5117b9fa7745804187cff68869e4fb44e02e020515eb80effdf8c7346"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "25d0a755772cf99851494d6d5f2644b873dcfda27c0be90fba17fb207958c2e9"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-directory.test.js",
+          "sha256": "0e79779159fc5a0f1cbb9d9df2c671c0ec68d8f4bb01508ece5f7c9cd7a2d096"
+        },
+        {
+          "path": "docs/lot29/qa/directory.json",
+          "sha256": "69219ba74e0c9f8df5761029c77914f1aa19f4a100547058385fcddddce535a4"
+        },
+        {
+          "path": "docs/lot29/qa/sources.json",
+          "sha256": "bea12e13b461a0ece94924e0c74cf77449942f0b0ba03d64566f49982787e3ae"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-LORE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-WORLDS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "b4ce1eedddffd84b0600bb4dabbd843c1e6a1dd55158c5e5e1041bfb3a0534aa"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "e7344ce5117b9fa7745804187cff68869e4fb44e02e020515eb80effdf8c7346"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "25d0a755772cf99851494d6d5f2644b873dcfda27c0be90fba17fb207958c2e9"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-directory.test.js",
+          "sha256": "0e79779159fc5a0f1cbb9d9df2c671c0ec68d8f4bb01508ece5f7c9cd7a2d096"
+        },
+        {
+          "path": "docs/lot29/qa/directory.json",
+          "sha256": "69219ba74e0c9f8df5761029c77914f1aa19f4a100547058385fcddddce535a4"
+        },
+        {
+          "path": "docs/lot29/qa/sources.json",
+          "sha256": "bea12e13b461a0ece94924e0c74cf77449942f0b0ba03d64566f49982787e3ae"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-ZONES",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-LINKS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-PROPS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "b4ce1eedddffd84b0600bb4dabbd843c1e6a1dd55158c5e5e1041bfb3a0534aa"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "e7344ce5117b9fa7745804187cff68869e4fb44e02e020515eb80effdf8c7346"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "25d0a755772cf99851494d6d5f2644b873dcfda27c0be90fba17fb207958c2e9"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-directory.test.js",
+          "sha256": "0e79779159fc5a0f1cbb9d9df2c671c0ec68d8f4bb01508ece5f7c9cd7a2d096"
+        },
+        {
+          "path": "docs/lot29/qa/directory.json",
+          "sha256": "69219ba74e0c9f8df5761029c77914f1aa19f4a100547058385fcddddce535a4"
+        },
+        {
+          "path": "docs/lot29/qa/sources.json",
+          "sha256": "bea12e13b461a0ece94924e0c74cf77449942f0b0ba03d64566f49982787e3ae"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-ENEMIES",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "b4ce1eedddffd84b0600bb4dabbd843c1e6a1dd55158c5e5e1041bfb3a0534aa"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "e7344ce5117b9fa7745804187cff68869e4fb44e02e020515eb80effdf8c7346"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "25d0a755772cf99851494d6d5f2644b873dcfda27c0be90fba17fb207958c2e9"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-directory.test.js",
+          "sha256": "0e79779159fc5a0f1cbb9d9df2c671c0ec68d8f4bb01508ece5f7c9cd7a2d096"
+        },
+        {
+          "path": "docs/lot29/qa/directory.json",
+          "sha256": "69219ba74e0c9f8df5761029c77914f1aa19f4a100547058385fcddddce535a4"
+        },
+        {
+          "path": "docs/lot29/qa/sources.json",
+          "sha256": "bea12e13b461a0ece94924e0c74cf77449942f0b0ba03d64566f49982787e3ae"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-SIDE_QUESTS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-CHOICES",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "b4ce1eedddffd84b0600bb4dabbd843c1e6a1dd55158c5e5e1041bfb3a0534aa"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "e7344ce5117b9fa7745804187cff68869e4fb44e02e020515eb80effdf8c7346"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "25d0a755772cf99851494d6d5f2644b873dcfda27c0be90fba17fb207958c2e9"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-directory.test.js",
+          "sha256": "0e79779159fc5a0f1cbb9d9df2c671c0ec68d8f4bb01508ece5f7c9cd7a2d096"
+        },
+        {
+          "path": "docs/lot29/qa/directory.json",
+          "sha256": "69219ba74e0c9f8df5761029c77914f1aa19f4a100547058385fcddddce535a4"
+        },
+        {
+          "path": "docs/lot29/qa/sources.json",
+          "sha256": "bea12e13b461a0ece94924e0c74cf77449942f0b0ba03d64566f49982787e3ae"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-DIALOGUES",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "b4ce1eedddffd84b0600bb4dabbd843c1e6a1dd55158c5e5e1041bfb3a0534aa"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "e7344ce5117b9fa7745804187cff68869e4fb44e02e020515eb80effdf8c7346"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "25d0a755772cf99851494d6d5f2644b873dcfda27c0be90fba17fb207958c2e9"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-directory.test.js",
+          "sha256": "0e79779159fc5a0f1cbb9d9df2c671c0ec68d8f4bb01508ece5f7c9cd7a2d096"
+        },
+        {
+          "path": "docs/lot29/qa/directory.json",
+          "sha256": "69219ba74e0c9f8df5761029c77914f1aa19f4a100547058385fcddddce535a4"
+        },
+        {
+          "path": "docs/lot29/qa/sources.json",
+          "sha256": "bea12e13b461a0ece94924e0c74cf77449942f0b0ba03d64566f49982787e3ae"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-CINEMATICS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "b4ce1eedddffd84b0600bb4dabbd843c1e6a1dd55158c5e5e1041bfb3a0534aa"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "e7344ce5117b9fa7745804187cff68869e4fb44e02e020515eb80effdf8c7346"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "25d0a755772cf99851494d6d5f2644b873dcfda27c0be90fba17fb207958c2e9"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-directory.test.js",
+          "sha256": "0e79779159fc5a0f1cbb9d9df2c671c0ec68d8f4bb01508ece5f7c9cd7a2d096"
+        },
+        {
+          "path": "docs/lot29/qa/directory.json",
+          "sha256": "69219ba74e0c9f8df5761029c77914f1aa19f4a100547058385fcddddce535a4"
+        },
+        {
+          "path": "docs/lot29/qa/sources.json",
+          "sha256": "bea12e13b461a0ece94924e0c74cf77449942f0b0ba03d64566f49982787e3ae"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-POWERS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "b4ce1eedddffd84b0600bb4dabbd843c1e6a1dd55158c5e5e1041bfb3a0534aa"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "e7344ce5117b9fa7745804187cff68869e4fb44e02e020515eb80effdf8c7346"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "25d0a755772cf99851494d6d5f2644b873dcfda27c0be90fba17fb207958c2e9"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-directory.test.js",
+          "sha256": "0e79779159fc5a0f1cbb9d9df2c671c0ec68d8f4bb01508ece5f7c9cd7a2d096"
+        },
+        {
+          "path": "docs/lot29/qa/directory.json",
+          "sha256": "69219ba74e0c9f8df5761029c77914f1aa19f4a100547058385fcddddce535a4"
+        },
+        {
+          "path": "docs/lot29/qa/sources.json",
+          "sha256": "bea12e13b461a0ece94924e0c74cf77449942f0b0ba03d64566f49982787e3ae"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-ALLY_MOVES",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "673a9e73ec1b682b947d9f38f21568f87e7231af4b8e417f765166b3c0f049f7"
+        },
+        {
+          "path": "src/chronicle-tempo.js",
+          "sha256": "20ce28df95ddc618aa74041b4045a5c198c8aff46a85fd52db59c785f4ec6dc9"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-chronicles.test.js",
+          "sha256": "889aaa383d866199e2ec300a29c4b8662dd2641ab25b6a0036555ff6503b241e"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-ANIMATIONS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        },
+        {
+          "path": "src/comic-library.css",
+          "sha256": "2cc28fd2ea6e2d4e2bfbe81f2bce5f8f6e936aee2f9f7a9c6613988c2daa15ee"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-SPRITES",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "b4ce1eedddffd84b0600bb4dabbd843c1e6a1dd55158c5e5e1041bfb3a0534aa"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "e7344ce5117b9fa7745804187cff68869e4fb44e02e020515eb80effdf8c7346"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "25d0a755772cf99851494d6d5f2644b873dcfda27c0be90fba17fb207958c2e9"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-directory.test.js",
+          "sha256": "0e79779159fc5a0f1cbb9d9df2c671c0ec68d8f4bb01508ece5f7c9cd7a2d096"
+        },
+        {
+          "path": "docs/lot29/qa/directory.json",
+          "sha256": "69219ba74e0c9f8df5761029c77914f1aa19f4a100547058385fcddddce535a4"
+        },
+        {
+          "path": "docs/lot29/qa/sources.json",
+          "sha256": "bea12e13b461a0ece94924e0c74cf77449942f0b0ba03d64566f49982787e3ae"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-VFX",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "b4ce1eedddffd84b0600bb4dabbd843c1e6a1dd55158c5e5e1041bfb3a0534aa"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "e7344ce5117b9fa7745804187cff68869e4fb44e02e020515eb80effdf8c7346"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "25d0a755772cf99851494d6d5f2644b873dcfda27c0be90fba17fb207958c2e9"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-directory.test.js",
+          "sha256": "0e79779159fc5a0f1cbb9d9df2c671c0ec68d8f4bb01508ece5f7c9cd7a2d096"
+        },
+        {
+          "path": "docs/lot29/qa/directory.json",
+          "sha256": "69219ba74e0c9f8df5761029c77914f1aa19f4a100547058385fcddddce535a4"
+        },
+        {
+          "path": "docs/lot29/qa/sources.json",
+          "sha256": "bea12e13b461a0ece94924e0c74cf77449942f0b0ba03d64566f49982787e3ae"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-AUDIO",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "b4ce1eedddffd84b0600bb4dabbd843c1e6a1dd55158c5e5e1041bfb3a0534aa"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "e7344ce5117b9fa7745804187cff68869e4fb44e02e020515eb80effdf8c7346"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "25d0a755772cf99851494d6d5f2644b873dcfda27c0be90fba17fb207958c2e9"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        },
+        {
+          "path": "src/audio.js",
+          "sha256": "93b22dc8b3ebede7d2b5ee753e876dd5dd549f2c8764323d7b1e198c7573a6cc"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-directory.test.js",
+          "sha256": "0e79779159fc5a0f1cbb9d9df2c671c0ec68d8f4bb01508ece5f7c9cd7a2d096"
+        },
+        {
+          "path": "docs/lot29/qa/directory.json",
+          "sha256": "69219ba74e0c9f8df5761029c77914f1aa19f4a100547058385fcddddce535a4"
+        },
+        {
+          "path": "docs/lot29/qa/sources.json",
+          "sha256": "bea12e13b461a0ece94924e0c74cf77449942f0b0ba03d64566f49982787e3ae"
+        },
+        {
+          "path": "tests/audio.test.js",
+          "sha256": "99c25b6e5afb74880037cf822edc0f2294e42706f5c72a7819e523715a827b0a"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-SYSTEMS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-DOMAIN-CONTINUITY",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-BONUS-ANNOTATIONS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-BONUS-COVERS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-BONUS-SKETCHES",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-BONUS-VOL1BONUS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-BONUS-CREDITS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "b4ce1eedddffd84b0600bb4dabbd843c1e6a1dd55158c5e5e1041bfb3a0534aa"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "e7344ce5117b9fa7745804187cff68869e4fb44e02e020515eb80effdf8c7346"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "25d0a755772cf99851494d6d5f2644b873dcfda27c0be90fba17fb207958c2e9"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-directory.test.js",
+          "sha256": "0e79779159fc5a0f1cbb9d9df2c671c0ec68d8f4bb01508ece5f7c9cd7a2d096"
+        },
+        {
+          "path": "docs/lot29/qa/directory.json",
+          "sha256": "69219ba74e0c9f8df5761029c77914f1aa19f4a100547058385fcddddce535a4"
+        },
+        {
+          "path": "docs/lot29/qa/sources.json",
+          "sha256": "bea12e13b461a0ece94924e0c74cf77449942f0b0ba03d64566f49982787e3ae"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-EDITION-OMNI1",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-EDITION-OMNI2",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-EDITION-COMPLETE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-LINK-DISCOVERY",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-QA-PAGES",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-SYS-REUSE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-QA-BONUS-CLAIM",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-SYS-CANON",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "b4ce1eedddffd84b0600bb4dabbd843c1e6a1dd55158c5e5e1041bfb3a0534aa"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "e7344ce5117b9fa7745804187cff68869e4fb44e02e020515eb80effdf8c7346"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "25d0a755772cf99851494d6d5f2644b873dcfda27c0be90fba17fb207958c2e9"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-directory.test.js",
+          "sha256": "0e79779159fc5a0f1cbb9d9df2c671c0ec68d8f4bb01508ece5f7c9cd7a2d096"
+        },
+        {
+          "path": "docs/lot29/qa/directory.json",
+          "sha256": "69219ba74e0c9f8df5761029c77914f1aa19f4a100547058385fcddddce535a4"
+        },
+        {
+          "path": "docs/lot29/qa/sources.json",
+          "sha256": "bea12e13b461a0ece94924e0c74cf77449942f0b0ba03d64566f49982787e3ae"
+        },
+        {
+          "path": "tests/library-chronicles.test.js",
+          "sha256": "889aaa383d866199e2ec300a29c4b8662dd2641ab25b6a0036555ff6503b241e"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-SYS-GROUP",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "673a9e73ec1b682b947d9f38f21568f87e7231af4b8e417f765166b3c0f049f7"
+        },
+        {
+          "path": "src/chronicle-tempo.js",
+          "sha256": "20ce28df95ddc618aa74041b4045a5c198c8aff46a85fd52db59c785f4ec6dc9"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-chronicles.test.js",
+          "sha256": "889aaa383d866199e2ec300a29c4b8662dd2641ab25b6a0036555ff6503b241e"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-SYS-ATB",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "673a9e73ec1b682b947d9f38f21568f87e7231af4b8e417f765166b3c0f049f7"
+        },
+        {
+          "path": "src/chronicle-tempo.js",
+          "sha256": "20ce28df95ddc618aa74041b4045a5c198c8aff46a85fd52db59c785f4ec6dc9"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-chronicles.test.js",
+          "sha256": "889aaa383d866199e2ec300a29c4b8662dd2641ab25b6a0036555ff6503b241e"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    },
+    {
+      "id": "LIB-SYS-SAVE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library-preferences.js",
+          "sha256": "ec2f8f083068408804c730cf60d7466602d824ac25fd26280c74f48076141670"
+        },
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8aab2fa11209533eaa57f2868164ec415b47c360ea832c6a05584a064295fabd"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/comic-library-preferences-qualification.json",
+          "sha256": "adfd0d7ff5c21cfa9aeeca3551bc1f66a892cacb6f01d6f4957a140314d89ce8"
+        },
+        {
+          "path": "docs/qa/comic-library-preferences-public-01-report.json",
+          "sha256": "9b416ebf6a6ddacabd89480a4d9f5f43b8c6bd4ba8201211d3fe82afbd0cec9e"
+        },
+        {
+          "path": "tests/comic-library-preferences.test.js",
+          "sha256": "349c29b6893410bd0b74f5d92bdc7185f979f6d49dd4aae137e7b93923460cdf"
+        }
+      ]
+    },
+    {
+      "id": "LIB-CNT-PLACE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library.js",
+          "sha256": "ac86617eacf39984b381ced318e2fb3bd4f2e062ad37b101cefa0191e8ad4bed"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-library-native.json",
+          "sha256": "f3e1ac4f1e66e19bd07291d9d582c7b30b5d263764a740d7ccb4c28f359bb4f5"
+        },
+        {
+          "path": "tests/comic-library.test.js",
+          "sha256": "352527934857052addb8b5c474badda00b5f82156b6f9b30a797ce0880401f2d"
+        }
+      ]
+    },
+    {
+      "id": "LIB-CNT-NO-CUT",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "b4ce1eedddffd84b0600bb4dabbd843c1e6a1dd55158c5e5e1041bfb3a0534aa"
+        },
+        {
+          "path": "scripts/library-integrity.mjs",
+          "sha256": "3f9d849dddc95362e5a416a7b8e619b82aab0dc7d115b73a5da1b1e47d07f29c"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "1b08c5a9d960d6402e7f16061bf3874f270ca59785b081ec6481012a86b25d1d"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/library-directory.test.js",
+          "sha256": "0e79779159fc5a0f1cbb9d9df2c671c0ec68d8f4bb01508ece5f7c9cd7a2d096"
+        },
+        {
+          "path": "docs/qa/lot29-repertoire.json",
+          "sha256": "bcf0c7e8c2b621a33611fa9f9716026c2027ce8a3ccc02407b66e43aa54d6f07"
+        }
+      ]
+    }
+  ],
+  "renderOptions": {
+    "ids": [
+      "LIB"
+    ],
+    "renderSheets": null,
+    "focusStatus": null,
+    "focusIds": null,
+    "noRender": true,
+    "planPreviews": false,
+    "help": false
+  },
+  "previewPlan": [],
+  "rendered": [],
+  "renderedImages": [],
+  "xlsxSha256": "5b782ee9df73f0e4a5028f52259a828cc7454a3c9bbc4f312f6132c27738a26c",
+  "catalogSha256": "275a7c1f8f85d92f6d2f007700fff4d740e48adf32cd234764d114ba4954afdf",
+  "builderSha256": "8d8c13274f7011eb9024421611082b6072f47422cdcd4a6cbded187fb5b128df"
 }

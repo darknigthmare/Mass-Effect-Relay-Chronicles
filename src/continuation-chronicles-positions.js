@@ -1,10 +1,13 @@
-// A local two-dimensional ATB arena for the independent ME2/ME3 trials.
+// A local two-dimensional ATB arena for ME2/ME3 and one opt-in MEA trial.
 // Coordinates are scene units, never metres, original maps or 3D trajectories.
 // No campaign tactical state, collision callback or save schema is reused.
+import { hasBioticTrial } from './chronicle-biotic-trials.js';
 const EPSILON = 1e-8;
 const BOUNDS = Object.freeze({ minX: -8, maxX: 8, minZ: -6, maxZ: 6 });
 export const CHRONICLE_CONTACT_DISTANCE = 1.6;
 export const CHRONICLE_CHARGE_RANGE = 12.5;
+export const SINGULARITY_RANGE = 9;
+export const SINGULARITY_RADIUS = 3;
 const STEP = 3.6;
 const finitePoint = point => !!point && Number.isFinite(point.x) && Number.isFinite(point.z);
 const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
@@ -12,15 +15,17 @@ const alive = actor => Number.isFinite(actor?.hp) && actor.hp > EPSILON;
 const fail = reason => ({ ok: false, reason });
 const withinBounds = point => finitePoint(point) && point.x >= BOUNDS.minX && point.x <= BOUNDS.maxX
   && point.z >= BOUNDS.minZ && point.z <= BOUNDS.maxZ;
+const supportedArena = (battle, mediaId) => ['ME2', 'ME3'].includes(mediaId) || (mediaId === 'MEA'
+  && Array.isArray(battle?.actors) && battle.actors.some(actor => actor.team === 'party' && hasBioticTrial(actor, 'singularity')));
 export const chroniclePositionsEnabled = battle => battle?.chroniclePositions?.enabled === true
-  && ['ME2', 'ME3'].includes(battle.chroniclePositions.mediaId)
+  && supportedArena(battle, battle.chroniclePositions.mediaId)
   && battle.chroniclePositions.periodId === battle.chroniclePositions.mediaId.toLowerCase()
   && Array.isArray(battle.actors) && battle.actors.some(actor => actor.team === 'party')
   && battle.actors.every(actor => actor.team !== 'party' || actor.mediaId === battle.chroniclePositions.mediaId);
 
 /** Explicit context gate; the campaign createBattle default stays unchanged. */
 export function initializeChroniclePositions(battle, context) {
-  if (!['ME2', 'ME3'].includes(context?.mediaId) || context.periodId !== context.mediaId.toLowerCase()
+  if (!supportedArena(battle, context?.mediaId) || context.periodId !== context.mediaId.toLowerCase()
     || !Array.isArray(battle?.actors) || !battle.actors.some(actor => actor.team === 'party')
     || battle.actors.some(actor => actor.team === 'party' && (actor.mediaId !== context.mediaId
       || !actor.catalogId?.startsWith(`${context.mediaId}-`)))) return false;
@@ -46,10 +51,37 @@ export function getChroniclePosition(battle, actorId) {
 }
 export function getChroniclePositionState(battle) {
   if (!chroniclePositionsEnabled(battle)) return null;
+  const field = battle.chroniclePositions.singularity;
   return { version: 1, units: 'unités de scène ATB', revision: battle.chroniclePositions.revision,
     bounds: { ...BOUNDS }, contactDistance: CHRONICLE_CONTACT_DISTANCE,
+    ...(field ? { singularity: { center: { ...field.center }, radius: SINGULARITY_RADIUS } } : {}),
     positions: Object.fromEntries(Object.keys(battle.chroniclePositions.positions)
       .map(id => [id, getChroniclePosition(battle, id)])) };
+}
+
+/** The area is sampled once when the order commits. It never follows a unit. */
+export function singularityTargetCheck(battle, actor, target) {
+  if (!hasBioticTrial(actor, 'singularity') || battle?.chroniclePositions?.mediaId !== 'MEA') return fail('Essai de Singularité indisponible.');
+  const from = getChroniclePosition(battle, actor.id), center = getChroniclePosition(battle, target?.id);
+  if (!from || !center) return fail('Position indisponible pour le centre de Singularité.');
+  const actual = distance(from, center), ok = actual <= SINGULARITY_RANGE + EPSILON;
+  return { ok, center, range: SINGULARITY_RANGE, distance: actual, radius: SINGULARITY_RADIUS,
+    ...(!ok ? { reason: 'Hors de portée de Singularité. Avancez pour vous rapprocher.' } : {}) };
+}
+export function inSingularityField(battle, center, target) {
+  const point = getChroniclePosition(battle, target.id);
+  return !!point && distance(center, point) <= SINGULARITY_RADIUS + EPSILON;
+}
+export function commitSingularityField(battle, center, targetIds) {
+  battle.chroniclePositions.singularity = { center: { ...center }, targetIds: [...targetIds] };
+  battle.chroniclePositions.revision++;
+}
+export function refreshSingularityField(battle) {
+  const field = battle.chroniclePositions?.singularity;
+  if (field && !battle.actors.some(actor => field.targetIds.includes(actor.id) && alive(actor) && actor.statuses.singularity > EPSILON)) {
+    delete battle.chroniclePositions.singularity;
+    battle.chroniclePositions.revision++;
+  }
 }
 
 const freeDestination = (battle, actor, point) => withinBounds(point) && battle.actors
@@ -61,6 +93,7 @@ const freeDestination = (battle, actor, point) => withinBounds(point) && battle.
 
 export function chronicleChargeTargetCheck(battle, actor, target) {
   if (!chroniclePositionsEnabled(battle)) return { ok: true };
+  if (battle.chroniclePositions.mediaId === 'MEA') return fail('Charge indisponible dans cet essai.');
   const from = getChroniclePosition(battle, actor?.id), to = getChroniclePosition(battle, target?.id);
   if (!from || !to) return fail('Position indisponible dans cette arène Chroniques.');
   const actual = distance(from, to);

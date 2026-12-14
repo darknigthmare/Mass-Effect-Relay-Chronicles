@@ -816,7 +816,7 @@
       "name": "Lieu d’enquête et confrontation"
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P0",
       "description": "Observer le lieu puis gérer une confrontation courte.",
@@ -833,10 +833,26 @@
       ],
       "sourceIds": [],
       "reference": "Conception originale rattachée à Mass Effect: Inquisition, récit court",
-      "notes": "",
+      "notes": "Lot 29 · Bureau des constats. Les deux voies, avec ou sans note facultative et avec ou sans saut du dénouement, conservent l’équipe, les observations acquises et le classement du dossier. Exercice original du projet.",
       "id": "INQ-SC-OFFICE-MAIN",
       "category": "main_quests",
-      "name": "Lieu d’enquête et confrontation — objectif jouable"
+      "name": "Lieu d’enquête et confrontation — objectif jouable",
+      "implementationPaths": [
+        "src/comic-field-inquiry.js",
+        "src/comic-field.js",
+        "src/comic-field-ui.js",
+        "src/comic-field.css"
+      ],
+      "evidence": [
+        "tests/comic-inquiry.test.js",
+        "docs/lot29/qa/enquete.json",
+        "scripts/lot29-enquete-browser.mjs",
+        "docs/qa/lot29-enquete.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot29-enquete.json",
+        "sha256": "a3f000205d4707cb1e0fcf6525dbb4d4d74ea173f0b1435e303694bacf9c3f04"
+      }
     },
     {
       "status": "Défini",

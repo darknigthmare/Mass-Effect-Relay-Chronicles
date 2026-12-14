@@ -122,6 +122,6 @@ test('signature preparation/export/reload preserves only its own session and no 
   assert.equal(signatureTargetable(forged), true); assert.equal(signatureDamageMultiplier(forged, null, 'shoot'), 1); assert.equal(signatureIncomingDamageMultiplier(forged), 1);
   assert.deepEqual(chronicleSignatureStatus(forged), [], 'forged status labels cannot suggest an untrained signature is active');
   const cloaked = { ...native('ME3', 'infiltrator'), statuses: { tacticalCloak: 2.2 } };
-  assert.deepEqual(chronicleSignatureStatus(cloaked), ['Camouflage : 3 s']);
+  assert.deepEqual(chronicleSignatureStatus(cloaked), ['Camouflage : 3 s · ATB +25 %']);
   assert.deepEqual(chronicleSignatureStatus({ ...cloaked, statuses: {} }), []);
 });

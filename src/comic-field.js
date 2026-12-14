@@ -3,6 +3,7 @@ import { getUniverseRecord, getUniverseWork } from './universe-data.js';
 import { resolveComicAnchor } from './comic-briefings.js';
 import { comicArcFields } from './comic-field-arcs.js';
 import { comicIssueFields } from './comic-field-issues.js';
+import { officeInquiry } from './comic-field-inquiry.js';
 import { advanceWatch, describeWatch, fieldWatch, initialWatch, validWatch } from './comic-field-watch.js';
 
 const keyPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -12,6 +13,14 @@ const coordinate = value => Number.isInteger(value) && value >= 10 && value <= 9
 const distinct = values => new Set(values).size === values.length;
 const contextKey = context => context && `${context.mediaId}/${context.periodId}`;
 const fail = reason => ({ ok: false, reason });
+
+function validReplies(replies) {
+  return Array.isArray(replies) && replies.length >= 2
+    && distinct(replies.map(reply => reply.id))
+    && replies.filter(reply => reply.correct === true).length === 1
+    && replies.every(reply => keyPattern.test(reply.id) && nonempty(reply.label)
+      && (reply.correct === true || nonempty(reply.hint)));
+}
 
 function compileField(definition) {
   const context = normalizeContext({ mediaId: definition.mediaId, periodId: definition.periodId });
@@ -24,7 +33,8 @@ function compileField(definition) {
     || definition.nodes?.length < 4 || definition.nodes?.length > 12 || definition.routes?.length !== 2) return null;
   const nodeIds = definition.nodes.map(node => node.id);
   if (!distinct(nodeIds) || !definition.nodes.every(node => keyPattern.test(node.id) && coordinate(node.x)
-    && coordinate(node.y) && [node.label, node.detail, node.action].every(nonempty))) return null;
+    && coordinate(node.y) && [node.label, node.detail, node.action].every(nonempty)
+    && (!node.replies || validReplies(node.replies)))) return null;
   if (!distinct(definition.nodes.map(node => `${node.x}/${node.y}`))) return null;
   const [first, second] = definition.routes;
   if (first.id === second.id || !definition.routes.every(route => keyPattern.test(route.id)
@@ -39,7 +49,7 @@ function compileField(definition) {
 }
 
 const fields = new Map();
-for (const definition of [...comicArcFields, ...comicIssueFields]) {
+for (const definition of [...comicArcFields, ...comicIssueFields, officeInquiry]) {
   const field = compileField(definition);
   if (field && !fields.has(field.id)) fields.set(field.id, field);
 }
@@ -96,6 +106,13 @@ export function getComicField(rawContext, id, state) {
   if (phase === 'plan') view.costs = Object.fromEntries(field.routes.map(method =>
     [method.id, fieldWatch(field.id, method.id)?.cost]));
   if (state?.watch) view.watch = describeWatch(field, route, state);
+  // Rebuild the notebook from completed checks, including after backtracking
+  // or skipping the closing exchange. No second mutable save record.
+  if (route && field.nodes.some(node => node.note)) {
+    view.notes = field.nodes.filter(node => node.note && route.path.slice(0, state.cleared).includes(node.id))
+      .map(node => ({ id: node.id, label: node.label, text: node.note }));
+    if (state.extra) view.notes.push({ id: 'extra', label: field.optional.label, text: field.optional.text });
+  }
   if (phase !== 'summary' && phase !== 'resolved') delete view.result;
   return structuredClone(view);
 }
@@ -127,8 +144,14 @@ export function actOnComicField(context, id, state, action, value) {
       return commit({ ...state, position: next });
     return fail('Ce passage exige une liaison accessible et un contrôle effectué.');
   }
-  if (action === 'work' && state.position === state.cleared && value === currentNodeId)
+  if (action === 'work' && state.position === state.cleared) {
+    const node = field.nodes.find(entry => entry.id === currentNodeId);
+    if (node.replies) {
+      const answer = node.replies.find(reply => reply.id === value);
+      if (!answer?.correct) return fail(answer?.hint || 'Choisissez une réponse à cette question.');
+    } else if (value !== currentNodeId) return fail('Rejoignez ce secteur avant d’intervenir.');
     return commit({ ...state, cleared: state.cleared + 1 });
+  }
   if (action === 'optional' && !state.extra && currentNodeId === field.optional.nodeId)
     return commit({ ...state, extra: true });
   return fail('Cette action est indisponible depuis votre position.');

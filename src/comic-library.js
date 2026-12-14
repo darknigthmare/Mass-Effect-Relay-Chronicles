@@ -1,5 +1,7 @@
 import { getUniverseRecord, getUniverseWork } from './universe-data.js';
 import { productionSourceURL } from './continuation-catalogue.js';
+import { renderLibraryDirectory } from './library-directory.js';
+import { comicLibraryReport, renderComicLibraryReport, renderUnitEditions } from './comic-library-appearances.js';
 import { createLibraryPreferences, normalizeLibraryPreferences, updateLibraryPreferences,
   encodeLibraryPreferences, decodeLibraryPreferences, loadLibraryPreferences, saveLibraryPreferences } from './comic-library-preferences.js';
 export { COMIC_LIBRARY_PREFERENCES_KEY } from './comic-library-preferences.js';
@@ -47,10 +49,11 @@ function documentaryRecord(id, work = library) {
 function ownerIndex(workId, issueCount = 0, singleLabel = 'Récit court') {
   const work = getUniverseWork(workId), locator = documentaryRecord(`LIB-STORY-${workId}`);
   if (!work) return null;
+  const ownerRecord = documentaryRecord(`${workId}-REF-SCOPE`, work);
   const issues = issueCount ? Array.from({ length: issueCount }, (_, index) => index + 1) : [null];
   return {
     id: work.id, title: ownerTitle(work), locator, documentaryOnly: work.locked === true, count: work.count,
-    description: documentaryRecord(`${workId}-REF-SCOPE`, work)?.description || '',
+    ownerRecord, description: ownerRecord?.description || '',
     range: issueCount ? `#1–${issueCount}` : singleLabel,
     units: issues.map(issue => ({
       id: `${work.id}:${issue ?? 'single'}`, issue, label: issue === null ? singleLabel : `#${issue}`,
@@ -80,7 +83,8 @@ export function getComicLibraryIndex() {
     }),
   })).filter(row => row.publication);
   return {
-    volumes: annotated, relatedEditions, workCount: new Set(uniqueWorks.map(work => work.id)).size,
+    volumes: annotated, relatedEditions, report: comicLibraryReport(annotated, relatedEditions),
+    workCount: new Set(uniqueWorks.map(work => work.id)).size,
     unitCount: new Set(uniqueWorks.flatMap(work => work.units.map(unit => unit.id))).size,
   };
 }
@@ -88,6 +92,11 @@ export function getComicLibraryIndex() {
 export function getComicLibraryTarget(id) {
   if (typeof id !== 'string') return null;
   const index = getComicLibraryIndex();
+  if (id.startsWith('appearance:')) {
+    const entry = index.report.rows.flatMap(row => row.appearances).find(row => row.linkId === id);
+    if (!entry) return null;
+    id = entry.target;
+  }
   const reference = index.relatedEditions.flatMap(edition => edition.works).find(work => work.linkId === id);
   const mediaId = reference?.id || id.split(':')[0];
   const primary = index.volumes.flatMap(volume => volume.works).find(work => work.id === mediaId);
@@ -158,7 +167,7 @@ function periodCard(period, esc) {
   return `<li data-comic-period="${esc(period.id)}"><strong>${esc(period.label)}</strong> · ${esc(year)}
     ${period.uncertainty ? `<small>${esc(period.uncertainty)}</small>` : ''}</li>`;
 }
-function workCard(work, esc, preferences, readOnly) {
+function workCard(work, appearances, esc, preferences, readOnly) {
   const openLabel = work.documentaryOnly ? 'Ouvrir la référence' : 'Ouvrir le dossier';
   return `<article class="comic-library-work" data-comic-work="${esc(work.id)}">
     <div class="comic-library-work-head">
@@ -167,17 +176,19 @@ function workCard(work, esc, preferences, readOnly) {
     </div>
     ${consultationControls(work.id, work.title, preferences, readOnly, esc)}
     <p class="small comic-library-work-nature">${esc(work.locator.nature)} · Inclusion dans l’édition reliée</p>
-    ${work.description ? `<p class="small">${esc(work.description)}</p>` : ''}
+    ${work.ownerRecord ? `<p class="small" data-library-owner="${esc(work.ownerRecord.id)}">
+      <strong>Catalogue du récit · ${esc(work.ownerRecord.nature)}</strong><br>${esc(work.description)}</p>` : ''}
     <details class="comic-library-units" ${openSection(`units:${work.id}`, preferences, esc)}>
       <summary>${esc(work.title)} · Unités et repères</summary>
       <p class="small">Pagination de l’exemplaire à relever.</p>
       <ol>${work.units.map(unit => `<li data-comic-unit="${esc(unit.id)}">
         ${linkToWork(unit.id, `${work.title} · ${unit.label}`, esc)}
+        ${renderUnitEditions(appearances, unit.id, esc)}
         ${consultationControls(unit.id, `${work.title} · ${unit.label}`, preferences, readOnly, esc)}
         ${unit.periods.length ? `<ol class="comic-library-periods" aria-label="Repères de continuité">${unit.periods.map(period => periodCard(period, esc)).join('')}</ol>`
           : '<p class="small">Fiction interne · référence éditoriale.</p>'}
       </li>`).join('')}</ol>
-      ${sourcesFor(work.locator, esc)}
+      ${sourcesFor(work.locator, esc)}${sourcesFor(work.ownerRecord, esc)}
     </details>
   </article>`;
 }
@@ -201,11 +212,14 @@ export function renderComicLibrary({ esc = escapeDefault, preferences: rawPrefer
     </div>
     <p class="small comic-library-personal-note">Repères personnels de consultation des dossiers : ils n’attestent pas la lecture intégrale du comic ou la vérification d’un exemplaire. Aucun chapitre, objet ou récompense n’est validé par ces repères.</p>
     ${readOnly ? '<p class="comic-library-readonly" role="status" data-library-readonly>Préférences en lecture seule : stockage indisponible ou données illisibles. Les dossiers restent accessibles.</p>' : ''}
+    ${renderComicLibraryReport(index.report, openSection('appearances', preferences, esc), esc)}
+    ${renderLibraryDirectory(index, esc)}
     ${index.volumes.map(volume => `<section class="comic-library-volume" data-comic-volume="${volume.number}" aria-labelledby="comic-library-volume-${volume.number}">
       <h4 id="comic-library-volume-${volume.number}">Volume ${volume.number}</h4>
       <p class="small">${esc(volume.format)}${volume.isbn ? ` · ISBN ${esc(volume.isbn)}` : ''}</p>
       ${volume.announcement ? `<details ${openSection(`notice:${volume.number}`, preferences, esc)}><summary>Notice du volume ${volume.number}</summary>${recordCard(volume.announcement, esc)}</details>` : ''}
-      <div class="comic-library-works">${workOrder(volume.works, preferences).map(work => workCard(work, esc, preferences, readOnly)).join('')}</div>
+      <div class="comic-library-works">${workOrder(volume.works, preferences).map(work =>
+        workCard(work, index.report.rows.find(row => row.workId === work.id).appearances, esc, preferences, readOnly)).join('')}</div>
       <details class="comic-library-bonuses" ${openSection(`bonuses:${volume.number}`, preferences, esc)}><summary>Bonus éditoriaux · volume ${volume.number}</summary>
         <p class="small">Pagination de l’exemplaire à relever.</p>
         ${volume.bonuses.map(record => recordCard(record, esc)).join('')}

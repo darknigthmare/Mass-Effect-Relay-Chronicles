@@ -3,6 +3,7 @@
 // inspected primary evidence is attached only to the attribution it establishes.
 import { UNIVERSE_RECORDS, getUniverseRecord } from './universe-data.js';
 import { normalizeContext, canAccessContent } from './continuity.js';
+import { findBioticTrial } from './chronicle-biotic-trials.js';
 
 const freeze = value => {
   if (value && typeof value === 'object' && !Object.isFrozen(value)) {
@@ -162,6 +163,23 @@ export const RYDER_SKILL_PREPARATIONS = freeze({
   tech: { name: 'Préparation technologique', biotic: false, tech: true, suffixes: ['OVERLOAD', 'INCINERATE', 'ENERGY-DRAIN'],
     missing: ['Assault Turret', 'Remnant VI', 'Profils passifs et rangs non reproduits'] },
 });
+
+// Shockwave is an existing, same-work biotic action that exposes both
+// workshop targets. The second card stays a loan, not a new class power.
+export function getBioticTrialBuild(actorId, context, scenarioId, buildId) {
+  const trial = findBioticTrial(actorId, context, scenarioId);
+  if (!trial || trial.id !== buildId) return null;
+  const ids = [catalogueId(trial.mediaId, 'SHOCKWAVE'), trial.catalogId];
+  if (!ids.every(id => canAccessContent(id, context).ok && getUniversePowerMapping(id))) return null;
+  const powerProvenance = ids.map(id => {
+    const mapping = getUniversePowerMapping(id);
+    return { ...mapping, actorCatalogId: actorId, requirement: 'workshop-trial',
+      attributionSourceIds: [...mapping.sourceIds], attributionVerification: 'ATB exercise only; no canonical class or unlock implied' };
+  });
+  return freeze({ id: trial.id, name: trial.name, label: trial.name, description: trial.description,
+    powers: powerProvenance.map(row => row.actionId), powerCatalogIds: ids, powerProvenance,
+    bioticTrial: { mediaId: trial.mediaId, periodId: trial.periodId, scenarioId }, biotic: true, tech: false });
+}
 
 export function getPreparationPowers(mediaId, suffixes, actorId) {
   const powerCatalogIds = [], missingPowers = [], powerProvenance = [];

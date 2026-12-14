@@ -1,7 +1,7 @@
 {
   "id": "INQ",
   "title": "Mass Effect: Inquisition",
-  "generatedAt": "2026-10-26T09:51:01.144Z",
+  "generatedAt": "2026-12-14T03:04:40.735Z",
   "records": 63,
   "sheets": 28,
   "sourceCount": 2,
@@ -11,7 +11,7 @@
     "after": 1,
     "restored": "Défini"
   },
-  "dashboard": "{\"kind\":\"table\",\"sheet\":\"Dashboard\",\"address\":\"A37:M37\",\"rows\":1,\"cols\":13,\"values\":[[\"TOTAL\",63,61,2,0,0,3,9,51,0,0,0,12]]}",
+  "dashboard": "{\"kind\":\"table\",\"sheet\":\"Dashboard\",\"address\":\"A37:M37\",\"rows\":1,\"cols\":13,\"values\":[[\"TOTAL\",63,53,1,0,9,3,9,51,0,0,0,12]]}",
   "counts": {
     "characters": 2,
     "npcs": 2,
@@ -41,14 +41,114 @@
     "continuity": 2
   },
   "statusCounts": {
-    "Défini": 61,
-    "Prototype": 2,
+    "Défini": 53,
+    "Prototype": 1,
     "Intégré": 0,
-    "Validé": 0
+    "Validé": 9
   },
   "implementationProofs": [
     {
       "id": "INQ-REF-SCOPE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/chronicle-story.js",
+          "sha256": "bac1c5fadef9d74bbdffa6c5ae871e22dc79790b02f68d37fd955619278de6f3"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "673a9e73ec1b682b947d9f38f21568f87e7231af4b8e417f765166b3c0f049f7"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/chronicle-story.test.js",
+          "sha256": "fe14ea2cd4aff421bf20c16ce82bfc5779e970b3638e60b72dd73f6faf9b346d"
+        },
+        {
+          "path": "tests/chronicle-specialists.test.js",
+          "sha256": "70f6a47892f23c70ab3da0af73b6a09dc95ad0a019bac2a93c56726fdecf8ebf"
+        },
+        {
+          "path": "scripts/chronicle-specialists-browser.mjs",
+          "sha256": "e6e3066d77693029fd84fb2212c514d7e1e2de6223ef253ff1f758e9dc10be27"
+        },
+        {
+          "path": "docs/qa/chronicle-specialists-browser-report.json",
+          "sha256": "119e574c95b25aee0e99ba9baa94ad4db079a1042d229cdeac0e7d59df83f986"
+        },
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "INQ-REF-DOUBT",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "INQ-REF-PROMOTION",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "INQ-WRL-CITADEL",
       "status": "Prototype",
       "implementationPaths": [
         {
@@ -57,11 +157,11 @@
         },
         {
           "path": "src/chronicles.js",
-          "sha256": "5a782b862058ece78e53c7d05ead2d421ada72c3270f494002fd7f47c458fdf2"
+          "sha256": "673a9e73ec1b682b947d9f38f21568f87e7231af4b8e417f765166b3c0f049f7"
         },
         {
           "path": "src/universe-ui.js",
-          "sha256": "ad95eba1daefb4d815d53bfa42fd35892378554952a21b51198f073fc0f3c53b"
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
         }
       ],
       "evidence": [
@@ -84,128 +184,249 @@
       ]
     },
     {
-      "id": "INQ-WRL-CITADEL",
-      "status": "Prototype",
+      "id": "INQ-SC-BRIEF-MAIN",
+      "status": "Validé",
       "implementationPaths": [
         {
-          "path": "src/chronicle-story.js",
-          "sha256": "bac1c5fadef9d74bbdffa6c5ae871e22dc79790b02f68d37fd955619278de6f3"
+          "path": "src/comic-short-briefings.js",
+          "sha256": "fb7e3a1b62c2f85a4aeb707f3e01d992603aa6832ff910506852d6aec408dc76"
+        },
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
         },
         {
           "path": "src/chronicles.js",
-          "sha256": "5a782b862058ece78e53c7d05ead2d421ada72c3270f494002fd7f47c458fdf2"
-        },
-        {
-          "path": "src/universe-ui.js",
-          "sha256": "ad95eba1daefb4d815d53bfa42fd35892378554952a21b51198f073fc0f3c53b"
+          "sha256": "673a9e73ec1b682b947d9f38f21568f87e7231af4b8e417f765166b3c0f049f7"
         }
       ],
       "evidence": [
         {
-          "path": "tests/chronicle-story.test.js",
-          "sha256": "fe14ea2cd4aff421bf20c16ce82bfc5779e970b3638e60b72dd73f6faf9b346d"
+          "path": "docs/qa/p0-comic-inquisition-objectives.json",
+          "sha256": "e23209aeb34f3bd89a41e09068bd8f6c19f14ffbbd2345a1ee17eb5970a30472"
         },
         {
-          "path": "tests/chronicle-specialists.test.js",
-          "sha256": "70f6a47892f23c70ab3da0af73b6a09dc95ad0a019bac2a93c56726fdecf8ebf"
+          "path": "scripts/p0-inquisition-objectives-browser.mjs",
+          "sha256": "7008c2ec666ce6802a57537803bfc374a244d99d21cc4c8264fe5b327ff2d886"
         },
         {
-          "path": "scripts/chronicle-specialists-browser.mjs",
-          "sha256": "e6e3066d77693029fd84fb2212c514d7e1e2de6223ef253ff1f758e9dc10be27"
+          "path": "tests/comic-short-briefings.test.js",
+          "sha256": "0e145eaae03dca3b311062c268074b6f86e465945140db516f6ac5b59ec19a30"
+        }
+      ]
+    },
+    {
+      "id": "INQ-SC-OFFICE-MAIN",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-field-inquiry.js",
+          "sha256": "cea2657f3de5d876561e345573781b5803695fea9215d580b4f9604fb1451829"
         },
         {
-          "path": "docs/qa/chronicle-specialists-browser-report.json",
-          "sha256": "119e574c95b25aee0e99ba9baa94ad4db079a1042d229cdeac0e7d59df83f986"
+          "path": "src/comic-field.js",
+          "sha256": "7502cee6c6cbe89a72a4e17f3cb02091b31e234e77da653250d9bd688c15017a"
+        },
+        {
+          "path": "src/comic-field-ui.js",
+          "sha256": "d95e20bd35d283cdcc761d1343ecec93589d35af83a66698b415f372e235c9f3"
+        },
+        {
+          "path": "src/comic-field.css",
+          "sha256": "c42d680637af532909f0f206257ab4d3ab3e7dc02ffc1981491374cedbb95c94"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/comic-inquiry.test.js",
+          "sha256": "79cadbae68ff1fd0209bf94a55179e829b5488692b513f38047f76454fe3bc74"
+        },
+        {
+          "path": "docs/lot29/qa/enquete.json",
+          "sha256": "df79f927996979fc40a5831ca4b778e6922c5260314aeda9d27c450864c0a554"
+        },
+        {
+          "path": "scripts/lot29-enquete-browser.mjs",
+          "sha256": "b358ad2d980593a0bbcc70b54b3835beed09fa4764d07213991c84fd54e2aee7"
+        },
+        {
+          "path": "docs/qa/lot29-enquete.json",
+          "sha256": "a3f000205d4707cb1e0fcf6525dbb4d4d74ea173f0b1435e303694bacf9c3f04"
+        }
+      ]
+    },
+    {
+      "id": "INQ-SC-REPORT-MAIN",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-short-briefings.js",
+          "sha256": "fb7e3a1b62c2f85a4aeb707f3e01d992603aa6832ff910506852d6aec408dc76"
+        },
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "673a9e73ec1b682b947d9f38f21568f87e7231af4b8e417f765166b3c0f049f7"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-inquisition-objectives.json",
+          "sha256": "e23209aeb34f3bd89a41e09068bd8f6c19f14ffbbd2345a1ee17eb5970a30472"
+        },
+        {
+          "path": "scripts/p0-inquisition-objectives-browser.mjs",
+          "sha256": "7008c2ec666ce6802a57537803bfc374a244d99d21cc4c8264fe5b327ff2d886"
+        },
+        {
+          "path": "tests/comic-short-briefings.test.js",
+          "sha256": "0e145eaae03dca3b311062c268074b6f86e465945140db516f6ac5b59ec19a30"
+        }
+      ]
+    },
+    {
+      "id": "INQ-SYS-CANON",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "673a9e73ec1b682b947d9f38f21568f87e7231af4b8e417f765166b3c0f049f7"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "d7ca98a72078e42d5e883ab894c2937a2fe0fae13294e3dbf28217152262849b"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        }
+      ]
+    },
+    {
+      "id": "INQ-SYS-SAVE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "673a9e73ec1b682b947d9f38f21568f87e7231af4b8e417f765166b3c0f049f7"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "d7ca98a72078e42d5e883ab894c2937a2fe0fae13294e3dbf28217152262849b"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        }
+      ]
+    },
+    {
+      "id": "INQ-CNT-PLACE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "d7ca98a72078e42d5e883ab894c2937a2fe0fae13294e3dbf28217152262849b"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
         }
       ]
     }
   ],
   "renderOptions": {
     "ids": [
-      "ME2",
-      "ME3",
-      "MEA",
-      "INF",
-      "GAL",
-      "REV",
-      "ASC",
-      "RET",
-      "DEC",
-      "NEX",
-      "INI",
-      "ANN",
-      "RED",
-      "EVO",
-      "INV",
-      "HOM",
-      "FOU",
-      "INC",
-      "INQ",
-      "DIS",
-      "PL"
+      "INQ"
     ],
     "renderSheets": null,
     "focusStatus": null,
-    "focusIds": [
-      "ME2-ENM-LOKI",
-      "ME2-ENM-FENRIS",
-      "ME2-ENM-YMIR",
-      "ME2-ENM-COLLECTOR-DRONE",
-      "ME2-ENM-HARBINGER",
-      "ME2-ENM-PRAETORIAN",
-      "ME3-ENM-ASSAULT",
-      "ME3-ENM-HUSK",
-      "ME3-ENM-MARAUDER",
-      "ME3-ENM-BRUTE",
-      "ME3-ENM-BANSHEE",
-      "ME3-ENM-KAI",
-      "MEA-ENM-CHOSEN",
-      "MEA-ENM-ASCENDANT",
-      "MEA-ENM-CARDINAL",
-      "MEA-ENM-DESTROYER",
-      "ME3-WPN-PARTICLE",
-      "ME3-WPN-LANCER",
-      "ME3-WPN-ARC",
-      "ME3-WPN-GRAAL",
-      "ME3-WPN-JAVELIN",
-      "MEA-WPN-EQUALIZER",
-      "MEA-WPN-SCATTERSHOT",
-      "MEA-WPN-VENOM",
-      "ME2-EQP-KESTREL",
-      "ME2-EQP-CERBERUS",
-      "ME2-EQP-COLLECTOR",
-      "ME2-EQP-TERMINUS",
-      "ME2-EQP-BLOOD-DRAGON",
-      "ME2-EQP-INFERNO",
-      "ME3-EQP-AJAX",
-      "ME3-EQP-INFERNO",
-      "ME3-EQP-BLOOD-DRAGON",
-      "ME3-EQP-COLLECTOR",
-      "ME3-EQP-TERMINUS",
-      "ME3-EQP-CERBERUS",
-      "MEA-EQP-REMNANT",
-      "MEA-EQP-SCAVENGER",
-      "MEA-EQP-DEEP-SPACE",
-      "ME3-EQP-ULTRALIGHT",
-      "ME2-SPR-CHR-MORDIN",
-      "ME2-SPR-CHR-TALI",
-      "ME2-SPR-CHR-LEGION",
-      "ME2-SPR-CHR-SAMARA",
-      "ME2-SPR-ENM-LOKI",
-      "ME2-SPR-ENM-YMIR",
-      "ME2-SPR-ENM-PRAETORIAN",
-      "ME3-SPR-ENM-KAI",
-      "ME3-SPR-ENM-BRUTE",
-      "ME3-SPR-ENM-BANSHEE"
-    ],
-    "noRender": false,
+    "focusIds": null,
+    "noRender": true,
     "planPreviews": false,
     "help": false
   },
   "previewPlan": [],
   "rendered": [],
   "renderedImages": [],
-  "xlsxSha256": "67b350807c6c164a1932847bd6f02f4bc1ee835a3c1e07c14d584465605c6610",
-  "catalogSha256": "14748c37209928f9e6430bdf067d090efbd0ed381145719c205f87daca139e68",
-  "builderSha256": "68b8ce73b155574a8a0619515dbac0ccf828dc929cc4b68e6169dd999538812c"
+  "xlsxSha256": "062efc05386ed819e270f178d07330750855df883d4d2057200349ffdeb34399",
+  "catalogSha256": "3113ebc08fedc5bbac8aee20b76e8819d2d2af54c40fe3f165eb6a535db09b0d",
+  "builderSha256": "8d8c13274f7011eb9024421611082b6072f47422cdcd4a6cbded187fb5b128df"
 }

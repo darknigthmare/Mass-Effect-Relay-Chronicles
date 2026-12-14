@@ -65,6 +65,7 @@ const CREW_BODY_CROPS = new Map([
 const ASSET_BASE = `${import.meta.env?.BASE_URL || './'}assets/`;
 const COLORS = { operation: 0xc09be9, dialogue: 0x91e4dc, terminal: 0x5faee6, encounter: 0xf06d53, objective: 0xf1c775, exit: 0x9db5ce };
 const TAU = Math.PI * 2;
+const INTERACTION_RANGE = 2.65;
 const clamp = THREE.MathUtils.clamp;
 const V3 = () => new THREE.Vector3();
 
@@ -1278,8 +1279,8 @@ export class WorldView {
     this.stageState = stage; this.rand = randomGenerator(hash(zone.id));
     this.cleared = new Set(cleared instanceof Set ? cleared : Array.isArray(cleared) ? cleared : []);
     this.therumRoute = null;
-    this._clearEffects(); this.animations = []; this.colliders = []; this.combatOccluders = []; this.walkableSurfaces = []; this.targetPath = null; this.pendingPOI = null; this._pendingProps = []; this._pendingVehicles = [];
-    this.keys?.clear(); this.gamepadInput = { right: 0, forward: 0, sprint: false };
+    this._clearEffects(); this.animations = []; this.colliders = []; this.combatOccluders = []; this.walkableSurfaces = []; this._pendingProps = []; this._pendingVehicles = [];
+    this._clearTravelInput();
     this.setBattle(null);
     disposeObject(this.stage, true); this.stage.clear(); this.materialCache.clear();
     this.horizonFleetViews = new Map();
@@ -1617,8 +1618,16 @@ export class WorldView {
     return true;
   }
 
+  _clearTravelInput() {
+    this.keys?.clear();
+    this.gamepadInput = { right: 0, forward: 0, sprint: false };
+    this.targetPath = null;
+    this.pendingPOI = null;
+  }
+
   setMode(mode) {
-    this.mode = mode; if (mode !== 'explore') { this.gamepadInput = {right:0,forward:0,sprint:false}; this.keys.clear(); this.targetPath = null; this.pendingPOI = null; }
+    this.mode = mode;
+    if (mode !== 'explore') this._clearTravelInput();
     if (this.makoSprite) this.makoSprite.group.visible = mode !== 'combat' && this._vehicleInPeriod();
     for (const object of this.combatOccluders) {
       const scenery = object.userData.levelScenery, arena = this.battleArena || this.zone.arena;
@@ -1865,6 +1874,22 @@ export class WorldView {
     return candidates.sort((a, b) => Math.hypot(a.x - position.x, a.z - position.z) - Math.hypot(b.x - position.x, b.z - position.z))[0] || null;
   }
 
+  // Match the requested passage against the live pair. Optional markers may
+  // have moved slightly to clear scenery. Never use save recovery to guess
+  // the far end, or let a pending click reactivate it on arrival.
+  arriveAtPassage(destination) {
+    if (!this.levelLayout || this.mode === 'combat' || this.isVehicleMounted()
+        || !Number.isFinite(destination?.x) || !Number.isFinite(destination?.z)) return false;
+    const from = this.operationPois.find(p => p.passageTo?.x === destination.x && p.passageTo.z === destination.z
+      && Math.hypot(p.x - this.player.x, p.z - this.player.z) < INTERACTION_RANGE);
+    if (!from) return false;
+    const to = this.operationPois.find(p => p.id === from.passageTo.id && p.passageTo?.id === from.id);
+    if (!to || !this._walkable(to.x, to.z) || !this.setPosition(to)) return false;
+    this._clearTravelInput();
+    this._positionCamera();
+    return true;
+  }
+
   setPosition(position = {}) {
     if (!Number.isFinite(position.x) || !Number.isFinite(position.z)) return;
     const b = this.zone.bounds, recovered = this.levelLayout ? this._resolveLevelPosition(position) : null;
@@ -1969,7 +1994,7 @@ export class WorldView {
 
   getNearby() {
     if (this.isVehicleMounted()) return null;
-    let nearest = null, distance = 2.65;
+    let nearest = null, distance = INTERACTION_RANGE;
     for (const poi of this.getInteractivePOIs()) { if (poi.type === 'encounter' && this.cleared.has(poi.id)) continue; const d = Math.hypot(this.player.x - poi.x, this.player.z - poi.z); if (d < distance) { distance = d; nearest = poi; } }
     return nearest ? { ...nearest, distance } : null;
   }
@@ -2029,7 +2054,7 @@ export class WorldView {
     let destination, poi;
     if (hits.length) { poi = hits[0].object.userData.poi; destination = { x: poi.x, z: poi.z }; }
     else { const p = new THREE.Vector3(); if (!this.raycaster.ray.intersectPlane(this.groundPlane, p)) return; destination = { x: p.x, z: p.z }; }
-    if (poi && Math.hypot(this.player.x - poi.x, this.player.z - poi.z) < 2.65) { if (poi.type === 'encounter' && this.onEncounter) this.onEncounter(poi); else this.onInteract?.(poi); return; }
+    if (poi && Math.hypot(this.player.x - poi.x, this.player.z - poi.z) < INTERACTION_RANGE) { if (poi.type === 'encounter' && this.onEncounter) this.onEncounter(poi); else this.onInteract?.(poi); return; }
     this.targetPath = this._pathTo(destination); this.pendingPOI = this.targetPath ? poi : null;
   }
 

@@ -4,17 +4,19 @@ Un RPG de fan en français : **personnages en sprites 2D, décors 3D, groupe de 
 
 **Version 0.3.0 : atelier de personnalisation du personnage, de l’armure et des armes.** La campagne ME1 condensée, ses 15 assignations, l’inventaire à neuf emplacements, les animations de Shepard et les Chroniques indépendantes restent présents. Ce dépôt contient le jeu, ses assets, son catalogue de production et son classeur Excel. La reconstitution intégrale de Mass Effect avec fidélité 1:1 reste un objectif de production ; les cartes, dialogues et rencontres actuels sont des adaptations explicitement suivies dans le catalogue.
 
-## Avancement et gameplay · lot 28
+## Avancement et gameplay · lot 29
 
-Dans le **Journal → Progression**, retrouvez les 24 quêtes de votre parcours, les objectifs à suivre, les zones visitées, les rencontres et les ravitaillements. À bord, **Commando → Échanges à bord** permet de reprendre un conseil interrompu. Les commandes de la manette standard sont personnalisables dans les options. Thérum, les interventions BD et les pouvoirs ATB des Chroniques ont également évolué. [Guide et limites du lot](docs/lot28/README.md)
+Le **Catalogue de production**, depuis le titre ou la pause, classe les domaines les plus avancés. **En route vers 100 %** affiche directement leurs critères restants. Les 28 catalogues comptent **441 critères validés sur 6 711 (6,6 %)**, soit 38 de plus. Les **6 270 fiches ouvertes** se répartissent entre 523 P0, 5 633 P1 et 114 P2. Le taux comprend les contrôles et les références documentaires.
 
-**Catalogue de production** est accessible depuis le titre ou la pause. Les 28 catalogues comptent **403 critères validés sur 6 711 (6,0 %)**. Les **6 308 fiches ouvertes** se répartissent entre 537 P0, 5 657 P1 et 114 P2. Le taux comprend la documentation et les tests. La conformité artistique et la progression d’une partie se mesurent séparément.
+- Les **65 critères de systèmes du principal** sont validés. À bord du Normandy, ouvrir **Votre commando** avec **C** pour suivre les [amitiés et invitations](docs/lot29/relations.md).
+- Les [Chroniques](docs/lot29/README.md) proposent une enquête à deux approches, un répertoire par récit, personnage et période, deux nouveaux essais biotiques et trois vitesses d’escarmouche.
+- **Journal → Progression** suit les 24 quêtes et les objectifs de votre propre sauvegarde.
 
-[Bilan par catalogue, catégorie et priorité](docs/lot28/avancement.md) · [Classeur filtrable](docs/lot28/Progression_Relay_Chronicles.xlsx) · [Simulation, Chroniques et Armax](docs/lot28/perimetre.md)
+[Bilan détaillé](docs/lot29/avancement.md) · [Classeur filtrable](docs/lot29/Progression_Relay_Chronicles.xlsx) · [Guides et vérifications](docs/lot29/README.md) · [Lot 28](docs/lot28/README.md)
 
-## Vérification des P0
+## Historique de la vérification des P0
 
-Le précédent lot BD ajoute neuf interventions et valide 4 P0 et 3 P1. Quinze fiches passent au stade Prototype. Il reste 537 P0 ouverts dans les 28 catalogues, dont 165 dans les classeurs BD. [Détail du lot et vérifications](docs/P0.md)
+Le précédent lot BD ajoute neuf interventions et valide 4 P0 et 3 P1. Quinze fiches passent au stade Prototype. À cette étape, il restait 537 P0 ouverts dans les 28 catalogues, dont 165 dans les classeurs BD. [Détail du lot et vérifications](docs/P0.md)
 
 ## Enquête, affectations et épilogue — lot précédent
 
@@ -331,7 +333,7 @@ Quatre nouveaux atlas fournissent **24 illustrations fixes et partielles** : qua
 - [Registre des assets et limites artistiques](docs/ASSETS.md).
 - [État de livraison et vérifications](docs/IMPLEMENTATION_STATUS.md).
 
-Le [bilan consolidé](docs/lot28/avancement.md) compte **6 711 fiches et 454 références**. Le principal réunit 1 385 fiches et 44 références, les 27 compléments 5 326 fiches et 410 références. La commande `npm run progress -- --check` contrôle les rapports et la correspondance avec le jeu.
+Le [bilan consolidé](docs/lot29/avancement.md) compte **6 711 fiches et 454 références**. Le principal réunit 1 385 fiches et 44 références, les 27 compléments 5 326 fiches et 410 références. La commande `npm run progress -- --check` contrôle les rapports et la correspondance avec le jeu.
 
 **Repère historique du lot Advance.** Après Advance, le principal compte **882 Défini, 352 Prototype, zéro Intégré et 151 Validé** ; le registre complet compte **5 917 Défini  643 Prototype  zéro Intégré et 151 Validé**. Le lot met à jour 36 fiches, dont 21 critères fonctionnels fermés ; les 130 fiches Validé antérieures sont conservées. Les [68 panneaux Excel relus](docs/qa/advance-tracking-workbook-visual-final-01-review.json) et l’[audit du lot](docs/qa/advance-tracking-current-final-01-audit.json) suivent **6 560 critères ouverts : 664 P0  5 782 P1 et 114 P2**. Les 27 catalogues supplémentaires, les 31 autres classeurs et les 79 fichiers publics, dont les 46 PNG, sont préservés. Les preuves des lots précédents gardent leur portée historique.
 

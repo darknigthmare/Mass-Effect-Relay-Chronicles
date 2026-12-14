@@ -5,6 +5,7 @@ import { loadProductionCatalogs } from './catalog-progress.mjs';
 import { UNIVERSE_RECORDS, UNIVERSE_WORKS, UNIVERSE_SUMMARY } from '../src/universe-data.js';
 import {
   productionBreakdown,
+  productionTracks,
   productionRate,
   countProduction,
   PRODUCTION_STATUSES,
@@ -81,7 +82,21 @@ ${Object.entries(overall.priorities)
 - « Défini » indique une demande décrite. Certaines ont déjà une implémentation partielle. « Prototype » indique un travail partiel. « Intégré » indique un raccord vérifié. Seul « Validé » ferme le critère concerné.
 - Chaque ligne appartient à son catalogue source, même si elle cite un autre opus. Le principal comprend aussi des fiches ME2, ME3 et transverses. Les ventilations ci-dessous reprennent les mêmes lignes.
 - Les [périmètres jouables et registres annexes](perimetre.md) détaillent les expériences de Simulation, les Chroniques, Armax et les ressources visuelles. Le [classeur filtrable](Progression_Relay_Chronicles.xlsx) permet de retrouver chaque identifiant.
-- Les [changements de gameplay](README.md) ont fait passer [cinq fiches de pouvoirs](plan-pouvoirs.json) de Défini à Prototype. Une modification du moteur seule ne certifie aucun critère.
+- Les [changements de gameplay](README.md) ont fait passer [neuf fiches de pouvoirs](plan-pouvoirs.json) de Défini à Prototype. Une modification du moteur seule ne certifie aucun critère.
+
+## Domaines les plus avancés
+
+Chaque domaine réunit les fiches d’une catégorie dans un catalogue. Les dix premiers domaines encore ouverts sont classés par taux exact de validation, puis par taille décroissante en cas d’égalité.
+
+${table(
+  productionTracks(records)
+    .filter((t) => t.open)
+    .slice(0, 10),
+)}
+
+### Domaines entièrement validés
+
+${table(productionTracks(records).filter((t) => !t.open))}
 
 ## Les ${byCatalogue.length} catalogues
 
@@ -105,7 +120,7 @@ ${Object.entries({ Validé: 0, ...principalAssets })
 
 Exécuter \`npm run build:universe\` puis \`npm run progress\` pour régénérer ce tableau et ses [données détaillées](statistiques.json). Le contrôle \`npm run progress -- --check\` compare les identifiants, les priorités, les statuts, les catégories et les empreintes des JSON sources avec le registre du jeu et vérifie les deux rapports sans les réécrire.
 `;
-const dir = new URL('../docs/lot28/', import.meta.url);
+const dir = new URL('../docs/lot29/', import.meta.url);
 const check = process.argv.includes('--check');
 if (!check) await mkdir(dir, { recursive: true });
 for (const [file, data] of [

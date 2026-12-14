@@ -211,7 +211,13 @@ export function transitionAdvanceFeros(state, id, choiceId) {
 }
 
 export function listAdvanceFerosPOIs(state) {
-  const points = Object.entries(STATIC_POIS).map(([key, poi]) => ({ id: poiId(key), ...poi }));
+  const released = progressFor(state)?.shipReleased;
+  const points = Object.entries(STATIC_POIS).map(([key, poi]) => {
+    const peer = released && returnDestinations[key];
+    if (!peer) return { id: poiId(key), ...poi };
+    const { x, z } = STATIC_POIS[peer];
+    return { id: poiId(key), ...poi, passageTo: { id: poiId(peer), x, z } };
+  });
   points.push(...FEROS_COLONIST_TARGETS.map(target => ({ id: poiId(`colonist-${target.id}`), label: target.name, x: target.x, z: target.z, targetId: target.id })));
   return points.filter(poi => getAdvanceFerosInteraction(state, poi.id).ok)
     .map(poi => ({ ...poi, zone: 'feros', type: 'dialogue', advanceFeros: true, cleared: false }));

@@ -6,7 +6,8 @@ import {
 } from '../src/state.js';
 import { getJournalProgress } from '../src/mission-progress-journal.js';
 import { renderJournalProgress } from '../src/mission-progress-journal-ui.js';
-import { advanceMission, tickMission } from '../src/mission-progress.js';
+import { advanceMission, getMissionExit, tickMission } from '../src/mission-progress.js';
+import { commitVigilExchange } from '../src/resolve-endgame.js';
 import { OPERATIONS, advanceOperation, finishOperationBattle, getOperationInteraction } from '../src/operations.js';
 import { chooseAssignmentReply } from '../src/assignments.js';
 import { chooseResolveOriginReply } from '../src/resolve-origins.js';
@@ -163,8 +164,19 @@ test('les 24 fins de quête sont atteignables dans une seule partie, sans double
     }
   }
   clear(state, 'feros', 'save'); travel(state, 'citadel'); reply('conrad-verner', 'discourage-risk');
-  clear(state, 'noveria', 'release'); clear(state, 'virmire', 'save-ashley'); clear(state, 'ilos');
-  clear(state, 'citadel-finale', 'save-council');
+  clear(state, 'noveria', 'release'); clear(state, 'virmire', 'save-ashley');
+  travel(state, 'normandy');
+  travel(state, 'ilos');
+  for (const id of zoneEncounters('ilos')) assert.ok(winEncounter(state, id));
+  assert.ok(commitVigilExchange(state).ok);
+  assert.ok(advanceMission(state, 'ilos', 'start').ok);
+  assert.ok(advanceMission(state, 'mission:ilos:vigil', 'activate').ok);
+  assert.ok(advanceMission(state, 'mission:ilos:conduit', 'enter').ok);
+  assert.ok(completeZone(state, 'ilos'));
+  const passage = getMissionExit(state);
+  assert.equal(passage?.target, 'citadel-finale');
+  state.position = { x: passage.x, z: passage.z };
+  clear(state, passage.target, 'save-council');
   const view = report(state);
   assert.deepEqual(view.quests, { done: 24, total: 24, percent: 100 });
   assert.equal(view.assignments.steps.done, 46);

@@ -1,3 +1,4 @@
+import { checkLibraryClaims } from './library-integrity.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -26,6 +27,7 @@ export async function buildUniverseRuntime(root = projectRoot) {
     const data = JSON.parse(raw), media = MEDIA_PERIODS.find(item => item.id === input.id);
     digests.push([input.catalogPath, createHash('sha256').update(raw).digest('hex')]);
     if (!Array.isArray(data.entries) || !Array.isArray(data.sources)) throw new Error(`Invalid catalogue ${input.id}.`);
+    if (input.id === 'LIB') checkLibraryClaims(data);
     const sourceIds = new Set(data.sources.map(source => source.id));
     for (const segment of media.periods) {
       for (const source of segment.sourceIds) if (!sourceIds.has(source)) throw new Error(`Unknown period source ${input.id}/${segment.id}/${source}.`);

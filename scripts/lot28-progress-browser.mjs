@@ -89,6 +89,25 @@ try {
     await count(UNIVERSE_RECORDS.filter((r) => (kind === 'work' ? r.catalogWorkId : r.category) === key).length);
   }
   check('Ventilations complètes, raccourcis clavier par catalogue et catégorie');
+  for (const [title, status] of [
+    ['En route vers 100 %', 'open'],
+    ['À 100 %', 'Validé'],
+  ]) {
+    const panel = page.locator('details[data-production-breakdown="track"]').filter({ hasText: title });
+    await panel.locator('summary').click();
+    const first = panel.locator('button').first();
+    const [work, category] = (await first.getAttribute('data-id')).split('/');
+    await first.press('Enter');
+    assert.equal(await on('#production-work').inputValue(), work);
+    assert.equal(await on('#production-category').inputValue(), category);
+    assert.equal(await on('#production-status').inputValue(), status);
+    await count(
+      UNIVERSE_RECORDS.filter(
+        (r) => r.catalogWorkId === work && r.category === category && (r.status === 'Validé') === (status === 'Validé'),
+      ).length,
+    );
+  }
+  check('Raccourcis des domaines les plus avancés et des domaines validés');
   for (const id of ['P2', 'P1', 'P0']) {
     await button('production-priority', id).click();
     await count(overall.priorities[id].open);
@@ -98,9 +117,9 @@ try {
   }
   await on('#production-work').selectOption('ME1');
   await on('#production-category').selectOption('main_quests');
-  await on('#production-search').fill('atterrissage-therum');
+  await on('#production-search').fill('route-de-noveria');
   await count(1);
-  assert.equal(await on('[data-production-record]').getAttribute('data-production-record'), 'QST-atterrissage-therum');
+  assert.equal(await on('[data-production-record]').getAttribute('data-production-record'), 'QST-route-de-noveria');
   const scope = await on('[data-production-selection]').textContent();
   await on('#production-status').selectOption('Validé');
   await count(0);

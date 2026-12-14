@@ -19,6 +19,8 @@ import './continuation-catalogue.css';
 import './campaign-talents.css';
 import { renderTacticalToolbar } from './tactical-ui.js';
 import './comic-field.css';
+import './library-directory.css';
+import {setChronicleTempo,tickChronicle} from './chronicle-tempo.js';
 import './mission-progress-journal.css';
 import { renderJournalProgress } from './mission-progress-journal-ui.js';
 import { createGamepadControls, GAMEPAD_HELP } from './gamepad-controls.js';
@@ -31,7 +33,8 @@ import { trainTalent } from './campaign-talents.js';
 import { createSimulationClock } from './simulation-clock.js';
 import { retreatAvailability } from './completion-world.js';
 import { createCompletionAccessibility } from './completion-accessibility.js';
-import { renderNarrativeSummary, renderCompanionRelations } from './completion-narrative-ui.js';
+import './completion-relations.css';
+import { renderNarrativeSummary, renderCompanionRelations, handleCompanionBond, renderBondShortcuts } from './completion-narrative-ui.js';
 import { changeCompanionNote } from './companion-relations.js';
 import { encodeCampaignExport } from './completion-persistence-campaign.js';
 import { isSummon } from './combat-summons.js';
@@ -523,7 +526,7 @@ function issueChronicleAction(targetId){
 }
 function advanceChronicle(dt){
   if(ui.screen!=='chronicles'||!chronicleBattle||chroniclePaused||ui.busy||document.hidden)return;
-  tickBattle(chronicleBattle,dt);if(chronicleBattle.winner)concludeChronicleBattle();
+  tickChronicle(chronicleBattle,dt);if(chronicleBattle.winner)concludeChronicleBattle();
 }
 function renderChronicleCombat(force=false){
   if(ui.screen!=='chronicles'||universeUI.tab!=='session'||!chronicleBattle||!chronicleView)return;
@@ -720,7 +723,7 @@ function squadScreen(){
   }).join('');
   const canConfirm=editable&&ui.selectedCrew.length===2&&ui.selectedCrew.every(id=>!crewUnavailableReason(id));
   return screen('Votre commando','Deux équipiers · une mission',
-    `<p class="brief-copy">${editable?'Choisissez deux compagnons pour votre prochaine sortie.':'Votre groupe est engagé sur le terrain. La composition se prépare au Normandy.'}</p><div class="crew-grid">${cards}</div>${editable?renderShipExchanges(state,esc):''}${renderCompanionRelations(state,{editable})}`,
+    `<p class="brief-copy">${editable?'Choisissez deux compagnons pour votre prochaine sortie.':'Votre groupe est engagé sur le terrain. La composition se prépare au Normandy.'}</p>${renderBondShortcuts(state,{editable})}<div class="crew-grid">${cards}</div>${editable?renderShipExchanges(state,esc):''}${renderCompanionRelations(state,{editable,portraitStyle})}`,
     `<div class="squad-footer"><span class="small">${ui.selectedCrew.filter(id=>!crewUnavailableReason(id)).length}/2 équipiers sélectionnés</span><button class="secondary" data-do="dossier">Dossier Shepard</button><button class="secondary" data-do="talents" ${battle?'disabled':''}>Talents</button></div><button class="primary" data-do="crew-confirm" ${canConfirm?'':'disabled'}>Confirmer le commando</button>`);
 }
 function equipmentScreen(){
@@ -925,6 +928,7 @@ async function loadZone(zone,{resume=false}={}){
     world.setCommanderAppearance(state.appearance);world.setCommanderCustomization(state.customization);world.setPartyWeapons([...new Set([...state.party,...state.recruited])].map(id=>actorFor(id,state)));syncStoryContext();
     world.setZone(zone,{party:state.party,cleared:state.cleared,fromZone:resume?null:fromZone});
     if(position)world.setPosition(position);
+    clearActiveInput();
     refreshOperations();state.position=world.getPosition();audio.setZone(zone);simulationClock.reset(performance.now());autosave();
     return true;
   }finally{ui.busy=false;$('#transition').classList.remove('active');syncMode();renderHUD();}
@@ -1002,7 +1006,8 @@ function showAdvanceFerosInteraction(interactionId){
     state.position=world.getPosition();const result=transitionAdvanceFeros(state,interactionId,choice.id);
     if(!result.ok)return toast(result.reason,true);
     if(result.destination){
-      if(!world.setPosition(result.destination))return toast('Le point d’arrivée est indisponible.',true);
+      if(!world.arriveAtPassage(result.destination))return toast('Le point d’arrivée est indisponible.',true);
+      clearActiveInput();
       autosave();return closeScreen();
     }
     state.advanceFeros=result.progress;refreshOperations();autosave();
@@ -1161,11 +1166,11 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
     case 'human-nomination':showHumanNomination();break;
     case 'production-catalogue':openProductionArchive('production-catalogue');break;
     case 'production-back':closeProductionArchive();break;
-    case 'production-reset':case 'production-work':case 'production-category':case 'production-priority':
+    case 'production-track':case 'production-reset':case 'production-work':case 'production-category':case 'production-priority':
       if(ui.screen==='production-catalogue'){
         Object.assign(productionUI,archiveModule.productionShortcut(action,id));
         renderScreen();
-        const target=document.getElementById(action==='production-reset'?'production-work':action);
+        const target=document.getElementById(['production-reset','production-track'].includes(action)?'production-work':action);
         target?.focus({preventScroll:true});
         target?.closest('.production-filters')?.scrollIntoView({block:'start'});
       }
@@ -1184,6 +1189,12 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
     case 'chronicle-load':loadPreparedChronicle();break;
     case 'chronicle-reading-open':readChroniclePage();break;
     case 'chronicle-page':readChroniclePage(Number(button.dataset.index));break;
+    case 'library-entry':case 'library-owner':case 'library-reset':
+      if(ui.screen==='chronicles'&&universeUI.mediaId==='LIB'&&universeUI.tab==='reading'){
+        const renderer=universeModules.renderer;
+        if(renderer.updateLibraryDirectory(renderer.getComicLibraryIndex(),button))audio.play(action==='library-entry'?'library-open':'library-back');
+      }
+      break;
     case 'comic-library-open':case 'comic-library-resume':case 'comic-library-back':case 'comic-period':case 'comic-related':
       if(ui.screen==='chronicles'&&universeUI.tab==='reading')changeComicContext(action,id);break;
     case 'comic-library-bookmark':
@@ -1297,6 +1308,12 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
       showConversationTopic(id,next.topicId,true);
       break;
     }
+    case 'companion-bond':case 'companion-link':{
+      if(ui.screen==='squad'&&!battle&&!ui.busy)handleCompanionBond(state,button,{
+        speak, openScreen:name=>{ui.dialogue=null;openScreen(name);}, autosave, toast
+      });
+      break;
+    }
     case 'companion-note':{
       if(ui.screen!=='squad'||battle||ui.busy)break;
       const result=changeCompanionNote(state,id,button.dataset.choice);
@@ -1348,6 +1365,9 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
 document.addEventListener('input',e=>{if(e.target.id==='production-search'&&ui.screen==='production-catalogue'){productionUI.query=e.target.value;productionUI.page=0;productionUI.recordId=null;$('#production-results').innerHTML=archiveModule.renderProductionResults(productionUI);}if(e.target.id==='universe-search'&&ui.screen==='chronicles'){universeUI.query=e.target.value;universeUI.visibleCount=30;chronicleView=universeView();$('#universe-results').innerHTML=universeModules.renderer.renderUniverseReferenceResults(chronicleView,universeUI,{esc});}if(e.target.id==='codex-search'){ui.codexQuery=e.target.value;$('#codex-results').innerHTML=codexContents();}if(e.target.dataset.manualName)ui.manualNames[e.target.dataset.manualName]=e.target.value;if(e.target.id==='commander-name')ui.form.name=e.target.value;if(e.target.id==='volume-setting'){activeSettings().volume=Number(e.target.value);applySettings();}});
 document.addEventListener('toggle',event=>{
   const section=event.target;
+  if(ui.screen==='chronicles'&&section.isConnected&&section.matches?.('details[data-library-directory]')){
+    audio.play(section.open?'library-open':'library-back');
+  }
   if(ui.screen==='chronicles'&&universeUI.tab==='reading'&&universeUI.mediaId==='LIB'
     &&section.isConnected&&section.matches?.('details[data-library-section]')){
     updateLibrarySettings({type:'section',id:section.dataset.librarySection,value:section.open},false);
@@ -1358,6 +1378,11 @@ document.addEventListener('change',e=>{
   if(e.target.dataset.productionFilter&&['production-catalogue','credits'].includes(ui.screen)){productionUI[e.target.dataset.productionFilter]=value;productionUI.page=0;productionUI.recordId=null;renderScreen();document.getElementById(id)?.focus({preventScroll:true});return;}
   if(ui.screen==='chronicles'){
     if(universeUI.mediaId==='LIB'&&universeUI.tab==='reading'){
+      if(['ld-section','ld-volume','ld-order','ld-nature'].includes(id)){
+        const renderer=universeModules.renderer;
+        if(renderer.updateLibraryDirectory(renderer.getComicLibraryIndex(),e.target))audio.play('ui');
+        return;
+      }
       if(id==='comic-library-sort'){updateLibrarySettings({type:'sort',value});return;}
       if(e.target.matches('[data-library-consultation]')){
         const target=e.target.dataset.id;
@@ -1373,6 +1398,7 @@ document.addEventListener('change',e=>{
     }
     if(id==='chronicle-media'){const work=universeModules.data.UNIVERSE_WORKS.find(item=>item.id===value);resetChronicleContext(value,work?.periods.length===1?work.periods[0].id:'');return;}
     if(id==='chronicle-period'){resetChronicleContext(universeUI.mediaId,value);return;}
+    if(id==='chronicle-tempo'){if(setChronicleTempo(chronicleBattle,value))renderChronicleCombat(true);return;}
     if(id==='chronicle-mode'){if(setBattleMode(chronicleBattle,value))renderChronicleCombat(true);return;}
     if(id==='chronicle-scenario'){universeUI.scenarioId=value;if(chronicleSession)acceptChronicle(universeModules.engine.selectChronicleScenario(chronicleSession,value),'Essai sélectionné.');else renderScreen();return;}
     if(id==='chronicle-reading'&&!(chronicleBattle&&!chronicleBattle.winner)){universeUI.readingId=value;readChroniclePage();return;}

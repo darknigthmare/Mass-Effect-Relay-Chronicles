@@ -2,9 +2,9 @@
 
 ## Bilan consolidé · 14 décembre 2026
 
-Sur les 28 catalogues, **403 critères sur 6 711 sont validés (6,0 %)**. Les **6 308 fiches ouvertes** comprennent **537 P0**, 5 657 P1 et 114 P2. Le principal compte 837 Défini, 328 Prototype, 0 Intégré et 220 Validé. Le [bilan par œuvre et catégorie](lot28/avancement.md) et le [classeur filtrable](lot28/Progression_Relay_Chronicles.xlsx) proviennent des mêmes identifiants.
+Sur les 28 catalogues, **441 critères sur 6 711 sont validés (6,6 %)**. Les **6 270 fiches ouvertes** comprennent **523 P0**, 5 633 P1 et 114 P2. Le principal compte 837 Défini, 325 Prototype, 0 Intégré, 223 Validé. Le [bilan par œuvre et catégorie](lot29/avancement.md) et le [classeur filtrable](lot29/Progression_Relay_Chronicles.xlsx) proviennent des mêmes identifiants.
 
-Les [évolutions du lot 28](lot28/README.md) portent cinq pouvoirs supplémentaires au statut Prototype. Le nombre de critères validés reste inchangé. Les [registres annexes](lot28/perimetre.md) ont leurs propres unités de mesure. Le taux porte sur des critères de production, y compris des références documentaires. La fidélité intégrale n’a pas été évaluée.
+Le [lot 29](lot29/README.md) ajoute 38 validations et neuf prototypes de pouvoirs. Les 65 critères de systèmes du principal sont validés. Les [registres annexes](lot29/perimetre.md) ont leurs propres unités de mesure. Le taux comprend les références documentaires. La fidélité intégrale reste à évaluer.
 
 ## Historique du lot Resolve
 

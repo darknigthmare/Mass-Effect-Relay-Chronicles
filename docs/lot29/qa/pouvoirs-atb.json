@@ -1,0 +1,47 @@
+{
+  "baseCommit": "06a3dc20732506213d69cbdc59f27cd68739392b",
+  "node": "v24.19.0",
+  "command": "node --test --test-reporter=tap tests/lot29-powers.test.js",
+  "entries": [
+    "ME2-POW-CHARGE",
+    "ME2-POW-TACTICAL",
+    "ME2-POW-TECH-ARMOR",
+    "ME3-POW-DOMINATE",
+    "ME3-POW-CHARGE",
+    "ME3-POW-TACTICAL",
+    "ME3-POW-TECH-ARMOR",
+    "ME3-POW-NOVA",
+    "MEA-POW-SINGULARITY"
+  ],
+  "passed": true,
+  "checks": [
+    "only the two fact-backed biotic loans join the reachable power registry",
+    "ME3-POW-DOMINATE stays isolated across imports, switches, forged identities and fresh battles",
+    "ME3-POW-DOMINATE rejects shields, barriers, fortification, stasis and resistant targets before the order",
+    "MEA-POW-SINGULARITY stays isolated across imports, switches, forged identities and fresh battles",
+    "MEA-POW-SINGULARITY rejects shields, barriers, fortification, stasis and resistant targets before the order",
+    "ME3-POW-DOMINATE interrupts the converted target, excludes it from hostile orders, and restores allegiance once",
+    "MEA-POW-SINGULARITY selects a fixed bounded area, freezes both clocks and clears the final marker",
+    "MEA-POW-SINGULARITY rechecks the named center and excludes resistant or distant neighbours",
+    "ME2-POW-TACTICAL gives one concealed decision at four seconds without altering other clock rates",
+    "ME2-POW-TACTICAL expires at five seconds in active mode and cannot leave an ATB bonus after KO",
+    "ME2-POW-CHARGE checks a free bounded contact for each target family and exposes only the user",
+    "ME2-POW-TECH-ARMOR exposes the real ATB cost and distinguishes break from manual detonation",
+    "ME3-POW-TACTICAL gives one concealed decision at four seconds without altering other clock rates",
+    "ME3-POW-TACTICAL expires at five seconds in active mode and cannot leave an ATB bonus after KO",
+    "ME3-POW-CHARGE checks a free bounded contact for each target family and exposes only the user",
+    "ME3-POW-TECH-ARMOR exposes the real ATB cost and distinguishes break from manual detonation",
+    "ME3-POW-NOVA previews zero remaining protection and requires a live shield to commit"
+  ],
+  "sha256": {
+    "tests/lot29-powers.test.js": "88151d6a1f12bef10ea4b9d8b46c6499d088b1592d0f369df32e754089ed25a5",
+    "src/chronicle-biotic-trials.js": "51219f472a2c9711dd4beed34647a899e34a2021fc16ebb25df83a3e92ee89be",
+    "src/continuation-chronicles-positions.js": "8659fc976f014621c644f09bbec35775af5374b1b38a4d410f2abaa7606cf124",
+    "src/completion-chronicles-powers.js": "944691c7728b1ee334378b227ab3d33f0ed72d10d35a303ccb3e3edd51665e5c",
+    "src/universe-actors.js": "07f303a3c53072e15c8b74869852f3ff923251727d689eaf6ba30b1b6592f6d7",
+    "src/universe-powers.js": "846693615520ee9f5a8b450321330de0e96ec99ff302c7eaf10b7ea54ffed289",
+    "src/combat.js": "254a765b4b104d84135af30e455306a7c3893f71410cb62409950988f0604d8e",
+    "src/universe-ui.js": "f27072115cc83e4f0748586192cf87f5f8a596b435bc6c3ec0dc4b8a1fd351dd"
+  },
+  "scope": "Contrôles natifs des prototypes ATB dans les Chroniques. Aucun contrôle de fidélité artistique, de campagne complète ou de valeurs d’origine."
+}

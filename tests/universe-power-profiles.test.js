@@ -125,7 +125,7 @@ test('ME3 class preparations retain free weapon carrying and keep unsupported cl
 test('Ryder preparations contain at most three attested skills and never claim passive profile bonuses', () => {
   const actorId = 'MEA-CHR-RYDER', ctx = context('MEA');
   const builds = listUniverseBuilds(actorId, ctx, workshop('MEA'));
-  assert.deepEqual(builds.map(build => build.id), ['default', 'combat', 'biotic', 'tech']);
+  assert.deepEqual(builds.map(build => build.id), ['default', 'combat', 'biotic', 'tech', 'trial-singularity']);
   for (const build of builds) {
     assert.ok(build.powers.length <= 3); assert.deepEqual(combatStats(native(actorId, build.id)), combatStats(native(actorId)));
     if (build.id !== 'default') assert.match(build.description, /Aucun bonus de profil passif/);

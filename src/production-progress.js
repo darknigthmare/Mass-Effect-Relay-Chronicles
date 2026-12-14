@@ -77,3 +77,21 @@ export function productionBreakdown(records, works) {
     byCategory: group('category', Object.entries(PRODUCTION_CATEGORIES)),
   };
 }
+
+// A single pass keeps the original catalogue boundaries, even for cross-references.
+// Sort by the exact fraction before formatting, then by scope at an equal rate.
+export function productionTracks(records) {
+  const tracks = new Map();
+  for (const record of records) {
+    const { catalogWorkId: workId, category } = record;
+    const id = workId + '/' + category;
+    if (!tracks.has(id))
+      tracks.set(id, { id, workId, category, title: workId + ' · ' + PRODUCTION_CATEGORIES[category], rows: [] });
+    tracks.get(id).rows.push(record);
+  }
+  return Array.from(tracks.values(), ({ rows, ...track }) => ({ ...track, ...countProduction(rows) }))
+    .filter((track) => track.validated > 0)
+    .sort(
+      (a, b) => b.validated * a.total - a.validated * b.total || b.total - a.total || a.id.localeCompare(b.id, 'en'),
+    );
+}

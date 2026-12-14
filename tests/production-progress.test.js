@@ -5,6 +5,7 @@ import { UNIVERSE_WORKS, UNIVERSE_RECORDS } from '../src/universe-data.js';
 import { loadProductionCatalogs } from '../scripts/catalog-progress.mjs';
 import {
   productionBreakdown,
+  productionTracks,
   countProduction,
   productionRate,
   PRODUCTION_PRIORITIES,
@@ -21,7 +22,7 @@ test('le bilan du jeu et le suivi exporté comptent chaque identifiant source un
   const rows = books.flatMap((c) => c.book.entries.map((entry) => ({ ...entry, catalogWorkId: c.id })));
   const report = productionBreakdown(UNIVERSE_RECORDS, UNIVERSE_WORKS);
   assert.deepEqual(report, productionBreakdown(rows, UNIVERSE_WORKS));
-  const file = JSON.parse(await readFile(new URL('../docs/lot28/statistiques.json', import.meta.url), 'utf8'));
+  const file = JSON.parse(await readFile(new URL('../docs/lot29/statistiques.json', import.meta.url), 'utf8'));
   for (const key of Object.keys(report)) assert.deepEqual(file[key], report[key]);
   assert.deepEqual(file.digests, Object.fromEntries(books.map((c) => [c.path, c.sha256])));
   for (const key of ['byCatalogue', 'byCategory']) {
@@ -56,11 +57,11 @@ test('raccourcis et filtres permettent d’isoler les restes sans modifier le ta
   }
   const f = {
     ...shortcut('production-work', 'ME1'),
-    ...{ category: 'main_quests', priority: 'P0', status: 'open', query: 'atterrissage-therum' },
+    ...{ category: 'main_quests', priority: 'P0', status: 'open', query: 'route-de-noveria' },
   };
   assert.deepEqual(
     view(f).records.map((r) => r.id),
-    ['QST-atterrissage-therum'],
+    ['QST-route-de-noveria'],
   );
   assert.equal(view({ ...f, status: 'Validé' }).records.length, 0);
   assert.equal(view({ ...f, category: 'powers' }).scope.total, 0);
@@ -80,4 +81,20 @@ test('un statut intermédiaire reste ouvert, un périmètre vide ne certifie rie
   for (const bad of [{ priority: 'constructor' }, { status: 'Presque' }, { category: '__proto__' }])
     assert.throws(() => countProduction([{ ...sample[0], ...bad }]), /inconnue/);
   assert.throws(() => productionBreakdown(sample, []), /Groupe inconnu/);
+});
+test('classement exact par catalogue et catégorie, accès direct aux manquants et aux domaines clos', () => {
+  const tracks = productionTracks(UNIVERSE_RECORDS);
+  assert.ok(tracks.some((t) => t.open > 0) && tracks.some((t) => !t.open));
+  assert.equal(
+    tracks.reduce((n, t) => n + t.validated, 0),
+    countProduction(UNIVERSE_RECORDS).validated,
+  );
+  for (const [i, t] of tracks.entries()) {
+    if (i) assert.ok(tracks[i - 1].validated * t.total >= t.validated * tracks[i - 1].total);
+    const f = shortcut('production-track', t.id);
+    assert.equal(f.status, t.open ? 'open' : 'Validé');
+    assert.equal(view(f).records.length, t.open || t.total);
+    assert.equal(view(f).scope.total, t.total);
+  }
+  assert.deepEqual(shortcut('production-track', 'ME1/__proto__'), shortcut('production-reset'));
 });

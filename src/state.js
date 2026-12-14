@@ -16,7 +16,7 @@ import { createResolveVirmireState, normalizeResolveVirmireState, isResolveVirmi
   getResolveVirmireAwayCrew, reconcileResolveVirmireParty, transitionResolveVirmire, resolveVirmireTravelGate } from './resolve-virmire.js';
 import { createResolveOrigins, normalizeResolveOrigins } from './resolve-origins.js';
 import { createResolveEndgameState, normalizeResolveEndgame } from './resolve-endgame.js';
-import { normalizeCompanionRelations } from './companion-relations.js';
+import { createCompanionBonds, normalizeCompanionBonds, normalizeCompanionRelations } from './companion-relations.js';
 import { ashleySupportPending, edenDigReportAvailable } from './eden-prologue.js';
 
 export const SAVE_KEY = 'relay-chronicles.save.v1';
@@ -50,7 +50,8 @@ export function newGame({ name = 'Shepard', classId = 'soldier', difficulty = 'n
     mode: MODES.has(mode) ? mode : 'wait',
     zone: 'normandy', party: ['shepard', 'kaidan', 'jenkins'], recruited: ['kaidan', 'jenkins'],
     lost: [], completed: [], cleared: [], collected: [], flags: {}, choices: {},
-    story: createStoryState(), companionRelations: {}, missionProgress: createMissionProgress(), talents: createTalentState(),
+    story: createStoryState(), companionRelations: {}, companionBonds: createCompanionBonds(),
+    missionProgress: createMissionProgress(), talents: createTalentState(),
     assignments: createAssignmentState(), campaignProgress: createCampaignProgress({ guidedPrologue }), advanceFeros: createAdvanceFerosState(),
     resolveCitadel: createResolveCitadelState(), resolveNoveria: createResolveNoveriaState(),
     resolveVirmire: createResolveVirmireState(), resolveOrigins: createResolveOrigins(), resolveEndgame: createResolveEndgameState(),
@@ -508,6 +509,7 @@ export function decodeSave(raw) {
     const input = data.state;
     // Older campaign saves have no context field. An explicit foreign or
     // malformed context must never be silently converted into the ME1 campaign.
+    if (OWN(input, 'mediaId') && input.mediaId !== 'ME1' || OWN(input, 'periodId') && input.periodId !== 'me1') return null;
     if (OWN(input, 'context')) {
       const context = input.context;
       if (!plain(context) || !OWN(context, 'mediaId') || !OWN(context, 'periodId')
@@ -602,6 +604,8 @@ export function decodeSave(raw) {
     if (!state.story) return null;
     state.companionRelations = normalizeCompanionRelations(OWN(input, 'companionRelations') ? input.companionRelations : undefined, state);
     if (!state.companionRelations) return null;
+    state.companionBonds = normalizeCompanionBonds(OWN(input, 'companionBonds') ? input.companionBonds : undefined, state);
+    if (!state.companionBonds) return null;
     if (OWN(input, 'campaignProgress') && input.campaignProgress === undefined) return null;
     state.campaignProgress = normalizeCampaignProgress(OWN(input, 'campaignProgress') ? input.campaignProgress : undefined, state);
     if (!state.campaignProgress) return null;

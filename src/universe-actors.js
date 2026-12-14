@@ -6,7 +6,9 @@ import { canAccessContent, normalizeContext } from './continuity.js';
 import { SPECIALIST_SCENARIOS } from './universe-specialist-scenarios.js';
 import { OPPOSITION_SCENARIOS } from './universe-opposition-scenarios.js';
 import { createEditionEquipmentScenarios } from './universe-equipment-scenarios.js';
-import { getActorPowerKit, unresolvedPowerNames, SHEPARD_CLASS_PREPARATIONS, RYDER_SKILL_PREPARATIONS, getPreparationPowers, ME2_CLASS_PRIMARY_REFERENCE } from './universe-powers.js';
+import { getActorPowerKit, unresolvedPowerNames, SHEPARD_CLASS_PREPARATIONS, RYDER_SKILL_PREPARATIONS, getPreparationPowers,
+  getBioticTrialBuild, ME2_CLASS_PRIMARY_REFERENCE } from './universe-powers.js';
+import { findBioticTrial } from './chronicle-biotic-trials.js';
 import { getAmmoActionProfile } from './universe-ammo.js';
 import { SIGNATURE_ACTIONS } from './completion-chronicles-powers.js';
 
@@ -214,6 +216,8 @@ export function getUniverseBuild(actorId, rawContext, buildId = 'default', scena
   if (buildId === 'default') return freeze(base);
   // The prologue trial preserves its original, unresolved character abilities.
   if (context.periodId !== context.mediaId.toLowerCase()) return null;
+  const trial = getBioticTrialBuild(actorId, context, scenarioId, buildId);
+  if (trial) return freeze({ ...base, ...trial });
   if (['ME2-CHR-SHEPARD', 'ME3-CHR-SHEPARD'].includes(actorId)) {
     if (!OWN(SHEPARD_CLASS_PREPARATIONS, buildId)) return null;
     const definition = SHEPARD_CLASS_PREPARATIONS[buildId], powers = getPreparationPowers(context.mediaId, definition[context.mediaId], actorId);
@@ -240,6 +244,8 @@ export function listUniverseBuilds(actorId, rawContext, scenarioId) {
   if (!base) return [];
   const ids = ['ME2-CHR-SHEPARD', 'ME3-CHR-SHEPARD'].includes(actorId) ? Object.keys(SHEPARD_CLASS_PREPARATIONS)
     : actorId === 'MEA-CHR-RYDER' ? Object.keys(RYDER_SKILL_PREPARATIONS) : [];
+  const trial = findBioticTrial(actorId, normalizeContext(rawContext), scenarioId);
+  if (trial) ids.push(trial.id);
   return [base, ...ids.map(id => getUniverseBuild(actorId, rawContext, id, scenarioId)).filter(Boolean)];
 }
 
@@ -256,6 +262,7 @@ export function universeActorFor(actorId, context, buildId = 'default', scenario
     ammoModeId: null,
     allowedWeapons: [...build.allowedWeapons], biotic: build.biotic, tech: build.tech,
     powerCatalogIds: [...build.powerCatalogIds], powerProvenance: copy(build.powerProvenance), lockedPowers: copy(build.lockedPowers),
+    ...(build.bioticTrial ? { bioticTrial: { ...build.bioticTrial } } : {}),
     ...(build.powers.some(id => Object.hasOwn(SIGNATURE_ACTIONS, id))
       ? { chronicleSignaturePeriod: normalizeContext(context)?.periodId } : {}),
     ...(build.powers.some(id => ['fragGrenade', 'stickyGrenade'].includes(id))

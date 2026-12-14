@@ -298,7 +298,11 @@ export class AudioDirector {
     if (now - (this._lastEvents.get(event) ?? -Infinity) < (event === 'ui' ? 0.07 : 0.045)) return false;
     this._lastEvents.set(event, now);
     const tone = (frequency, delay, duration, options = {}) => this._tone(frequency, now + delay, duration, options);
-    if (['ui', 'select', 'menu', 'confirm'].includes(event)) {
+    if (event === 'library-open' || event === 'library-back') {
+      const opening = event === 'library-open';
+      tone(opening ? 392 : 588, 0, 0.09, { gain: 0.04 });
+      tone(opening ? 588 : 392, 0.055, 0.11, { gain: 0.035 });
+    } else if (['ui', 'select', 'menu', 'confirm'].includes(event)) {
       tone(740, 0, 0.07, { gain: 0.06 });
       tone(990, 0.025, 0.06, { gain: 0.035 });
     } else if (event === 'shoot' || event === 'burst') {
