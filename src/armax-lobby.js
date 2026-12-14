@@ -116,6 +116,7 @@ export function lobbyMarkup(selection, saved, notice, { rush, tournament, replay
             : '<button class="secondary" data-armax="guide">Guide des coups</button>'
         }
         <button class="secondary" data-armax="archive">Archives de Nacre</button>
+        <button class="secondary" data-armax="canonical">Archives canoniques</button>
         ${replay ? `<button class="secondary" data-armax="replay">Revoir le dernier duel · ${replay.result.wins.join(' – ')}</button>` : ''}
         ${resumeButtons(saved, rush, tournament)}
       </article>

@@ -4,6 +4,14 @@ Un RPG de fan en français : **personnages en sprites 2D, décors 3D, groupe de 
 
 **Version 0.3.0 : atelier de personnalisation du personnage, de l’armure et des armes.** La campagne ME1 condensée, ses 15 assignations, l’inventaire à neuf emplacements, les animations de Shepard et les Chroniques indépendantes restent présents. Ce dépôt contient le jeu, ses assets, son catalogue de production et son classeur Excel. La reconstitution intégrale de Mass Effect avec fidélité 1:1 reste un objectif de production ; les cartes, dialogues et rencontres actuels sont des adaptations explicitement suivies dans le catalogue.
 
+## Archives canoniques et sprites · lot 32
+
+**Armax → Archives canoniques** ouvre les **216 fiches de la saga**, avec recherche, filtres par opus/catégorie/disponibilité, vues alternatives, références et téléchargement du PNG sélectionné. Les **onze nouveaux sprites individuels** couvrent quatre Geths, Henry Lawson, Blood Dragon féminine, Reckoner Knight féminine, les deux Adhis, le M-920 Cain ME2 et le P.A.W.
+
+Le catalogue réconcilié compte **292 fiches illustrées sur 326**, dont **182 sur 216 canoniques** et **110 originaux Nacre**. Il reste **34 illustrations manquantes**. Les images sont des candidats : éditions, parties extrapolées et réserves sont précisées par fiche. Leur consultation ne constitue pas un nouveau profil de combat jouable.
+
+[Détail et vérifications du lot 32](docs/armax/lot32/README.md) · [Classeur de suivi](docs/armax/lot32/Armax_Canonical_Lot32.xlsx) · [Manifeste des sprites et références](docs/armax/lot32/asset-manifest.json) · [Manques restants](docs/armax/lot32/REMAINING.md)
+
 ## Avancement et gameplay · lot 31
 
 Les 28 catalogues comptent **512 critères validés sur 6 711 (7,6 %)**. Les onze catégories Systèmes des récits dessinés et six catégories Connaissances viennent d’atteindre 100 % sur leurs critères actuels. [47 catégories sont complètes](docs/lot31/avancement.md).

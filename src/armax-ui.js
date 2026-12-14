@@ -68,6 +68,8 @@ import { armaxRushMarkup } from './armax-rush-ui.js';
 import './armax-rush.css';
 import { mountArmaxArchive } from './armax-archive.js';
 import './armax-archive.css';
+import { mountArmaxCanonicalArchive } from './armax-canonical-archive.js';
+import './armax-canonical-archive.css';
 import { createArmaxDisplay, waitForArmaxUpload } from './armax-display.js';
 import { hudMarkup, paintGauges, touchControls } from './armax-hud.js';
 import { combatFeedbackMarkup, paintCombatFeedback } from './armax-combat-feedback.js';
@@ -141,6 +143,7 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
     lastReplay,
     replayReady = false;
   let rush, rushToken, rushSave, closeArchive;
+  let canonicalArchiveState = {};
   const savedRush = () => (rushSave ? parseArmaxRushSave(rushSave) : loadArmaxRush(storage));
   function checkpointRush() {
     rushSave = JSON.stringify(rush);
@@ -850,6 +853,14 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
         closeArchive = mountArmaxArchive(root, baseUrl);
         return;
       }
+      if (actionName === 'canonical') {
+        leaveDuel('canonical');
+        closeArchive = mountArmaxCanonicalArchive(root, baseUrl, {
+          initial: canonicalArchiveState,
+          onChange: value => { canonicalArchiveState = value; },
+        });
+        return;
+      }
       if (actionName === 'rush-fight' || actionName === 'tournament-fight') return start();
       if (actionName === 'rush-next') return showRush();
       if (actionName === 'rush-resume') return restoreEvent('rush');
@@ -878,8 +889,10 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
       if (actionName === 'tournament-next') return showTournament();
       if (actionName === 'exit') exit();
       else if (actionName === 'selection') {
+        const fromCanonical = mode === 'canonical';
         notice = '';
         lobby();
+        if (fromCanonical) focus('[data-armax="canonical"]');
       } else if (actionName === 'pause') pause(!state?.paused);
       else if (actionName === 'resume') pause(false);
       else if (actionName === 'restart' && !rush && !tournament) start();
@@ -940,7 +953,7 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
         const surface = screen?.querySelector('.armax-match-overlay:not([hidden])') ?? screen;
         if (!surface) return;
         const elements = [
-            ...surface.querySelectorAll(':is(button,select,input,[role="tabpanel"]):not(:disabled)'),
+            ...surface.querySelectorAll(':is(button,select,input,a[href],summary,[role="tabpanel"]):not(:disabled)'),
           ].filter((el) => el.tabIndex >= 0 && !el.closest('[inert]') && el.getClientRects().length),
           first = elements[0],
           last = elements.at(-1);
@@ -960,9 +973,11 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
         if (mode === 'guide') guide(false);
         else if (mode === 'match' && practicePanelOpen(root)) togglePracticePanel(root, false);
         else if (mode === 'match') pause(!state.paused);
-        else if (['story', 'tournament', 'rush', 'archive', 'replay'].includes(mode)) {
+        else if (['story', 'tournament', 'rush', 'archive', 'canonical', 'replay'].includes(mode)) {
+          const fromCanonical = mode === 'canonical';
           notice = '';
           lobby();
+          if (fromCanonical) focus('[data-armax="canonical"]');
         } else exit();
         return;
       }
