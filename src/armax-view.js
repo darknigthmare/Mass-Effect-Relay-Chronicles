@@ -1,11 +1,12 @@
 import * as THREE from 'three';
+import { createArmaxTeamView, prepareArmaxCast } from './armax-team-view.js';
 import { createArmaxStage } from './armax-stage.js';
 import { createEncounterView } from './armax-encounter-view.js';
 import { armaxShotKind, paintArmaxEffects } from './armax-fx.js';
 
 export { armaxEffectDefinitions } from './armax-fx.js';
 
-const FLOOR = 1.8;
+export const FLOOR = 1.8;
 const EDGE = 7.9;
 const clamp = THREE.MathUtils.clamp;
 
@@ -44,7 +45,7 @@ export function armaxPortraitPositions(players, layouts) {
   return [ax, bx];
 }
 
-export function createView(container, profiles, textures, effects = {}, stage, propTexture) {
+export function createView(container, profiles, textures, effects = {}, stage, propTexture, partners = []) {
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-8, 8, 9, 0, .1, 50);
   camera.position.z = 15;
@@ -83,9 +84,11 @@ export function createView(container, profiles, textures, effects = {}, stage, p
   const aspect = textures[2].image.width / textures[2].image.height;
   backdrop.position.set(0, 4.5, -2);
   const scenery = createArmaxStage({stageId: stage?.id, propTexture, mesh, backdrop, resources});
+  let compact = false;
   function resize() {
     const { width, height } = container.getBoundingClientRect();
     if (!width || !height) return;
+    compact = Math.min(width, height * 16 / 9) < 580;
     const ratio = width / height;
     const w = Math.max(16, 9 * ratio), h = w / ratio;
     camera.left = -w / 2;
@@ -125,11 +128,9 @@ export function createView(container, profiles, textures, effects = {}, stage, p
     };
   }
 
-  const layouts = profiles.map((profile, i) => armaxSpriteLayout(profile, textures[i].image));
-  const fighters = layouts.map((layout, i) => {
-    const texture = textures[i];
-    texture.repeat.set(...layout.repeat);
-    texture.offset.set(...layout.offset);
+  const cast = prepareArmaxCast(profiles, textures, partners, resources, armaxSpriteLayout);
+  const layouts = profiles.map((profile, i) => cast[i].get(profile.id).layout);
+  const fighters = textures.slice(0, 2).map((texture, i) => {
     const colour = i === 0 ? '#72ecff' : '#ffb366';
     return {
       overlays: overlayLayer(),
@@ -148,6 +149,7 @@ export function createView(container, profiles, textures, effects = {}, stage, p
     };
   });
 
+  const paintTeams = createArmaxTeamView({cast, mesh, body, plane, ring, disk, crescent, floor: FLOOR, resources, overlayLayer});
   const encounter = createEncounterView({
     profile: profiles[1], effects, mesh, plane, disk, ring, resources, floor: FLOOR, layer: overlayLayer(),
   });
@@ -201,7 +203,7 @@ export function createView(container, profiles, textures, effects = {}, stage, p
       guard.position.set(x + direction * width * .14, y + height * (low ? .24 : .58), .7);
       guard.scale.set(direction * width * .37, height * (low ? .25 : .38), 1);
     }
-    action.visible = !!move && !move.thermal && !move.reactive && !move.area && move.frame <= move.startup + move.active;
+    action.visible = !!move && move.kind !== 'taunt' && !move.thermal && !move.reactive && !move.area && move.frame <= move.startup + move.active;
     if (action.visible) {
       const progress = reduced ? 1 : Math.min(1, move.frame / Math.max(1, move.startup));
       const reach = width * .46 + (move.ranged ? 0 : .36) * progress;
@@ -257,13 +259,20 @@ export function createView(container, profiles, textures, effects = {}, stage, p
   function paint(state) {
     const reduced = motion.matches || document.body.classList.contains('reduced-motion') || intensity === 0;
     scenery.paint(state, reduced, intensity);
+    // Select both the projection and the texture atomically on a tag or round reset.
+    state.players.forEach((p, i) => {
+      const current = cast[i].get(p.profile.id);
+      layouts[i] = current.layout;
+      fighters[i].sprite.material.map = current.texture;
+    });
     const positions = armaxPortraitPositions(state.players, layouts);
+    paintTeams(state, positions, reduced, compact);
     state.players.forEach((p, i) => paintFighter(p, i, positions[i], positions[1 - i], reduced));
     encounter?.paint(state.players[1], positions[1], reduced);
     const live = new Set(state.projectiles.map(shot => shot.id));
     for (const [id, object] of shots) if (!live.has(id)) removeShot(id, object);
     for (const shot of state.projectiles) {
-      const profile = profiles[shot.owner];
+      const profile = cast[shot.owner].get(shot.ownerFighterId)?.profile ?? state.players[shot.owner].profile;
       const effect = effects[armaxShotKind(shot, profile)];
       let object = shots.get(shot.id);
       if (!object) {

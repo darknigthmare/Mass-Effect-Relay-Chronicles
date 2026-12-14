@@ -174,7 +174,7 @@ test('Armax menus wrap, skip unavailable options and navigate story, tournament 
   assert.equal(pad.doc.activeElement, exit);
   pad.press([1]);
   assert.equal(exit.clicks, 1);
-  for (const mode of ['story', 'tournament', 'guide']) {
+  for (const mode of ['story', 'tournament', 'rush', 'archive', 'guide']) {
     const back = pad.button(mode === 'guide' ? 'guide-close' : 'selection');
     pad.screen.controls.splice(0, Infinity, exit, back);
     pad.mode = mode;
@@ -394,4 +394,50 @@ test('a disconnected local player retains their side after pause, restart of inp
     assert.equal(pad.consume(lost).attack, 'L');
     assert.deepEqual(pad.pauses, [true, false]);
   }
+});
+
+test('L3 and R3 latch one team order per tap, even between simulation steps', () => {
+  const pad = harness();
+  pad.poll();
+  pad.press([10]);
+  assert.equal(pad.consume().team, undefined, 'no L3 order without a teammate');
+  for (const mode of ['tag', 'assist']) {
+    pad.state.teamMode = mode;
+    pad.poll();
+    pad.press([10, 11]);
+    pad.press([10, 11]);
+    assert.equal(pad.consume().team, mode);
+    pad.press([10, 11]);
+    assert.equal(pad.consume().team, undefined);
+    pad.poll();
+    pad.press([11]);
+    pad.poll();
+    const input = pad.consume();
+    assert.equal(input.team, 'taunt');
+    assert.equal(input.attack, null);
+    assert.equal(pad.consume().team, undefined);
+    pad.press([10]);
+    pad.press([9]);
+    assert.equal(pad.consume().team, undefined, 'suspending clears the pending order');
+    pad.poll();
+    pad.press([9]);
+  }
+});
+
+test('each controller owns its stick clicks and training shortcuts keep priority', () => {
+  const pad = harness();
+  pad.state.mode = 'local';
+  pad.state.teamMode = 'assist';
+  pad.poll([controller(), controller([], [], { index: 1 })]);
+  pad.poll([controller([11]), controller([10], [], { index: 1 })]);
+  assert.equal(pad.consume().team, 'taunt');
+  assert.equal(pad.consume(1).team, 'assist');
+  pad.state.mode = 'training';
+  delete pad.state.teamMode;
+  pad.poll();
+  pad.press([8, 11]);
+  assert.equal(pad.consume().team, undefined);
+  pad.poll();
+  pad.press([11]);
+  assert.equal(pad.consume().team, 'taunt');
 });

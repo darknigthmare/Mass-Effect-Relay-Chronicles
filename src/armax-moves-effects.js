@@ -1,6 +1,7 @@
 // Nacre-specific effects run on simulation steps, never on render frames.
 // The caller owns the arena bounds, the contact queue and damage resolution.
-const hasDevice = (shot, owner) => shot.owner === owner && shot.device && shot.life > 0;
+const ownedDevice = (shot, owner, id) => shot.owner === owner && shot.ownerFighterId === id && shot.device;
+const hasDevice = (shot, owner, id) => ownedDevice(shot, owner, id) && shot.life > 0;
 const active = (a) => a && a.frame > a.startup && a.frame <= a.startup + a.active;
 const lightProjectile = (m) => m.ranged && m.kind === 'S' && m.effect !== 'biotic_projectile' && !m.encounter;
 
@@ -18,7 +19,7 @@ export function tickRepertoire(player) {
 export function prepareRepertoireMove(state, index, move) {
   const p = state.players[index],
     k = p.kit;
-  const devices = state.projectiles.filter((shot) => hasDevice(shot, index));
+  const devices = state.projectiles.filter((shot) => hasDevice(shot, index, p.profile.id));
   switch (move.effect) {
     case 'projectile':
     case 'retreat_shot':
@@ -111,7 +112,7 @@ export function activateRepertoireMove(state, index, action, input, clampX) {
       break;
     case 'recall':
     case 'self_cleanup':
-      state.projectiles = state.projectiles.filter((shot) => !hasDevice(shot, index));
+      state.projectiles = state.projectiles.filter((shot) => !hasDevice(shot, index, p.profile.id));
       break;
     case 'remote_trigger': {
       const shot = state.projectiles.find((item) => item.id === action.deviceId);
@@ -140,7 +141,7 @@ export function spawnRepertoireShot(state, shot) {
     shot.life = 22;
   }
   if (!shot.trap) return;
-  const devices = state.projectiles.filter((item) => hasDevice(item, owner));
+  const devices = state.projectiles.filter((item) => hasDevice(item, owner, shot.ownerFighterId));
   if (state.players[owner].profile.id === 'nacre_selek_dhan') {
     if (devices.length >= 2) devices[0].life = 0;
   } else {
@@ -159,7 +160,7 @@ export function advanceRepertoireShot(state, shot) {
   if (shot.vy) shot.y += shot.vy;
   if (shot.device) {
     // Only the oldest live beacon can arm. Its replacement still has to wait.
-    const first = state.projectiles.find((item) => hasDevice(item, shot.owner));
+    const first = state.projectiles.find((item) => hasDevice(item, shot.owner, shot.ownerFighterId));
     if (first && first !== shot) shot.armed = Math.max(2, shot.armed);
   }
   const k = state.players[1 - shot.owner].kit;
@@ -169,17 +170,21 @@ export function advanceRepertoireShot(state, shot) {
   }
 }
 
+function countDevices(state, owner, p) {
+  if (
+    p.profile.id === 'nacre_keela_vess' &&
+    state.projectiles.some(
+      (shot) => ownedDevice(shot, owner, p.profile.id) && shot.life <= 0 && shot.move.effect !== 'drone',
+    )
+  )
+    p.kit.cooldown = 180;
+  p.kit.devices = state.projectiles.filter((shot) => hasDevice(shot, owner, p.profile.id)).length;
+}
+
 export function countRepertoireDevices(state) {
   for (const [owner, p] of state.players.entries()) {
-    if (
-      p.profile.id === 'nacre_keela_vess' &&
-      state.projectiles.some(
-        (shot) => shot.owner === owner && shot.device && shot.life <= 0 && shot.move.effect !== 'drone',
-      )
-    ) {
-      p.kit.cooldown = 180;
-    }
-    p.kit.devices = state.projectiles.filter((shot) => hasDevice(shot, owner)).length;
+    countDevices(state, owner, p);
+    if (state.teamMode === 'tag') countDevices(state, owner, state.teams[owner].partner);
   }
 }
 

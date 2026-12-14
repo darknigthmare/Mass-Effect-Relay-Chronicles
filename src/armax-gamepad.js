@@ -18,6 +18,8 @@ const buttons = {
   RT: 7,
   View: 8,
   Start: 9,
+  L3: 10,
+  R3: 11,
   Up: 12,
   Down: 13,
   Left: 14,
@@ -64,6 +66,7 @@ function createChannel() {
     previous = new Set(),
     movement = {},
     attack = null,
+    team = null,
     jump = false;
 
   function reset() {
@@ -72,6 +75,7 @@ function createChannel() {
     previous.clear();
     movement = {};
     attack = null;
+    team = null;
     jump = false;
   }
 
@@ -93,6 +97,7 @@ function createChannel() {
       movement = {};
       jump = false;
       attack = null;
+      team = null;
       if (key) {
         const button = root.querySelector(`[data-armax="practice-${practiceShortcuts[key]}"]`);
         if (isGamepadFocusable(button)) button.click();
@@ -105,6 +110,8 @@ function createChannel() {
     if (state.repertoire && held.has('RT') && held.has('Y')) movement.holdSpecial = true;
     jump ||= pressed('Up') && !movement.down;
     attack = attackFor(held, pressed, state.repertoire) || attack;
+    if (pressed('L3') && (state.teamMode === 'tag' || state.teamMode === 'assist')) team = state.teamMode;
+    else if (pressed('R3') && !team) team = 'taunt';
     previous = held;
   }
 
@@ -112,6 +119,8 @@ function createChannel() {
   // until a step consumes it, while directions persist until released.
   function consume() {
     const result = { ...movement, jump, attack };
+    if (team) result.team = team;
+    team = null;
     jump = false;
     attack = null;
     return result;

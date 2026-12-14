@@ -1,6 +1,7 @@
 import { ARMAX_RULES, createArmaxMatch, stepArmaxMatch } from './armax-engine.js';
 import { armaxRepertoire, specialButtons } from './armax-moves.js';
 import { ARMAX_LOCAL_PADS } from './armax-local.js';
+import { TEAM_RULES, teamProfile } from './armax-team.js';
 
 export const esc = (value) =>
   String(value).replace(
@@ -134,7 +135,36 @@ function commands(fighter, repertoire, keys) {
     <p>Avec une direction arrière, ${keys.throw} inverse la prise contre une cible mobile.</p>`;
 }
 
-export function guideMarkup(fighter, repertoire, baseUrl, seat = 0, local = false) {
+function partnerGuide(mode, partner, baseUrl, seat) {
+  if (!partner || !['tag', 'assist'].includes(mode)) return '';
+  const tag = mode === 'tag';
+  const cost = tag ? TEAM_RULES.tagCost : TEAM_RULES.assistCost;
+  const delay = (tag ? TEAM_RULES.tagCooldown : TEAM_RULES.assistCooldown) / ARMAX_RULES.hz;
+  const assist = teamProfile(partner.id).assist;
+  const label = tag ? 'Relais' : 'Assistance';
+  const role = tag
+    ? `${partner.life} PV · ${partner.shield} de protection au départ`
+    : esc(assist.name);
+  const rules = tag
+    ? `Au sol, attendez d’être libre pour passer le relais. Un coup peut interrompre le retrait pendant ${TEAM_RULES.tagTransfer} pas. L’entrée prend ensuite ${TEAM_RULES.tagDuration - TEAM_RULES.tagTransfer} pas. Au KO, la relève est gratuite. Battez les deux adversaires pour gagner la manche.`
+    : `${esc(assist.intent.replace(' ; ', ', '))} Le soutien est vulnérable pendant son intervention. Vous gardez le contrôle de votre combattant. Son KO décide de la manche.`;
+  return `<section class="armax-partner-guide" aria-label="${label}">
+    <img alt="" src="${esc(baseUrl + partner.sprite)}">
+    <div>
+      <div class="armax-team-input"><kbd>${seat ? '0' : 'R'} ou L3</kbd><strong>${cost} points</strong></div>
+      <h2>${label} · ${esc(partner.name)}</h2>
+      <strong>${role}</strong>
+    </div>
+    <div class="armax-partner-rules">
+      <p>${rules}</p>
+      <p>Après l’action, attendez ${delay} s avant de rappeler un partenaire en état de combattre. La super puise dans la même jauge.</p>
+    </div>
+  </section>`;
+}
+
+export function guideMarkup(fighter, repertoire, baseUrl, seat = 0, local = false, teamMode, partnerProfile) {
+  const partner = partnerGuide(teamMode, partnerProfile, baseUrl, seat);
+  const { taunt } = teamProfile(fighter.id);
   const keys = keyboards[seat];
   const movement = seat === 1
     ? 'Déplacez-vous avec les flèches. Haut pour sauter, Maj droite pour bloquer. Utilisez les chiffres du haut ou le pavé numérique.'
@@ -155,11 +185,15 @@ export function guideMarkup(fighter, repertoire, baseUrl, seat = 0, local = fals
         <h3>Manette standard</h3>
         ${local ? `<p>${esc(ARMAX_LOCAL_PADS)}</p>` : ''}
         <p>Croix ou stick gauche pour se déplacer, ↑ pour sauter, LB pour bloquer. X / Y / B pour les frappes, A pour le spécial${repertoire ? ', RT + X / Y / B pour les spéciaux 2 à 4' : ''}, RB pour la prise, LT pour la super et Start pour la pause. Faites défiler le guide au stick droit.</p>
+        <h3>Provocation · ${seat ? 'Retour arrière' : 'T'} ou R3</h3>
+        <p class="armax-taunt"><strong>${esc(taunt.name)}</strong><br>« ${esc(taunt.line)} »</p>
+        <p>Au sol, le geste dure ${TEAM_RULES.tauntDuration} pas. Vous restez vulnérable et ne gagnez ni jauge ni protection.</p>
       </aside>
       <article>
+        ${partner}
         ${comboMarkup(fighter, repertoire, seat)}
         ${commands(fighter, repertoire, keys)}
-        ${local ? '' : `<h2>Entraînement</h2>
+        ${local || partner ? '' : `<h2>Entraînement</h2>
         <p>« Au contact » réinitialise le duel à portée de prise. « Jauge max » prépare la super. « Enregistrer » vous donne le contrôle de la cible pendant cinq secondes au maximum. « Boucle » répète ces commandes et vous rend votre personnage. « Arrêter » rétablit la cible choisie.</p>
         <p>À la manette, maintenez View (Select) et appuyez sur X pour le contact, Y pour la jauge max, A pour enregistrer, B pour la boucle ou RB pour arrêter.</p>`}
       </article>

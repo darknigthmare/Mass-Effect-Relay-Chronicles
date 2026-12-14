@@ -133,3 +133,48 @@ test('a short diagonal strike uses the direction at keydown even when both keys 
   const released = local.consume({}, state);
   assert.ok(!released.left && !released.down && !released.attack);
 });
+
+test('P2 taps 0 or Backspace once for an order, and never captures P1 commands', () => {
+  const local = createLocalOpponent();
+  assert.equal(press(local, 'KeyR'), false);
+  assert.equal(press(local, 'KeyT'), false);
+  for (const teamMode of ['tag', 'assist', undefined]) {
+    const state = { teamMode };
+    for (const key of ['Digit0', 'Numpad0', 'Backspace']) {
+      const expected = key === 'Backspace' ? 'taunt' : teamMode;
+      assert.ok(press(local, key));
+      const input = local.consume({}, state);
+      assert.equal(input.team, expected);
+      assert.equal(input.attack, null);
+      press(local, key, true);
+      assert.equal(local.consume({}, state).team, undefined);
+      local.keyup(key);
+      press(local, key);
+      local.keyup(key);
+      assert.equal(local.consume({}, state).team, expected);
+      assert.equal(local.consume({}, state).team, undefined);
+    }
+  }
+});
+
+test('P2 prioritizes a partner over simultaneous taunts and clears pending commands on pause', () => {
+  const local = createLocalOpponent(), state = { teamMode: 'assist' };
+  press(local, 'Digit0');
+  assert.equal(local.consume({ team: 'taunt' }, state).team, 'assist');
+  press(local, 'Backspace');
+  assert.equal(local.consume({ team: 'assist' }, state).team, 'assist');
+  press(local, 'Numpad0');
+  local.reset();
+  assert.equal(local.consume({}, state).team, undefined);
+  assert.equal(local.consume({ team: 'tag' }, state).team, undefined);
+  assert.equal(local.consume({ team: 'taunt' }, state).team, 'taunt');
+});
+
+test('P2 cannot complete a 214S motion started by a teammate before a swap', () => {
+  const local = createLocalOpponent(), state = duel(true);
+  local.consume({ down: true }, state);
+  local.consume({ down: true, right: true }, state);
+  state.players[1].profile = fighters[0];
+  const input = local.consume({ right: true, attack: 'S' }, state);
+  assert.equal(input.attack, 'S');
+});

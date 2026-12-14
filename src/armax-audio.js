@@ -12,6 +12,25 @@ function impact(group, blocked, shielded) {
   }
 }
 
+// Each side has a different root so simultaneous calls remain distinct.
+// Wait for the simulation to confirm the next phase before answering.
+function teamCue(group, side, team, previous, changed) {
+  const root = side ? 392 : 523.25;
+  if (team.tag) {
+    if (changed) {
+      if (team.tag.forced) {
+        group.tone(root / 2, 0.16, { gain: 0.085, type: 'triangle', to: root });
+        group.tone(root * 1.5, 0.12, { gain: 0.045 });
+      } else group.tone(root, 0.14, { gain: 0.075, to: root * 1.5 });
+    } else if (!previous.tag) {
+      group.tone(root * 1.5, 0.12, { gain: 0.065, to: root });
+    }
+  } else if (team.assist && team.assist.phase !== previous.assist) {
+    if (team.assist.phase === 'entry') group.tone(root, 0.085, { gain: 0.065, type: 'triangle' });
+    if (team.assist.phase === 'action') group.tone(root * 1.25, 0.1, { gain: 0.055 });
+  }
+}
+
 function roundCue(group, result) {
   if (!result) {
     group.tone(110, 0.25, { gain: 0.14, type: 'triangle', to: 55 });
@@ -122,13 +141,25 @@ export function createArmaxAudio(audio) {
     }
     if (!audible) silence();
     for (let i = 0; i < state.players.length; i++) {
-      const p = state.players[i], previous = contacts[i];
-      if (audible && previous && state.frame !== previous.frame && p.effectFrames > 0 &&
-        (p.effectFrames > previous.frames || p.lastHit !== previous.kind ||
-          (state.hitstop && p.effectFrames === previous.frames))) {
-        impact(group, p.lastHit === 'block', previous.shield > 0);
+      const p = state.players[i], previous = contacts[i], team = state.teams?.[i];
+      if (audible && previous && state.frame !== previous.frame) {
+        const changed = p.profile.id !== previous.id;
+        if (team) teamCue(group, i, team, previous, changed);
+        // A reserve can return with a lingering reaction. Only count a hit
+        // on the transfer step if that same fighter actually lost protection or HP.
+        const contact = changed
+          ? p.profile.id === previous.partnerId && (p.hp < previous.partnerHP || p.shield < previous.partnerShield)
+          : p.effectFrames > previous.frames || p.lastHit !== previous.kind ||
+            (state.hitstop && p.effectFrames === previous.frames);
+        if (p.effectFrames > 0 && contact) {
+          impact(group, p.lastHit === 'block', (changed ? previous.partnerShield : previous.shield) > 0);
+        }
       }
-      contacts[i] = { frame: state.frame, frames: p.effectFrames, kind: p.lastHit, shield: p.shield };
+      contacts[i] = {
+        id: p.profile.id, frame: state.frame, frames: p.effectFrames, kind: p.lastHit, shield: p.shield,
+        tag: !!team?.tag, assist: team?.assist?.phase,
+        partnerId: team?.partner.profile.id, partnerHP: team?.partner.hp, partnerShield: team?.partner.shield,
+      };
     }
     signal(state.players[1], audible);
     if (audible && state.roundResult && !result) roundCue(group, state.roundResult);

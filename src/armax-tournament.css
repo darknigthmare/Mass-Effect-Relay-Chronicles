@@ -117,3 +117,30 @@
   .armax-fixture::after { background: #05121bc9; }
   .armax-fixture .primary { padding: 10px; }
 }
+.armax-tournament-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 14px 0 9px;
+}
+.armax-tournament-actions p {
+  margin: 0 auto 0 0;
+  color: #bed9e8;
+  font-size: 14px;
+}
+.armax-tournament-actions .secondary { font-size: 14px; }
+.armax-tournament-actions [data-armax="tournament-forfeit"] { color: #ffbea5; }
+@media (min-width: 860px) {
+  [data-tournament-size="4"] .armax-bracket { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-tournament-size="16"] .armax-bracket {
+    --gap: clamp(16px, 2.1vw, 32px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  [data-tournament-size="16"] .armax-pair { font-size: 13px; grid-template-columns: 28px minmax(0, 1fr); }
+  [data-tournament-size="16"] .armax-pair div { padding: 5px 8px; }
+}
+@media (max-width: 859px) {
+  .armax-tournament-actions p { width: 100%; }
+  .armax-tournament-actions .secondary { flex: auto; font-size: 13px; padding-inline: 8px; }
+}

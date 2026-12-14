@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { ARMAX_FIGHTERS } from '../src/armax-data.js';
 import { guideMarkup, armaxGuideCombos } from '../src/armax-guide.js';
 import { createArmaxMatch, stepArmaxMatch } from '../src/armax-engine.js';
-import { createLocalOpponent } from '../src/armax-local.js';
+import { TEAM_RULES, teamProfile } from '../src/armax-team.js';
+import { createLocalOpponent, localKeyGuide } from '../src/armax-local.js';
 
 const digits = { L: 1, M: 2, H: 3, S: 4, S2: 5, S3: 6, S4: 7, super: 8 };
 const digitEvent = code => ({ code, preventDefault() {}, stopImmediatePropagation() {} });
@@ -85,4 +86,46 @@ test('le guide écarte les prises sur impact, les réserves de bouclier et les p
       if (sequence.includes('S')) assert.equal(sequence[0], 'H');
     }
   }
+});
+
+test('les guides affichent les commandes et les coûts du bon partenaire, y compris après un relais', () => {
+  for (const seat of [0, 1]) {
+    const local = seat === 1;
+    for (const [i, fighter] of ARMAX_FIGHTERS.entries()) {
+      const partner = ARMAX_FIGHTERS[(i + 1) % ARMAX_FIGHTERS.length];
+      const { taunt } = teamProfile(fighter.id);
+      const { assist } = teamProfile(partner.id);
+      const tag = guideMarkup(fighter, false, '/app/', seat, local, 'tag', partner);
+      const call = guideMarkup(fighter, true, '/app/', seat, local, 'assist', partner);
+      for (const html of [tag, call]) {
+        assert.ok(html.includes('src="/app/' + partner.sprite + '"'));
+        assert.ok(html.includes((seat ? '0' : 'R') + ' ou L3'));
+        assert.ok(html.includes((seat ? 'Retour arrière' : 'T') + ' ou R3'));
+        assert.ok(html.includes(taunt.name) && html.includes(taunt.line));
+        assert.doesNotMatch(html, /undefined|NaN|Jauge max/);
+      }
+      assert.ok(tag.includes('Relais · ' + partner.name));
+      assert.ok(tag.includes(TEAM_RULES.tagCost + ' points'));
+      assert.ok(tag.includes('attendez 3 s'));
+      assert.doesNotMatch(tag, /Assistance ·/);
+      assert.ok(call.includes('Assistance · ' + partner.name));
+      assert.ok(call.includes(assist.name));
+      assert.ok(call.includes(assist.meterCost + ' points'));
+      assert.ok(call.includes('attendez 10 s'));
+      const swapped = guideMarkup(partner, true, './', seat, local, 'tag', fighter);
+      assert.ok(swapped.includes('Relais · ' + fighter.name));
+      assert.ok(swapped.includes(teamProfile(partner.id).taunt.line));
+    }
+  }
+});
+
+test('la provocation reste accessible en solo, la commande partenaire exige une équipe', () => {
+  const solo = guideMarkup(ARMAX_FIGHTERS[0], true, './');
+  assert.match(solo, /Provocation · T ou R3/);
+  assert.doesNotMatch(solo, /L3|armax-partner-guide/);
+  const keys = localKeyGuide(true);
+  assert.match(keys, /T pour J1, Retour arrière pour J2 ou R3/);
+  assert.doesNotMatch(keys, /L3/);
+  assert.match(localKeyGuide(false, 'tag'), /Relais.*R pour J1, 0 pour J2 ou L3/);
+  assert.match(localKeyGuide(true, 'assist'), /Assistance.*R pour J1, 0 pour J2 ou L3/);
 });

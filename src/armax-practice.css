@@ -1,0 +1,169 @@
+.armax-practice .practice-nav {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.armax-practice .practice-nav .secondary {
+  font-size: 12px;
+  padding: 7px 10px;
+}
+.armax-practice [aria-expanded='true'],
+.armax-practice [aria-pressed='true'] {
+  color: #ffdda6;
+  border-color: #c09d63;
+  background: #312b20;
+}
+.armax-practice .practice-goal,
+.armax-practice .practice-drawer {
+  width: 100%;
+  color: #d1e7ef;
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 10px 14px;
+  border: 1px solid #315368;
+  border-radius: 5px;
+  background: #0c2030;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.armax-practice .practice-goal {
+  border-left: 3px solid #e5b874;
+}
+.armax-practice .practice-goal span {
+  flex: 1 1 16em;
+}
+.armax-practice .practice-goal[data-complete='true'] {
+  border-color: #66c5a3;
+  color: #acffd7;
+}
+.armax-practice .practice-drawer {
+  max-width: 900px;
+}
+.practice-drawer small {
+  color: #a8c7d7;
+  width: 100%;
+}
+.practice-drawer label {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  min-width: 0;
+  max-width: 100%;
+  color: #bcd7e4;
+}
+.practice-drawer select {
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+  background: #081723;
+  color: #e5f6ff;
+  min-height: 40px;
+  font-size: 14px;
+  border: 1px solid #426178;
+  border-radius: 4px;
+}
+.practice-layout,
+.practice-players,
+.practice-players fieldset {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.practice-players {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.practice-players fieldset {
+  border: 1px solid #36556b;
+  padding: 6px 9px 10px;
+}
+.practice-players legend {
+  color: #e5b874;
+  padding-inline: 5px;
+}
+.practice-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-variant-numeric: tabular-nums;
+}
+.practice-readout strong {
+  font-weight: 600;
+  color: #bcf3df;
+}
+[data-practice-history] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  list-style: none;
+}
+[data-practice-history] li {
+  display: block;
+  padding: 4px 7px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #c4ddeb;
+  border: 1px solid #36556b;
+  border-radius: 4px;
+}
+[data-practice-history] li:first-child {
+  color: #ffdaa3;
+  border-color: #c09d63;
+}
+[data-practice-boxes] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+[data-practice-boxes] circle {
+  fill: #fff;
+  stroke: #050e18;
+  stroke-width: 0.04;
+}
+[data-practice-boxes] rect {
+  fill-opacity: 0.22;
+  stroke-width: 0.045;
+}
+[data-practice-boxes] .reach {
+  stroke: #ffb24d;
+  fill: #ff9636;
+}
+[data-practice-boxes] .target {
+  stroke: #74dcff;
+  fill: #2684ff;
+}
+@media (max-width: 760px) {
+  .armax-practice .practice-nav {
+    width: 100%;
+    gap: 4px;
+  }
+  .armax-practice .practice-nav .secondary {
+    font-size: 11px;
+    padding: 6px;
+    flex-grow: 1;
+  }
+  .armax-practice .practice-goal,
+  .armax-practice .practice-drawer {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .practice-players {
+    grid-template-columns: 1fr;
+  }
+  .practice-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .practice-layout label:last-child {
+    grid-column: 1/-1;
+  }
+}

@@ -1,4 +1,16 @@
 // Deterministic local-only 60 Hz duel; no campaign, Chronicle or storage import.
+import { readRushHit, rushDefenseInput } from './armax-rush-defense.js';
+import { armaxMeleeHits, armaxShotHits } from './armax-hitboxes.js';
+import {
+  TEAM_RULES,
+  advanceTeams,
+  cpuTeamInput,
+  createTeams,
+  finishTeamStep,
+  resolveForcedTags,
+  teamTimeoutTotals,
+} from './armax-team.js';
+import { hitSupport, interceptAssistShot, releaseAssist } from './armax-team-assist.js';
 import {
   IVEN_ID,
   createThermalState,
@@ -88,13 +100,16 @@ function fighter(profile, side, repertoire) {
     encounterState,
   };
 }
-export function createArmaxMatch({ fighters, mode = 'cpu', repertoire = false } = {}) {
+export function createArmaxMatch({ fighters, mode = 'cpu', repertoire = false, teamMode = null, partners } = {}) {
   if (!Array.isArray(fighters) || fighters.length !== 2) throw new TypeError('Deux combattants requis');
   if (!['cpu', 'training', 'local'].includes(mode)) throw new TypeError('Mode Armax invalide');
   if (mode === 'local' && fighters.some((p) => p.encounter)) throw new TypeError('Duel local réservé aux combattants');
+  const teams = createTeams({ fighters, mode, repertoire, teamMode, partners }, fighter);
   const encounter = !!fighters[1].encounter;
   return {
-    ruleSetId: 'RC-ARMAX-0.1',
+    ruleSetId: teams ? 'RC-ARMAX-TEAM-0.1' : 'RC-ARMAX-0.1',
+    teamMode,
+    teams,
     mode,
     repertoire,
     players: fighters.map((p, i) => fighter(p, i, repertoire)),
@@ -129,6 +144,7 @@ function clearActions(state) {
     if (p.encounterState?.thermal) p.encounterState.thermal = createThermalState();
     p.guarding = null;
   }
+  if (state.teams) for (const team of state.teams) team.tag = team.assist = team.screen = null;
   state.projectiles = [];
   state.throwPending = null;
 }
@@ -141,7 +157,20 @@ export function pauseArmaxMatch(state, paused = true) {
 }
 export function nextArmaxRound(state) {
   if (state.phase !== 'round-over') return false;
-  state.players = state.players.map((p, side) => fighter(p.profile, side, state.repertoire));
+  if (state.teams) {
+    const pairs = state.teams.map((team, i) => {
+      const active = state.players[i].profile,
+        other = team.partner.profile;
+      return team.leaderId === active.id ? [active, other] : [other, active];
+    });
+    const fighters = pairs.map((pair) => pair[0]),
+      partners = pairs.map((pair) => pair[1]);
+    state.teams = createTeams(
+      { teamMode: state.teamMode, mode: state.mode, repertoire: state.repertoire, fighters, partners },
+      fighter,
+    );
+    state.players = fighters.map((profile, i) => fighter(profile, i, state.repertoire));
+  } else state.players = state.players.map((p, side) => fighter(p.profile, side, state.repertoire));
   state.round++;
   state.roundFrames = 5940;
   state.hitstop = 0;
@@ -185,6 +214,19 @@ function moveFor(p, kind, input) {
     ranged: false,
   };
   if (kind === 'encounter' && p.encounterState) {
+    if (p.encounterState.defense?.counter)
+      return {
+        ...common,
+        kind: 'M',
+        name: 'Riposte de série',
+        counter: true,
+        encounter: true,
+        damage: 95,
+        range: 1.65,
+        startup: 10,
+        active: 3,
+        recovery: 26,
+      };
     if (p.encounterState.thermal) return thermalMove(p, common);
     const phase = p.profile.encounter.phases[p.encounterState.phase],
       type = phase.action === 'shield' && (!p.specialCharges || p.shield >= p.profile.shield) ? 'melee' : phase.action;
@@ -336,7 +378,11 @@ function startAction(state, index, kind, input) {
         : move.areaType === 'sweep'
           ? clamp(p.x + p.action.facing * 1.5, -BOUNDS, BOUNDS)
           : p.x;
-  if (move.encounter && p.profile.id === HALEK_ID) {
+  if (move.counter) {
+    const defense = p.encounterState.defense;
+    defense.counter = false;
+    defense.guard = null;
+  } else if (move.encounter && p.profile.id === HALEK_ID) {
     planTriage(p.action, p.encounterState, BOUNDS, p.x);
   }
   p.facing = p.action.facing;
@@ -371,7 +417,9 @@ function contact(state, hit) {
   const p = state.players[hit.owner],
     target = state.players[1 - hit.owner],
     move = hit.move;
-  p.shieldDelay = target.shieldDelay = 300;
+  const reserve = state.teams?.[hit.owner]?.partner;
+  const source = reserve && move.ownerFighterId === reserve.profile.id ? reserve : p;
+  source.shieldDelay = target.shieldDelay = 300;
   if (move.effect === 'stasis') {
     if (hit.isBlocked || target.kit.immunity || target.profile.encounter?.stationary) return;
     target.action = target.buffer = target.guarding = target.combo = null;
@@ -386,6 +434,11 @@ function contact(state, hit) {
     const combo = (target.combo ||= { owner: hit.owner, moves: [], count: 0, damage: 0, gains: [0, 0] });
     if (move.kind !== 'super') meterGain(p, combo, hit.owner, 3);
     if (damage && move.kind !== 'super') meterGain(target, combo, 1 - hit.owner, 5);
+    const defense = target.encounterState?.defense;
+    if (defense?.guard && state.frame <= defense.until) {
+      defense.counter = true;
+      defense.until = state.frame + move.blockstun + 10;
+    }
     target.blockstun = move.blockstun;
     target.effectFrames = 12;
     target.lastHit = 'block';
@@ -398,6 +451,7 @@ function contact(state, hit) {
   const combo = target.combo,
     key = move.commandId ?? move.kind;
   if (combo.count >= 6 || combo.moves.includes(key)) return;
+  if (target.encounterState?.defense) readRushHit(target.encounterState.defense, state.frame, move, key);
   const shieldBefore = target.shield;
   const dealt = applyDamage(target, Math.floor(move.damage * ARMAX_RULES.comboScaling[combo.count]));
   combo.moves.push(key);
@@ -418,7 +472,7 @@ function contact(state, hit) {
     const push =
       move.effect === 'biotic_projectile' ||
       move.effect === 'tech_pulse' ||
-      (move.effect === 'projectile' && p.profile.id === 'nacre_mara_vey')
+      (move.effect === 'projectile' && source.profile.id === 'nacre_mara_vey')
         ? 0.8
         : 0.16;
     if (move.backThrow) {
@@ -426,15 +480,16 @@ function contact(state, hit) {
       target.x = clampX(target.x - move.facing * push);
       p.facing = -move.facing;
       target.facing = move.facing;
-    } else target.x = clampX(target.x + move.facing * push);
+    } else target.x = clampX(target.x + move.facing * (move.push ?? push));
   }
   state.hitstop = Math.max(state.hitstop, move.hitstop);
   event(
     state,
-    `${p.profile.name} · ${move.name} · ${combo.count > 1 ? `${combo.count} coups / ` : ''}${combo.damage} dégâts`,
+    `${source.profile.name} · ${move.name} · ${combo.count > 1 ? `${combo.count} coups / ` : ''}${combo.damage} dégâts`,
   );
 }
 function resolveRound(state) {
+  resolveForcedTags(state);
   const [a, b] = state.players;
   if (a.hp > 0 && b.hp > 0 && state.roundFrames > 0) return;
   let winner = null,
@@ -444,9 +499,12 @@ function resolveRound(state) {
     winner = a.hp > 0 ? 0 : 1;
     reason = 'KO';
   } else {
-    const life = a.hp * b.profile.life - b.hp * a.profile.life;
+    const left = teamTimeoutTotals(state, 0),
+      right = teamTimeoutTotals(state, 1);
+    const life = left.hp * right.profile.life - right.hp * left.profile.life;
     const shield =
-      (a.profile.shield ? a.shield / a.profile.shield : 0) - (b.profile.shield ? b.shield / b.profile.shield : 0);
+      (left.profile.shield ? left.shield / left.profile.shield : 0) -
+      (right.profile.shield ? right.shield / right.profile.shield : 0);
     winner = life ? (life > 0 ? 0 : 1) : shield ? (shield > 0 ? 0 : 1) : null;
     reason = winner === null ? 'égalité' : 'temps_ecoule';
   }
@@ -521,6 +579,10 @@ function encounterTick(state) {
     if (!routine || p.hp <= 0) continue;
     routine.cooldown = Math.max(0, routine.cooldown - 1);
     routine.noticeFrames = Math.max(0, routine.noticeFrames - 1);
+    if (routine.defense && state.frame >= routine.defense.until) {
+      routine.defense.guard = null;
+      routine.defense.counter = false;
+    }
     const phases = p.profile.encounter.phases;
     let next = routine.phase;
     while (next + 1 < phases.length && p.hp * 100 <= p.profile.life * phases[next + 1].threshold) next++;
@@ -555,6 +617,13 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
   for (let i = 0; i < 2; i++) {
     const input = inputs[i] || NO_INPUT,
       p = state.players[i];
+    const tag = state.teams?.[i].tag;
+    if (
+      input.team ||
+      (tag && tag.frame < TEAM_RULES.tagDuration - ARMAX_RULES.buffer) ||
+      (p.action?.kind === 'taunt' && p.action.frame < TEAM_RULES.tauntDuration - 6)
+    )
+      continue;
     if (
       ['L', 'M', 'H', 'S', 'super', 'throw'].includes(input.attack) ||
       (state.repertoire && specialButtons.includes(input.attack)) ||
@@ -577,6 +646,7 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
     return state;
   }
   encounterTick(state);
+  if (state.teams || inputs[0]?.team || inputs[1]?.team) advanceTeams(state, inputs, clampX, event);
   const contacts = [];
   // Snapshot the warning window once, before either player advances. Ground
   // strikes and projectiles have the same final step to prevent a discharge.
@@ -595,13 +665,19 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
     p.shieldDelay = Math.max(0, p.shieldDelay - 1);
     if (!p.shieldDelay) p.shield = Math.min(p.profile.shield, p.shield + 1);
     if (!p.action) p.facing = target.x >= p.x ? 1 : -1;
-    if (p.buffer) {
+    const tagging = state.teams?.[i].tag;
+    if (p.buffer && !tagging && p.action?.kind !== 'taunt') {
       startAction(state, i, p.buffer.kind, input);
       if (p.buffer && --p.buffer.remaining <= 0) p.buffer = null;
     }
-    const locked = p.hitstun || p.blockstun || !!p.action,
+    const locked = tagging || p.hitstun || p.blockstun || !!p.action,
       direction = input.guard ? -p.facing : Number(!!input.right) - Number(!!input.left);
-    p.guarding = !p.action && !p.hitstun && p.y === 0 && direction === -p.facing ? (input.down ? 'low' : 'high') : null;
+    p.guarding =
+      !tagging && !p.action && !p.hitstun && p.y === 0 && direction === -p.facing
+        ? input.down
+          ? 'low'
+          : 'high'
+        : null;
     if (!locked) {
       if (!input.down && !input.guard) {
         const slowed = p.kit?.slow || target.encounterState?.thermal?.slowed;
@@ -624,6 +700,10 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
     // Air attacks finish their active window normally, then recover on landing.
     if (action.landing && action.frame >= action.startup + action.active && p.y > 0) continue;
     action.frame++;
+    if (action.kind === 'taunt') {
+      if (action.frame === TEAM_RULES.tauntDuration) p.action = null;
+      continue;
+    }
     if (action.thermal) {
       if (stepThermalAction(p, target, clampX)) contacts.push({ owner: i, move: { ...action } });
       if (action.ejectionFrame === 1) event(state, 'Surchauffe · cartouche éjectée');
@@ -643,10 +723,13 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
       if (!custom && action.charge && !p.profile.encounter?.stationary) p.x = clampX(p.x + action.facing * 0.14);
       if ((action.ranged || action.trap || action.area) && !action.emitted) {
         if (!custom && action.trap)
-          state.projectiles = state.projectiles.filter((item) => item.owner !== i || !item.trap);
+          state.projectiles = state.projectiles.filter(
+            (item) => item.owner !== i || item.ownerFighterId !== p.profile.id || !item.trap,
+          );
         const shot = {
           id: action.id,
           owner: i,
+          ownerFighterId: p.profile.id,
           x: action.area ? action.targetX : clampX(p.x + action.facing * 0.75),
           y: action.trap || action.area ? 0.12 : p.y + chest(p.profile),
           vx: action.trap || action.area ? 0 : action.facing * 0.17,
@@ -655,7 +738,7 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
           trap: !!action.trap || !!action.area,
           area: !!action.area,
           radius: action.area ? action.areaRadius : 0.48,
-          move: { ...action },
+          move: { ...action, ownerFighterId: p.profile.id },
         };
         if (custom) spawnRepertoireShot(state, shot);
         state.projectiles.push(shot);
@@ -669,14 +752,17 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
           action.contacted = true;
           continue;
         }
-        const dx = (target.x - p.x) * action.facing;
-        const elevated = action.effect === 'anti_air' || action.effect === 'launcher';
-        const vertical = elevated
-          ? target.y - p.y < 2.8
-          : action.level === 'low' && custom
-            ? target.y < 0.5
-            : Math.abs(target.y - p.y) < 1.2;
-        if (dx >= -0.15 && dx <= action.range && vertical) {
+        const opposing = state.teams?.[1 - i];
+        if (
+          opposing?.assist &&
+          action.level !== 'throw' &&
+          action.damage &&
+          armaxMeleeHits(p, action, opposing.partner)
+        ) {
+          hitSupport(opposing, action, applyDamage);
+          action.contacted = true;
+        }
+        if (armaxMeleeHits(p, action, target)) {
           if (action.level === 'throw') {
             if (!target.throwImmune && target.y === 0 && !target.hitstun && !target.blockstun) {
               action.contacted = true;
@@ -711,23 +797,30 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
       shot.life = 0;
       continue;
     }
-    const hits =
-      !shot.armed &&
-      Math.abs(target.x - shot.x) < (shot.radius ?? 0.48) &&
-      (shot.trap
-        ? target.y < 0.5
-        : shot.y >= target.y + 0.18 && shot.y <= target.y + finite(target.profile.height, 3.6) * 0.88);
-    if (hits) {
+    if (state.teamMode === 'assist' && interceptAssistShot(state, shot)) {
+      shot.life = 0;
+      continue;
+    }
+    const opposing = state.teams?.[1 - shot.owner];
+    if (opposing?.assist && armaxShotHits(opposing.partner, shot)) {
+      hitSupport(opposing, shot.move, applyDamage);
+      shot.life = 0;
+    }
+    if (armaxShotHits(target, shot)) {
       shot.life = 0;
       contacts.push({ owner: shot.owner, move: shot.move });
     }
     if (Math.abs(shot.x) > BOUNDS + 1) shot.life = 0;
+  }
+  if (state.teamMode === 'assist') {
+    for (let side = 0; side < 2; side++) releaseAssist(state, side, clampX, contacts);
   }
   // Snapshot contacts before damage resolution so equally active hits can trade.
   // Resolve defense after both actors read this step's input, without side bias.
   for (const hit of contacts) hit.isBlocked = blocked(state.players[1 - hit.owner], hit.move);
   const resolved = state.repertoire ? contacts.map((hit) => reactToRepertoireHit(state, hit)) : contacts;
   for (const hit of resolved) if (hit) contact(state, hit);
+  if (state.teams) finishTeamStep(state);
   if (state.repertoire) countRepertoireDevices(state);
   if (state.players[1].encounterState?.thermal) updateThermalField(state.players[1], state.players[0]);
   if (state.throwPending && state.players[state.throwPending.owner].hitstun) state.throwPending = null;
@@ -742,10 +835,16 @@ export function armaxCPUInput(state) {
     target = state.players[0],
     distance = Math.abs(target.x - p.x);
   if (p.hitstun || p.blockstun || p.action) return {};
+  if (state.teams) {
+    const teamInput = cpuTeamInput(state);
+    if (teamInput) return teamInput;
+  }
   if (p.encounterState) {
     const routine = p.encounterState,
       phase = p.profile.encounter.phases[routine.phase],
       stationary = p.profile.encounter.stationary;
+    const defense = rushDefenseInput(routine.defense, state.frame);
+    if (defense) return defense;
     if (routine.noticeFrames || routine.cooldown) return {};
     const close = ['melee', 'throw', 'charge'].includes(phase.action),
       range = phase.action === 'throw' ? 0.65 : phase.action === 'charge' ? 2.6 : routine.thermal ? 1.55 : 1.9;

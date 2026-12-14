@@ -11,8 +11,12 @@ import {
 const duel = (opponent = ARMAX_FIGHTERS[1]) => createArmaxMatch({ fighters: [ARMAX_FIGHTERS[0], opponent] });
 
 // Real engine steps, with a recorder in place of the Web Audio sink.
-function fixture(opponent) {
-  const state = duel(opponent), notes = [], voices = new Set();
+function fixture(opponent, teamMode) {
+  const state = teamMode ? createArmaxMatch({
+    fighters: ARMAX_FIGHTERS.slice(0, 2), partners: [ARMAX_FIGHTERS[1], ARMAX_FIGHTERS[0]],
+    mode: 'local', teamMode,
+  }) : duel(opponent);
+  const notes = [], voices = new Set();
   const group = {
     enabled: true,
     audible: () => group.enabled,
@@ -193,5 +197,86 @@ test('Iven alternates valve notes, ejects only on overheat and never repeats a c
     assert.equal(actual.length, hp === 400 ? 2 : 1);
     assert.deepEqual(actual, ejections);
     assert.deepEqual(notes.filter((n) => n.frequency === 285).map((n) => n.frame), ejections);
+  }
+});
+
+function teamFixture(mode) {
+  const f = fixture(undefined, mode);
+  f.notes.length = 0;
+  f.state.players.forEach(p => { p.meter = 25; });
+  return f;
+}
+
+test('simultaneous support calls answer only on arrival, with no replay after pause or hitstop', () => {
+  const { state, notes, step, sync } = teamFixture('assist');
+  step({ team: 'assist' }, { team: 'assist' });
+  assert.deepEqual(notes.map(n => n.frequency), [523.25, 392]);
+  pauseArmaxMatch(state);
+  sync();
+  pauseArmaxMatch(state, false);
+  sync();
+  state.hitstop = 4;
+  for (let i = 0; i < 22; i++) { step(); sync(); }
+  assert.deepEqual(notes.map(n => n.frame), [1, 1, 19, 19]);
+  assert.deepEqual(notes.slice(2).map(n => n.frequency), [523.25 * 1.25, 490]);
+});
+
+test('a real interruption cancels the second note of a support call or voluntary tag', () => {
+  for (const team of ['assist', 'tag']) {
+    const { state, notes, step } = teamFixture(team);
+    state.players[1].x = state.players[0].x + 0.7;
+    step({ team }, { attack: 'H' });
+    for (let i = 0; i < 42; i++) step();
+    assert.equal(state.teams[0][team], null);
+    assert.deepEqual(notes.map(n => n.frequency), [team === 'tag' ? 523.25 * 1.5 : 523.25, 180, 1080]);
+  }
+});
+
+test('mirror tags descend on withdrawal and rise on actual transfer without reviving old contacts', () => {
+  const { state, step, notes } = teamFixture('tag');
+  step({ team: 'tag' }, { team: 'tag' });
+  for (let i = 0; i < 16; i++) step();
+  for (const { partner } of state.teams) Object.assign(partner, { effectFrames: 4, lastHit: 'hit' });
+  step();
+  assert.deepEqual(notes.map(n => [n.frame, n.frequency, n.options.to]), [
+    [1, 523.25 * 1.5, 523.25], [1, 588, 392], [18, 523.25, 523.25 * 1.5], [18, 392, 588],
+  ]);
+});
+
+test('a KO replacement has a separate low cue exactly once on the hitstop boundary', () => {
+  const { state, notes, step, sync } = teamFixture('tag');
+  const victim = state.players[1];
+  Object.assign(victim, { hp: 1, shield: 0, shieldDelay: 60, x: state.players[0].x + 0.7 });
+  step({ attack: 'L' });
+  for (let i = 0; i < 6; i++) step();
+  assert.ok(state.hitstop > 0);
+  assert.equal(state.teams[1].tag.forced, true);
+  for (let i = 0; i < 32; i++) { step(); sync(); }
+  assert.deepEqual(notes.map(n => n.frequency), [196, 588]);
+});
+
+test('a real hit on the transfer step uses the arriving fighter’s shield for the impact', () => {
+  const { state, notes, step } = teamFixture('tag');
+  state.players[1].x = state.players[0].x + 0.7;
+  Object.assign(state.players[0], { shield: 0, shieldDelay: 60 });
+  step({ team: 'tag' });
+  for (let i = 0; i < 11; i++) step();
+  step({}, { attack: 'L' });
+  for (let i = 0; i < 5; i++) step();
+  assert.equal(state.teams[0].tag.frame, 18);
+  assert.deepEqual(notes.filter(n => n.frame === 18).map(n => n.frequency), [523.25, 180, 1080]);
+});
+
+test('muted phases stay consumed on unmute, including forced replacements', () => {
+  for (const team of ['assist', 'tag', 'forced']) {
+    const { state, group, notes, sync, step } = teamFixture(team === 'assist' ? 'assist' : 'tag');
+    group.enabled = false;
+    if (team === 'forced') state.players[0].hp = 0;
+    step(team === 'forced' ? {} : { team });
+    for (let i = 0; i < 18; i++) step();
+    group.enabled = true;
+    sync();
+    step();
+    assert.deepEqual(notes, []);
   }
 });
