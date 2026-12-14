@@ -1,6 +1,6 @@
 # Lot 28 · Avancement du jeu et de votre partie
 
-**14 décembre 2026** · Base [9d53463](https://github.com/darknigthmare/Mass-Effect-Relay-Chronicles/commit/9d5346303b2ca2e29c4f8e740e6b0ab85a431ad7) · Code [c678632](https://github.com/darknigthmare/Mass-Effect-Relay-Chronicles/commit/c678632f488502e8e1a75c56dd93d19cd5a2a947)
+**14 décembre 2026** · Base [9d53463](https://github.com/darknigthmare/Mass-Effect-Relay-Chronicles/commit/9d5346303b2ca2e29c4f8e740e6b0ab85a431ad7) · Code [1d2e9a3](https://github.com/darknigthmare/Mass-Effect-Relay-Chronicles/commit/1d2e9a33c54d0b8c913d79d56d0f39bf606df038)
 
 [Classeur filtrable](Progression_Relay_Chronicles.xlsx) · [28 catalogues et 27 catégories](avancement.md) · [Données JSON](statistiques.json) · [Méthode et annexes](perimetre.md) · [Vérifications](qa/verification.json)
 
@@ -42,7 +42,7 @@ Les cinq nouvelles fiches de pouvoirs passent de **Défini à Prototype**. Les 2
 
 ## Résultats des contrôles
 
-La suite native passe les **1 718 tests**. La compilation Vite transforme 238 modules et signale des fichiers de plus de 500 ko après minification. Les 439 fichiers servis en HTTP ont la même empreinte que le build final et ses douze fichiers JavaScript sont dépourvus du crochet de test privé. Les sept [captures du parcours public](qa/progression.json) ont été relues. Les [douze contrôles des interventions](qa/interventions/comic-field-watch.json) ont été exécutés sur un build intermédiaire avant les derniers ajustements des profils et de la régénération du bouclier.
+La suite native passe les **1 718 tests**. La compilation Vite transforme 238 modules et signale des fichiers de plus de 500 ko après minification. Les 439 fichiers servis en HTTP ont la même empreinte que le build final et ses douze fichiers JavaScript sont dépourvus du crochet de test privé. Le rappel sur les limites du taux apparaît dès l’ouverture. Un [parcours des archives](../../scripts/continuation-catalogue-public.mjs) vérifie les filtres, toutes les œuvres, leurs sources et le retour à la partie. Les sept [captures du parcours public](qa/progression.json) ont été relues. Les [douze contrôles des interventions](qa/interventions/comic-field-watch.json) ont été exécutés sur un build intermédiaire avant les derniers ajustements des profils et de la régénération du bouclier.
 
 Le [rapport technique](qa/verification.json) conserve les versions, limites et empreintes du code. Le bilan ne cumule pas les suites ciblées avec les 1 718 tests dont elles font partie.
 
@@ -62,10 +62,10 @@ npm test
 npm run build
 ```
 
-Pour le parcours public du catalogue, du journal et des conversations, servir le build avec `npm run preview -- --host 127.0.0.1 --port 4210 --strictPort`, puis, dans un deuxième terminal, lancer la commande suivante avec Playwright et Chromium installés.
+Pour le parcours public du catalogue, du journal et des conversations, servir le build avec `npm run preview -- --host 127.0.0.1 --port 4208 --strictPort`, puis, dans un deuxième terminal, lancer la commande suivante avec Playwright et Chromium installés.
 
 ```sh
-GAME_URL=http://127.0.0.1:4210/ PLAYWRIGHT_EXECUTABLE_PATH=/usr/bin/chromium node scripts/lot28-progress-browser.mjs
+GAME_URL=http://127.0.0.1:4208/ PLAYWRIGHT_EXECUTABLE_PATH=/usr/bin/chromium node scripts/lot28-progress-browser.mjs
 ```
 
 Les [contrôles navigateur](qa/progression.json) comparent les exports avant et après consultation en excluant le temps joué, puis vérifient séparément l’enregistrement d’un nouveau sujet. Les captures utilisent Chromium sous Linux. Les tests de Thérum [acquittent les rencontres](qa/therum.json) à la frontière du moteur de carte. Les ateliers de pouvoirs avancent l’horloge de test en développement. Le parcours des 24 quêtes repose sur les transitions natives. Aucun de ces essais ne constitue une campagne jouée de bout en bout, un test Windows ou un contrôle sur téléphone et manette physiques.
