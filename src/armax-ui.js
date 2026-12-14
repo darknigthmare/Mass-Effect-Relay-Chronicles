@@ -68,7 +68,7 @@ import { armaxRushMarkup } from './armax-rush-ui.js';
 import './armax-rush.css';
 import { mountArmaxArchive } from './armax-archive.js';
 import './armax-archive.css';
-import { createArmaxDisplay } from './armax-display.js';
+import { createArmaxDisplay, waitForArmaxUpload } from './armax-display.js';
 import { hudMarkup, paintGauges, touchControls } from './armax-hud.js';
 import { combatFeedbackMarkup, paintCombatFeedback } from './armax-combat-feedback.js';
 import { pauseMarkup, bindPause } from './armax-pause.js';
@@ -407,6 +407,11 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
       return loadFailed();
     }
     view = loaded.view;
+    if (!clip) {
+      view.paint(state);
+      await waitForArmaxUpload(view.renderer.getContext(), valid);
+      if (!valid()) return;
+    }
     if (rush) {
       rushToken = beginArmaxRushBattle(rush, state);
       if (!rushToken) {
@@ -415,8 +420,6 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
       }
       checkpointRush();
     }
-    // Compile shaders and upload textures before starting the simulation clock.
-    if (!clip) view.paint(state);
     const loading = root.querySelector('.armax-loading');
     loading.hidden = true;
     loading.replaceChildren();

@@ -61,3 +61,19 @@ export function createArmaxDisplay(doc, signal, refresh) {
     },
   };
 }
+
+// A submitted draw can still have a full queue of texture uploads behind
+// it. Poll the WebGL2 fence between frames, while Cancel remains available.
+// Do not start the round or consume a rush attempt while the GPU is busy.
+export async function waitForArmaxUpload(gl, valid) {
+  const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+  if (!fence) return;
+  try {
+    gl.flush();
+    while (valid() && gl.clientWaitSync(fence, 0, 0) === gl.TIMEOUT_EXPIRED) {
+      await new Promise(requestAnimationFrame);
+    }
+  } finally {
+    gl.deleteSync(fence);
+  }
+}

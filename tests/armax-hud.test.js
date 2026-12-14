@@ -5,7 +5,7 @@ import { ARMAX_BOSSES, ARMAX_ENEMIES } from '../src/armax-expansion-data.js';
 import { createArmaxMatch, ARMAX_RULES } from '../src/armax-engine.js';
 import { TEAM_RULES } from '../src/armax-team.js';
 import { faceCrop, gaugePercent, hudMarkup, powerState, touchControls } from '../src/armax-hud.js';
-import { createArmaxDisplay } from '../src/armax-display.js';
+import { createArmaxDisplay, waitForArmaxUpload } from '../src/armax-display.js';
 
 test('les barres du HUD restent bornées même après KO, surprotection ou sans bouclier', () => {
   assert.equal(gaugePercent(1, 4), 25);
@@ -130,4 +130,49 @@ test('un refus du navigateur ou une sortie système laisse la pause utilisable',
   assert.deepEqual(second.events, []);
   second.scope.abort();
   second.display.dispose();
+});
+
+test('le premier rendu attend le GPU sans bloquer la sortie et libère son repère dans les deux cas', async (t) => {
+  const old = globalThis.requestAnimationFrame;
+  t.after(() => {
+    if (old) globalThis.requestAnimationFrame = old;
+    else delete globalThis.requestAnimationFrame;
+  });
+  for (const cancel of [false, true]) {
+    const fence = {};
+    let calls = 0,
+      frames = 0,
+      freed = 0,
+      flushed = 0,
+      valid = true;
+    globalThis.requestAnimationFrame = (resume) => {
+      frames++;
+      if (cancel) valid = false;
+      queueMicrotask(resume);
+    };
+    const gl = {
+      SYNC_GPU_COMMANDS_COMPLETE: 1,
+      TIMEOUT_EXPIRED: 2,
+      CONDITION_SATISFIED: 3,
+      fenceSync: (kind, flags) => {
+        assert.equal(kind, 1);
+        assert.equal(flags, 0);
+        return fence;
+      },
+      flush: () => flushed++,
+      clientWaitSync: (token, flags, timeout) => {
+        assert.equal(token, fence);
+        assert.equal(flushed, 1);
+        assert.equal(flags, 0);
+        assert.equal(timeout, 0);
+        return calls++ < 2 ? gl.TIMEOUT_EXPIRED : gl.CONDITION_SATISFIED;
+      },
+      deleteSync: (token) => {
+        assert.equal(token, fence);
+        freed++;
+      },
+    };
+    await waitForArmaxUpload(gl, () => valid);
+    assert.deepEqual([calls, frames, freed], cancel ? [1, 1, 1] : [3, 2, 1]);
+  }
 });
