@@ -1,7 +1,7 @@
 # Les Dettes de Nacre
 
 **Extension originale de Mass Effect Relay Chronicles — Armax Relay Clash.**  
-État de conception et de production artistique : 27 novembre 2026.
+Conception du 27 novembre 2026. Suivi de production actualisé le 14 décembre 2026.
 
 En 2185, des passagers arrivés à la station Nacre découvrent que leurs billets de transit sont devenus des dettes. Les registres changent, les garanties déjà payées disparaissent et les combinaisons nécessaires pour partir sont saisies. Dix protagonistes remontent cette fraude jusqu'aux administrateurs qui contrôlent les quais. Leur objectif est concret : retrouver les personnes retenues, établir la preuve et ouvrir une évacuation.
 
@@ -88,18 +88,18 @@ Les routes, récompenses et preuves requièrent des clés stables pour éviter l
 | Combattants | 10 | Dix identités et campagnes personnelles ; les profils de prototype restent un sous-ensemble de leurs kits. |
 | Arènes | 20 | Vingt lieux, caméra, sol, lumière, dangers et cinq couches planifiées par lieu. |
 | Ennemis ordinaires | 20 | Vingt comportements et réponses distincts. |
-| Boss | 20 | Vingt identités et soixante phases de conception. **19 identités sur 20 sont illustrées par une base sélectionnée.** |
+| Boss | 20 | Vingt identités et soixante phases de conception. Les vingt identités disposent d’une base illustrée candidate. |
 | Accessoires | 20 | Vingt familles, avec pièces et états à produire séparément. |
 | Projectiles et VFX | 20 | Vingt familles, avec phases et cycles de vie détaillés. |
 | **Total** | **110** | Créations de contenu conçues ; ce total ne mesure pas des animations ou rencontres terminées. |
 
-**Boss03 — Halek Orr** ne dispose d'aucune image : la génération a été bloquée en sortie. La fiche, les mécaniques et le prompt sont conservés dans le suivi ; aucune image de remplacement n'est déclarée.
+**Boss03 — Halek Orr** dispose d’une [pose fixe](../../public/assets/armax/lot22/originals/bosses/nacre_boss_03.png) depuis le [lot 23](../../docs/armax/lot23/README.md). Le blocage consigné au lot 22 concerne la première tentative. Le [lot 24](../../docs/armax/lot24/README.md) décrit les phases de combat du prototype pour Halek et Iven Marr.
 
-Les dix-neuf bases retenues sont accompagnées de deux versions de contrôle non sélectionnées, pour Terea Soth et Elyne Korda. Ces deux fichiers supplémentaires ne gonflent pas le nombre de boss. Terea utilise sa correction d'anatomie asari. Elyne utilise une identité désormais distincte de Myra Nenn : femme mûre à peau brune foncée et cheveux courts poivre et sel.
+Les vingt bases retenues sont accompagnées de deux versions de contrôle non sélectionnées, pour Terea Soth et Elyne Korda. Ces deux fichiers supplémentaires ne gonflent pas le nombre de boss. Terea utilise sa correction d'anatomie asari. Elyne utilise une identité désormais distincte de Myra Nenn : femme mûre à peau brune foncée et cheveux courts poivre et sel.
 
 Le Cercle des verrous dispose d'une base d'assemblage central ; ses nœuds, portes et drones restent à séparer. La base d'Elyne représente son corps ; le portique et les bras du quai restent à produire. La grue requiert un contrôle supplémentaire du contour, et le nombre de segments visibles de Murène-2 doit être aligné sur sa fiche. Plusieurs bases demandent encore un nettoyage du voile lumineux périphérique ou des marges.
 
-Il n'existe donc **ni certification de fidélité 1:1, ni validation officielle, ni kit animé complet** dans ce décompte. Les statuts `Défini` des données décrivent la spécification initiale ; les manifestes artistiques et les preuves d'exécution du moteur doivent être consultés pour connaître l'avancement réel.
+Depuis le lot 24, le [registre Armax](../../docs/armax/lot24/production-catalog-delta.json) recense **110 créations illustrées et raccordées au prototype**. Les statuts et indicateurs d’intégration des fichiers de conception décrivent leur état initial. Le [suivi du lot 28](../../docs/lot28/perimetre.md) distingue les images candidates, les raccordements au jeu et les pièces demandées. Aucune certification de fidélité 1:1, validation officielle ou livraison d’un kit animé complet ne découle de ce décompte.
 
 ## 7. Index des données
 

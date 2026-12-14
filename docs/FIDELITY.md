@@ -1,5 +1,13 @@
 # Suivi de réalisation et de fidélité
 
+## Bilan consolidé · 14 décembre 2026
+
+Sur les 28 catalogues, **403 critères sur 6 711 sont validés (6,0 %)**. Les **6 308 fiches ouvertes** comprennent **537 P0**, 5 657 P1 et 114 P2. Le principal compte 837 Défini, 328 Prototype, 0 Intégré et 220 Validé. Le [bilan par œuvre et catégorie](lot28/avancement.md) et le [classeur filtrable](lot28/Progression_Relay_Chronicles.xlsx) proviennent des mêmes identifiants.
+
+Les [évolutions du lot 28](lot28/README.md) portent cinq pouvoirs supplémentaires au statut Prototype. Le nombre de critères validés reste inchangé. Les [registres annexes](lot28/perimetre.md) ont leurs propres unités de mesure. Le taux porte sur des critères de production, y compris des références documentaires. La fidélité intégrale n’a pas été évaluée.
+
+## Historique du lot Resolve
+
 Le [lot Resolve](RESOLVE.md) met à jour **36 fiches et 118 cellules**, dont **32 critères fonctionnels fermés : 11 P0, 21 P1 et 0 P2**. Les descriptions et critères restent inchangés, les 151 Validé antérieurs sont préservés et aucun statut d’asset n’est promu. Le principal compte **852 Défini, 350 Prototype, 0 Intégré, 183 Validé** ; le registre complet, **5 887 Défini, 641 Prototype, 0 Intégré, 183 Validé**. L’[audit courant](qa/resolve-tracking-current-final-01-audit.json) conserve **6 528 critères ouverts : 653 P0, 5 761 P1 et 114 P2**.
 
 Le gel principal est vérifié par **1 246 tests natifs**, **27 captures DEV relues**, **70 panneaux Excel ouverts par sept agents** et **27 captures de production relues**. Le correctif distinct de recrutement tardif de Garrus passe ensuite la suite complète courante de **1 248 tests**, un parcours ciblé en développement et en production (4 et 4 captures), et une nouvelle compilation avec contrôle HTTP des **93 fichiers**. Les cinq familles principales restent attribuées au gel précédent et n’ont pas été rejouées intégralement sur ce dernier bundle. Le [rapport final](qa/resolve-report.json) distingue les deux phases, leurs sources et leurs limites. Les **32 autres classeurs** protégés restent inchangés ; aucune fidélité intégrale 1:1 ni partie Windows jouée n’est certifiée.

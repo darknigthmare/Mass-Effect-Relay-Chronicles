@@ -1,5 +1,13 @@
 # Catalogue de production — Mass Effect Relay Chronicles
 
+## Bilan consolidé · 14 décembre 2026
+
+Sur les 28 catalogues, **403 critères sur 6 711 sont validés (6,0 %)**. Les **6 308 fiches ouvertes** comprennent **537 P0**, 5 657 P1 et 114 P2. Le principal compte 837 Défini, 328 Prototype, 0 Intégré et 220 Validé. Le [bilan par œuvre et catégorie](lot28/avancement.md) et le [classeur filtrable](lot28/Progression_Relay_Chronicles.xlsx) proviennent des mêmes identifiants.
+
+Les [évolutions du lot 28](lot28/README.md) portent cinq pouvoirs supplémentaires au statut Prototype. Le nombre de critères validés reste inchangé. Les [registres annexes](lot28/perimetre.md) ont leurs propres unités de mesure. Le taux porte sur des critères de production, y compris des références documentaires. La fidélité intégrale n’a pas été évaluée.
+
+## Historique du catalogue principal
+
 Mise à jour : **2026-11-20** · Version 0.3.0
 
 Ce catalogue contient **1 385 fiches**, organisées en **26 catégories** et **28 onglets Excel**. Il décrit un plan de couverture du premier Mass Effect, puis une extension séparée vers ME2 et ME3. Le nombre de fiches mesure le travail suivi ; il ne mesure pas le nombre de fonctionnalités terminées.
@@ -10,9 +18,9 @@ Ce catalogue contient **1 385 fiches**, organisées en **26 catégories** et *
 - [Vérification des 34 panneaux ciblés du lot P0](qa/p0-workbook-verification.json).
 - [Revue des 70 panneaux du lot Resolve](qa/resolve-tracking-workbook-visual-final-01-review.json) · [Publication du suivi](qa/resolve-tracking-publication-final-01-report.json) · [Bilan Resolve](RESOLVE.md). Les aperçus et rapports des lots précédents restent historiques.
 
-## État réel
+## État au premier lot P0
 
-La vérification du lot P0 met à jour 10 fiches et 19 cellules, avec 8 critères fonctionnels fermés. Le registre complet conserve 6 520 critères ouverts, dont 645 P0, 5 761 P1 et 114 P2. [Suivi et preuves du lot](P0.md)
+La vérification du lot P0 met à jour 10 fiches et 19 cellules, avec 8 critères fonctionnels fermés. Le registre complet conservait alors 6 520 critères ouverts, dont 645 P0, 5 761 P1 et 114 P2. [Suivi et preuves du lot](P0.md)
 
 | Statut du contenu | Fiches | Signification |
 | --- | ---: | --- |
