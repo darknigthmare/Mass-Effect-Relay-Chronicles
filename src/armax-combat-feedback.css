@@ -1,0 +1,187 @@
+.armax-match > .armax-combat-feedback {
+  position: absolute;
+  z-index: 2;
+  inset: 31% 0 auto;
+  pointer-events: none;
+  user-select: none;
+  text-transform: uppercase;
+  font-family: Oxanium, Inter, 'Segoe UI', Arial, sans-serif;
+  font-synthesis: weight style;
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+  color: white;
+  text-shadow:
+    0 0.08em 0.16em #020b18,
+    0 0 0.45em #020818a8;
+}
+
+.armax-combat-feedback .armax-impact {
+  --accent: #78d8ff;
+  --sweep: to right;
+  --edge: max(var(--arena-edge, 3vw), 14px, env(safe-area-inset-left));
+  position: absolute;
+  left: 0;
+  width: max-content;
+  max-width: 38vw;
+  padding: 0.4em 1.85em 0.55em var(--edge);
+  text-align: left;
+  font-size: clamp(14px, min(2.1vw, 3.45dvh), 36px);
+  line-height: 1;
+  isolation: isolate;
+}
+
+.armax-combat-feedback .armax-impact::before {
+  content: '';
+  position: absolute;
+  inset: -0.4em 0;
+  z-index: -1;
+  background: linear-gradient(var(--sweep), #021225bf, #02122587 48%, transparent);
+  mask-image: linear-gradient(transparent, black 20% 80%, transparent);
+}
+
+.armax-combat-feedback [data-feedback-side='1'] {
+  --accent: #ffb459;
+  --sweep: to left;
+  --edge: max(var(--arena-edge, 3vw), 14px, env(safe-area-inset-right));
+  left: auto;
+  right: 0;
+  padding-inline: 1.85em var(--edge);
+  text-align: right;
+}
+
+.armax-impact-title {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.34em;
+  padding-bottom: 0.2em;
+  font-weight: 850;
+  letter-spacing: 0.018em;
+  white-space: nowrap;
+}
+
+[data-feedback-side='1'] > .armax-impact-title {
+  justify-content: flex-end;
+}
+
+.armax-impact-title::after {
+  content: '';
+  position: absolute;
+  inset: auto -0.45em 0 calc(-1 * var(--edge));
+  height: 2px;
+  background: linear-gradient(var(--sweep), var(--accent) 65%, transparent);
+}
+
+[data-feedback-side='1'] > .armax-impact-title::after {
+  inset-inline: -0.45em calc(-1 * var(--edge));
+}
+
+.armax-impact [data-feedback-count] {
+  font-size: 2.92em;
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  transform-origin: 50% 90%;
+}
+
+.armax-impact [data-feedback-damage] {
+  display: block;
+  font-size: max(12px, 0.62em);
+  font-weight: 750;
+  letter-spacing: 0.085em;
+  margin-top: 0.46em;
+}
+
+.armax-impact [data-feedback-count]:empty,
+.armax-impact [data-feedback-damage]:empty,
+.armax-match[data-challenge] > .armax-combat-feedback,
+.armax-match.armax-lab-open > .armax-combat-feedback,
+.armax-match:has(.practice-overlay > :not([hidden])) > .armax-combat-feedback,
+.armax-match:has(.armax-match-overlay:not([hidden])) > .armax-combat-feedback {
+  display: none;
+}
+
+.armax-impact[data-beat='end'] {
+  opacity: 0.65;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduced-motion) .armax-impact[data-beat='impact'] [data-feedback-count] {
+    transform: scale(1.07);
+  }
+}
+
+@media (max-width: 640px) {
+  .armax-match > .armax-combat-feedback {
+    top: 34%;
+  }
+  .armax-combat-feedback .armax-impact {
+    padding-block: 0.55em;
+    font-size: clamp(12px, 3.5vw, 18px);
+  }
+  .armax-impact [data-feedback-count] {
+    font-size: 2.55em;
+  }
+  .armax-impact-title::after {
+    height: 1px;
+  }
+}
+
+@media (max-height: 460px) {
+  .armax-match > .armax-combat-feedback {
+    top: 35%;
+  }
+  .armax-impact [data-feedback-count] {
+    font-size: 2.35em;
+  }
+}
+
+/* In short touch layouts the command pad rises alongside the fighters.
+   Keep the count, label and damage together above the highest button. */
+@media (orientation: landscape) and (max-height: 700px) {
+  .armax-match[data-touch='true'] > .armax-combat-feedback {
+    top: max(29%, calc(var(--arena-safe-top, 0px) + 103px));
+  }
+
+  .armax-match[data-touch='true'] .armax-impact {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6em;
+    font-size: clamp(12px, 3.4dvh, 19px);
+    padding-block: 0.25em 0.36em;
+  }
+
+  .armax-match[data-touch='true'] .armax-impact-title {
+    padding-bottom: 0;
+  }
+
+  .armax-match[data-touch='true'] .armax-impact-title::after {
+    display: none;
+  }
+
+  .armax-match[data-touch='true'] .armax-impact::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: linear-gradient(var(--sweep), var(--accent) 65%, transparent);
+  }
+
+  .armax-match[data-touch='true'] .armax-impact [data-feedback-count] {
+    font-size: 1.75em;
+  }
+
+  .armax-match[data-touch='true'] .armax-impact [data-feedback-damage] {
+    margin: 0;
+    font-size: max(11px, 0.82em);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 600px) {
+  .armax-match > .armax-combat-feedback,
+  .armax-match[data-touch='true'] > .armax-combat-feedback {
+    top: max(32%, calc(var(--arena-safe-top, 0px) + 122px));
+  }
+}

@@ -17,7 +17,7 @@ const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH || '/usr/bin/chromium',
   args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
 });
-const page = await browser.newPage({ viewport: { width: 1280, height: 850 } });
+const page = await browser.newPage({ viewport: { width: 1280, height: 850 }, hasTouch: true });
 const report = { url, browser: browser.version(), checks: [], errors: [], passed: false };
 const check = (name) => {
   report.checks.push(name);
@@ -34,6 +34,8 @@ const launch = () => el('.armax-launch').click();
 const ready = async () => {
   await page.waitForSelector('.armax-arena canvas');
   await page.waitForSelector('.armax-loading[hidden]', { state: 'attached' });
+  // A slow initial WebGL draw can trigger the interruption pause.
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
   if (await button('resume').isVisible()) await button('resume').click();
 };
 async function capture(name) {
@@ -69,7 +71,7 @@ try {
   await capture('local-selection');
   await launch();
   await ready();
-  assert.match(await el('[data-player="1"] strong').textContent(), /^J2/);
+  assert.match(await el('[data-player="1"] .armax-name strong').textContent(), /^J2/);
   const shieldBelow = (seat, value) =>
     page.waitForFunction(
       ([i, limit]) => parseInt(document.querySelector('[data-shield-value="' + i + '"]').textContent) < limit,
@@ -99,6 +101,7 @@ try {
   await page.keyboard.press('u');
   await shieldBelow(1, 280);
   await capture('local-duel');
+  await button('pause').click();
   await button('selection').click();
   assert.deepEqual(await stored(), initial);
   check('Local duel, independent J1 and J2 keyboard projectiles, guide focus and mobile pause');
@@ -139,32 +142,57 @@ try {
   await capture('training-selection');
   await button('guide').click();
   assert.equal(await page.locator('.armax-guide li').count(), 16);
+  await el('[data-guide-tab="special"]').click();
+  const commands = page.locator('[data-guide-move]:visible');
+  assert.equal(await commands.count(), 5);
   await capture('guide');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await el('[data-guide-tab="strikes"]').getAttribute('aria-selected'), 'true');
+  assert.equal(await commands.count(), 11);
+  const first = commands.first();
+  const timings = (await first.locator('.armax-move-time b').textContent()).split(' / ');
+  await first.click();
+  assert.equal(await first.getAttribute('aria-expanded'), 'true');
+  const legend = page.locator('.armax-frame-detail:visible .armax-frame-legend span');
+  assert.deepEqual(await legend.allTextContents(), [
+    'Préparation ' + timings[0],
+    'Activité ' + timings[1],
+    'Retour ' + timings[2],
+  ]);
+  await capture('guide-phases');
+  await first.click();
+  assert.equal(await first.getAttribute('aria-expanded'), 'false');
+  check('Guide tabs expose five specials and eleven attacks with expandable frame data');
   await page.keyboard.press('Escape');
   await launch();
   await ready();
-  await button('practice-close').click();
+  const lab = async (action) => {
+    await button('practice-toggle').click();
+    await button('practice-' + action).click();
+  };
+  await lab('close');
   await page.keyboard.press('p');
   await page.waitForFunction(() => document.querySelector('[data-shield-value="1"]').textContent.startsWith('175 '));
-  await button('practice-meter').click();
+  await lab('meter');
   await page.waitForFunction(() => document.querySelector('[data-meter-value="0"]').textContent.startsWith('300 '));
   await page.keyboard.press('Escape');
   await button('guide').click();
   await button('guide-close').click();
   assert.ok(await button('resume').isVisible());
   await button('resume').click();
-  await button('practice-close').click();
-  await button('practice-record').click();
+  await lab('close');
+  await lab('record');
   await page.keyboard.press('j');
-  await page.waitForFunction(() => document.querySelector('[data-shield-value="0"]').textContent !== '220 protection');
-  await button('practice-stop').click();
-  await button('practice-close').click();
-  await button('practice-play').click();
-  await page.waitForFunction(() => document.querySelector('[data-shield-value="0"]').textContent !== '220 protection');
-  await button('practice-stop').click();
+  await page.waitForFunction(() => parseInt(document.querySelector('[data-shield-value="0"]').textContent) < 220);
+  await lab('stop');
+  await lab('close');
+  await lab('play');
+  await page.waitForFunction(() => parseInt(document.querySelector('[data-shield-value="0"]').textContent) < 220);
+  await lab('stop');
   await page.setViewportSize({ width: 390, height: 844 });
   await capture('training-mobile');
   check('Enabled modes, 16 commands, S2 impact, meter, guide over pause, recording and playback');
+  await button('pause').click();
   await button('selection').click();
   await choose('mode', 'tournament');
   await launch();
@@ -188,6 +216,7 @@ try {
   await page.waitForFunction(() => document.querySelector('[data-encounter-status]')?.textContent.includes('ANNONCE'));
   await capture('halek-warning');
   await page.waitForFunction(() => document.querySelector('[data-shield-value="0"]').textContent.startsWith('100 '));
+  await button('pause').click();
   await button('selection').click();
   check('Halek selected on stage 03, announced and resolved the first pulse');
   await launch();
@@ -199,6 +228,7 @@ try {
   await page.waitForFunction(() => document.querySelector('.armax-live').textContent.includes('Balise détruite'));
   await capture('halek-break');
   assert.match(await el('[data-shield-value="0"]').textContent(), /^220 /);
+  await button('pause').click();
   await button('selection').click();
   check('A crouching strike destroys the connected beacon without losing protection');
   await choose('opponent', 'nacre_boss_17');
@@ -209,6 +239,7 @@ try {
   assert.match(await el('[data-shield-value="0"]').textContent(), /^100 /);
   await capture('iven-frost');
   await page.waitForFunction(() => document.querySelector('[data-valve]').textContent === '');
+  await button('pause').click();
   await button('selection').click();
   assert.deepEqual(await stored(), initial);
   check('Iven locks his capsule, lands one hit and the cold field expires');
@@ -217,6 +248,7 @@ try {
   await launch();
   await button('campaign-fight').click();
   await ready();
+  await button('pause').click();
   await button('exit').click();
   const after = await stored();
   const save = JSON.parse(after[ARMAX_CAMPAIGN_KEY]);
@@ -231,6 +263,7 @@ try {
   await button('campaign-fight').click();
   await ready();
   assert.ok(await el('[data-armax-attack="S4"]').isVisible());
+  await button('pause').click();
   await button('exit').click();
   await el('.title-screen').waitFor();
   check('Selek route and repertoire survive reload without disturbing other saves');

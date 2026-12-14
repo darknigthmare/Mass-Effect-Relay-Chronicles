@@ -12,6 +12,7 @@ const heights = {
   mid: 'Les deux gardes',
   low: 'Garde basse',
   high: 'Garde haute',
+  air: 'Garde haute',
   overhead: 'Garde haute',
   throw: 'Prise',
 };
@@ -103,36 +104,75 @@ function comboMarkup(fighter, repertoire, seat) {
   </section>`;
 }
 
-function moveRow(move, button, keys, prefix = '') {
-  return `<li>
-    <div><kbd>${prefix}${keys[button]}</kbd><small>${prefix}${pad[button]}</small></div>
-    <div><strong>${esc(move.name)}</strong><small>${esc(move.input)} · ${esc(move.damage || move.kind === 'stasis' ? heights[move.guard] : 'Soutien')}</small></div>
-    <div><b>${move.damage}</b><small>dégâts</small></div>
-    <div><b>${move.startupFrames} / ${move.activeFrames} / ${move.recoveryFrames}</b><small>début / actif / récup.</small></div>
-  </li>`;
+const guardAdvice = {
+  mid: 'Garde debout ou accroupie.',
+  low: 'Maintenez Bas et Garde pour bloquer.',
+  high: 'Relevez-vous et maintenez Garde.',
+  overhead: 'Relevez-vous et maintenez Garde.',
+  air: 'Bloquez debout.',
+  throw: 'La garde ne suffit pas. Éloignez-vous avant la saisie.',
+};
+
+function moveRow(move, button, keys, prefix = '', classic = false) {
+  const { startupFrames: start, activeFrames: active, recoveryFrames: recovery, guard } = move;
+  const cost = button === 'super' ? ARMAX_RULES.superCost : move.meterCost;
+  const offensive = move.damage > 0 || move.kind === 'stasis';
+  const guardLabel = offensive ? heights[guard] || heights.mid : 'Soutien';
+  const command = prefix + keys[button];
+  const binding = prefix + pad[button];
+  const entry = `<button class="armax-move" type="button" data-guide-move aria-expanded="false">
+    <span class="armax-move-name"><strong>${esc(move.name)}</strong><small>${esc(move.input)} · ${guardLabel}</small></span>
+    <span class="armax-binding"><kbd>${command}</kbd><small>${binding}</small></span>
+    <span class="armax-move-damage"><b>${move.damage}</b><small>dégâts</small></span>
+    <span class="armax-move-time"><b>${start} / ${active} / ${recovery}</b><small>début / actif / récup.</small></span>
+  </button>
+  <div class="armax-frame-detail" hidden>
+    <div aria-hidden="true" class="armax-frame-strip" style="grid-template-columns:${start}fr ${active}fr ${recovery}fr"><i></i><i></i><i></i></div>
+    <div class="armax-frame-legend"><span>Préparation ${start}</span><span>Activité ${active}</span><span>Retour ${recovery}</span></div>
+    <p>${cost ? cost + ' points de jauge. ' : ''}${offensive ? guardAdvice[guard] || guardAdvice.mid : 'Préparez ce geste à distance pour éviter une interruption.'}
+    ${move.airRecoveryMode ? 'La récupération dépend de l’atterrissage.' : 'Durées de base à 60 pas par seconde.'}</p>
+  </div>`;
+  return classic ? `<div class="armax-classic-entry">${entry}</div>` : `<li>${entry}</li>`;
+}
+
+// Read the classic move from an isolated first step so its cost, damage and
+// timing follow the engine, including non-damaging specials such as shields.
+function classicRow(fighter, button, keys, low = false) {
+  const state = createArmaxMatch({ fighters: [fighter, fighter], mode: 'training' });
+  state.players[0].meter = ARMAX_RULES.maxMeter;
+  state.players[0].shield = 0;
+  stepArmaxMatch(state, [{ attack: button, down: low }, {}]);
+  const move = state.players[0].action;
+  const label = { L: 'Léger', M: 'Moyen', H: 'Lourd', throw: 'Prise', S: 'Spécial', super: 'Super' };
+  return moveRow({
+    name: move.name, input: label[button], damage: move.shieldRestore ? 0 : move.damage, guard: move.level,
+    startupFrames: move.startup, activeFrames: move.active, recoveryFrames: move.recovery,
+  }, button, keys, low ? 'Bas + ' : '', true);
 }
 
 function commands(fighter, repertoire, keys) {
-  if (!repertoire) {
-    const special = fighter.specialKind === 'shield'
-      ? 'Deux réserves par manche. Chaque utilisation rend jusqu’à 120 points de protection. Lancez la super séparément.'
-      : fighter.specialKind === 'trap'
-        ? 'Le piège demande un délai pour s’armer. Enchaînez-le après une frappe lourde et attendez son impact avant la super.'
-        : 'Après une frappe moyenne ou lourde qui touche, passez au spécial. S’il touche pendant votre action, vous pouvez enchaîner la super.';
-    return `<h2>Commandes classiques</h2>
-      <p>${keys.L} léger · ${keys.M} moyen · ${keys.H} lourd · ${keys.S} ${esc(fighter.specialName)} · ${keys.super} super.</p>
-      <p class="armax-prototype">${special}</p>
-      <p>Ajoutez Bas pour une frappe basse. Pour accéder aux quatre spéciaux de ${esc(fighter.name)}, choisissez « Répertoire Nacre » à la sélection.</p>`;
-  }
-  const kit = armaxRepertoire(fighter.id);
-  return `<h2>Spéciaux et super</h2>
-    <p class="armax-prototype">${esc(tips[fighter.id](keys))}</p>
-    <p>Au sol, utilisez les raccourcis clavier ou manette, ou composez les directions puis pressez ${keys.S} (A à la manette). Dans les codes terminés par S, les chiffres indiquent les directions, avec 2 pour bas, 3 pour bas avant, 6 pour avant, 4 pour arrière et 1 pour bas arrière.</p>
-    <ul>${kit.specials.map((move, i) => moveRow(move, specialButtons[i], keys)).join('')}${moveRow(kit.super, 'super', keys)}</ul>
-    <p>Valeurs de base à 60 pas par seconde. Les dégâts diminuent à chaque coup de la chaîne.</p>
-    <h2>Coups et prises</h2>
-    <ul>${[kit.command, ...kit.normalMoves].map((move) => moveRow(move, move.input[1], keys, directions[move.input[0]])).join('')}${moveRow(kit.throw, 'throw', keys)}</ul>
-    <p>Avec une direction arrière, ${keys.throw} inverse la prise contre une cible mobile.</p>`;
+  const kit = repertoire && armaxRepertoire(fighter.id);
+  const classicTip = fighter.specialKind === 'shield'
+    ? 'Deux réserves par manche. Chaque utilisation rend jusqu’à 120 points de protection. Lancez la super séparément.'
+    : fighter.specialKind === 'trap'
+      ? 'Posez le piège après une frappe lourde et attendez son impact avant la super.'
+      : 'Après une frappe moyenne ou lourde qui touche, passez au spécial. S’il touche pendant votre action, enchaînez la super.';
+  const specials = kit
+    ? `<ul>${kit.specials.map((move, i) => moveRow(move, specialButtons[i], keys)).join('')}${moveRow(kit.super, 'super', keys)}</ul>`
+    : ['S', 'super'].map((key) => classicRow(fighter, key, keys)).join('');
+  const attacks = kit
+    ? `<ul>${[kit.command, ...kit.normalMoves].map((move) => moveRow(move, move.input[1], keys, directions[move.input[0]])).join('')}${moveRow(kit.throw, 'throw', keys)}</ul>`
+    : ['L', 'M', 'H'].map((key) => classicRow(fighter, key, keys) + classicRow(fighter, key, keys, true)).join('') + classicRow(fighter, 'throw', keys);
+  const note = '<p class="armax-read-timing">Choisissez une technique pour voir ses phases. Clavier en ambre, manette en dessous.</p>';
+  return [
+    ['special', 'Spéciaux', `<h2>Spéciaux et super</h2>
+      <p class="armax-coaching">${esc(kit ? tips[fighter.id](keys) : classicTip)}</p>
+      ${note}${specials}
+      <p>${kit ? `Au sol, utilisez un raccourci ou composez les directions puis pressez ${keys.S} (A à la manette). Les chiffres indiquent les directions relatives à la cible. 2 pour bas, 3 pour bas avant, 6 pour avant, 4 pour arrière et 1 pour bas arrière.` :
+        'Pour les quatre spéciaux, choisissez « Répertoire Nacre » à la sélection.'}</p>`],
+    ['strikes', 'Frappes', `<h2>Coups et prises</h2>${note}${attacks}
+      <p>${kit ? `Avec une direction arrière, ${keys.throw} inverse la prise contre une cible mobile.` : 'Ajoutez Bas à une frappe pour toucher en bas. En saut, la même frappe exige une garde haute.'} Les dégâts diminuent à chaque coup de la chaîne.</p>`],
+  ];
 }
 
 const supportTips = {
@@ -205,42 +245,104 @@ function practiceGuide(teamMode) {
     <p>Choisissez « Exercices » puis « Commencer ». « Suivant » passe à l’objectif suivant après réussite. « Libre » rétablit vos réglages.${demo}</p>
     <p>Dans « Réglages », choisissez votre côté, la distance, les ressources et le comportement de la cible. « Analyse » affiche les dernières commandes, les dégâts et les zones de contact.</p>
     <p>« Au contact » réinitialise le duel à portée de prise. « Jauge max » prépare la super. « Enregistrer » vous donne le contrôle de la cible pendant cinq secondes au maximum. « Boucle » répète ces commandes et vous rend votre personnage. « Arrêter » rétablit la cible choisie.</p>
-    <p>À la manette, maintenez View (Select) et appuyez sur X pour le contact, Y pour la jauge max, A pour enregistrer, B pour la boucle ou RB pour arrêter.</p>`;
+    <p>F2 ou View + LB ouvre le laboratoire. En combat libre, maintenez View (Select) et appuyez sur X pour le contact, Y pour la jauge max, A pour enregistrer, B pour la boucle ou RB pour arrêter.</p>`;
 }
 
-export function guideMarkup(fighter, repertoire, baseUrl, seat = 0, local = false, teamMode, partnerProfile, training = false) {
-  const partner = partnerGuide(teamMode, partnerProfile, baseUrl, seat, training);
+function controlsGuide(fighter, repertoire, seat, local, team, training) {
   const { taunt } = teamProfile(fighter.id);
   const keys = keyboards[seat];
   const movement = seat === 1
     ? 'Déplacez-vous avec les flèches. Haut pour sauter, Maj droite pour bloquer. Utilisez les chiffres du haut ou le pavé numérique.'
     : `Déplacez-vous avec ${local ? '' : 'les flèches, '}ZQSD ou WASD. ${local ? 'Z, W' : 'Haut'} ou Espace pour sauter, ${local ? 'Maj gauche' : 'Maj'} pour bloquer.`;
+  return `<h2>Clavier${local ? ' · J' + (seat + 1) : ''}</h2>
+    <p>${movement} Reculez pour garder ou ajoutez Bas pour une garde basse.</p>
+    <p>${keys.throw} ou ${keys.L} + ${keys.M} pour saisir ou se dégager. La super coûte ${ARMAX_RULES.superCost} points de jauge.${training || team ? '' : ' F propose une neutralisation après un KO final compatible.'}</p>
+    <h3>Manette standard</h3>
+    ${local ? `<p>${esc(ARMAX_LOCAL_PADS)}</p>` : ''}
+    <p>Croix ou stick gauche pour se déplacer, ↑ pour sauter, LB pour bloquer. X / Y / B pour les frappes, A pour le spécial${repertoire ? ', RT + X / Y / B pour les spéciaux 2 à 4' : ''}, RB pour la prise, LT pour la super et Start pour la pause. Faites défiler le guide au stick droit.</p>
+    <h3>Provocation · ${seat ? 'Retour arrière' : 'T'} ou R3</h3>
+    <p class="armax-taunt"><strong>${esc(taunt.name)}</strong><br>« ${esc(taunt.line)} »</p>
+    <p>Au sol, le geste dure ${TEAM_RULES.tauntDuration} pas. Vous restez vulnérable et ne gagnez ni jauge ni protection.</p>`;
+}
+
+export function guideMarkup(fighter, repertoire, baseUrl, seat = 0, local = false, teamMode, partnerProfile, training = false) {
+  const partner = partnerGuide(teamMode, partnerProfile, baseUrl, seat, training);
+  const pages = [
+    ...(partner ? [['team', 'Équipe', partner]] : []),
+    ...commands(fighter, repertoire, keyboards[seat]),
+    ['combos', 'Combos', comboMarkup(fighter, repertoire, seat)],
+    ['controls', 'Commandes', controlsGuide(fighter, repertoire, seat, local, partner, training)],
+    ...(!local && (training || !partner) ? [['practice', 'Labo', practiceGuide(teamMode)]] : []),
+  ];
   return `<section class="armax-screen armax-guide" role="dialog" aria-modal="true" aria-label="Guide des coups">
     <header class="armax-header">
-      <div><p class="armax-eyebrow">${local ? 'JOUEUR ' + (seat + 1) + ' · ' : ''}${repertoire ? 'RÉPERTOIRE NACRE' : 'RÈGLES CLASSIQUES'}</p><h1>${esc(fighter.name)}</h1></div>
+      <div><p class="armax-eyebrow">GUIDE DES COUPS · ${local ? 'JOUEUR ' + (seat + 1) + ' · ' : ''}${repertoire ? 'RÉPERTOIRE NACRE' : 'RÈGLES CLASSIQUES'}</p><h1>${esc(fighter.name)}</h1></div>
       <button class="secondary" data-armax="guide-close">Retour</button>
     </header>
     <div class="armax-guide-body">
       <aside>
-        <img alt="" src="${esc(baseUrl + fighter.sprite)}">
-        <h2>${esc(fighter.role)}</h2>
-        <p>${fighter.life} PV · ${fighter.shield} de protection</p>
-        <h3>Clavier${local ? ' · J' + (seat + 1) : ''}</h3>
-        <p>${movement} Reculez pour garder ou ajoutez Bas pour une garde basse.</p>
-        <p>${keys.throw} ou ${keys.L} + ${keys.M} pour saisir ou se dégager. La super coûte ${ARMAX_RULES.superCost} points de jauge.${training || partner ? '' : ' F propose une neutralisation après un KO final compatible.'}</p>
-        <h3>Manette standard</h3>
-        ${local ? `<p>${esc(ARMAX_LOCAL_PADS)}</p>` : ''}
-        <p>Croix ou stick gauche pour se déplacer, ↑ pour sauter, LB pour bloquer. X / Y / B pour les frappes, A pour le spécial${repertoire ? ', RT + X / Y / B pour les spéciaux 2 à 4' : ''}, RB pour la prise, LT pour la super et Start pour la pause. Faites défiler le guide au stick droit.</p>
-        <h3>Provocation · ${seat ? 'Retour arrière' : 'T'} ou R3</h3>
-        <p class="armax-taunt"><strong>${esc(taunt.name)}</strong><br>« ${esc(taunt.line)} »</p>
-        <p>Au sol, le geste dure ${TEAM_RULES.tauntDuration} pas. Vous restez vulnérable et ne gagnez ni jauge ni protection.</p>
+        <div class="armax-guide-portrait"><img alt="" src="${esc(baseUrl + fighter.sprite)}"></div>
+        <div class="armax-guide-identity">
+          <h2>${esc(fighter.role)}</h2>
+          <p>${fighter.life} PV · ${fighter.shield} de protection</p>
+        </div>
       </aside>
-      <article>
-        ${partner}
-        ${comboMarkup(fighter, repertoire, seat)}
-        ${commands(fighter, repertoire, keys)}
-        ${!local && (training || !partner) ? practiceGuide(teamMode) : ''}
-      </article>
+      <div class="armax-guide-book">
+        <div class="armax-guide-tabs" role="tablist" aria-label="Catégories du guide">
+          ${pages.map(([id, label], i) => `<button type="button" role="tab" data-guide-tab="${id}" id="armax-tab-${id}" aria-selected="${i === 0}" aria-controls="armax-page-${id}" tabindex="${i ? -1 : 0}">${label}</button>`).join('')}
+        </div>
+        ${pages.map(([id, , body], i) => `<article class="armax-guide-page" role="tabpanel" id="armax-page-${id}" aria-labelledby="armax-tab-${id}" tabindex="0"${i ? ' hidden' : ''}>${body}</article>`).join('')}
+        <footer>← → ou LB / RB pour changer de catégorie · Échap ou B pour revenir</footer>
+      </div>
     </div>
   </section>`;
+}
+
+export function bindArmaxGuide(root) {
+  const guide = root.querySelector('.armax-guide');
+  const tabs = [...guide.querySelectorAll('[data-guide-tab]')];
+  const pages = [...guide.querySelectorAll('[role="tabpanel"]')];
+  const current = () => pages.findIndex((page) => !page.hidden);
+  function select(index) {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      pages[i].hidden = i !== index;
+    });
+    tabs[index].focus({ preventScroll: true });
+  }
+  guide.addEventListener('click', (event) => {
+    const tab = event.target.closest('[data-guide-tab]');
+    if (tab) return select(tabs.indexOf(tab));
+    const move = event.target.closest('[data-guide-move]');
+    if (!move) return;
+    const detail = move.nextElementSibling;
+    detail.hidden = !detail.hidden;
+    move.setAttribute('aria-expanded', String(!detail.hidden));
+    if (!detail.hidden) detail.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+  guide.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const index = current();
+    const onTab = event.target.matches('[data-guide-tab]');
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      const step = event.key === 'ArrowLeft' ? -1 : 1;
+      select((index + step + tabs.length) % tabs.length);
+    } else if (onTab && (event.key === 'Home' || event.key === 'End')) {
+      select(event.key === 'Home' ? 0 : tabs.length - 1);
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      const moves = [...pages[index].querySelectorAll('[data-guide-move]')];
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      if (!moves.length) pages[index].scrollBy({ top: step * 96 });
+      else {
+        const pos = moves.indexOf(event.target);
+        const next = pos === -1 && step < 0 ? moves.at(-1) : moves[pos + step] || tabs[index];
+        next.focus();
+      }
+    } else if (event.key === 'PageUp' || event.key === 'PageDown') {
+      const page = pages[index];
+      page.scrollBy({ top: page.clientHeight * (event.key === 'PageDown' ? 0.85 : -0.85) });
+    } else return;
+    event.preventDefault();
+  });
 }

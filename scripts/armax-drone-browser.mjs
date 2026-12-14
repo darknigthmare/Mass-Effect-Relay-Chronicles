@@ -49,6 +49,7 @@ const deployed = () =>
   page.waitForFunction(() => document.querySelector('[data-resource="1"]')?.textContent === 'Déployé');
 
 async function reset() {
+  await click('practice-toggle');
   await click('practice-reset');
   await resource.filter({ hasText: 'Disponible' }).waitFor();
   assert.equal(await goal.getAttribute('data-complete'), 'false');
@@ -66,7 +67,10 @@ async function exercise() {
   await page.locator('.armax-launch').click();
   await page.locator('.armax-arena canvas').waitFor();
   await page.locator('.armax-loading[hidden]').waitFor({ state: 'attached' });
+  // A slow initial WebGL draw can trigger the interruption pause.
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
   if (await button('resume').isVisible()) await click('resume');
+  await click('practice-toggle');
   await click('practice-lessons');
   await page.selectOption('[data-practice-lesson]', 'drone');
   await click('practice-lesson');
@@ -104,14 +108,16 @@ async function exercise() {
   await capture('destroyed');
   check('Down + J destroys the deployed drone with a three-second cooldown, intact shields and no meter gain');
 
+  await click('practice-toggle');
   await click('practice-analysis');
   await page.locator('[data-practice-result]').filter({ hasText: 'Drone adverse détruit' }).waitFor();
   const history = page.locator('[data-practice-history]');
   assert.match(await history.textContent(), /J1 · ↓ \+ Léger/);
   await history.scrollIntoViewIfNeeded();
   await capture('analysis');
-  await click('practice-analysis');
+  await click('practice-dismiss');
   await reset();
+  await click('pause');
   await click('selection');
   await page.locator('.armax-lobby').waitFor();
   check('History records the low strike, retry clears the result and Keela is available again');

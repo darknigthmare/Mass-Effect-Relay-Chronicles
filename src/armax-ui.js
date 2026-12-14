@@ -28,7 +28,7 @@ import { createLocalOpponent, localKeyGuide, teamOrder } from './armax-local.js'
 import { loadArmaxView } from './armax-view-loader.js';
 import { mountArmaxGamepad } from './armax-gamepad.js';
 import { armaxRepertoire, armaxResourceLabel } from './armax-moves.js';
-import { guideMarkup, esc } from './armax-guide.js';
+import { guideMarkup, bindArmaxGuide, esc } from './armax-guide.js';
 import { lobbyMarkup, refreshDuel, selectedDuel, newRoute, newRush, newTournament } from './armax-lobby.js';
 import { createMotionBuffer, practiceLabel } from './armax-practice.js';
 import {
@@ -43,18 +43,9 @@ import {
 } from './armax-tournament.js';
 import { armaxTournamentMarkup } from './armax-tournament-ui.js';
 import './armax-tournament.css';
-import { createPracticeSession, practiceMarkup } from './armax-practice-ui.js';
+import { createPracticeSession, practiceMarkup, togglePracticePanel, practicePanelOpen } from './armax-practice-ui.js';
 import './armax-practice.css';
-import {
-  teamModeOf,
-  selectedPartners,
-  teamMarkup,
-  teamHudStamp,
-  paintTeamHud,
-  teamButtons,
-  teamKeys,
-  teamControls,
-} from './armax-team-ui.js';
+import { teamModeOf, selectedPartners, teamHudStamp, teamButtons, teamKeys } from './armax-team-ui.js';
 import './armax-team.css';
 import { createChallenge, stepChallenge, challenges } from './armax-challenges.js';
 import { challengeMarkup, challengeMarkers, challengeResult, paintChallenge } from './armax-challenge-ui.js';
@@ -77,6 +68,14 @@ import { armaxRushMarkup } from './armax-rush-ui.js';
 import './armax-rush.css';
 import { mountArmaxArchive } from './armax-archive.js';
 import './armax-archive.css';
+import { createArmaxDisplay } from './armax-display.js';
+import { hudMarkup, paintGauges, touchControls } from './armax-hud.js';
+import { combatFeedbackMarkup, paintCombatFeedback } from './armax-combat-feedback.js';
+import { pauseMarkup, bindPause } from './armax-pause.js';
+import './armax-hud.css';
+import './armax-touch.css';
+import './armax-combat-feedback.css';
+import './armax-pause.css';
 
 const advancedCommands = { ...ARMAX_COMMANDS, KeyP: 'S2', KeyG: 'S3', KeyH: 'S4' };
 const inputMap = {
@@ -91,7 +90,6 @@ const inputMap = {
   ShiftRight: 'guard',
 };
 const jumpKeys = ['ArrowUp', 'KeyW', 'KeyZ', 'Space'];
-const percent = (value, max) => Math.max(0, Math.min(100, (value / Math.max(1, max)) * 100));
 
 export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE_URL } = {}) {
   const scope = new AbortController(),
@@ -148,6 +146,15 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
     rushSave = JSON.stringify(rush);
     if (!saveArmaxRush(storage, rush)) notice = 'Stockage indisponible. Cette série sera perdue en quittant Armax.';
   }
+  const display = createArmaxDisplay(document, scope.signal, (action) => {
+    const match = root.querySelector('.armax-match');
+    if (!match) return;
+    match.dataset.touch = String(display.touch);
+    if (mode === 'match' && state?.paused) {
+      paintHUD(true);
+      focus('[data-armax="' + action + '"]');
+    }
+  });
   const pad = mountArmaxGamepad(root, { getMode: () => mode, getState: () => state, pause });
   function checkpoint() {
     memorySave = structuredClone(activeCampaign);
@@ -166,7 +173,9 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
     motion.clear();
   }
   function focus(selector) {
-    root.querySelector(selector)?.focus({ preventScroll: true });
+    const target = root.querySelector(selector);
+    target?.focus({ preventScroll: true });
+    if (target?.closest('.armax-match-overlay')) target.scrollIntoView({ block: 'nearest' });
   }
   function leaveDuel(nextMode) {
     generation++;
@@ -253,6 +262,7 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
           selection.mode === 'training',
         ),
       );
+      bindArmaxGuide(root);
       focus('[data-armax="guide-close"]');
     } else {
       root.querySelector('.armax-guide').remove();
@@ -285,32 +295,28 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
     focus(pending ? '[data-decision]' : ending ? '[data-armax="selection"]' : '[data-armax="campaign-fight"]');
   }
   function matchMarkup(stage) {
-    return `<section class="armax-screen armax-match${state.mode === 'local' ? ' armax-local' : ''}${state.teams ? ' armax-team' : ''}" role="dialog" aria-modal="true" aria-label="Duel Armax"${challenge ? ` data-challenge="${challenge.spec.id}"` : ''}>
-      <header class="armax-header">
-      <div>
-      <p class="armax-eyebrow">ARMAX RELAY CLASH · NACRE</p><h1>${esc(stage.name)}</h1></div>
-      <nav>
-      <button class="secondary" data-armax="pause">Pause</button>
-      <button class="secondary" data-armax="selection">Sélection</button>
-      <button class="secondary" data-armax="exit">Retour</button></nav></header>
-      ${challenge ? challengeMarkup(challenge) : ''}
-      <div class="armax-hud">${[0, 1]
-        .map(
-          (i) => `<div class="armax-health armax-p${i}" data-player="${i}">
-      <div class="armax-name"><strong>${state.mode === 'local' ? 'J' + (i + 1) + ' · ' : ''}${esc(state.players[i].profile.name)}</strong><span data-wins="${i}">○ ○</span></div>
-      <div class="armax-bar armax-life"><i data-life="${i}"></i></div>
-      <div class="armax-values"><span data-hp="${i}"></span><span data-shield-value="${i}"></span></div>
-      <div class="armax-bar armax-shield"><i data-shield="${i}"></i></div>
-      <div class="armax-meter"><span>${state.teams ? 'COORDINATION' : 'JAUGE'}</span>
-      <div class="armax-bar"><i data-meter="${i}"></i></div><b data-meter-value="${i}"></b></div><small data-resource="${i}"></small>${state.teams ? teamMarkup(i) : ''}</div>`,
-        )
-        .join('')}<div class="armax-clock"><strong data-clock>99</strong><span data-round>Manche 1</span></div></div>
+    const classes = [
+      'armax-screen',
+      'armax-match',
+      state.mode === 'local' && 'armax-local',
+      state.teams && 'armax-team',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    return `<section class="${classes}" role="dialog" aria-modal="true" aria-label="Duel Armax · ${esc(stage.name)}" data-stage-name="${esc(stage.name)}" data-touch="${display.touch}" data-mode="${state.mode}" ${challenge ? `data-challenge="${challenge.spec.id}"` : ''}>
       <div class="armax-arena-wrap">
-      <div class="armax-arena"></div>${challenge ? challengeMarkers(challenge) : ''}
-      <div class="armax-match-overlay" hidden></div>
-      <p class="armax-loading" role="status">Chargement de l’arène et des combattants…</p></div>
+        <div class="armax-arena"></div>
+        ${challenge ? challengeMarkers(challenge) : ''}
+        <div class="armax-match-overlay" hidden></div>
+        <div class="armax-loading" role="status"><span>Connexion à l’arène</span><strong>${esc(stage.name)}</strong>
+          <button class="secondary" data-armax="selection">Annuler</button></div>
+      </div>
+      ${hudMarkup(state)}
+      ${combatFeedbackMarkup()}
+      ${challenge ? challengeMarkup(challenge) : ''}
       <p class="armax-live" role="status" aria-live="polite"></p>
-      <p class="armax-encounter" data-encounter-status></p>${
+      <p class="armax-encounter" data-encounter-status hidden></p>
+      ${
         state.players[1].encounterState?.thermal
           ? `<div class="armax-thermal">
           <label>Chaleur <progress max="100" value="0" data-heat></progress></label>
@@ -318,22 +324,9 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
           <span data-valve></span></div>`
           : ''
       }
-      <div class="armax-touch">
-      <div class="armax-dpad">
-      <button data-armax-hold="left" aria-label="Se déplacer à gauche">←</button>
-      <button data-armax-hold="right" aria-label="Se déplacer à droite">→</button>
-      <button data-armax-hold="down" aria-label="S’accroupir">↓</button>
-      <button data-armax="jump" aria-label="Sauter">↑</button>
-      <button data-armax-hold="guard">Garde</button></div>
-      <div class="armax-attacks">
-      <button data-armax-attack="L">Léger <kbd>J</kbd></button>
-      <button data-armax-attack="M">Moyen <kbd>K</kbd></button>
-      <button data-armax-attack="H">Lourd <kbd>L</kbd></button>
-      <button data-armax-attack="S">${state.repertoire ? 'Spé. 1' : 'Spécial'} <kbd>U</kbd></button>${state.repertoire ? ['P', 'G', 'H'].map((key, i) => `<button data-armax-attack="S${i + 2}">Spé. ${i + 2} <kbd>${key}</kbd></button>`).join('') : ''}<button data-armax-attack="super">Super <kbd>I</kbd></button>
-      <button data-armax-attack="throw">Prise <kbd>O</kbd></button>
-      <button data-armax="taunt">Provocation <kbd>T</kbd></button>
-      ${teamControls(state.teamMode)}
-      </div></div>${state.mode === 'training' ? practiceMarkup(selection.dummy) : ''}<footer class="armax-help"><span>${state.mode === 'local' ? 'J1 en bleu · J2 en orange · Échap pour consulter les touches et les guides' : 'Haut pour sauter · Bas pour s’accroupir · Arrière pour garder · Échap pour la pause'}</span><span>Essai local · poses fixes · paramètres provisoires · campagne principale et Chroniques préservées</span></footer></section>`;
+      ${touchControls(state)}
+      ${state.mode === 'training' ? practiceMarkup(selection.dummy) : ''}
+    </section>`;
   }
   async function start(clip = null) {
     const options = clip?.selection ?? selection;
@@ -422,7 +415,11 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
       }
       checkpointRush();
     }
-    root.querySelector('.armax-loading').hidden = true;
+    // Compile shaders and upload textures before starting the simulation clock.
+    if (!clip) view.paint(state);
+    const loading = root.querySelector('.armax-loading');
+    loading.hidden = true;
+    loading.replaceChildren();
     if (clip) {
       mode = 'replay';
       replay = mountArmaxReplay(root, clip, (snapshot) => {
@@ -435,10 +432,10 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
     }
     if (['cpu', 'local'].includes(options.mode)) recorder = createArmaxRecorder(state, options);
     mode = 'match';
-    clock.reset(performance.now());
-    focus('[data-armax="pause"]');
-    view.renderer.setAnimationLoop(frame);
     paintHUD(true);
+    focus('[data-armax="pause"]');
+    clock.reset();
+    view.renderer.setAnimationLoop(frame);
     if (document.hidden || !document.hasFocus()) pause(true);
     else sounds.sync(state);
   }
@@ -486,9 +483,11 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
       : input;
   }
   function frame(now) {
-    if (disposed || mode !== 'match') return;
-    const batch = clock.advance(now, { suspended: state.paused || document.hidden });
-    if (batch.interrupted) pause(true);
+    // ResizeObserver can redraw a paused arena on rotation. The simulation
+    // resumes with a reset clock, so a menu needs no continuous WebGL pass.
+    if (disposed || mode !== 'match' || state.paused) return;
+    const batch = clock.advance(now, { suspended: document.hidden });
+    if (batch.interrupted && state.phase === 'playing') return pause(true);
     for (let i = 0; i < batch.steps; i++) {
       if (challenge) {
         if (challenge.completed !== null) break;
@@ -532,6 +531,7 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
   }
   function paintHUD(force = false) {
     if (!state) return;
+    paintCombatFeedback(root, state, { challenge });
     if (activeCampaign && state.result && commitArmaxCampaignResult(activeCampaign, campaignToken, state.result))
       checkpoint();
     if (tournament && state.result) commitArmaxTournamentResult(tournament, tournamentToken, state.result);
@@ -587,7 +587,7 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
     hudStamp = signature;
     if (state.mode === 'training') tape.paint(root, state);
     const side = tape?.mode === 'record' ? 1 : 0;
-    if (state.teams) paintTeamHud(root, state, baseUrl, side);
+    paintGauges(root, state, baseUrl, side);
     const actor = state.players[side];
     const buttons = root.querySelector('.armax-attacks');
     if (state.repertoire && buttons && buttons.dataset.profile !== actor.profile.id) {
@@ -597,22 +597,14 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
         buttons.querySelector('[data-armax-attack="' + key + '"]').title = move.name;
       });
     }
-    state.players.forEach((p, i) => {
-      root.querySelector(`[data-resource="${i}"]`).textContent = armaxResourceLabel(p);
-      root.querySelector(`[data-life="${i}"]`).style.width = `${percent(p.hp, p.profile.life)}%`;
-      root.querySelector(`[data-hp="${i}"]`).textContent = `${p.hp} / ${p.profile.life} PV`;
-      root.querySelector(`[data-shield="${i}"]`).style.width = `${percent(p.shield, p.profile.shield)}%`;
-      root.querySelector(`[data-shield-value="${i}"]`).textContent =
-        `${p.shield} protection${p.specialCharges !== null && (!state.repertoire || p.profile.encounter) ? ` · ${p.specialCharges}/2 réserves` : ''}`;
-      root.querySelector(`[data-meter="${i}"]`).style.width = `${percent(p.meter, 300)}%`;
-      root.querySelector(`[data-meter-value="${i}"]`).textContent = `${p.meter} / 300`;
-      root.querySelector(`[data-wins="${i}"]`).textContent = Array.from({ length: state.roundsToWin }, (_, n) =>
-        state.wins[i] > n ? '●' : '○',
-      ).join(' ');
-    });
-    root.querySelector('[data-clock]').textContent = Math.ceil(state.roundFrames / 60);
-    root.querySelector('[data-round]').textContent = `Manche ${state.round}`;
-    root.querySelector('.armax-live').textContent = state.teamFinisher?.name ?? state.lastEvent;
+    const live = root.querySelector('.armax-live');
+    const message = state.teamFinisher?.name ?? state.lastEvent;
+    if (live.textContent !== message) {
+      live.textContent = message;
+      // Retain the full announcement for readers. In the arena each
+      // contextual cue clears again without a timer in the render loop.
+      live.classList.toggle('event-a', !live.classList.contains('event-a'));
+    }
     if (mode === 'replay') return;
     if (challenge) paintChallenge(root, challenge, state);
     const opponent = state.players[1],
@@ -660,7 +652,13 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
       key = `${state.paused}|${state.phase}|${state.finisherFrames > 0}|${state.finisherWindow > 0}`;
     if (panel.dataset.state === key && !force) return;
     panel.dataset.state = key;
-    root.querySelector('[data-armax="pause"]').disabled = state.phase !== 'playing';
+    const pauseButton = root.querySelector('[data-armax="pause"]');
+    pauseButton.disabled = mode !== 'match' || state.paused || state.phase !== 'playing';
+    pauseButton.hidden = pauseButton.disabled;
+    panel.classList.toggle('armax-paused', state.paused);
+    const results = (challenge && challenge.completed !== null) || state.phase !== 'playing';
+    panel.classList.toggle('armax-result', !state.paused && results && !state.finisherFrames);
+    root.querySelector('.armax-match').dataset.phase = state.paused ? 'paused' : state.phase;
     root.querySelector('.armax-touch').inert = state.paused || state.phase !== 'playing';
     panel.classList.toggle('armax-presentation', state.finisherFrames > 0);
     const winnerLabel =
@@ -671,23 +669,26 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
       focus('[data-armax="restart"]');
     } else if (state.paused) {
       panel.hidden = false;
-      panel.innerHTML = `<div><h2>Pause</h2>
-        <button class="primary" data-armax="resume">Reprendre le duel</button>
-        ${
-          state.mode === 'local'
-            ? `${localKeyGuide(state.repertoire, state.teamMode)}
-          <div class="armax-local-guides">
-            <button class="secondary" data-armax="guide">Guide de J1</button>
-            <button class="secondary" data-armax="guide-p2">Guide de J2</button>
-          </div>`
-            : '<button class="secondary" data-armax="guide">Guide des coups</button>'
-        }
-        ${rush ? '<p>Quitter ce duel coûte une tentative.</p>' : tournament ? '<button class="secondary" data-armax="tournament-forfeit">Déclarer forfait</button>' : '<button class="secondary" data-armax="restart">Recommencer</button>'}
-        <button class="secondary" data-armax="selection">Changer de combattants</button></div>`;
+      panel.innerHTML = pauseMarkup(state, {
+        rush,
+        tournament,
+        challenge,
+        stageName: root.querySelector('.armax-match').dataset.stageName,
+        baseUrl,
+        touch: display.touch,
+        fullscreen: display.fullscreen,
+        fullscreenAvailable: display.available,
+      });
+      bindPause(panel);
       focus('[data-armax="resume"]');
     } else if (state.phase === 'round-over') {
       panel.hidden = false;
-      panel.innerHTML = `<div><h2>${winnerLabel}${esc(state.lastEvent)}</h2><button class="primary" data-armax="next">${tape ? 'Reprendre l’exercice' : 'Manche suivante'}</button></div>`;
+      const reason = state.roundResult?.reason === 'KO' ? 'KO' : 'Temps écoulé';
+      panel.innerHTML = `<div><p class="armax-eyebrow">Manche ${state.round} · ${reason}</p>
+        <h2>${winnerLabel}${esc(state.lastEvent)}</h2><p>${state.wins.join(' — ')}</p>
+        <button class="primary" data-armax="next">${tape ? 'Reprendre l’exercice' : 'Manche suivante'}</button>
+        <button class="secondary" data-armax="selection">Sélection</button>
+        <button class="secondary" data-armax="exit">Quitter Armax</button></div>`;
       focus('[data-armax="next"]');
     } else if (state.phase === 'match-over') {
       const winner = state.players[state.result.winner].profile;
@@ -729,6 +730,7 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
         ${state.finisherWindow > 0 ? `<button class="secondary" data-armax="finish">${canTeamFinish(state) ? 'Neutralisation coordonnée' : 'Neutralisation décisive'} <kbd>F</kbd></button>` : ''}
         ${replayReady ? '<button class="secondary" data-armax="replay">Revoir le duel</button>' : recorder?.overflow ? '<p>Relecture indisponible au-delà de 15 minutes de combat.</p>' : ''}
         <button class="primary" data-armax="${next}">${label}</button><button class="secondary" data-armax="selection">Sélection</button>
+        <button class="secondary" data-armax="exit">Quitter Armax</button>
       </div>`;
       focus(`[data-armax="${next}"]`);
     } else {
@@ -738,6 +740,7 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
   }
   function pause(value = true) {
     if (!state || mode !== 'match' || state.phase !== 'playing') return;
+    if (value && practicePanelOpen(root)) togglePracticePanel(root, false);
     if (value) recorder?.pause();
     pauseArmaxMatch(state, value);
     sounds.sync(state);
@@ -817,6 +820,21 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
       }
       if (actionName === 'guide-p2') return guide(true, 1);
       if (actionName === 'guide' || actionName === 'guide-close') return guide(actionName === 'guide');
+      if (actionName === 'toggle-touch' && state?.paused) return display.toggleTouch();
+      if (actionName === 'fullscreen' && state?.paused) {
+        display.toggleFullscreen().then((ok) => {
+          if (!ok && !disposed && state?.paused) {
+            const label = b.querySelector('span');
+            if (label) label.textContent = 'Plein écran indisponible';
+          }
+        });
+        return;
+      }
+      if (actionName === 'practice-panel' && state?.paused && tape) {
+        pause(false);
+        togglePracticePanel(root, true);
+        return;
+      }
       if (actionName?.startsWith('practice-')) return practice(actionName.slice(9));
       if (actionName === 'archive') {
         leaveDuel('archive');
@@ -907,10 +925,14 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
   document.addEventListener(
     'keydown',
     (e) => {
+      if (e.target.closest?.('[data-practice-menu]') && (e.code === 'Tab' || e.code === 'Space')) return;
       if (e.code === 'Tab') {
+        const screen = root.querySelector('.armax-screen:not([inert])');
+        const surface = screen?.querySelector('.armax-match-overlay:not([hidden])') ?? screen;
+        if (!surface) return;
         const elements = [
-            ...root.querySelectorAll('.armax-screen:not([inert]) :is(button,select,input):not(:disabled)'),
-          ].filter((el) => el.getClientRects().length),
+            ...surface.querySelectorAll(':is(button,select,input,[role="tabpanel"]):not(:disabled)'),
+          ].filter((el) => el.tabIndex >= 0 && !el.closest('[inert]') && el.getClientRects().length),
           first = elements[0],
           last = elements.at(-1);
         if (e.shiftKey && document.activeElement === first) {
@@ -927,6 +949,7 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
         e.preventDefault();
         e.stopImmediatePropagation();
         if (mode === 'guide') guide(false);
+        else if (mode === 'match' && practicePanelOpen(root)) togglePracticePanel(root, false);
         else if (mode === 'match') pause(!state.paused);
         else if (['story', 'tournament', 'rush', 'archive', 'replay'].includes(mode)) {
           notice = '';
@@ -935,6 +958,11 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
         return;
       }
       if (mode !== 'match' || state.paused || state.phase === 'round-over') return;
+      if (tape && e.code === 'F2') {
+        e.preventDefault();
+        if (!e.repeat) practice('toggle');
+        return;
+      }
       if (state.mode === 'local' && local.keydown(e)) return;
       if (Object.hasOwn(teamKeys, e.code)) {
         if (e.code === 'KeyE' && state.teamMode !== 'hybrid') return;
@@ -998,6 +1026,7 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
     closeArchive?.();
     replay?.dispose();
     scope.abort();
+    display.dispose();
     clearInput();
     pad.dispose();
     sounds.dispose();

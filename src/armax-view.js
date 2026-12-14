@@ -3,13 +3,14 @@ import { createArmaxTeamView, prepareArmaxCast } from './armax-team-view.js';
 import { armaxSequence } from './armax-sequence.js';
 import { createSequenceView } from './armax-sequence-view.js';
 import { createDroneView } from './armax-drone-view.js';
+import { createArmaxFraming, FLOOR } from './armax-framing.js';
 import { createArmaxStage } from './armax-stage.js';
 import { createEncounterView } from './armax-encounter-view.js';
 import { armaxShotKind, paintArmaxEffects } from './armax-fx.js';
 
 export { armaxEffectDefinitions } from './armax-fx.js';
 
-export const FLOOR = 1.8;
+export { FLOOR };
 const EDGE = 7.9;
 const clamp = THREE.MathUtils.clamp;
 
@@ -87,9 +88,15 @@ export function createView(container, profiles, textures, effects = {}, stage, p
   const field = new THREE.ShapeGeometry(new THREE.Shape()
     .moveTo(-.18, 0).lineTo(-.18, 1.95).lineTo(0, 2.2).lineTo(.18, 1.95).lineTo(.18, 0));
 
+  const composition = { portraits: [], captions: [] };
   function mesh(geometry, order, options) {
     const material = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, ...options });
     const object = new THREE.Mesh(geometry, material);
+    if (geometry === body) composition.portraits.push(object);
+    if (geometry === plane && order === 1) {
+      if (options?.map?.isCanvasTexture) composition.captions.push(object);
+      else composition.shade = object;
+    }
     object.renderOrder = order;
     scene.add(object);
     resources.add(geometry);
@@ -100,20 +107,26 @@ export function createView(container, profiles, textures, effects = {}, stage, p
   const aspect = textures[2].image.width / textures[2].image.height;
   backdrop.position.set(0, 4.5, -2);
   const scenery = createArmaxStage({stageId: stage?.id, propTexture, mesh, backdrop, resources});
-  let compact = false;
+  const framing = createArmaxFraming({camera, container, backdrop, aspect, composition});
+  let compact = false, lastState = null, disposed = false, replayControls;
+  let oldWidth, oldHeight, oldReplayTop;
   function resize() {
-    const { width, height } = container.getBoundingClientRect();
+    if (disposed) return;
+    const { width, height, top } = container.getBoundingClientRect();
     if (!width || !height) return;
+    const replayTop = replayControls ? replayControls.getBoundingClientRect().top - top : height;
+    // ResizeObserver also reports the already measured initial dimensions.
+    const resized = width !== oldWidth || height !== oldHeight;
+    if (!resized && replayTop === oldReplayTop) return;
+    oldWidth = width;
+    oldHeight = height;
+    oldReplayTop = replayTop;
     compact = Math.min(width, height * 16 / 9) < 580;
-    const ratio = width / height;
-    const w = Math.max(16, 9 * ratio), h = w / ratio;
-    camera.left = -w / 2;
-    camera.right = w / 2;
-    camera.top = 4.5 + h / 2;
-    camera.bottom = 4.5 - h / 2;
-    camera.updateProjectionMatrix();
-    backdrop.scale.set(Math.max(w, h * aspect) * 1.016, Math.max(h, w / aspect) * 1.016, 1);
-    renderer.setSize(width, height, false);
+    framing.resize(width, height, replayTop);
+    if (resized) renderer.setSize(width, height, false);
+    // A paused replay has no running paint loop. Redraw the same pose when
+    // the browser clears the drawing buffer on rotation or resize.
+    if (lastState) paint(lastState);
   }
   const observer = new ResizeObserver(resize);
   observer.observe(container);
@@ -300,7 +313,19 @@ export function createView(container, profiles, textures, effects = {}, stage, p
     shots.delete(id);
   }
   function paint(state) {
+    if (disposed) return;
+    // The replay controls are mounted after loading the scene. Folding the
+    // player changes the usable height even when playback is paused.
+    if (!lastState) {
+      replayControls = container.closest('.armax-match')?.querySelector('.armax-replay-controls');
+      if (replayControls) {
+        observer.observe(replayControls);
+        resize();
+      }
+    }
+    lastState = state;
     const reduced = motion.matches || document.body.classList.contains('reduced-motion') || intensity === 0;
+    backdrop.position.x = 0;
     scenery.paint(state, reduced, intensity);
     // Select both the projection and the texture atomically on a tag or round reset.
     state.players.forEach((p, i) => {
@@ -336,10 +361,16 @@ export function createView(container, profiles, textures, effects = {}, stage, p
       } else object.scale.set(shot.area ? shot.radius : .25, shot.trap ? .065 : .06, 1);
       object.material.opacity = shot.armed ? .4 : .95;
     }
+    framing.paint(state, sequence, reduced);
     renderer.render(scene, camera);
   }
   function dispose() {
+    if (disposed) return;
+    disposed = true;
+    lastState = null;
+    replayControls = null;
     observer.disconnect();
+    framing.dispose();
     renderer.setAnimationLoop(null);
     for (const resource of resources) resource.dispose();
     resources.clear();

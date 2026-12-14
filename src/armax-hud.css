@@ -1,0 +1,1096 @@
+@font-face {
+  font-family: Oxanium;
+  src: url('./fonts/oxanium-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+/* All positions refer to the same viewport and camera, including overlays. */
+.armax-screen.armax-match {
+  --arena-font: Oxanium, 'Arial Narrow', system-ui, sans-serif;
+  --arena-safe-top: env(safe-area-inset-top, 0px);
+  --arena-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --arena-edge: max(2.6vw, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --arena-meter-height: clamp(55px, 11dvh, 108px);
+  --top-edge: calc(var(--arena-safe-top) + 2.8dvh);
+  --dial: clamp(74px, min(10.5vw, 16dvh), 160px);
+  --face: clamp(58px, min(7.65vw, 11.5dvh), 125px);
+  --hp-height: clamp(15px, min(2.5vw, 3.3dvh), 36px);
+  --shade: #020b17;
+  --ink: #e9f6ff;
+  padding: 0;
+  overflow: hidden;
+  display: block;
+  isolation: isolate;
+  user-select: none;
+  overscroll-behavior: none;
+  font-variant-numeric: tabular-nums;
+}
+.armax-arena-wrap,
+.armax-arena,
+.armax-hud,
+.armax-match-overlay,
+.armax-loading {
+  position: absolute;
+  inset: 0;
+}
+.armax-arena-wrap {
+  background: #071725;
+}
+.armax-arena canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.armax-hud {
+  z-index: 3;
+  pointer-events: none;
+  font: 700 14px/1.1 var(--arena-font);
+  text-shadow: 0 2px 3px #000b;
+  background: linear-gradient(
+    180deg,
+    #020912de 0%,
+    #030c1980 10%,
+    transparent 24%,
+    transparent 78%,
+    #020914ad 98%,
+    #020918de
+  );
+}
+.armax-p0 {
+  --accent: #61d8ff;
+  --lit: #c3f6ff;
+  --deep: #0773cb;
+  --dir: row;
+  --align: left;
+  --tilt: -12deg;
+  --mirror: 1;
+  left: var(--arena-edge);
+}
+.armax-p1 {
+  --accent: #ffac57;
+  --lit: #ffebad;
+  --deep: #da5115;
+  --dir: row-reverse;
+  --align: right;
+  --tilt: 12deg;
+  --mirror: -1;
+  right: var(--arena-edge);
+}
+.armax-health {
+  width: calc(50% - var(--arena-edge) - var(--dial) * 0.455);
+  position: absolute;
+  top: var(--top-edge);
+  display: flex;
+  flex-direction: var(--dir);
+  align-items: flex-start;
+}
+.armax-portrait {
+  position: relative;
+  flex: none;
+  width: var(--face);
+  height: var(--face);
+  transform: scaleX(var(--mirror));
+  clip-path: polygon(0 0, 100% 0, 100% 76%, 80% 100%, 12% 100%, 0 87%);
+  background: linear-gradient(135deg, var(--lit), var(--deep) 45%, var(--accent));
+  padding: 2px;
+}
+.armax-portrait > div {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 76%, 80% 100%, 12% 100%, 0 87%);
+  background:
+    repeating-linear-gradient(-58deg, #ffffff0d 0 1px, transparent 1px 6px),
+    radial-gradient(ellipse at center bottom, var(--deep), #071223 80%);
+}
+.armax-portrait img {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  height: auto;
+  max-width: none;
+  filter: drop-shadow(1px 1px 1px #09141a);
+}
+.armax-portrait::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 30%;
+  background: linear-gradient(transparent, #020c1dab);
+}
+.armax-vitals {
+  min-width: 0;
+  flex: 1;
+  position: relative;
+  text-align: var(--align);
+}
+.armax-name,
+.armax-values,
+.armax-energy,
+.armax-reserve-name {
+  display: flex;
+  flex-direction: var(--dir);
+  align-items: center;
+}
+.armax-name {
+  position: relative;
+  gap: 0.5em;
+  padding: 0 0.7em;
+  height: calc(var(--face) * 0.36);
+  isolation: isolate;
+  color: white;
+  text-transform: uppercase;
+}
+.armax-name::before {
+  position: absolute;
+  content: '';
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(var(--mirror));
+  clip-path: polygon(0 0, 78% 0, 83% 34%, 100% 35%, 100% 100%, 0 100%);
+  background: linear-gradient(90deg, #04111fe8, #0413229e 65%, #0b24382e);
+}
+.armax-name strong {
+  padding-inline: 2px;
+  font-size: clamp(15px, min(1.78vw, 2.95dvh), 32px);
+  letter-spacing: 0.055em;
+  font-weight: 700;
+  transform: skew(-7deg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  line-height: 1.15;
+}
+.armax-name strong[data-long='true'] {
+  font-size: clamp(13px, min(1.45vw, 2.5dvh), 28px);
+  letter-spacing: 0.01em;
+}
+.armax-name b {
+  color: #031323;
+  background: var(--accent);
+  padding: 0.23em 0.46em 0.13em;
+  clip-path: polygon(0 0, 100% 0, 100% 71%, 83% 100%, 0 100%);
+  text-shadow: none;
+  font-size: clamp(10px, 0.92vw, 15px);
+  letter-spacing: 0.06em;
+}
+.armax-name [data-wins] {
+  display: flex;
+  gap: 0.62em;
+  flex-direction: var(--dir);
+  margin-inline-start: auto;
+}
+.armax-p1 [data-wins] {
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+}
+.armax-name i {
+  display: block;
+  background: #081624;
+  transform: rotate(45deg);
+  border: 1.5px solid var(--accent);
+  width: clamp(8px, 0.85vw, 15px);
+  aspect-ratio: 1;
+}
+.armax-name i.won {
+  background: var(--lit);
+  box-shadow: 0 0 8px var(--accent);
+  outline: 1px solid var(--shade);
+  outline-offset: -3px;
+}
+.armax-life,
+.armax-shield {
+  position: relative;
+  transform: scaleX(var(--mirror));
+  height: var(--hp-height);
+  padding: 2px;
+  background: linear-gradient(#c3e5fa, #233d53 27%, #050e19 80%, #b1d3f5);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--hp-height) * 0.35) 100%, 0 100%);
+}
+.armax-track {
+  height: 100%;
+  background: #311d27;
+  position: relative;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--hp-height) * 0.35) 100%, 0 100%);
+}
+.armax-track i,
+.armax-track u,
+.armax-gauge i {
+  display: block;
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+.armax-life u {
+  background: #f15444;
+  transition: width 0.42s ease-out 0.24s;
+}
+.armax-life i {
+  background:
+    linear-gradient(0deg, #06172e3d, transparent 40%, #fff2 75%, #fff7 100%),
+    linear-gradient(90deg, var(--deep), var(--accent) 62%, var(--lit));
+  border-right: 2px solid #fff;
+}
+.armax-health[data-critical='true'] .armax-life i {
+  background: linear-gradient(to right, #b41629, #ff6054);
+}
+.armax-track::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  transform: skew(-16deg);
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #06152880 calc(10% - 1px) 10%);
+  box-shadow: inset 0 1px #e9f9ff80;
+}
+.armax-shield {
+  --hp-height: clamp(7px, 1.17dvh, 14px);
+  height: var(--hp-height);
+  padding: 1px;
+  width: 96%;
+  background: #223750;
+  margin-top: 1px;
+}
+.armax-p1 .armax-shield {
+  margin-left: auto;
+}
+.armax-shield .armax-track {
+  background: #061322;
+}
+.armax-shield i {
+  background: linear-gradient(0deg, #387dde, #9eefff);
+  border-right: 2px solid #fff;
+}
+.armax-health[data-protected='false'] .armax-shield i,
+.armax-health[data-ko='true'] .armax-life i {
+  border: none;
+}
+.armax-shield .armax-track::after {
+  background: repeating-linear-gradient(90deg, transparent 0 calc(5% - 2px), #071023bb calc(5% - 2px) 5%);
+}
+.armax-values {
+  gap: 1.25em;
+  font-size: clamp(10px, min(1vw, 1.65dvh), 17px);
+  color: #e4f6ff;
+  letter-spacing: 0.035em;
+  text-shadow:
+    0 1px 3px #000,
+    0 0 4px #000;
+  position: relative;
+  padding: 0.35em 0.7em 0.22em;
+  isolation: isolate;
+}
+.armax-values::before {
+  position: absolute;
+  content: '';
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(var(--mirror));
+  background: linear-gradient(90deg, #041122cb, #03112280 60%, transparent);
+}
+.armax-values span {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  flex-direction: var(--dir);
+}
+.armax-values span + span {
+  color: #abdcff;
+}
+.armax-values svg {
+  height: 0.85em;
+  width: 0.85em;
+}
+.armax-health[data-protected='false'] .armax-values span + span {
+  color: #ff998a;
+}
+.armax-chrono {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--top-edge) - 0.6dvh);
+  transform: translateX(-50%);
+  text-align: center;
+}
+.armax-clock {
+  position: relative;
+  width: var(--dial);
+  aspect-ratio: 132/112;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 12%;
+  font-weight: 700;
+}
+.armax-dial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  z-index: -1;
+  filter: drop-shadow(0 2px 3px #07111c9c);
+}
+.armax-clock strong {
+  font-size: calc(var(--dial) * 0.425);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: #f5fcff;
+  text-shadow: 0 0 0.32em #66ccff77;
+}
+.armax-clock span {
+  font-size: clamp(8px, calc(var(--dial) * 0.09), 15px);
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: #badbf7;
+}
+.armax-clock[data-hurry='true'] strong {
+  color: #ff8659;
+  text-shadow: 0 0 12px #fb4f20a9;
+}
+.armax-chrono button.armax-pause-key {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  width: 46px;
+  margin: -6px auto 0;
+  color: #e8f5ff;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  position: relative;
+}
+.armax-pause-key svg {
+  width: 30px;
+  padding: 5px;
+  border: 1px solid #c9ecff9c;
+  background: #06182ccc;
+  border-radius: 50%;
+}
+.armax-pause-key:is(:hover, :focus-visible) svg {
+  background: #123d59;
+  color: white;
+  border-color: white;
+}
+.armax-chrono .armax-pause-key:focus-visible {
+  outline: none;
+}
+.armax-power {
+  position: absolute;
+  bottom: calc(var(--arena-safe-bottom) + 2.5dvh);
+  width: min(32%, 600px);
+  display: flex;
+  align-items: center;
+  flex-direction: var(--dir);
+  color: var(--ink);
+  text-align: var(--align);
+}
+.armax-charge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(46px, min(5.3vw, 8.5dvh), 88px);
+  aspect-ratio: 1;
+  background: linear-gradient(150deg, var(--accent), #16334e 60%, var(--accent));
+  clip-path: polygon(23% 0, 77% 0, 100% 25%, 100% 75%, 77% 100%, 23% 100%, 0 75%, 0 25%);
+  padding: 2px;
+}
+.armax-charge b {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(#173048, #040d1a);
+  color: var(--lit);
+  clip-path: inherit;
+  width: 100%;
+  height: 100%;
+  font-size: clamp(26px, min(3.75vw, 6dvh), 58px);
+  padding-top: 0.07em;
+}
+.armax-battery {
+  flex: 1;
+  min-width: 0;
+}
+.armax-energy {
+  padding: 0 0.65em 0.17em;
+  gap: 8px;
+  justify-content: space-between;
+  font-size: clamp(11px, 1.08vw, 17px);
+  color: var(--accent);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.armax-energy b {
+  color: #e6f4ff;
+  letter-spacing: 0.035em;
+  font-size: 0.88em;
+}
+.armax-gauge {
+  position: relative;
+  transform: scaleX(var(--mirror));
+  height: clamp(11px, 2.1dvh, 23px);
+  background: #0a1d30eb;
+  border: 2px solid #09243a;
+  outline: 1px solid #afcee7;
+  box-shadow: 0 3px 6px #000a;
+}
+.armax-gauge::after {
+  position: absolute;
+  inset: -1px;
+  content: '';
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(33.33333% - 4px),
+    #8badc7 calc(33.33333% - 4px) calc(33.33333% - 3px),
+    #040b16 calc(33.33333% - 3px) 33.33333%
+  );
+}
+.armax-gauge i {
+  background: linear-gradient(0deg, var(--deep), var(--accent), var(--lit));
+  border-right: 1px solid #fff;
+}
+.armax-power:not([data-ready='empty']) .armax-charge b {
+  color: white;
+  text-shadow: 0 0 10px var(--accent);
+}
+.armax-power:not([data-ready='empty']) .armax-gauge {
+  box-shadow: 0 0 14px var(--accent);
+}
+.armax-power[data-ready='duo'] {
+  --accent: #d9a5ff;
+  --lit: #ffe8ff;
+  --deep: #7550e8;
+}
+.armax-power small {
+  display: block;
+  min-height: 1.35em;
+  padding: 0.25em 0.65em 0;
+  font-size: clamp(11px, 0.95vw, 17px);
+  text-shadow:
+    0 1px 3px #000,
+    0 0 4px #000;
+  color: #daebf6;
+}
+.armax-reserve {
+  position: absolute;
+  inset: calc(100% + 4px) auto auto 0;
+  display: flex;
+  flex-direction: var(--dir);
+  align-items: center;
+  gap: 6px;
+  width: min(83%, 310px);
+  padding: 3px 9px;
+  font: 700 clamp(11px, 0.9vw, 15px) / 1.2 var(--arena-font);
+  color: white;
+  background: linear-gradient(90deg, #041325ef, #041325b3);
+  border-left: 2px solid var(--accent);
+}
+.armax-p1 .armax-reserve {
+  left: auto;
+  right: 0;
+  border-left: none;
+  border-right: 2px solid var(--accent);
+}
+.armax-reserve img {
+  width: 31px;
+  height: 34px;
+  object-fit: cover;
+  object-position: top;
+  transform: scaleX(var(--mirror));
+}
+.armax-reserve > div {
+  flex: 1;
+  min-width: 0;
+}
+.armax-reserve-name {
+  justify-content: space-between;
+  gap: 5px;
+}
+.armax-reserve strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.armax-reserve span {
+  color: var(--accent);
+  white-space: nowrap;
+}
+.armax-reserve .armax-bar {
+  height: 4px;
+  margin-block: 3px;
+  background: #294158;
+}
+.armax-reserve .armax-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.armax-p1 .armax-bar i {
+  margin-left: auto;
+}
+.armax-reserve small {
+  display: block;
+  text-align: var(--align);
+  font-size: 0.94em;
+  color: #c9e2f2;
+}
+.armax-reserve[data-ready='true'] span {
+  color: #75ffcf;
+}
+.armax-reserve[data-ko='true'] {
+  filter: grayscale(1);
+  opacity: 0.8;
+}
+.armax-match-overlay {
+  z-index: 30;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+}
+.armax-loading,
+.armax-result {
+  background: linear-gradient(90deg, #020c19bd, #020c19a8, #020c19bd);
+  text-align: center;
+  padding: 12px;
+  color: var(--ink);
+}
+.armax-loading {
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  background: #06131f;
+}
+.armax-loading strong {
+  font: 700 clamp(23px, 4vw, 55px) / 1.1 var(--arena-font);
+}
+.armax-loading span,
+.armax-result .armax-eyebrow {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #76ddff;
+}
+.armax-result > div {
+  max-height: 100%;
+  overflow: auto;
+  width: min(100%, 540px);
+  display: grid;
+  gap: 9px;
+  padding: clamp(14px, 3dvh, 32px) clamp(14px, 3vw, 48px);
+  background: linear-gradient(100deg, #061526f5, #0d2638f2);
+  border-block: 2px solid #72cdf5;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+.armax-result h2,
+.armax-result p {
+  margin: 0;
+}
+.armax-result h2 {
+  font: 700 clamp(22px, 3vw, 40px) / 1.12 var(--arena-font);
+  text-transform: uppercase;
+}
+.armax-result p {
+  margin-bottom: 7px;
+  color: #b7dbee;
+}
+.armax-result button {
+  min-height: 44px;
+}
+.armax-match:not([data-phase='playing'])
+  :is(.armax-live, .armax-touch, .armax-thermal, .armax-encounter, .armax-trial-bar),
+.armax-match:has(.armax-loading:not([hidden])) :is(.armax-hud, .armax-practice) {
+  display: none;
+}
+.armax-round-call {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  transform: translate(-50%, -50%) skewX(-10deg);
+  color: #fff;
+  white-space: nowrap;
+  font: 700 clamp(17px, 3.4dvh, 38px) / 1.2 var(--arena-font);
+  padding: 0.13em 1.1em 0.04em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, transparent, #03182ae8 20% 80%, transparent);
+  border-block: 2px solid;
+  border-image: linear-gradient(90deg, #41caff, white, #ffa043) 1;
+  opacity: 0;
+  animation: armax-call 1.45s both;
+}
+.armax-round-call::before,
+.armax-round-call::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: #84e7ff;
+  box-shadow: -9px 0 #2390bb;
+}
+.armax-round-call::after {
+  left: auto;
+  right: 0;
+  background: #ffc68d;
+  box-shadow: 9px 0 #b56323;
+}
+@keyframes armax-call {
+  0% {
+    opacity: 0;
+    translate: 0 -0.22em;
+  }
+  14%,
+  70% {
+    opacity: 1;
+    translate: none;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -0.3em;
+  }
+}
+.armax-match:is([data-mode='training'], [data-challenge], .armax-replay, :has([data-encounter-status]:not([hidden])))
+  .armax-round-call {
+  display: none;
+}
+@media (max-height: 550px) {
+  .armax-round-call {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .armax-round-call {
+    animation: none;
+    display: none;
+  }
+}
+.armax-live,
+.armax-encounter,
+.armax-thermal,
+.armax-trial-bar {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  z-index: 4;
+  text-align: center;
+  pointer-events: none;
+  color: #f0f8ff;
+  font-size: clamp(12px, 1vw, 17px);
+  text-shadow: 0 2px 4px black;
+}
+.armax-live {
+  bottom: calc(var(--arena-safe-bottom) + 3.7dvh);
+  width: 28vw;
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: balance;
+  opacity: 0;
+  animation: armax-message-b 2.25s ease-out;
+}
+.armax-live.event-a {
+  animation-name: armax-message-a;
+}
+@keyframes armax-message-a {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes armax-message-b {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.armax-match:is([data-mode='training'], [data-challenge]) .armax-live {
+  opacity: 0;
+  animation: none;
+}
+.armax-encounter,
+.armax-trial-bar {
+  bottom: calc(var(--arena-safe-bottom) + 2.5dvh);
+  width: 29vw;
+  padding: 7px 10px;
+  background: #041325cf;
+  border-block: 1px solid #a3ebfd99;
+}
+.armax-encounter {
+  line-height: 1.3;
+  color: #ffdfb1;
+  text-wrap: balance;
+}
+.armax-thermal {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  top: calc(var(--top-edge) + var(--face) + 9px);
+  right: var(--arena-edge);
+  left: auto;
+  transform: none;
+  padding: 5px 9px;
+  background: #061320c9;
+  font-size: 12px;
+}
+.armax-thermal progress {
+  width: clamp(40px, 7vw, 125px);
+  height: 9px;
+  accent-color: #e99956;
+  vertical-align: middle;
+}
+.armax-thermal [data-pressure] {
+  accent-color: #79dafa;
+}
+.armax-thermal [data-valve]:empty,
+.armax-match:has(.armax-encounter:not([hidden])) .armax-live {
+  display: none;
+}
+.armax-match .armax-trial-bar {
+  width: 29vw;
+  text-align: left;
+  gap: 4px;
+  padding: 7px 9px;
+}
+.armax-trial-bar .armax-trial-info strong {
+  font-size: clamp(12px, 1.12vw, 18px);
+}
+.armax-match[data-challenge] [data-wins] {
+  visibility: hidden;
+}
+.armax-match:is([data-challenge='escape'], [data-challenge='guard']) .armax-power {
+  display: none;
+}
+.armax-match:is([data-challenge='escape'], [data-challenge='guard']) .armax-trial-bar {
+  width: min(92%, 540px);
+}
+@media (max-width: 960px), (max-height: 570px) {
+  .armax-screen.armax-match {
+    --arena-edge: max(1.8vw, env(safe-area-inset-left), env(safe-area-inset-right));
+    --top-edge: calc(var(--arena-safe-top) + 1.9dvh);
+  }
+  .armax-name {
+    padding-inline: 0.42em;
+    gap: 0.37em;
+  }
+  .armax-values {
+    font-size: 10px;
+    gap: 0.6em;
+  }
+  .armax-name [data-wins] {
+    gap: 6px;
+  }
+  .armax-name b {
+    font-size: 9px;
+  }
+  .armax-energy {
+    font-size: 10px;
+    letter-spacing: 0.03em;
+  }
+  .armax-reserve {
+    width: 88%;
+    max-width: 245px;
+  }
+  .armax-charge {
+    width: 39px;
+  }
+  .armax-thermal {
+    font-size: 10px;
+    max-width: 41vw;
+    gap: 3px;
+  }
+  .armax-match .armax-encounter {
+    font-size: 11px;
+  }
+}
+@media (max-width: 730px), (max-height: 510px) {
+  .armax-screen.armax-match {
+    --face: 45px;
+    --dial: 60px;
+    --hp-height: 13px;
+    --arena-meter-height: clamp(45px, 8.5dvh, 66px);
+  }
+  .armax-name {
+    height: 20px;
+    font-size: 11px;
+  }
+  .armax-name strong {
+    font-size: 13px;
+  }
+  .armax-name strong[data-long='true'] {
+    font-size: 11px;
+  }
+  .armax-values {
+    letter-spacing: 0;
+    padding: 3px 0 0;
+    font-size: 9px;
+  }
+  .armax-portrait {
+    padding: 1px;
+  }
+  .armax-reserve {
+    width: 96%;
+    padding: 2px 5px;
+    font-size: 10px;
+  }
+  .armax-reserve img {
+    width: 24px;
+    height: 25px;
+  }
+  .armax-reserve small {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .armax-charge {
+    width: 34px;
+  }
+  .armax-charge b {
+    font-size: 22px;
+  }
+  .armax-name b {
+    display: none;
+  }
+  .armax-power small {
+    font-size: 10px;
+  }
+  .armax-clock span {
+    font-size: 7px;
+  }
+  .armax-shield {
+    --hp-height: 6px;
+  }
+  .armax-match .armax-live,
+  .armax-match .armax-encounter {
+    font-size: 10px;
+    padding: 3px 4px;
+  }
+  .armax-match .armax-trial-bar {
+    padding: 3px;
+    gap: 3px;
+  }
+  .armax-trial-bar .armax-trial-info strong {
+    font-size: 11px;
+  }
+  .armax-trial-bar .armax-trial-info {
+    gap: 3px;
+  }
+  .armax-match .armax-trial-bar .armax-kicker {
+    font-size: 9px;
+  }
+  .armax-trial-bar .armax-trial-count b {
+    font-size: 14px;
+  }
+  .armax-power {
+    bottom: calc(var(--arena-safe-bottom) + 1.6dvh);
+  }
+  .armax-gauge {
+    height: 9px;
+    border-width: 1px;
+  }
+  .armax-thermal {
+    top: calc(var(--top-edge) + 56px);
+  }
+}
+@media (max-width: 600px) and (min-height: 511px), (max-width: 490px) {
+  .armax-screen.armax-match {
+    --face: 39px;
+    --dial: 55px;
+    --top-edge: calc(var(--arena-safe-top) + 10px);
+  }
+  .armax-health {
+    flex-wrap: wrap;
+  }
+  .armax-vitals {
+    flex: none;
+    width: 100%;
+  }
+  .armax-portrait {
+    position: absolute;
+    top: 42px;
+    z-index: 1;
+  }
+  .armax-values {
+    margin-left: 44px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding-top: 5px;
+    font-size: 10px;
+  }
+  .armax-p1 .armax-values {
+    margin: 0 44px 0 0;
+    align-items: flex-end;
+  }
+  .armax-values span {
+    gap: 3px;
+  }
+  .armax-values b[data-brief] {
+    font-size: 0;
+  }
+  .armax-values b[data-brief]::after {
+    content: attr(data-brief);
+    font-size: 9px;
+    white-space: nowrap;
+  }
+  .armax-values span svg {
+    flex-shrink: 0;
+    width: 8px;
+  }
+  .armax-health .armax-name {
+    padding-inline: 2px;
+  }
+  .armax-health .armax-name strong {
+    font-size: clamp(11px, 3.4vw, 16px);
+    letter-spacing: 0;
+  }
+  .armax-name i {
+    width: 6px;
+    border-width: 1px;
+  }
+  .armax-name [data-wins] {
+    gap: 4px;
+    margin-inline-end: 2px;
+  }
+  .armax-p1 [data-wins] {
+    margin-inline: 2px auto;
+  }
+  .armax-reserve {
+    top: max(85px, calc(100% + 4px));
+    width: 100%;
+    font-size: 9px;
+  }
+  .armax-reserve img,
+  .armax-reserve small {
+    display: none;
+  }
+  .armax-power {
+    width: 33vw;
+  }
+  .armax-power small {
+    font-size: 9px;
+    padding-inline: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  .armax-energy {
+    padding-inline: 2px;
+    font-size: 10px;
+    gap: 2px;
+  }
+  .armax-energy b {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+  .armax-team .armax-energy b {
+    display: none;
+  }
+  .armax-thermal {
+    top: calc(var(--top-edge) + 92px);
+    max-width: none;
+    width: 92vw;
+    left: 4vw;
+    right: auto;
+  }
+  .armax-match .armax-encounter,
+  .armax-match .armax-trial-bar {
+    bottom: auto;
+    width: 92vw;
+    top: calc(var(--top-edge) + 92px);
+  }
+  .armax-match:has(.armax-thermal) .armax-encounter,
+  .armax-team .armax-trial-bar {
+    top: calc(var(--top-edge) + 124px);
+  }
+  .armax-match .armax-encounter {
+    font-size: 12px;
+  }
+  .armax-match .armax-trial-bar {
+    padding: 6px;
+  }
+  .armax-match .armax-live {
+    bottom: calc(var(--arena-safe-bottom) + 1dvh);
+    font-size: 10px;
+  }
+  .armax-chrono button.armax-pause-key {
+    margin-top: 0;
+  }
+}
+@media (max-width: 360px) {
+  .armax-screen.armax-match {
+    --face: 32px;
+  }
+  .armax-values {
+    margin-left: 36px;
+    font-size: 9px;
+  }
+  .armax-p1 .armax-values {
+    margin-right: 36px;
+  }
+  .armax-energy b {
+    display: none;
+  }
+}
+@media (max-height: 510px) and (min-width: 491px) {
+  .armax-screen.armax-match {
+    --top-edge: calc(var(--arena-safe-top) + 5px);
+  }
+  .armax-health .armax-reserve {
+    width: 79%;
+  }
+  .armax-thermal {
+    max-width: 35vw;
+  }
+  .armax-energy {
+    font-size: 10px;
+  }
+  .armax-match .armax-encounter {
+    width: 31vw;
+    bottom: calc(var(--arena-safe-bottom) + 1.2dvh);
+    line-height: 1.15;
+  }
+  .armax-match .armax-trial-bar {
+    bottom: calc(var(--arena-safe-bottom) + 4px);
+  }
+  .armax-match .armax-trial-bar .armax-kicker {
+    display: none;
+  }
+  .armax-chrono button.armax-pause-key {
+    margin-top: -9px;
+  }
+}
+@media (max-height: 370px) and (min-width: 491px) {
+  .armax-health .armax-reserve {
+    width: 60%;
+    font-size: 9px;
+  }
+  .armax-reserve img,
+  .armax-reserve small {
+    display: none;
+  }
+  .armax-values {
+    gap: 0.45em;
+  }
+  .armax-values b[data-brief] {
+    font-size: 0;
+  }
+  .armax-values b[data-brief]::after {
+    content: attr(data-brief);
+    font-size: 9px;
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .armax-match * {
+    animation-duration: 0s !important;
+    transition: none !important;
+  }
+  .armax-match .armax-live {
+    animation: none;
+    opacity: 1;
+  }
+}

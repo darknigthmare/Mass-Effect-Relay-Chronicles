@@ -15,9 +15,9 @@ export const teamButtons = { partner: 'primary', assist: 'assist', duo: 'duo', t
 
 export function teamControls(mode) {
   if (!mode) return '';
-  return `<button data-armax="partner">${mode === 'assist' ? 'Soutien' : 'Relais'} <kbd>R</kbd></button>
-    ${mode === 'hybrid' ? '<button data-armax="assist">Soutien <kbd>E</kbd></button>' : ''}
-    ${mode !== 'assist' ? '<button data-armax="duo">Duo · ' + TEAM_RULES.duoCost + ' <kbd>Y</kbd></button>' : ''}`;
+  return `<button data-armax="partner">${mode === 'assist' ? 'Aide' : 'Relais'}</button>
+    ${mode === 'hybrid' ? '<button data-armax="assist" aria-label="Soutien">Aide</button>' : ''}
+    ${mode !== 'assist' ? '<button data-armax="duo" aria-label="Super duo">Duo</button>' : ''}`;
 }
 
 export function selectedPartners(selection, opponent) {
@@ -89,15 +89,12 @@ export function teamHudStamp(state) {
 
 export function paintTeamHud(root, state, baseUrl, side = 0) {
   state.teams.forEach(({ partner }, i) => {
-    const p = state.players[i],
-      profile = partner.profile;
+    const profile = partner.profile;
     const panel = root.querySelector('[data-reserve="' + i + '"]');
     if (panel.dataset.id !== profile.id) {
       panel.dataset.id = profile.id;
       panel.querySelector('img').src = baseUrl + profile.sprite;
       panel.querySelector('strong').textContent = profile.name;
-      root.querySelector('[data-player="' + i + '"] .armax-name strong').textContent =
-        (state.mode === 'local' ? 'J' + (i + 1) + ' · ' : '') + p.profile.name;
     }
     const status = teamStatus(state, i);
     panel.dataset.ready = String(status === 'Prêt');

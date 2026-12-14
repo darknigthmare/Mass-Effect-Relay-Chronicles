@@ -2,6 +2,7 @@
 // visible controls only, and gives the fixed-step simulation plain input data.
 import {
   createGamepadSampler,
+  gamepadFocusNeighbor,
   gamepadFocusables,
   getGamepadScrollTarget,
   isGamepadFocusable,
@@ -26,7 +27,7 @@ const buttons = {
   Left: 14,
   Right: 15,
 };
-const practiceShortcuts = { X: 'close', Y: 'meter', A: 'record', B: 'play', RB: 'stop' };
+const practiceShortcuts = { X: 'close', Y: 'meter', A: 'record', B: 'play', RB: 'stop', LB: 'toggle' };
 function combatButtons(pad) {
   const held = new Set();
   for (const [name, index] of Object.entries(buttons)) {
@@ -101,7 +102,10 @@ function createChannel() {
       team = null;
       if (key) {
         const button = root.querySelector(`[data-armax="practice-${practiceShortcuts[key]}"]`);
-        if (isGamepadFocusable(button)) button.click();
+        // Tape controls live in the closed lab while the arena has focus.
+        // Exercises hide the tape itself and must keep the shortcuts disabled.
+        const tape = button?.closest?.('[data-practice-tape]');
+        if (tape ? !tape.hidden && !button.hidden && !button.disabled : isGamepadFocusable(button)) button.click();
       }
       return;
     }
@@ -182,8 +186,20 @@ export function mountArmaxGamepad(root, { getMode, getState, pause }) {
   }
 
   function menuAction(panel, mode, action) {
-    const controls = gamepadFocusables(panel);
+    const controls = gamepadFocusables(panel).filter((element) => element.getAttribute?.('role') !== 'tabpanel');
     const current = controls.includes(doc.activeElement) ? doc.activeElement : controls[0];
+    const horizontal = ['left', 'right'].includes(action.direction);
+    if (mode === 'guide' && (action.type === 'squad' || horizontal)) {
+      const tabs = [...panel.querySelectorAll('[data-guide-tab]')];
+      if (!tabs.length) return;
+      const delta = action.delta ?? (action.direction === 'left' ? -1 : 1);
+      const index = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
+      const next = tabs[(index + delta + tabs.length) % tabs.length];
+      next.click();
+      markFocus(next);
+      return;
+    }
+    if (mode === 'guide' && action.type === 'quick') return;
     if (mode === 'replay') {
       const shortcuts = { pause: 'toggle', quick: 'step', squad: action.delta < 0 ? 'prev' : 'next' };
       const command = shortcuts[action.type];
@@ -193,6 +209,10 @@ export function mountArmaxGamepad(root, { getMode, getState, pause }) {
       }
     }
     if (action.type === 'back' || action.type === 'pause') {
+      if (mode === 'lab') {
+        controls.find((element) => element.dataset.armax === 'practice-dismiss')?.click();
+        return;
+      }
       if (getState()?.paused && mode === 'match') return pause(false);
       if (action.type === 'pause') return;
       const back = mode === 'guide' ? 'guide-close' : mode === 'lobby' ? 'exit' : 'selection';
@@ -201,7 +221,6 @@ export function mountArmaxGamepad(root, { getMode, getState, pause }) {
     }
     if (!current) return;
     const delta = ['up', 'left'].includes(action.direction) ? -1 : 1;
-    const horizontal = ['left', 'right'].includes(action.direction);
     if (mode === 'replay' && current.name === 'replay-position' && horizontal) {
       // One second per press. X is reserved for advancing a single step.
       const before = current.value;
@@ -214,7 +233,9 @@ export function mountArmaxGamepad(root, { getMode, getState, pause }) {
     } else {
       // Use tab order to reach controls in every column, even when horizontal
       // directions are reserved for changing a selection.
-      const next = controls[(controls.indexOf(current) + delta + controls.length) % controls.length];
+      const next = mode === 'match' && getState()?.paused
+        ? gamepadFocusNeighbor(controls, current, action.direction)
+        : controls[(controls.indexOf(current) + delta + controls.length) % controls.length];
       next.focus({ preventScroll: true });
       next.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
     }
@@ -227,7 +248,9 @@ export function mountArmaxGamepad(root, { getMode, getState, pause }) {
     if (doc.hidden || !doc.hasFocus()) return reset();
     const state = getState(),
       mode = getMode();
-    const context = mode === 'match' ? (state.paused ? 'pause' : state.phase) : mode;
+    const lab = mode === 'match' && state.mode === 'training' && !state.paused &&
+      root.querySelector('.armax-lab-open [data-practice-menu]:not([hidden])');
+    const context = lab ? 'lab' : mode === 'match' ? (state.paused ? 'pause' : state.phase) : mode;
     const local = state?.mode === 'local' ? state : null;
     if (context !== screen || local !== localMatch) {
       if (local !== localMatch) seats = [null, null];
@@ -249,12 +272,12 @@ export function mountArmaxGamepad(root, { getMode, getState, pause }) {
     // controllers confirm together, the menu receives at most one action.
     const groups = local ? localPads(pads, seats) : [pads];
     // The RPG's combat mapping exposes LB, RB and X as discrete menu actions.
-    // They drive replay controls here and never enter the fight input channels.
-    const samplerMode = playing ? 'blocked' : mode === 'replay' ? 'combat' : 'menu';
+    // They drive replay controls and guide tabs outside the fight channels.
+    const samplerMode = playing ? 'blocked' : mode === 'replay' || mode === 'guide' ? 'combat' : 'menu';
     const samples = groups.map((group, i) => channels[i].sample(group, now, samplerMode));
     if (samples.some((sample) => sample.lost)) {
       reset();
-      if (playing) pause(true);
+      if (playing || lab) pause(true);
       return;
     }
     if (playing) {
@@ -274,16 +297,19 @@ export function mountArmaxGamepad(root, { getMode, getState, pause }) {
     const method = doc.documentElement.dataset;
     if (input.actions.length || input.scroll) method.inputMethod = 'gamepad';
     if (method.inputMethod !== 'gamepad') return;
-    const panel = root.querySelector(mode === 'match' ? '.armax-match-overlay' : '.armax-screen');
+    const panel = lab || root.querySelector(mode === 'match' ? '.armax-match-overlay' : '.armax-screen');
     if (!panel) return;
     if (!marked && panel.contains(doc.activeElement)) markFocus(doc.activeElement);
     if (!input.actions.length && !input.scroll) return;
-    if (input.actions.length) menuAction(panel, mode, input.actions[0]);
-    else
-      getGamepadScrollTarget(panel, doc.activeElement)?.scrollBy({
+    if (input.actions.length) menuAction(panel, lab ? 'lab' : mode, input.actions[0]);
+    else {
+      const page = mode === 'guide' ? panel.querySelector?.('.armax-guide-page:not([hidden])')
+        : lab && panel.querySelector?.('.practice-body');
+      (page || getGamepadScrollTarget(panel, doc.activeElement))?.scrollBy({
         top: input.scroll * elapsed * 0.52,
         behavior: 'instant',
       });
+    }
   }
 
   function consume(side = 0) {

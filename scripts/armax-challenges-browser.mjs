@@ -157,6 +157,7 @@ try {
   await verify(3);
   pass('Soutien, récupération, relais et frappe du nouveau combattant');
   await next('guard');
+  await btn('pause').click();
   await btn('selection').click();
   await el('[name="challenge"]').waitFor();
   assert.equal(await el('[name="challenge"]').inputValue(), 'guard');

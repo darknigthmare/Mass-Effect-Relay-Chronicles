@@ -48,6 +48,8 @@ const openArmax = async () => {
 const ready = async () => {
   await el('.armax-arena canvas').waitFor();
   await el('.armax-loading[hidden]').waitFor({ state: 'attached' });
+  // A slow initial WebGL draw can trigger the interruption pause.
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
   if (await button('resume').isVisible()) await click('resume');
 };
 
@@ -151,6 +153,7 @@ async function teams() {
   assert.match(await text(actor(1)), /Tavin Rhex/);
   assert.equal(await number('[data-hp="0"]'), hpBefore - 45);
   await capture('assist-recovery');
+  await click('pause');
   await click('selection');
   check('P2 support guide, 25-point call, 45 damage and cooldown without changing the active fighter');
 }
@@ -249,6 +252,7 @@ async function practice() {
   await launch();
   await ready();
   const start = async (lesson) => {
+    await click('practice-toggle');
     await click('practice-lessons');
     await page.selectOption('[data-practice-lesson]', lesson);
     await click('practice-lesson');
@@ -286,6 +290,7 @@ async function practice() {
   await capture('practice-reload');
   check('Super connects and Mara replenishes her empty salvos in two further lessons');
   await click('practice-free');
+  await click('practice-toggle');
   await click('practice-settings');
   for (const [field, value] of Object.entries({
     side: 'right',
@@ -298,14 +303,20 @@ async function practice() {
   await click('practice-apply');
   assert.equal(await number(meter(0)), 100);
   await waitText('[data-resource="0"]', 'Salves 0/3');
+  await click('practice-toggle');
   await click('practice-analysis');
   await click('practice-boxes');
   await el('svg[data-practice-boxes]').waitFor();
+  await click('practice-dismiss');
   await page.keyboard.press('o');
+  await click('practice-toggle');
+  await click('practice-analysis');
   await el('[data-practice-history] li').waitFor();
   await waitText('[data-practice-history]', 'Prise');
   await waitText('[data-practice-result]', 'Touche reçue');
   await capture('practice-analysis');
+  await click('practice-dismiss');
+  await click('pause');
   await click('selection');
   check('Custom free practice, collision boxes and input log');
 }

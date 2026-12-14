@@ -1,5 +1,4 @@
-.armax-ally,
-.armax-reserve {
+.armax-ally {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -11,8 +10,7 @@
   border-top: 1px solid #345269;
   padding-top: 8px;
 }
-.armax-ally img,
-.armax-reserve img {
+.armax-ally img {
   width: 42px;
   height: 45px;
   object-fit: cover;
@@ -20,8 +18,7 @@
   border: 1px solid #3f6274;
   background: linear-gradient(130deg, #21435b, #0a1823);
 }
-.armax-ally > div,
-.armax-reserve > div {
+.armax-ally > div {
   min-width: 0;
   flex: 1;
 }
@@ -43,75 +40,6 @@
 .armax-profiles > div + div .armax-ally strong {
   color: #ffba79;
 }
-.armax-reserve {
-  margin-top: 6px;
-  padding: 4px 7px 4px 4px;
-  background: #0d2130;
-  border-left: 2px solid #78dafa;
-  font-variant-numeric: tabular-nums;
-  font-size: 12px;
-}
-.armax-p1 .armax-reserve {
-  border-left-color: #ffb370;
-}
-.armax-reserve-name {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.armax-reserve-name span {
-  color: #e4bc81;
-  white-space: nowrap;
-}
-.armax-reserve[data-ready='true'] span {
-  color: #78dfc7;
-}
-.armax-reserve[data-ko='true'] {
-  filter: grayscale(1);
-  opacity: 0.76;
-}
-.armax-reserve strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: 550;
-}
-.armax-reserve small {
-  display: block;
-  color: #adcbda;
-  font-size: 11px;
-}
-.armax-reserve img {
-  height: 37px;
-  width: 34px;
-}
-.armax-reserve .armax-bar {
-  height: 5px;
-  margin: 4px 0;
-  border: none;
-}
-.armax-reserve .armax-bar i {
-  background: #72c5b1;
-}
-.armax-team .armax-arena-wrap {
-  width: min(100%, 1180px, max(420px, calc((100dvh - 434px) * 16 / 9)));
-}
-.armax-team .armax-meter > span {
-  color: #e7c08e;
-}
-.armax-team [data-armax='partner'] {
-  border-color: #a3895d;
-  color: #ebc793;
-}
-.armax-team [data-armax='partner'][data-ready='true'] {
-  background: #12443f;
-  border-color: #7bceb8;
-  color: #c3ffec;
-}
-.armax-team .armax-help span + span {
-  display: none;
-}
 .armax-resumes {
   display: grid;
   gap: 5px;
@@ -128,28 +56,7 @@
 .armax-lobby .armax-profiles > div {
   min-width: 0;
 }
-@media (max-width: 1000px) {
-  .armax-team .armax-arena-wrap {
-    width: min(100%, max(380px, calc((100dvh - 455px) * 16 / 9)));
-  }
-}
 @media (max-width: 760px) {
-  .armax-reserve {
-    margin-top: 4px;
-    font-size: 10px;
-    gap: 4px;
-    padding: 4px;
-  }
-  .armax-reserve img {
-    display: none;
-  }
-  .armax-reserve-name {
-    display: grid;
-    gap: 2px;
-  }
-  .armax-reserve small {
-    font-size: 9px;
-  }
   .armax-ally {
     gap: 5px;
   }
@@ -161,84 +68,8 @@
   .armax-ally small {
     font-size: 11px;
   }
-  .armax-team .armax-meter > span {
-    font-size: 0;
-  }
-  .armax-team .armax-meter > span::after {
-    content: 'COORD.';
-    font-size: 8px;
-  }
-  .armax-team .armax-hud {
-    gap: 5px;
-    grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr);
-  }
-  .armax-team .armax-attacks [data-armax='partner'] {
-    grid-column: span 2;
-  }
-  .armax-team .armax-match-overlay {
-    font-size: 12px;
-  }
 }
-/* Keep guard with the direction pad when the full repertoire is visible. */
-@media (min-width: 1001px) {
-  .armax-touch:has([data-armax-attack='S2']) .armax-dpad {
-    flex-shrink: 0;
-  }
-  .armax-touch:has([data-armax-attack='S2']) button {
-    padding-inline: clamp(6px, calc(3vw - 31px), 12px);
-    font-size: 14px;
-  }
-  .armax-touch:has([data-armax-attack='S2']) kbd {
-    margin-left: 3px;
-  }
-}
-.armax-team [data-armax='assist'] {
-  border-color: #5b9ab2;
-  color: #9adbf0;
-}
-.armax-team [data-armax='duo'] {
-  color: #dbc3f5;
-  border-color: #9e83bd;
-}
-.armax-team [data-armax='assist'][data-ready='true'] {
-  background: #12443f;
-  color: #c3ffec;
-  border-color: #7bceb8;
-}
-.armax-team [data-armax='duo'][data-ready='true'] {
-  background: #593879;
-  color: #fff;
-  border-color: #e0c1fc;
-}
-.armax-team .armax-meter .armax-bar {
-  position: relative;
-}
-.armax-team .armax-meter .armax-bar::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    to right,
-    transparent 8.1%,
-    #e3ba7f 8.1%,
-    #e3ba7f 8.5%,
-    transparent 8.5%,
-    transparent 33%,
-    #e3f5ff 33%,
-    #e3f5ff 33.4%,
-    transparent 33.4%
-  );
-}
-.armax-match:has([data-armax='duo']) .armax-meter .armax-bar::before {
-  position: absolute;
-  content: '';
-  width: 2px;
-  height: 100%;
-  left: 66.66%;
-  background: #e4c9ff;
-  z-index: 1;
-}
+
 .armax-match .armax-presentation {
   position: absolute;
   place-items: end center;
@@ -273,16 +104,7 @@
   .armax-match .armax-presentation button.secondary {
     font-size: 11px;
   }
-  .armax-arena-wrap:has(.armax-presentation:not([hidden])) {
-    aspect-ratio: 16/9;
-  }
   .armax-match .armax-presentation span {
     display: none;
-  }
-  .armax-team .armax-attacks:has([data-armax='duo']) [data-armax='partner'] {
-    grid-column: auto;
-  }
-  .armax-team .armax-attacks:has([data-armax='assist']) [data-armax='duo'] {
-    grid-column: 1/-1;
   }
 }

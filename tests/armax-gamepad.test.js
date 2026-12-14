@@ -40,11 +40,14 @@ function harness(mode = 'match') {
   const ui = { mode, state: { phase: 'playing', paused: false, repertoire: false }, doc, pauses: [] };
   const panel = (controls) => ({
     controls,
-    querySelectorAll: () => controls,
+    querySelectorAll: (selector) => selector === '[data-guide-tab]'
+      ? controls.filter((item) => item.dataset.guideTab)
+      : controls,
     contains: (element) => controls.includes(element),
   });
   ui.overlay = panel([]);
   ui.screen = panel([]);
+  ui.lab = panel([]);
   ui.button = (name, props = {}) => ({
     dataset: { armax: name },
     tagName: 'BUTTON',
@@ -71,6 +74,7 @@ function harness(mode = 'match') {
     querySelector(s) {
       if (s === '.armax-screen') return ui.screen;
       if (s === '.armax-match-overlay') return ui.overlay;
+      if (s === '.armax-lab-open [data-practice-menu]:not([hidden])') return ui.labOpen ? ui.lab : null;
       return ui.screen.controls.find((item) => s === `[data-armax="${item.dataset.armax}"]`);
     },
   };
@@ -521,4 +525,106 @@ test('replay Start, shoulders, X and seek control only the visible replay', () =
   pad.mode = 'match';
   pad.press([2]);
   assert.equal(pad.consume().attack, null, 'no input carried out of playback');
+});
+
+test('les gâchettes hautes et la croix changent de catégorie, B referme le guide sans frapper', () => {
+  const pad = harness('guide');
+  const back = pad.button('guide-close');
+  const page = pad.button('page', { getAttribute: (name) => name === 'role' ? 'tabpanel' : null });
+  const move = pad.button('move');
+  const tabs = ['special', 'strikes', 'combos'].map((guideTab, i) => pad.button(null, {
+    dataset: { guideTab },
+    tabIndex: i ? -1 : 0,
+    getAttribute(name) { return name === 'aria-selected' ? String(this.tabIndex === 0) : null; },
+    click() {
+      for (const tab of tabs) tab.tabIndex = tab === this ? 0 : -1;
+      this.focus();
+    },
+  }));
+  pad.screen.controls.push(back, ...tabs, page, move);
+  back.focus();
+  for (const [button, index] of [[4, 2], [5, 0], [14, 2], [15, 0], [5, 1]]) {
+    pad.poll();
+    pad.press([button]);
+    pad.press([button]);
+    assert.equal(pad.doc.activeElement, tabs[index]);
+    assert.ok(tabs[index].attrs.has('data-gamepad-focus'));
+  }
+  pad.press([13]);
+  assert.equal(pad.doc.activeElement, move);
+  pad.press([0]);
+  assert.equal(move.clicks, 1);
+  pad.press([1]);
+  assert.equal(back.clicks, 1);
+  assert.equal(pad.consume().attack, null);
+});
+
+test('View + LB ouvre le laboratoire, qui garde le focus et rend le contrôle au repos', () => {
+  for (const close of [1, 9]) {
+    const pad = harness();
+    pad.state.mode = 'training';
+    const toggle = pad.button('practice-toggle', { click() { pad.labOpen = true; } });
+    const dismiss = pad.button('practice-dismiss', { click() { pad.labOpen = false; } });
+    const lessons = pad.button('practice-lessons');
+    pad.screen.controls.push(toggle);
+    pad.lab.controls.push(dismiss, lessons);
+    pad.poll();
+    pad.press([8, 4]);
+    assert.equal(pad.labOpen, true);
+    assert.equal(pad.consume().guard, undefined);
+    dismiss.focus();
+    pad.poll();
+    pad.press([13]);
+    assert.equal(pad.doc.activeElement, lessons);
+    pad.press([0]);
+    assert.equal(lessons.clicks, 1);
+    pad.press([close]);
+    assert.equal(pad.labOpen, false);
+    pad.press([0]);
+    assert.equal(pad.consume().attack, null);
+    pad.poll();
+    pad.press([0]);
+    assert.equal(pad.consume().attack, 'S');
+    assert.deepEqual(pad.pauses, []);
+  }
+});
+
+test('les raccourcis hors laboratoire respectent les exercices et les boutons désactivés', () => {
+  const pad = harness();
+  pad.state.mode = 'training';
+  const tape = { hidden: false };
+  const close = pad.button('practice-close', {
+    closest: (selector) => selector === '[data-practice-tape]' ? tape : null,
+    getClientRects: () => [],
+  });
+  pad.screen.controls.push(close);
+  for (const [exercise, disabled, hidden] of [[false, false, false], [true, false, false], [false, true, false], [false, false, true]]) {
+    tape.hidden = exercise;
+    Object.assign(close, { disabled, hidden });
+    pad.poll();
+    pad.press([8, 2]);
+    assert.equal(close.clicks, 1);
+    assert.equal(pad.consume().attack, null);
+  }
+});
+
+test('le stick droit fait défiler la page ouverte sans déplacer le focus des onglets', () => {
+  for (const lab of [false, true]) {
+    const pad = harness(lab ? 'match' : 'guide');
+    pad.state.mode = 'training';
+    pad.labOpen = lab;
+    const menu = lab ? pad.lab : pad.screen;
+    const tab = pad.button('tab');
+    const scroll = [];
+    const page = { scrollBy: ({ top }) => scroll.push(top) };
+    const selector = lab ? '.practice-body' : '.armax-guide-page:not([hidden])';
+    menu.querySelector = (key) => key === selector ? page : null;
+    menu.controls.push(tab);
+    tab.focus();
+    pad.poll();
+    pad.press([], [0, 0, 0, 1]);
+    pad.press([], [0, 0, 0, -1]);
+    assert.ok(scroll[0] > 0 && scroll[1] < 0);
+    assert.equal(pad.doc.activeElement, tab);
+  }
 });

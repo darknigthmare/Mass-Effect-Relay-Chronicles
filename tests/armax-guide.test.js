@@ -4,6 +4,7 @@ import { ARMAX_FIGHTERS } from '../src/armax-data.js';
 import { guideMarkup, armaxGuideCombos } from '../src/armax-guide.js';
 import { createArmaxMatch, stepArmaxMatch } from '../src/armax-engine.js';
 import { TEAM_RULES, teamProfile } from '../src/armax-team.js';
+import { armaxRepertoire } from '../src/armax-moves.js';
 import { createLocalOpponent, localKeyGuide } from '../src/armax-local.js';
 
 const digits = { L: 1, M: 2, H: 3, S: 4, S2: 5, S3: 6, S4: 7, super: 8 };
@@ -175,5 +176,62 @@ test('le guide de Keela précise la frappe basse contre le drone selon le côté
     const guide = guideMarkup(fighter, true, './', seat, true);
     assert.ok(guide.includes('Face au drone, appuyez sur ↓ + ' + (seat ? '1' : 'J')));
     assert.doesNotMatch(guideMarkup(fighter, false, './', seat, true), /Face au drone/);
+  }
+});
+
+test('les catégories ont chacune un panneau dédié et un seul onglet actif', () => {
+  const [fighter, partner] = ARMAX_FIGHTERS;
+  for (const [local, training, team, categories] of [
+    [true, false, undefined, ['special', 'strikes', 'combos', 'controls']],
+    [false, true, undefined, ['special', 'strikes', 'combos', 'controls', 'practice']],
+    [false, true, 'hybrid', ['team', 'special', 'strikes', 'combos', 'controls', 'practice']],
+    [true, false, 'tag', ['team', 'special', 'strikes', 'combos', 'controls']],
+  ]) {
+    const html = guideMarkup(fighter, true, '/', local ? 1 : 0, local, team, partner, training);
+    const tabs = [...html.matchAll(/<button [^>]*data-guide-tab="(\w+)"[^>]*>/g)];
+    assert.deepEqual(tabs.map(([, id]) => id), categories);
+    const pages = [...html.matchAll(/<article class="armax-guide-page"[^>]*>/g)];
+    assert.equal(pages.length, tabs.length);
+    for (const [i, [tab, id]] of tabs.entries()) {
+      assert.ok(tab.includes(`aria-selected="${i === 0}"`));
+      assert.ok(tab.includes(`tabindex="${i ? -1 : 0}"`));
+      assert.ok(tab.includes(`aria-controls="armax-page-${id}"`));
+      assert.ok(pages[i][0].includes(`id="armax-page-${id}"`));
+      assert.ok(pages[i][0].includes(`aria-labelledby="armax-tab-${id}"`));
+      assert.equal(pages[i][0].includes(' hidden'), i > 0);
+    }
+  }
+});
+
+test('le guide détaille les trois phases et les dégâts de chacune des 160 techniques du Répertoire', () => {
+  for (const fighter of ARMAX_FIGHTERS) {
+    const html = guideMarkup(fighter, true, '/');
+    const { specials, super: ultimate, command, normalMoves, throw: grab } = armaxRepertoire(fighter.id);
+    const moves = [...specials, ultimate, command, ...normalMoves, grab];
+    const rows = [...html.matchAll(/<li>([\s\S]*?)<\/li>/g)];
+    assert.equal(rows.length, 16);
+    for (const [index, { startupFrames: start, activeFrames: active, recoveryFrames: end, damage }] of moves.entries()) {
+      const row = rows[index][1];
+      assert.ok(row.includes('data-guide-move aria-expanded="false"'));
+      assert.ok(row.includes('class="armax-frame-detail" hidden'));
+      assert.ok(row.includes(`class="armax-move-damage"><b>${damage}</b>`));
+      assert.ok(row.includes(`class="armax-move-time"><b>${start} / ${active} / ${end}</b>`));
+      assert.ok(row.includes(`<span>Préparation ${start}</span><span>Activité ${active}</span><span>Retour ${end}</span>`));
+    }
+  }
+});
+
+test('les neuf entrées classiques distinguent les frappes basses et la protection sans dégâts', () => {
+  for (const fighter of ARMAX_FIGHTERS) {
+    const html = guideMarkup(fighter, false, '/');
+    assert.equal(html.match(/data-guide-move /g).length, 9);
+    assert.equal(html.match(/<kbd>Bas \+ [JKL]<\/kbd>/g).length, 3);
+    assert.equal(html.match(/class="armax-frame-detail"/g).length, 9);
+    assert.doesNotMatch(html, /undefined|NaN/);
+    if (fighter.specialKind === 'shield') {
+      const first = html.split('data-guide-move')[1];
+      assert.ok(first.includes('Soutien'));
+      assert.ok(first.includes('class="armax-move-damage"><b>0</b>'));
+    }
   }
 });

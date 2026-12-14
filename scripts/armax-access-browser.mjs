@@ -31,11 +31,16 @@ const button = (name) => elem('[data-armax="' + name + '"]:visible');
 const tap = (name) => button(name).tap();
 const select = (name, value) => page.selectOption('[name="' + name + '"]', value);
 const stored = () => page.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
-const launch = async () => {
-  await elem('.armax-launch').tap();
+const ready = async () => {
   await elem('.armax-arena canvas').waitFor();
   await elem('.armax-loading[hidden]').waitFor({ state: 'attached' });
+  // Wait for WebGL's first upload on a software renderer before tapping.
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
   if (await button('resume').isVisible()) await tap('resume');
+};
+const launch = async () => {
+  await elem('.armax-launch').tap();
+  await ready();
 };
 const message = (text) =>
   page.waitForFunction((t) => document.querySelector('.armax-live').textContent.includes(t), text);
@@ -111,6 +116,8 @@ try {
     Object.defineProperty(navigator, 'getGamepads', { configurable: true, value: () => pads });
   });
   await launch();
+  assert.ok(await elem('.armax-touch [data-armax-hold="right"]').isVisible());
+  assert.equal(await button('selection').count(), 0);
   await tap('partner');
   await message('Coordination insuffisante');
   await tap('taunt');
@@ -131,13 +138,19 @@ try {
   await padKey(1, 11, true);
   await message(teamProfile('nacre_tavin_rhex').taunt.line);
   await padKey(1, 11, false);
+  await padKey(1, 9, true);
+  await button('resume').waitFor();
+  await padKey(1, 9, false);
+  const pause = elem('.armax-pause-menu');
+  assert.match(await pause.textContent(), /Duel local · Assistance/);
+  assert.deepEqual(await pause.locator('.armax-pause-info strong').allTextContents(), ['Mara Vey', 'Tavin Rhex']);
   await tap('selection');
   await page.evaluate(() => {
     delete navigator.getGamepads;
   });
   assert.deepEqual(await stored(), initial);
   check(
-    'Réserve corrigée après doublon, miroir entre équipes, tactile J1, L3 et R3 simulés de J2, aucun enregistrement',
+    'Réserve corrigée après doublon, miroir entre équipes, tactile J1, L3, R3 et Start simulés de J2, aucun enregistrement',
   );
   await select('mode', 'cpu');
   for (const [level, format] of [
@@ -149,6 +162,7 @@ try {
     assert.equal(await elem('[name="difficulty"]').inputValue(), level);
     await launch();
     await page.waitForFunction(() => parseInt(document.querySelector('[data-shield-value="0"]').textContent) < 220);
+    await tap('pause');
     await tap('selection');
   }
   assert.deepEqual(await stored(), initial);
@@ -160,7 +174,7 @@ try {
   await elem('.armax-rush-portrait').evaluate((img) => img.decode());
   await screenshot('rush-mobile');
   await tap('rush-fight');
-  await elem('.armax-arena canvas').waitFor();
+  await ready();
   await tap('pause');
   await button('resume').waitFor();
   assert.equal(await button('restart').count(), 0);

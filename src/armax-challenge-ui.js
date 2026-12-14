@@ -72,5 +72,6 @@ export function challengeResult(game) {
     <p>${esc(completed ? feedback : spec.tip)}</p>
     <button class="primary" data-armax="restart">Réessayer</button>
     <button class="secondary" data-armax="challenge-next">Défi suivant · ${esc(next.name)}</button>
-    <button class="secondary" data-armax="selection">Sélection</button></div>`;
+    <button class="secondary" data-armax="selection">Sélection</button>
+    <button class="secondary" data-armax="exit">Quitter Armax</button></div>`;
 }

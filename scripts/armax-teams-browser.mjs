@@ -16,7 +16,7 @@ const browser = await chromium.launch({
 });
 const desktop = { width: 1280, height: 850 };
 const mobile = { width: 390, height: 844 };
-const page = await browser.newPage({ viewport: desktop });
+const page = await browser.newPage({ viewport: desktop, hasTouch: true });
 const report = { url, browser: browser.version(), checks: [], captures: [], errors: [], passed: false };
 const check = (name) => {
   report.checks.push(name);
@@ -46,6 +46,8 @@ const openArmax = async () => {
 const ready = async () => {
   await el('.armax-arena canvas').waitFor();
   await el('.armax-loading[hidden]').waitFor({ state: 'attached' });
+  // A slow initial WebGL draw can trigger the interruption pause.
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
   if (await button('resume').isVisible()) await click('resume');
 };
 
@@ -89,27 +91,33 @@ async function exercises() {
   await choose('rivalPartner', 'nacre_ghoran_brakk');
   await click('guide');
   assert.match(await text('.armax-partner-guide'), /Écart biotique/);
-  assert.match(await text('.armax-guide'), /Démo duo J2/);
   assert.equal(await page.locator('.armax-guide-order').count(), 3);
   await capture('hybrid-guide');
+  await el('[data-guide-tab="practice"]').click();
+  assert.match(await text('.armax-guide [role="tabpanel"]:visible'), /Démo duo J2/);
   await click('guide-close');
   await launch();
   await ready();
   const special = el('[data-armax-attack="S"]'),
     ultimate = el('[data-armax-attack="super"]');
+  assert.ok(await special.isVisible());
   assert.equal(await special.getAttribute('title'), 'Tir concussif');
-  await click('practice-record');
-  await click('practice-meter');
+  const lab = async (action) => {
+    if (await button('practice-toggle').isVisible()) await click('practice-toggle');
+    await click('practice-' + action);
+  };
+  await lab('record');
+  await lab('meter');
   assert.equal(await number(meter(0)), 0);
   assert.equal(await number(meter(1)), 300);
   assert.ok(await ultimate.isEnabled());
   assert.equal(await special.getAttribute('title'), 'Tir de contention');
-  await click('practice-stop');
+  await click('practice-halt');
   assert.ok(await ultimate.isDisabled());
   assert.equal(await special.getAttribute('title'), 'Tir concussif');
   check('Training special names and Super button follow J2 while recording and revert to J1 on stop');
-  await click('practice-reset');
-  await click('practice-lessons');
+  await lab('reset');
+  await lab('lessons');
   assert.deepEqual(
     await page.locator('[data-practice-lesson] option').evaluateAll((options) => options.map((option) => option.value)),
     ['tag', 'assist', 'duo'],
@@ -134,6 +142,8 @@ async function exercises() {
 
   await click('practice-next');
   assert.equal(await number(meter(0)), 200);
+  assert.equal(await text('[data-power="0"] [data-level]'), '2');
+  assert.equal(await el('[data-power="0"]').getAttribute('data-ready'), 'duo');
   await key('y');
   await waitText('.armax-live', 'Offensive coordonnée');
   await page.waitForFunction(() => parseInt(document.querySelector('[data-shield-value="1"]').textContent) <= 100);
@@ -148,7 +158,7 @@ async function exercises() {
   check('Y spends exactly 200, the two partners deal 360 combined, neither team gains coordination');
 
   await click('practice-free');
-  await click('practice-demo');
+  await lab('demo');
   await page.keyboard.down('Shift');
   try {
     await waitText('.armax-live', 'garde haute');
@@ -158,14 +168,14 @@ async function exercises() {
   } finally {
     await page.keyboard.up('Shift');
   }
-  await click('practice-analysis');
+  await lab('analysis');
   await waitText('[data-practice-history]', 'J2 · Super duo');
   await waitText('[data-practice-result]', 'Garde');
   await capture('duo-guard');
   check('A standing guard stops the demo opener with only 18 chip damage and records the J2 command');
-  await click('practice-reset');
+  await lab('reset');
 
-  await click('practice-settings');
+  await lab('settings');
   assert.equal(await page.locator('.practice-players fieldset').count(), 4);
   for (const [field, value] of Object.entries({
     position: 'close',
@@ -193,9 +203,10 @@ async function exercises() {
   await waitText('.armax-live', 'Partenaire en récupération');
   assert.equal(await number(meter(0)), 100);
   await capture('hybrid-forced-relay');
-  await click('practice-reset');
+  await lab('reset');
   assert.equal(await text(actor(1)), 'Tavin Rhex');
   assert.equal(await number(hp(1)), 250);
+  await click('pause');
   await click('selection');
   check('Four independent health settings, free KO replacement, shared cooldown and original lineup on reset');
 }
@@ -219,6 +230,7 @@ async function localControls() {
   await key('-');
   await waitText('.armax-live', 'Tavin Rhex · Coordination insuffisante (25)');
   assert.equal(await number(meter(1)), 0);
+  await click('pause');
   await click('selection');
   check('P2 guide, physical Equal and Minus target only J2, unpaid orders spend nothing');
 }
@@ -254,8 +266,11 @@ async function finish() {
   await launch();
   await ready();
   await winRound();
+  const wins = page.locator('[data-wins="1"] i.won');
+  assert.equal(await wins.count(), 1);
   await click('next');
   await winRound();
+  assert.equal(await wins.count(), 2);
   await button('finish').waitFor();
   assert.match(await button('finish').textContent(), /Neutralisation coordonnée/);
   await key('f');

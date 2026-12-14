@@ -7,6 +7,8 @@ import { createPracticeLab, practiceDummies, practiceLessons, practiceLineup } f
 const button = (id, label, extra = '') =>
   `<button type="button" class="secondary" data-armax="practice-${id}" ${extra}>${label}</button>`;
 
+const tabButton = (id, label) => button(id, label, `aria-controls="practice-${id}" aria-expanded="false"`);
+
 function field(key, title, values, selected) {
   return `<label>${title}<select data-practice-field="${key}">${Object.entries(values)
     .map(([v, text]) => `<option value="${v}"${String(selected) === v ? ' selected' : ''}>${text}</option>`)
@@ -31,40 +33,89 @@ function playerFields(index, teamMode) {
 
 export function practiceMarkup(dummy) {
   return `<div class="armax-practice">
-    <output data-practice aria-live="off"></output>
-    <div class="practice-goal" data-practice-goal hidden>
-      <span role="status"></span>
-      ${button('next', 'Suivant', 'hidden')}${button('free', 'Libre')}
-    </div>
-    <div class="practice-nav">
-      ${button('lessons', 'Exercices')}${button('settings', 'Réglages')}${button('analysis', 'Analyse')}${button('reset', 'Réinitialiser')}
-    </div>
-    <div class="practice-nav" data-practice-tape>
-      ${button('demo', 'Démo duo J2', 'hidden')}
-      ${button('close', 'Au contact')}${button('meter', 'Jauge max')}${button('record', 'Enregistrer')}${button('play', 'Boucle')}${button('stop', 'Arrêter')}
-    </div>
-    <section class="practice-drawer" data-practice-panel="lessons" hidden>
-      <label>Exercice guidé<select data-practice-lesson></select></label>
-      ${button('lesson', 'Commencer')}
-      <small>Le parcours dépend des deux combattants et des règles. Les exercices ne modifient pas la campagne.</small>
-    </section>
-    <section class="practice-drawer" data-practice-panel="settings" hidden>
-      <div class="practice-layout">
-        ${field('side', 'Côté de J1', { left: 'Gauche', right: 'Droite' }, 'left')}
-        ${field('position', 'Position', { start: 'Départ', mid: 'Mi-distance', close: 'Au contact', wall: 'Cible au mur' }, 'start')}
-        ${field('dummy', 'Mannequin', practiceDummies, dummy)}
+    <div class="practice-overlay">
+      <div class="practice-goal" data-practice-goal hidden>
+        <span role="status"></span>
+        ${button('next', 'Suivant', 'hidden')}${button('free', 'Libre')}
       </div>
-      <div class="practice-players"></div>
-      ${button('apply', 'Appliquer en mode libre')}
-      <small data-practice-reset-info>Une protection incomplète commence à se recharger après cinq secondes sans combat.</small>
-    </section>
-    <section class="practice-drawer" data-practice-panel="analysis" hidden>
-      <div class="practice-readout"><strong data-practice-result></strong><span data-practice-distance></span></div>
-      ${button('boxes', 'Zones de contact', 'aria-pressed="false"')}
-      <ol aria-label="Dernières entrées, de la plus récente à la plus ancienne" data-practice-history></ol>
-      <small>Chaque pas dure 1/60 s. Les points marquent les pieds et les centres des tirs. Portée de mêlée en orange, exposition aux projectiles en bleu. Les pointillés indiquent la préparation.</small>
+      <div class="practice-signal" data-practice-signal hidden>
+        <span></span>${button('halt', 'Arrêter')}
+      </div>
+    </div>
+    ${button('toggle', '<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16M7 1v6m6 0v6m-6 0v6" stroke="currentColor" stroke-width="2"/></svg>Labo<kbd>F2</kbd>', 'aria-controls="armax-lab" aria-expanded="false" aria-keyshortcuts="F2" title="Laboratoire · F2" aria-label="Ouvrir le laboratoire"')}
+    <section class="practice-menu" data-practice-menu id="armax-lab" aria-label="Laboratoire d’entraînement" hidden>
+      <div class="practice-bar">
+        <strong>Entraînement</strong>
+        ${button('reset', 'Réinitialiser')}${button('dismiss', 'Fermer')}
+      </div>
+      <div class="practice-nav">
+        ${tabButton('lessons', 'Exercices')}${tabButton('settings', 'Réglages')}${tabButton('analysis', 'Analyse')}
+      </div>
+      <div class="practice-body">
+        <div class="practice-context"></div>
+        <section class="practice-drawer" id="practice-lessons" data-practice-panel="lessons" hidden>
+          <label>Exercice guidé<select data-practice-lesson></select></label>
+          ${button('lesson', 'Commencer')}
+        </section>
+        <section class="practice-drawer" id="practice-settings" data-practice-panel="settings" hidden>
+          <div class="practice-layout">
+            ${field('side', 'Côté de J1', { left: 'Gauche', right: 'Droite' }, 'left')}
+            ${field('position', 'Position', { start: 'Départ', mid: 'Mi-distance', close: 'Au contact', wall: 'Cible au mur' }, 'start')}
+            ${field('dummy', 'Mannequin', practiceDummies, dummy)}
+          </div>
+          <div class="practice-players"></div>
+          ${button('apply', 'Appliquer en mode libre')}
+          <small data-practice-reset-info>La protection revient après cinq secondes sans combat.</small>
+        </section>
+        <section class="practice-drawer" id="practice-analysis" data-practice-panel="analysis" hidden>
+          <div class="practice-readout"><strong data-practice-result></strong><span data-practice-distance></span></div>
+          ${button('boxes', 'Zones de contact', 'aria-pressed="false"')}
+          <ol aria-label="Entrées, les plus récentes en premier" data-practice-history></ol>
+          <small>1 pas = 1/60 s. Points aux pieds et au centre des tirs. Orange pour la mêlée, bleu pour les tirs, pointillés pendant la préparation.</small>
+        </section>
+        <output data-practice aria-live="off"></output>
+        <div class="practice-tape" data-practice-tape>
+          ${button('close', 'Au contact')}${button('meter', 'Jauge max')}${button('demo', 'Démo duo J2', 'hidden')}
+          ${button('record', 'Enregistrer')}${button('play', 'Boucle')}${button('stop', 'Arrêter')}
+        </div>
+      </div>
     </section>
   </div>`;
+}
+
+export function practicePanelOpen(root) {
+  return !!root.querySelector('.armax-practice:not([hidden]) [data-practice-menu]:not([hidden])');
+}
+
+// Keep a single set of lesson controls. Inside the open panel they belong to
+// its tab order. During combat they stay directly reachable on the HUD.
+export function togglePracticePanel(root, open = !practicePanelOpen(root)) {
+  const panel = root.querySelector('.armax-practice');
+  if (!panel || (open && panel.hidden)) return false;
+  const menu = panel.querySelector('[data-practice-menu]');
+  if (open === !menu.hidden) return open;
+  const read = (key) => panel.querySelector(`[data-armax="practice-${key}"]`);
+  const trigger = read('toggle');
+  panel.closest('.armax-match').classList.toggle('armax-lab-open', open);
+  menu.hidden = !open;
+  trigger.hidden = open;
+  trigger.setAttribute('aria-expanded', String(open));
+  read('halt').hidden = open || read('stop').disabled;
+  const slot = panel.querySelector(open ? '.practice-context' : '.practice-overlay');
+  slot.append(panel.querySelector('[data-practice-goal]'), panel.querySelector('[data-practice-signal]'));
+  if (open) {
+    menu.querySelector('.practice-body').scrollTop = 0;
+    const focus = read('stop').disabled ? read('lessons') : read('stop');
+    focus.focus({ preventScroll: true });
+    if (focus === read('stop')) focus.scrollIntoView({ block: 'nearest' });
+  } else {
+    for (const drawer of menu.querySelectorAll('[data-practice-panel]')) {
+      drawer.hidden = true;
+      read(drawer.dataset.practicePanel).setAttribute('aria-expanded', 'false');
+    }
+    if (!panel.hidden) trigger.focus({ preventScroll: true });
+  }
+  return open;
 }
 
 function drawBoxes(root, state, show) {
@@ -80,8 +131,8 @@ function drawBoxes(root, state, show) {
     overlay.setAttribute('data-practice-boxes', '');
     root.querySelector('.armax-arena-wrap').append(overlay);
   }
-  // Match the orthographic camera's centred 16:9 area, with the origin on
-  // the floor. Portrait offsets have no effect on the foot collision anchors.
+  // The arena view adapts this SVG's viewBox to the camera on each render.
+  // Portrait offsets have no effect on the foot collision anchors.
   const floor = 9 - FLOOR;
   const point = (x, y) => `<circle cx="${x}" cy="${floor - y}" r=".105"/>`;
   function box({ left, right, bottom, top }, kind, pending = false) {
@@ -115,18 +166,27 @@ function drawBoxes(root, state, show) {
 
 export function createPracticeSession(dummy) {
   const lab = createPracticeLab(dummy);
-  let tab = '',
-    boxes = false,
+  let boxes = false,
     choices,
     previousHistory;
   let tick = 0,
-    reveal = '';
+    analyzing = false;
 
   function control(action, state, root) {
     const panel = root.querySelector('.armax-practice');
+    if (action === 'toggle' || action === 'dismiss') {
+      togglePracticePanel(root, action === 'toggle' ? undefined : false);
+      return state;
+    }
     if (['lessons', 'settings', 'analysis'].includes(action)) {
-      tab = tab === action ? '' : action;
-      reveal = tab;
+      for (const drawer of panel.querySelectorAll('[data-practice-panel]')) {
+        const key = drawer.dataset.practicePanel;
+        drawer.hidden = key !== action || !drawer.hidden;
+        panel
+          .querySelector(`[data-armax="practice-${key}"]`)
+          .setAttribute('aria-expanded', String(!drawer.hidden));
+      }
+      panel.querySelector('.practice-body').scrollTop = 0;
       return state;
     }
     if (action === 'boxes') {
@@ -142,13 +202,11 @@ export function createPracticeSession(dummy) {
           el.value,
         ]),
       );
-    const next = lab.control(action, state, data);
-    if (next !== state && ['apply', 'lesson', 'free', 'next', 'demo'].includes(action)) {
-      tab = '';
-      panel.querySelector('[data-armax="practice-reset"]').focus({ preventScroll: true });
-      if (lab.task) reveal = 'goal';
-      else if (lab.demo) reveal = 'demo';
-      else root.querySelector('.armax-screen').scrollTop = 0;
+    const next = lab.control(action === 'halt' ? 'stop' : action, state, data);
+    if (next !== state || ['meter', 'record', 'play', 'stop', 'halt'].includes(action)) {
+      togglePracticePanel(root, false);
+      if (['next', 'free', 'halt'].includes(action))
+        panel.querySelector('[data-armax="practice-toggle"]').focus({ preventScroll: true });
     }
     return next;
   }
@@ -159,7 +217,11 @@ export function createPracticeSession(dummy) {
     const command = (id) => el(`[data-armax="practice-${id}"]`);
     panel.hidden = state.phase !== 'playing' || state.paused;
     drawBoxes(root, state, boxes && !panel.hidden && !state.duo);
-    if (panel.hidden) return;
+    if (panel.hidden) {
+      togglePracticePanel(root, false);
+      analyzing = false;
+      return;
+    }
     if (!choices) {
       choices = practiceLessons(state);
       el('[data-practice-lesson]').innerHTML = choices
@@ -193,10 +255,19 @@ export function createPracticeSession(dummy) {
       (p, i) =>
         `J${i + 1} · ${practiceLabel(p)}${p.combo?.count ? ' · ' + p.combo.count + (p.combo.count === 1 ? ' coup / ' : ' coups / ') + p.combo.damage + ' dégâts' : ''}`,
     );
-    el('[data-practice]').textContent = [
-      status + (lab.length ? ' · ' + (lab.length / 60).toFixed(1) + ' s' : ''),
-      ...labels,
-    ].join('   |   ');
+    const duration = (lab.length / 60).toFixed(1).replace('.', ',') + ' s';
+    const summary = el('[data-practice]');
+    const summaryText = [lab.length ? status + ' · ' + duration : lab.demo ? status : '', ...labels]
+      .filter(Boolean)
+      .join('\n');
+    if (summary.textContent !== summaryText) summary.textContent = summaryText;
+    const signal = el('[data-practice-signal]');
+    signal.hidden = lab.mode === 'idle' && !lab.demo;
+    if (!signal.hidden) {
+      signal.firstElementChild.textContent =
+        lab.mode === 'idle' ? 'Démo duo · Garde pour bloquer' : status + ' · ' + duration;
+      command('halt').hidden = lab.mode === 'idle' || practicePanelOpen(root);
+    }
     const goal = el('[data-practice-goal]');
     goal.hidden = !lab.task;
     el('[data-practice-tape]').hidden = !!lab.task;
@@ -210,21 +281,8 @@ export function createPracticeSession(dummy) {
     command('play').disabled = !lab.length;
     command('stop').disabled = lab.mode === 'idle';
     command('record').disabled = lab.mode === 'record';
-    for (const drawer of panel.querySelectorAll('[data-practice-panel]')) {
-      drawer.hidden = drawer.dataset.practicePanel !== tab;
-      command(drawer.dataset.practicePanel).setAttribute('aria-expanded', String(!drawer.hidden));
-    }
-    if (reveal) {
-      const block =
-        reveal === 'goal'
-          ? goal
-          : reveal === 'demo'
-            ? el('[data-practice]')
-            : el(`[data-practice-panel="${reveal}"]`);
-      block.scrollIntoView({ block: 'nearest' });
-      reveal = '';
-    }
-    if (tab === 'analysis') {
+    analyzing = !el('[data-practice-panel="analysis"]').hidden;
+    if (analyzing) {
       command('boxes').setAttribute('aria-pressed', String(boxes));
       el('[data-practice-result]').textContent = lab.diagnosis || 'En attente d’un coup';
       el('[data-practice-distance]').textContent =
@@ -248,7 +306,7 @@ export function createPracticeSession(dummy) {
 
   return {
     get revision() {
-      return lab.revision + (boxes || tab === 'analysis' ? tick : 0);
+      return lab.revision + (boxes || analyzing ? tick : 0);
     },
     get mode() {
       return lab.mode;
