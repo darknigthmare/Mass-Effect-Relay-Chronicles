@@ -20,9 +20,9 @@ const setup = {
   dummy: 'idle',
 };
 
-test('Duel libre et local · chaque membre a neuf partenaires possibles, jamais son propre doublon', () => {
-  for (const mode of ['cpu', 'local'])
-    for (const teamMode of ['tag', 'assist']) {
+test('Duel libre, local et entraînement · chaque membre a neuf partenaires possibles, jamais son propre doublon', () => {
+  for (const mode of ['cpu', 'local', 'training'])
+    for (const teamMode of ['tag', 'assist', 'hybrid']) {
       for (const p of ARMAX_FIGHTERS) {
         const partners = new Set();
         for (const partner of ARMAX_FIGHTERS) {
@@ -51,8 +51,8 @@ test('Duel libre et local · chaque membre a neuf partenaires possibles, jamais 
     }
 });
 
-test('La sélection conserve les partenaires sans les activer en dehors du duel libre ou local', () => {
-  for (const mode of ['campaign', 'rush', 'tournament', 'training', 'boss', 'enemy']) {
+test('La sélection conserve les partenaires sans les activer dans les activités individuelles', () => {
+  for (const mode of ['campaign', 'rush', 'tournament', 'challenge', 'boss', 'enemy']) {
     const choice = { ...setup, mode };
     assert.equal(teamModeOf(choice), undefined);
     assert.deepEqual(selectedPartners(choice, selectedDuel(choice).opponent), []);

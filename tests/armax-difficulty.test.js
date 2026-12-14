@@ -275,3 +275,69 @@ test('sample bouts with all ten profiles show a faster veteran and a viable coun
     assert.ok(medium > light && light < 10);
   }
 });
+
+test('easy and veteran save coordination for a close duo, and wait during either side’s choreography', () => {
+  for (const level of ['easy', 'veteran'])
+    for (const teamMode of ['tag', 'hybrid']) {
+      const s = close(duel(0, { teamMode, repertoire: true }));
+      const cpu = createArmaxOpponent(level);
+      const [rival, p] = s.players;
+      p.meter = 200;
+      let requested = false;
+      for (let i = 0; i < 240 && !s.duo; i++) {
+        const input = cpu(s);
+        if (input.team === 'duo') {
+          assert.equal(requested, false);
+          requested = true;
+        }
+        assert.notEqual(input.attack, 'super');
+        stepArmaxMatch(s, [{}, input]);
+      }
+      assert.ok(requested, level + ' ' + teamMode);
+      assert.equal(s.duo.owner, 1);
+      const frozen = s.frame;
+      for (let n = 0; n < 72; n++) {
+        assert.deepEqual(cpu(s), {});
+        stepArmaxMatch(s);
+        assert.equal(s.frame, frozen);
+      }
+      assert.equal(s.duo, null);
+      assert.ok(rival.combo.damage >= 360);
+      assert.ok(p.meter < 100);
+      const other = close(duel(0, { teamMode }));
+      other.players[0].meter = 200;
+      stepArmaxMatch(other, [{ team: 'duo' }, {}]);
+      for (let n = 0; n < 18; n++) stepArmaxMatch(other);
+      assert.equal(other.duo.owner, 0);
+      assert.deepEqual(cpu(other), {});
+    }
+});
+
+test('the veteran conserves the individual super on neutral and special confirms unless the partner is out', () => {
+  for (const teamMode of ['tag', 'hybrid'])
+    for (const alive of [true, false]) {
+      const s = close(duel(0, { teamMode }));
+      const cpu = createArmaxOpponent('veteran');
+      const [rival, p] = s.players;
+      p.meter = 110;
+      if (!alive) s.teams[1].partner.hp = 0;
+      assert.equal(firstInput(s, cpu).attack, alive ? 'L' : 'super');
+      p.action = { kind: 'S', hit: true };
+      rival.hitstun = 18;
+      rival.effectFrames = 8;
+      assert.equal(cpu(s).attack, alive ? undefined : 'super');
+    }
+});
+
+test('hybrid support at close range stays available, but a vulnerable withdrawal needs an opening', () => {
+  for (const [gap, injured, expected] of [
+    [0.75, false, 'assist'],
+    [0.75, true, undefined],
+    [3, true, 'tag'],
+  ]) {
+    const s = close(duel(0, { teamMode: 'hybrid' }), gap);
+    s.players[1].meter = 25;
+    if (injured) s.players[1].hp = 400;
+    assert.equal(firstInput(s, createArmaxOpponent('veteran')).team, expected);
+  }
+});

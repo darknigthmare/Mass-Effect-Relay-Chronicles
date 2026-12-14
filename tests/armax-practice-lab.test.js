@@ -256,3 +256,25 @@ test('a projectile avoided by jumping is recorded as a miss only when it expires
   t.until(() => !t.state.projectiles.length);
   assert.match(t.lab.diagnosis, /J2 · Échec · .* sans touche/);
 });
+
+test('the drone lesson requires destruction after deployment, not merely a dodge or guard', () => {
+  for (const t of [training(0, 3, false), training(0, 1)]) {
+    assert.equal(
+      practiceLessons(t.state).some((item) => item.id === 'drone'),
+      false,
+    );
+  }
+  const t = training(0, 3);
+  t.start('drone');
+  t.tick({ guard: true }, 125);
+  assert.equal(t.lab.complete, false);
+  t.control('reset');
+  t.until(() => t.state.projectiles.length > 0);
+  t.tick({ attack: 'L', down: true });
+  t.tick({}, 10);
+  t.check();
+  assert.equal(t.state.projectiles.length, 0);
+  assert.match(t.lab.diagnosis, /Drone adverse détruit/);
+  assert.equal(t.state.players[0].meter, 0);
+  assert.equal(t.state.players[1].meter, 0);
+});

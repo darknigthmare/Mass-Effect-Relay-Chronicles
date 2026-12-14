@@ -34,8 +34,8 @@ test('a team needs two distinct Nacre profiles per side, mirrors only across tea
     { partners: [roster[0], roster[2]] },
     { partners: [roster[2], ARMAX_BOSSES[0]] },
     { partners: [roster[2], { ...roster[4], assetAvailable: false }] },
-    { teamMode: 'hybrid' },
-    { mode: 'training' },
+    { teamMode: 'trio' },
+    { mode: 'network' },
   ])
     assert.throws(() => duel(options), TypeError);
 });

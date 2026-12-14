@@ -24,6 +24,16 @@ export function prepareArmaxCast(profiles, textures, partners, resources, layout
 }
 
 export function teamCue(actor, team, compact) {
+  if (team?.duo) {
+    const text = {
+      startup: 'SUPER DUO',
+      recovery: 'REPLI',
+      partner: 'DUO · APPUI',
+      lead: 'DUO · MENEUR',
+      exit: 'RETOUR',
+    }[team.duo.phase];
+    return { text, width: compact ? 4.8 : 4.35, title: true };
+  }
   if (actor.action?.kind === 'taunt') {
     return { text: compact ? '…' : actor.action.line, width: compact ? 1.8 : 5.9, speech: true };
   }
@@ -103,10 +113,11 @@ function caption(side, mesh, plane, resources) {
           ctx.fill();
         }
       } else {
-        ctx.font = cue.speech ? '600 42px system-ui' : 'bold 80px system-ui';
+        ctx.font = cue.speech ? '600 42px system-ui' : cue.title ? 'bold 64px system-ui' : 'bold 80px system-ui';
         const words = cue.text.split(' ');
         let first = words.shift();
-        while (words.length && ctx.measureText(first + ' ' + words[0]).width <= 584) first += ' ' + words.shift();
+        while (words.length && (cue.title || ctx.measureText(first + ' ' + words[0]).width <= 584))
+          first += ' ' + words.shift();
         ctx.fillText(first, 320, words.length ? 47 : 71, 588);
         if (words.length) ctx.fillText(words.join(' '), 320, 96, 588);
       }
@@ -129,7 +140,7 @@ function createPartner({ mesh, body, plane, ring, disk, crescent, floor, layer }
   const windup = mesh(crescent, 4, { color });
   return (team, lead, x, art, reduced) => {
     layer.clear();
-    const { tag, assist, partner } = team;
+    const { tag, assist, partner, duo } = team;
     screen.visible = edge.visible = !!team.screen;
     if (screen.visible) {
       screen.position.set(team.screen.x, floor + 1.13, 0.45);
@@ -141,10 +152,14 @@ function createPartner({ mesh, body, plane, ring, disk, crescent, floor, layer }
     // A KO replacement never displays a defeated member standing up.
     const retiring = tag && !tag.forced && tag.frame >= TEAM_RULES.tagTransfer && !reduced;
     sprite.visible = shadow.visible = !!assist || !!retiring;
-    marker.visible = !!tag || !!assist;
+    marker.visible = !!tag || !!assist || duo?.phase === 'startup';
     trail.visible = windup.visible = false;
     if (!marker.visible) return;
-    const progress = tag ? tag.frame / TEAM_RULES.tagDuration : assist.frame / TEAM_RULES.assistDuration;
+    const progress = duo
+      ? Math.min(1, duo.frame / TEAM_RULES.duoStartup)
+      : tag
+        ? tag.frame / TEAM_RULES.tagDuration
+        : assist.frame / TEAM_RULES.assistDuration;
     marker.position.set(assist ? partner.x : lead.x, floor + 0.035, 0.4);
     marker.scale.set(reduced ? 0.68 : 0.42 + progress * 0.54, 0.135, 1);
     if (!sprite.visible) return;
@@ -205,12 +220,20 @@ export function createArmaxTeamView({ cast, mesh, body, plane, ring, disk, cresc
       : null,
   );
   let hadCaption = false;
-  return (state, positions, reduced, compact) => {
-    const first = teamCue(state.players[0], state.teams?.[0], compact);
-    const second = teamCue(state.players[1], state.teams?.[1], compact);
+  return (state, positions, reduced, compact, sequence) => {
+    function cue(side) {
+      if (sequence && sequence.owner !== side) return null;
+      if (sequence && sequence.kind !== 'duo') {
+        const text = { locate: 'REPÉRAGE', secure: 'PROTECTION', clear: 'ZONE SÛRE' }[sequence.phase];
+        return { text, width: 4.4, title: true };
+      }
+      return teamCue(state.players[side], state.teams?.[side], compact);
+    }
+    const first = cue(0),
+      second = cue(1);
     if (first || second || hadCaption) {
       hadCaption = !!(first || second);
-      const xs = cuePositions([first, second], positions);
+      const xs = sequence ? [0, 0] : cuePositions([first, second], positions);
       captions[0](first, xs[0]);
       captions[1](second, xs[1]);
     }

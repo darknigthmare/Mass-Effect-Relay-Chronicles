@@ -1,15 +1,19 @@
 // Deterministic local-only 60 Hz duel; no campaign, Chronicle or storage import.
-import { readRushHit, rushDefenseInput } from './armax-rush-defense.js';
+import { beginRushCounter, readRushHit, rushDefenseInput } from './armax-rush-defense.js';
 import { armaxMeleeHits, armaxShotHits } from './armax-hitboxes.js';
 import {
   TEAM_RULES,
   advanceTeams,
+  canAssist,
+  canTeamFinish,
   cpuTeamInput,
+  cpuSavingForDuo,
   createTeams,
   finishTeamStep,
   resolveForcedTags,
   teamTimeoutTotals,
 } from './armax-team.js';
+import { queueDuoHits, stepDuo } from './armax-team-duo.js';
 import { hitSupport, interceptAssistShot, releaseAssist } from './armax-team-assist.js';
 import {
   IVEN_ID,
@@ -110,6 +114,8 @@ export function createArmaxMatch({ fighters, mode = 'cpu', repertoire = false, t
     ruleSetId: teams ? 'RC-ARMAX-TEAM-0.1' : 'RC-ARMAX-0.1',
     teamMode,
     teams,
+    duo: null,
+    teamFinisher: null,
     mode,
     repertoire,
     players: fighters.map((p, i) => fighter(p, i, repertoire)),
@@ -144,7 +150,8 @@ function clearActions(state) {
     if (p.encounterState?.thermal) p.encounterState.thermal = createThermalState();
     p.guarding = null;
   }
-  if (state.teams) for (const team of state.teams) team.tag = team.assist = team.screen = null;
+  state.duo = null;
+  if (state.teams) for (const team of state.teams) team.tag = team.assist = team.screen = team.duo = null;
   state.projectiles = [];
   state.throwPending = null;
 }
@@ -192,6 +199,13 @@ export function requestArmaxFinisher(state) {
     state.players[1 - state.result.winner].profile.finisherCompatible === false
   )
     return false;
+  if (canTeamFinish(state)) {
+    state.teamFinisher = { owner: state.result.winner, frame: 0, name: 'Neutralisation coordonnée' };
+    state.finisherWindow = 0;
+    state.finisherFrames = TEAM_RULES.teamFinisherDuration;
+    event(state, state.teamFinisher.name);
+    return true;
+  }
   const winner = state.players[state.result.winner];
   const finisher = state.repertoire && armaxRepertoire(winner.profile.id)?.finisher;
   state.finisherWindow = 0;
@@ -200,6 +214,7 @@ export function requestArmaxFinisher(state) {
   return true;
 }
 export function skipArmaxFinisher(state) {
+  state.teamFinisher = null;
   state.finisherFrames = 0;
 }
 function moveFor(p, kind, input) {
@@ -379,9 +394,7 @@ function startAction(state, index, kind, input) {
           ? clamp(p.x + p.action.facing * 1.5, -BOUNDS, BOUNDS)
           : p.x;
   if (move.counter) {
-    const defense = p.encounterState.defense;
-    defense.counter = false;
-    defense.guard = null;
+    beginRushCounter(p.encounterState.defense, state.frame, move);
   } else if (move.encounter && p.profile.id === HALEK_ID) {
     planTriage(p.action, p.encounterState, BOUNDS, p.x);
   }
@@ -453,7 +466,10 @@ function contact(state, hit) {
   if (combo.count >= 6 || combo.moves.includes(key)) return;
   if (target.encounterState?.defense) readRushHit(target.encounterState.defense, state.frame, move, key);
   const shieldBefore = target.shield;
-  const dealt = applyDamage(target, Math.floor(move.damage * ARMAX_RULES.comboScaling[combo.count]));
+  const budget = Math.floor(move.damage * ARMAX_RULES.comboScaling[combo.count]);
+  // Only the opening hit resolves now. The two follow-ups spend the rest
+  // after confirmation without consuming more combo slots or meter.
+  const dealt = applyDamage(target, move.duo ? Math.floor(budget / 5) : budget);
   combo.moves.push(key);
   combo.count++;
   combo.damage += dealt;
@@ -465,7 +481,10 @@ function contact(state, hit) {
   target.effectFrames = 14;
   target.lastHit = 'hit';
   if (target.kit) applyRepertoireHit(target, move, shieldBefore);
-  if (p.action?.id === move.id) p.action.hit = true;
+  if (p.action?.id === move.id) {
+    p.action.hit = true;
+    if (move.duo) p.action.duoBudget = budget;
+  }
   if (move.kind !== 'super') meterGain(p, combo, hit.owner, move.kind === 'S' ? 4 : 8);
   if (dealt && move.kind !== 'super') meterGain(target, combo, 1 - hit.owner, 5);
   if (!target.profile.encounter?.stationary) {
@@ -611,9 +630,18 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
   if (state.phase === 'match-over') {
     state.finisherWindow = Math.max(0, state.finisherWindow - 1);
     state.finisherFrames = Math.max(0, state.finisherFrames - 1);
+    if (state.teamFinisher) {
+      state.teamFinisher.frame++;
+      if (!state.finisherFrames) state.teamFinisher = null;
+    }
     return state;
   }
   if (state.phase !== 'playing') return state;
+  if (state.duo) {
+    stepDuo(state, applyDamage, clampX, event);
+    if (!state.duo) resolveRound(state);
+    return state;
+  }
   for (let i = 0; i < 2; i++) {
     const input = inputs[i] || NO_INPUT,
       p = state.players[i];
@@ -704,6 +732,10 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
       if (action.frame === TEAM_RULES.tauntDuration) p.action = null;
       continue;
     }
+    if (action.duo) {
+      if (action.frame >= action.startup + action.active + action.recovery) p.action = null;
+      continue;
+    }
     if (action.thermal) {
       if (stepThermalAction(p, target, clampX)) contacts.push({ owner: i, move: { ...action } });
       if (action.ejectionFrame === 1) event(state, 'Surchauffe · cartouche éjectée');
@@ -785,11 +817,12 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
     }
   }
   separateBodies(state);
+  if (state.teams) queueDuoHits(state, contacts);
   for (const shot of state.projectiles) {
     if (shot.life <= 0) continue;
     const target = state.players[1 - shot.owner];
     shot.x += shot.vx;
-    if (state.repertoire) advanceRepertoireShot(state, shot);
+    if (state.repertoire) advanceRepertoireShot(state, shot, event);
     if (shot.life <= 0) continue;
     shot.life--;
     shot.armed = Math.max(0, shot.armed - 1);
@@ -797,7 +830,7 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
       shot.life = 0;
       continue;
     }
-    if (state.teamMode === 'assist' && interceptAssistShot(state, shot)) {
+    if (canAssist(state.teamMode) && interceptAssistShot(state, shot)) {
       shot.life = 0;
       continue;
     }
@@ -812,7 +845,7 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
     }
     if (Math.abs(shot.x) > BOUNDS + 1) shot.life = 0;
   }
-  if (state.teamMode === 'assist') {
+  if (canAssist(state.teamMode)) {
     for (let side = 0; side < 2; side++) releaseAssist(state, side, clampX, contacts);
   }
   // Snapshot contacts before damage resolution so equally active hits can trade.
@@ -820,16 +853,23 @@ export function stepArmaxMatch(state, inputs = [NO_INPUT, NO_INPUT]) {
   for (const hit of contacts) hit.isBlocked = blocked(state.players[1 - hit.owner], hit.move);
   const resolved = state.repertoire ? contacts.map((hit) => reactToRepertoireHit(state, hit)) : contacts;
   for (const hit of resolved) if (hit) contact(state, hit);
-  if (state.teams) finishTeamStep(state);
+  if (state.throwPending && state.players[state.throwPending.owner].hitstun) state.throwPending = null;
+  if (state.teams) finishTeamStep(state, clampX, event);
   if (state.repertoire) countRepertoireDevices(state);
   if (state.players[1].encounterState?.thermal) updateThermalField(state.players[1], state.players[0]);
-  if (state.throwPending && state.players[state.throwPending.owner].hitstun) state.throwPending = null;
   state.projectiles = state.projectiles.filter((shot) => shot.life > 0);
-  resolveRound(state);
+  if (!state.duo) resolveRound(state);
   return state;
 }
 export function armaxCPUInput(state) {
-  if (state.mode === 'local' || state.phase !== 'playing' || state.paused || state.hitstop || state.throwPending)
+  if (
+    state.mode === 'local' ||
+    state.phase !== 'playing' ||
+    state.paused ||
+    state.hitstop ||
+    state.throwPending ||
+    state.duo
+  )
     return {};
   const p = state.players[1],
     target = state.players[0],
@@ -872,6 +912,9 @@ export function armaxCPUInput(state) {
     return { left: target.x < p.x, right: target.x > p.x };
   }
   if (state.frame % 22 === 0)
-    return { attack: p.meter >= 100 ? 'super' : ['L', 'M', 'H', 'S'][Math.floor(state.frame / 22) % 4] };
+    return {
+      attack:
+        p.meter >= 100 && !cpuSavingForDuo(state) ? 'super' : ['L', 'M', 'H', 'S'][Math.floor(state.frame / 22) % 4],
+    };
   return {};
 }

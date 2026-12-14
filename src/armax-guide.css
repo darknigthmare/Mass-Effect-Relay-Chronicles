@@ -47,18 +47,20 @@
 .armax-guide-body .armax-partner-guide img {
   display: block;
   background: none;
-  height: 152px;
-  grid-row: span 2;
+  height: 134px;
   object-fit: contain;
 }
 .armax-partner-guide h2 { margin: 4px 0 6px; font-size: clamp(18px, 2vw, 23px); }
 .armax-partner-guide p { font-size: 14px; margin: 6px 0 0; }
 .armax-partner-guide strong { color: #edba78; font-variant-numeric: tabular-nums; }
 .armax-partner-guide .armax-team-input { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.armax-partner-rules { grid-column: 1 / -1; }
+.armax-guide-order, .armax-partner-guide .armax-team-finish { margin-top: 14px; padding-top: 12px; border-top: 1px solid #595048; }
+.armax-team-input b { color: #addfe9; margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .armax-guide-body .armax-taunt { font-size: 14px; border-left: 2px solid #577684; padding-left: 12px; }
 .armax-taunt strong { color: #d5e6ed; }
 @media (max-width: 520px) {
   .armax-guide-body .armax-partner-guide { grid-template-columns: 62px minmax(0, 1fr); gap: 8px; }
-  .armax-guide-body .armax-partner-guide img { height: 86px; grid-row: auto; }
-  .armax-partner-guide .armax-partner-rules { grid-column: 1 / -1; }
+  .armax-guide-body .armax-partner-guide img { height: 86px; }
+  .armax-team-input kbd { order: 1; width: 100%; }
 }

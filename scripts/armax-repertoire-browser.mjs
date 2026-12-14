@@ -56,7 +56,7 @@ try {
   const initial = await stored();
   await el('[data-do="armax"]').click();
   await el('.armax-lobby').waitFor();
-  assert.equal(await page.locator('[name="mode"] option:enabled').count(), 8);
+  assert.equal(await page.locator('[name="mode"] option:enabled').count(), 9);
   await choose('mode', 'local');
   assert.ok(!(await el('.armax-local-keys').textContent()).includes('4 · 5 · 6 · 7'));
   await choose('rules', 'repertoire');

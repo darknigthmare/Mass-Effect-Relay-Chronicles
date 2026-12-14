@@ -1,7 +1,7 @@
 import { ARMAX_RULES, createArmaxMatch, stepArmaxMatch } from './armax-engine.js';
 import { armaxRepertoire, specialButtons } from './armax-moves.js';
 import { ARMAX_LOCAL_PADS } from './armax-local.js';
-import { TEAM_RULES, teamProfile } from './armax-team.js';
+import { TEAM_RULES, canTag, canAssist, teamProfile } from './armax-team.js';
 
 export const esc = (value) =>
   String(value).replace(
@@ -30,7 +30,7 @@ const tips = {
   nacre_ilyra_senn: (k) =>
     `${k.S2} soulève une cible mobile privée de protection. Avec ${k.S3}, la stase immobilise la cible et la préserve des dégâts.`,
   nacre_keela_vess: (k) =>
-    `Un seul appareil à la fois. Lancez le drone avec ${k.S2} pour viser la position actuelle de la cible. ${k.S4} rappelle l’appareil. Utilisez ${k.S3} pour frapper directement.`,
+    `Un seul appareil à la fois. Lancez le drone avec ${k.S2} pour viser la position actuelle de la cible. ${k.S4} rappelle l’appareil. Utilisez ${k.S3} pour frapper directement. Face au drone, appuyez sur ↓ + ${k.L} à son point de chute pendant les 30 pas d’armement.`,
   nacre_ghoran_brakk: (k) =>
     `Bloquez un coup lourd pour gagner un ancrage, jusqu’à deux. ${k.S3} peut en dépenser un pour absorber un projectile léger. La super est une prise. Attendez que la cible puisse agir et restez au contact.`,
   nacre_neral_vesh: (k) =>
@@ -135,35 +135,81 @@ function commands(fighter, repertoire, keys) {
     <p>Avec une direction arrière, ${keys.throw} inverse la prise contre une cible mobile.</p>`;
 }
 
-function partnerGuide(mode, partner, baseUrl, seat) {
-  if (!partner || !['tag', 'assist'].includes(mode)) return '';
-  const tag = mode === 'tag';
-  const cost = tag ? TEAM_RULES.tagCost : TEAM_RULES.assistCost;
-  const delay = (tag ? TEAM_RULES.tagCooldown : TEAM_RULES.assistCooldown) / ARMAX_RULES.hz;
-  const assist = teamProfile(partner.id).assist;
-  const label = tag ? 'Relais' : 'Assistance';
-  const role = tag
-    ? `${partner.life} PV · ${partner.shield} de protection au départ`
-    : esc(assist.name);
-  const rules = tag
-    ? `Au sol, attendez d’être libre pour passer le relais. Un coup peut interrompre le retrait pendant ${TEAM_RULES.tagTransfer} pas. L’entrée prend ensuite ${TEAM_RULES.tagDuration - TEAM_RULES.tagTransfer} pas. Au KO, la relève est gratuite. Battez les deux adversaires pour gagner la manche.`
-    : `${esc(assist.intent.replace(' ; ', ', '))} Le soutien est vulnérable pendant son intervention. Vous gardez le contrôle de votre combattant. Son KO décide de la manche.`;
+const supportTips = {
+  nacre_mara_vey: 'Avancez derrière la salve pour approcher un adversaire qui garde.',
+  nacre_tavin_rhex: 'Restez derrière l’écran pour intercepter le premier projectile léger.',
+  nacre_ilyra_senn: 'Appelez Ilyra au contact pour repousser votre adversaire et reprendre de la distance.',
+  nacre_keela_vess: 'Placez la décharge devant un adversaire proche. Il doit bloquer en bas ou éviter la zone.',
+  nacre_ghoran_brakk: 'Lancez la charge à mi-distance pour repousser un adversaire qui avance.',
+  nacre_neral_vesh: 'À courte portée, Neral peut traverser la cible puis la frapper de l’autre côté.',
+  nacre_selek_dhan: 'Reculez après la pose pour attirer votre adversaire vers la balise. Elle se bloque en bas.',
+  nacre_varek_hesk: 'Attendez que la cible soit proche. Un coup trop tôt laisse Varek hors de portée.',
+  nacre_dalo_ruun: 'Attendez de perdre de la protection. Dalo peut vous en rendre 60 points.',
+  nacre_nyra_korr: 'Suivez le tir lent pour réduire la distance. Surveillez les sauts adverses.',
+};
+
+function orderLine(title, keys, command, advice) {
+  const delay = TEAM_RULES[command + 'Cooldown'] / ARMAX_RULES.hz;
+  return `<div class="armax-guide-order">
+    <div class="armax-team-input">
+      <strong>${title}</strong><kbd>${keys}</kbd><b>${TEAM_RULES[command + 'Cost']} points</b>
+    </div>
+    <p>${advice} Après l’action, attendez ${delay} s avant le prochain appel.</p>
+  </div>`;
+}
+
+function partnerGuide(mode, partner, baseUrl, seat, training) {
+  if (!partner || (!canTag(mode) && !canAssist(mode))) return '';
+  const label = { tag: 'Relais', assist: 'Assistance', hybrid: 'Hybride' }[mode];
+  const primary = (seat ? '0' : 'R') + ' ou L3';
+  const support = mode === 'hybrid'
+    ? (seat ? 'Touche à droite du 0 ou − du pavé' : 'E') + ' ou RT + L3'
+    : primary;
+  const orders = [];
+  if (canTag(mode)) {
+    orders.push(orderLine('Relais', primary, 'tag',
+      `Un coup peut interrompre le retrait pendant ${TEAM_RULES.tagTransfer} pas. L’entrée prend ensuite ${TEAM_RULES.tagDuration - TEAM_RULES.tagTransfer} pas. Au KO, la relève est gratuite. En réserve, ni les PV ni la protection ne remontent.`));
+  }
+  if (canAssist(mode)) {
+    orders.push(orderLine(esc(teamProfile(partner.id).assist.name), support, 'assist',
+      `${supportTips[partner.id]} Le soutien reste vulnérable. Vous gardez la main.`));
+  }
+  if (canTag(mode)) {
+    const keys = (seat ? '= ou + du pavé' : 'Y') + ' ou RT + R3';
+    const distance = String(TEAM_RULES.duoRange).replace('.', ',');
+    orders.push(orderLine('Super duo', keys, 'duo',
+      `Visez une cible au sol à ${distance} unité ou moins. Si l’ouverture touche, votre partenaire enchaîne pour un total de ${TEAM_RULES.duoDamage} dégâts de base. Les deux gardes bloquent la suite. En cas d’échec, vous restez exposé pendant ${TEAM_RULES.duoRecovery} pas.`));
+  }
+  const victory = mode === 'assist'
+    ? 'Le KO du combattant principal décide de la manche.'
+    : 'Battez les deux adversaires pour gagner la manche.';
   return `<section class="armax-partner-guide" aria-label="${label}">
     <img alt="" src="${esc(baseUrl + partner.sprite)}">
     <div>
-      <div class="armax-team-input"><kbd>${seat ? '0' : 'R'} ou L3</kbd><strong>${cost} points</strong></div>
       <h2>${label} · ${esc(partner.name)}</h2>
-      <strong>${role}</strong>
+      <strong>${partner.life} PV · ${partner.shield} de protection au départ</strong>
+      <p>${victory} Relâchez la garde au sol et attendez la fin de votre action. La coordination est commune aux deux partenaires.</p>
     </div>
     <div class="armax-partner-rules">
-      <p>${rules}</p>
-      <p>Après l’action, attendez ${delay} s avant de rappeler un partenaire en état de combattre. La super puise dans la même jauge.</p>
+      ${orders.join('')}
+      ${training ? '' : `<p class="armax-team-finish"><strong>Neutralisation coordonnée</strong> · Après le KO final, appuyez sur F dans les ${ARMAX_RULES.finisherWindow / ARMAX_RULES.hz} s si votre partenaire est encore en vie. La scène est gratuite et le résultat reste acquis.</p>`}
     </div>
   </section>`;
 }
 
-export function guideMarkup(fighter, repertoire, baseUrl, seat = 0, local = false, teamMode, partnerProfile) {
-  const partner = partnerGuide(teamMode, partnerProfile, baseUrl, seat);
+function practiceGuide(teamMode) {
+  const demo = canTag(teamMode)
+    ? ' En mode libre, lancez « Démo duo J2 » et maintenez la garde pour bloquer l’ouverture. Choisissez « Réinitialiser » pour quitter la démo.'
+    : '';
+  return `<h2>Entraînement</h2>
+    <p>Choisissez « Exercices » puis « Commencer ». « Suivant » passe à l’objectif suivant après réussite. « Libre » rétablit vos réglages.${demo}</p>
+    <p>Dans « Réglages », choisissez votre côté, la distance, les ressources et le comportement de la cible. « Analyse » affiche les dernières commandes, les dégâts et les zones de contact.</p>
+    <p>« Au contact » réinitialise le duel à portée de prise. « Jauge max » prépare la super. « Enregistrer » vous donne le contrôle de la cible pendant cinq secondes au maximum. « Boucle » répète ces commandes et vous rend votre personnage. « Arrêter » rétablit la cible choisie.</p>
+    <p>À la manette, maintenez View (Select) et appuyez sur X pour le contact, Y pour la jauge max, A pour enregistrer, B pour la boucle ou RB pour arrêter.</p>`;
+}
+
+export function guideMarkup(fighter, repertoire, baseUrl, seat = 0, local = false, teamMode, partnerProfile, training = false) {
+  const partner = partnerGuide(teamMode, partnerProfile, baseUrl, seat, training);
   const { taunt } = teamProfile(fighter.id);
   const keys = keyboards[seat];
   const movement = seat === 1
@@ -181,7 +227,7 @@ export function guideMarkup(fighter, repertoire, baseUrl, seat = 0, local = fals
         <p>${fighter.life} PV · ${fighter.shield} de protection</p>
         <h3>Clavier${local ? ' · J' + (seat + 1) : ''}</h3>
         <p>${movement} Reculez pour garder ou ajoutez Bas pour une garde basse.</p>
-        <p>${keys.throw} ou ${keys.L} + ${keys.M} pour saisir ou se dégager. La super coûte ${ARMAX_RULES.superCost} points de jauge. F propose une neutralisation après un KO final compatible.</p>
+        <p>${keys.throw} ou ${keys.L} + ${keys.M} pour saisir ou se dégager. La super coûte ${ARMAX_RULES.superCost} points de jauge.${training || partner ? '' : ' F propose une neutralisation après un KO final compatible.'}</p>
         <h3>Manette standard</h3>
         ${local ? `<p>${esc(ARMAX_LOCAL_PADS)}</p>` : ''}
         <p>Croix ou stick gauche pour se déplacer, ↑ pour sauter, LB pour bloquer. X / Y / B pour les frappes, A pour le spécial${repertoire ? ', RT + X / Y / B pour les spéciaux 2 à 4' : ''}, RB pour la prise, LT pour la super et Start pour la pause. Faites défiler le guide au stick droit.</p>
@@ -193,9 +239,7 @@ export function guideMarkup(fighter, repertoire, baseUrl, seat = 0, local = fals
         ${partner}
         ${comboMarkup(fighter, repertoire, seat)}
         ${commands(fighter, repertoire, keys)}
-        ${local || partner ? '' : `<h2>Entraînement</h2>
-        <p>« Au contact » réinitialise le duel à portée de prise. « Jauge max » prépare la super. « Enregistrer » vous donne le contrôle de la cible pendant cinq secondes au maximum. « Boucle » répète ces commandes et vous rend votre personnage. « Arrêter » rétablit la cible choisie.</p>
-        <p>À la manette, maintenez View (Select) et appuyez sur X pour le contact, Y pour la jauge max, A pour enregistrer, B pour la boucle ou RB pour arrêter.</p>`}
+        ${!local && (training || !partner) ? practiceGuide(teamMode) : ''}
       </article>
     </div>
   </section>`;

@@ -129,3 +129,51 @@ test('la provocation reste accessible en solo, la commande partenaire exige une 
   assert.match(localKeyGuide(false, 'tag'), /Relais.*R pour J1, 0 pour J2 ou L3/);
   assert.match(localKeyGuide(true, 'assist'), /Assistance.*R pour J1, 0 pour J2 ou L3/);
 });
+
+test('le guide hybride présente les trois ordres et leurs coûts sur les deux claviers', () => {
+  for (const [i, fighter] of ARMAX_FIGHTERS.entries()) {
+    const partner = ARMAX_FIGHTERS[(i + 1) % ARMAX_FIGHTERS.length];
+    for (const seat of [0, 1]) {
+      const html = guideMarkup(fighter, true, '/jeu/', seat, true, 'hybrid', partner);
+      assert.ok(html.includes('Hybride · ' + partner.name));
+      assert.ok(html.includes(teamProfile(partner.id).assist.name));
+      assert.ok(html.includes(seat ? 'Touche à droite du 0 ou − du pavé ou RT + L3' : 'E ou RT + L3'));
+      assert.ok(html.includes(seat ? '= ou + du pavé ou RT + R3' : 'Y ou RT + R3'));
+      assert.equal(html.match(/class="armax-guide-order"/g)?.length, 3);
+      assert.ok(html.includes(TEAM_RULES.duoCost + ' points'));
+      assert.ok(html.includes(TEAM_RULES.duoDamage + ' dégâts de base'));
+      assert.match(html, /Neutralisation coordonnée/);
+      assert.doesNotMatch(html, /undefined|NaN|Jauge max/);
+    }
+  }
+  const local = localKeyGuide(true, 'hybrid');
+  assert.match(local, /RT \+ L3/);
+  assert.match(local, /RT \+ R3/);
+  assert.doesNotMatch(localKeyGuide(false, 'tag'), /RT \+ L3/);
+  assert.doesNotMatch(localKeyGuide(false, 'assist'), /RT \+ R3/);
+});
+
+test('les guides d’entraînement ne promettent que les exercices et gestes du profil actif', () => {
+  const [fighter, partner] = ARMAX_FIGHTERS;
+  for (const mode of ['tag', 'hybrid', 'assist']) {
+    const guide = guideMarkup(fighter, true, './', 0, false, mode, partner, true);
+    assert.match(guide, /Exercices.*Commencer/);
+    assert.match(guide, /Réglages.*Analyse/);
+    assert.doesNotMatch(guide, /Neutralisation coordonnée/);
+    assert.equal(guide.includes('Démo duo J2'), mode !== 'assist');
+    assert.equal(guide.includes('Super duo'), mode !== 'assist');
+    assert.equal(guide.includes(teamProfile(partner.id).assist.name), mode !== 'tag');
+    const versus = guideMarkup(fighter, true, './', 0, false, mode, partner);
+    assert.doesNotMatch(versus, /Démo duo J2/);
+    assert.match(versus, /Neutralisation coordonnée/);
+  }
+});
+
+test('le guide de Keela précise la frappe basse contre le drone selon le côté du clavier', () => {
+  const fighter = ARMAX_FIGHTERS.find((entry) => entry.id === 'nacre_keela_vess');
+  for (const seat of [0, 1]) {
+    const guide = guideMarkup(fighter, true, './', seat, true);
+    assert.ok(guide.includes('Face au drone, appuyez sur ↓ + ' + (seat ? '1' : 'J')));
+    assert.doesNotMatch(guideMarkup(fighter, false, './', seat, true), /Face au drone/);
+  }
+});

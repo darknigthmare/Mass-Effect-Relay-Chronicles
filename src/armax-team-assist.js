@@ -46,6 +46,7 @@ export function hitSupport(team, move, applyDamage) {
   const { partner, assist } = team;
   if (!assist || !partner.hp || !move.damage || move.level === 'throw') return;
   applyDamage(partner, move.damage);
+  partner.shieldDelay = 300;
   partner.lastHit = 'hit';
   partner.effectFrames = 14;
   assist.interrupted = true;

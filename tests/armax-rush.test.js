@@ -14,7 +14,8 @@ import {
   prepareArmaxRushRound,
   saveArmaxRush,
 } from '../src/armax-rush.js';
-import { rushDefenseHint } from '../src/armax-rush-defense.js';
+import { readRushHit, rushDefenseHint, rushDefenseInput } from '../src/armax-rush-defense.js';
+import { originalInput, variedPlan } from '../scripts/armax-rush-check.mjs';
 import { armaxRushMarkup } from '../src/armax-rush-ui.js';
 
 const mara = ARMAX_FIGHTERS[0];
@@ -221,27 +222,28 @@ test('le tableau suit les étapes, les actions spécifiques et les deux bilans',
   assert.doesNotMatch(armaxRushMarkup(rush), /rush-fight/);
 });
 
-test('parcours moteur avec IA, reprise après chaque boss et aucune modification des statistiques', () => {
-  for (const size of [5, 20])
-    for (const repertoire of [false, true]) {
-      let rush = create(size, repertoire);
-      for (let i = 0; i < size; i++) {
-        const battle = match(rush);
-        const token = beginArmaxRushBattle(rush, battle);
-        const [player, boss] = battle.players;
-        for (let step = 0; step < 9000 && battle.phase === 'playing'; step++) {
-          const dx = boss.x - player.x;
-          // Vary the height after the visible warning. 2L is low for every repertoire.
-          const down = boss.encounterState.defense?.guard === 'high' && Math.abs(dx) < 1.2 && !player.action;
-          const attack = Math.abs(dx) < 1.2 && !player.action ? (down ? 'L' : 'H') : null;
-          stepArmaxMatch(battle, [{ right: dx > 0, left: dx < 0, attack, down }, armaxCPUInput(battle)]);
+test('les dix profils terminent les deux parcours avec des frappes variées, garde et reprise à chaque étape', () => {
+  for (const fighter of ARMAX_FIGHTERS) {
+    for (const size of [5, 20]) {
+      for (const repertoire of [false, true]) {
+        let rush = createArmaxRush(fighter.id, { size, repertoire });
+        for (let i = 0; i < size; i++) {
+          const battle = match(rush);
+          const token = beginArmaxRushBattle(rush, battle);
+          const [player, boss] = battle.players;
+          assert.equal(player.hp, rush.hp);
+          assert.equal(boss.hp, boss.profile.life);
+          const play = variedPlan();
+          for (let step = 0; step < 9000 && battle.phase === 'playing'; step++)
+            stepArmaxMatch(battle, [play(battle), armaxCPUInput(battle)]);
+          assert.ok(commitArmaxRushResult(rush, token, battle), boss.profile.name);
+          rush = resume(rush);
+          assert.equal(rush.index, i + 1, fighter.name + ' / ' + boss.profile.name);
         }
-        assert.ok(commitArmaxRushResult(rush, token, battle), boss.profile.name);
-        rush = resume(rush);
-        assert.equal(rush.index, i + 1);
+        assert.equal(rush.status, 'completed');
       }
-      assert.equal(rush.status, 'completed');
     }
+  }
 });
 
 test('Série seulement · deux impacts identiques annoncés, garde haute ou basse et riposte bloquable', () => {
@@ -299,4 +301,94 @@ test('Les structures fixes gardent leurs phases, les lectures expirent si le jou
   assert.ok(beginArmaxRushBattle(structures, fixed));
   assert.equal(fixed.players[1].profile.encounter.stationary, true);
   assert.equal(fixed.players[1].encounterState.defense, undefined);
+});
+
+test('la dernière paire prédit la suite déjà vue, avec oubli après une prise ou une pause dans les impacts', () => {
+  const rush = create();
+  const battle = match(rush);
+  beginArmaxRushBattle(rush, battle);
+  const boss = battle.players[1];
+  const defense = boss.encounterState.defense;
+  let frame = 0;
+  const hit = (key, level, gap = 40) => {
+    frame += gap;
+    readRushHit(defense, frame, { level, hitstun: 20 }, key);
+  };
+  const pair = () => {
+    hit('M', 'mid');
+    hit('L', 'low');
+  };
+  pair();
+  hit('S', 'overhead');
+  hit('M', 'mid');
+  assert.equal(rushDefenseHint(boss, frame), '');
+  hit('L', 'low', 150);
+  assert.match(rushDefenseHint(boss, frame), /Séquence reconnue · Garde haute/);
+  assert.deepEqual(rushDefenseInput(defense, frame), { guard: true, down: false });
+  hit('S', 'low');
+  pair();
+  assert.match(rushDefenseHint(boss, frame), /Séquence reconnue · Garde basse/);
+  assert.deepEqual(rushDefenseInput(defense, frame), { guard: true, down: true });
+  hit('throw', 'throw');
+  assert.equal(rushDefenseHint(boss, frame), '');
+  pair();
+  assert.equal(defense.guard, null);
+  hit('S', 'low');
+  hit('M', 'mid', 151);
+  hit('L', 'low');
+  assert.equal(defense.guard, null);
+  for (let i = 0; i < 10; i++) hit('H', 'mid');
+  assert.equal(defense.hits.length, 10);
+});
+
+test('répéter H et répondre à chaque garde haute par 2L ne suffit plus face au premier boss mobile', () => {
+  const profile = ARMAX_FIGHTERS.find((fighter) => fighter.id === 'nacre_neral_vesh');
+  for (const repertoire of [false, true]) {
+    const rush = createArmaxRush(profile.id, { repertoire });
+    const battle = match(rush);
+    beginArmaxRushBattle(rush, battle);
+    const boss = battle.players[1];
+    let warned = false;
+    const returns = [];
+    for (let step = 0; step < 9000 && battle.phase === 'playing'; step++) {
+      const previous = boss.action;
+      stepArmaxMatch(battle, [originalInput(battle.players, true), armaxCPUInput(battle)]);
+      const hint = rushDefenseHint(boss, battle.frame);
+      if (hint.includes('Séquence reconnue')) warned = true;
+      if (boss.action?.counter && previous !== boss.action) {
+        assert.ok(warned);
+        returns.push(boss.encounterState.defense.guard);
+      }
+    }
+    assert.deepEqual(returns.slice(0, 2), ['low', null]);
+    assert.equal(battle.result.winner, 1);
+  }
+});
+
+test('la reprise de garde annoncée laisse le temps de bloquer puis de frapper pendant la récupération', () => {
+  const rush = create();
+  const battle = match(rush);
+  beginArmaxRushBattle(rush, battle);
+  const [player, boss] = battle.players;
+  const defense = boss.encounterState.defense;
+  while (!defense.pattern && battle.frame < 400)
+    stepArmaxMatch(battle, [originalInput(battle.players, true), armaxCPUInput(battle)]);
+  assert.equal(defense.guard, 'low');
+  const health = player.hp + player.shield;
+  const bossHealth = boss.hp + boss.shield;
+  const step = (input) => stepArmaxMatch(battle, [input, armaxCPUInput(battle)]);
+  while (!defense.counter && battle.frame < 400)
+    step(boss.x - player.x > 1 ? { right: true } : player.action ? {} : { attack: 'L' });
+  assert.match(rushDefenseHint(boss, battle.frame), /Riposte imminente/);
+  while (!player.blockstun && battle.frame < 480) step({ guard: true });
+  assert.match(rushDefenseHint(boss, battle.frame), /retour en garde basse/);
+  assert.equal(player.lastHit, 'block');
+  assert.equal(player.hp + player.shield, health);
+  const counter = boss.action;
+  while (player.blockstun && battle.frame < 500) step({ guard: true });
+  step({ attack: 'L' });
+  while (boss.action && battle.frame < 550) step({});
+  assert.ok(counter.frame < counter.startup + counter.active + counter.recovery);
+  assert.ok(boss.hp + boss.shield < bossHealth);
+  assert.equal(defense.guard, null);
 });

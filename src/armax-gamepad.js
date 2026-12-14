@@ -6,6 +6,7 @@ import {
   getGamepadScrollTarget,
   isGamepadFocusable,
 } from './gamepad-controls.js';
+import { teamOrder } from './armax-local.js';
 
 const buttons = {
   A: 0,
@@ -79,8 +80,8 @@ function createChannel() {
     jump = false;
   }
 
-  function sample(pads, now, playing) {
-    const input = sampler.sample(pads, now, playing ? 'blocked' : 'menu');
+  function sample(pads, now, samplerMode) {
+    const input = sampler.sample(pads, now, samplerMode);
     const identity = input.connected ? `${input.index}:${input.id}` : null;
     input.lost = device !== null && identity !== device;
     device = identity;
@@ -110,8 +111,17 @@ function createChannel() {
     if (state.repertoire && held.has('RT') && held.has('Y')) movement.holdSpecial = true;
     jump ||= pressed('Up') && !movement.down;
     attack = attackFor(held, pressed, state.repertoire) || attack;
-    if (pressed('L3') && (state.teamMode === 'tag' || state.teamMode === 'assist')) team = state.teamMode;
-    else if (pressed('R3') && !team) team = 'taunt';
+    // RT is a modifier with no attack of its own. Releasing it while a stick
+    // remains pressed must not produce a second call or a stray taunt.
+    if (pressed('L3') || pressed('R3')) {
+      const alternate = held.has('RT');
+      team = teamOrder(
+        state.teamMode,
+        team,
+        pressed('L3') && (alternate ? 'secondary' : 'primary'),
+        pressed('R3') && (alternate ? 'duo' : 'taunt'),
+      );
+    }
     previous = held;
   }
 
@@ -174,6 +184,14 @@ export function mountArmaxGamepad(root, { getMode, getState, pause }) {
   function menuAction(panel, mode, action) {
     const controls = gamepadFocusables(panel);
     const current = controls.includes(doc.activeElement) ? doc.activeElement : controls[0];
+    if (mode === 'replay') {
+      const shortcuts = { pause: 'toggle', quick: 'step', squad: action.delta < 0 ? 'prev' : 'next' };
+      const command = shortcuts[action.type];
+      if (command) {
+        controls.find((element) => element.dataset.armax === 'replay-' + command)?.click();
+        return;
+      }
+    }
     if (action.type === 'back' || action.type === 'pause') {
       if (getState()?.paused && mode === 'match') return pause(false);
       if (action.type === 'pause') return;
@@ -183,7 +201,13 @@ export function mountArmaxGamepad(root, { getMode, getState, pause }) {
     }
     if (!current) return;
     const delta = ['up', 'left'].includes(action.direction) ? -1 : 1;
-    if (current.tagName === 'SELECT' && ['left', 'right'].includes(action.direction)) {
+    const horizontal = ['left', 'right'].includes(action.direction);
+    if (mode === 'replay' && current.name === 'replay-position' && horizontal) {
+      // One second per press. X is reserved for advancing a single step.
+      const before = current.value;
+      current.stepUp(delta * 60);
+      if (before !== current.value) current.dispatchEvent(new Event('input', { bubbles: true }));
+    } else if (current.tagName === 'SELECT' && horizontal) {
       changeOption(current, delta);
     } else if (action.type === 'confirm') {
       current.click();
@@ -224,7 +248,10 @@ export function mountArmaxGamepad(root, { getMode, getState, pause }) {
     // Each player arms independently after returning to neutral. Even if both
     // controllers confirm together, the menu receives at most one action.
     const groups = local ? localPads(pads, seats) : [pads];
-    const samples = groups.map((group, i) => channels[i].sample(group, now, playing));
+    // The RPG's combat mapping exposes LB, RB and X as discrete menu actions.
+    // They drive replay controls here and never enter the fight input channels.
+    const samplerMode = playing ? 'blocked' : mode === 'replay' ? 'combat' : 'menu';
+    const samples = groups.map((group, i) => channels[i].sample(group, now, samplerMode));
     if (samples.some((sample) => sample.lost)) {
       reset();
       if (playing) pause(true);

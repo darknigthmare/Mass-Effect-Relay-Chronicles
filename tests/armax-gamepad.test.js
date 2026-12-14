@@ -174,7 +174,7 @@ test('Armax menus wrap, skip unavailable options and navigate story, tournament 
   assert.equal(pad.doc.activeElement, exit);
   pad.press([1]);
   assert.equal(exit.clicks, 1);
-  for (const mode of ['story', 'tournament', 'rush', 'archive', 'guide']) {
+  for (const mode of ['story', 'tournament', 'rush', 'archive', 'replay', 'guide']) {
     const back = pad.button(mode === 'guide' ? 'guide-close' : 'selection');
     pad.screen.controls.splice(0, Infinity, exit, back);
     pad.mode = mode;
@@ -440,4 +440,85 @@ test('each controller owns its stick clicks and training shortcuts keep priority
   pad.poll();
   pad.press([11]);
   assert.equal(pad.consume().team, 'taunt');
+});
+
+test('RT stick clicks request only a supported order, with no stray strike on press or taunt on release', () => {
+  for (const [mode, button, expected] of [
+    ['hybrid', 10, 'assist'],
+    ['hybrid', 11, 'duo'],
+    ['tag', 11, 'duo'],
+    ['tag', 10, undefined],
+    ['assist', 10, undefined],
+    ['assist', 11, undefined],
+    [undefined, 11, undefined],
+  ]) {
+    const pad = harness();
+    Object.assign(pad.state, { teamMode: mode, repertoire: true, mode: 'training' });
+    pad.poll();
+    pad.press([7]);
+    assert.equal(pad.consume().attack, null);
+    pad.press([7, button]);
+    const input = pad.consume();
+    assert.equal(input.team, expected);
+    assert.equal(input.attack, null);
+    pad.press([button]);
+    assert.equal(pad.consume().team, undefined);
+    pad.poll();
+    pad.press([7, button]);
+    pad.poll();
+    assert.equal(pad.consume().team, expected);
+    pad.press([8, 7, button]);
+    assert.equal(pad.consume().team, undefined, 'View keeps priority in training');
+  }
+});
+
+test('two hybrid controllers can send different orders and each resolves its own queued taps', () => {
+  const pad = harness();
+  Object.assign(pad.state, { mode: 'local', teamMode: 'hybrid' });
+  const both = (first, second) => pad.poll([controller(first), controller(second, [], { index: 1 })]);
+  both([], []);
+  both([10], [11]);
+  both([], []);
+  both([7, 11], [7, 10]);
+  assert.equal(pad.consume().team, 'duo');
+  assert.equal(pad.consume(1).team, 'assist');
+  both([], []);
+  both([10], [7, 10, 11]);
+  assert.equal(pad.consume().team, 'tag');
+  assert.equal(pad.consume(1).team, 'duo');
+});
+
+test('replay Start, shoulders, X and seek control only the visible replay', () => {
+  const pad = harness('replay');
+  const events = [];
+  const slider = pad.button('seek', {
+    tagName: 'INPUT', name: 'replay-position', type: 'range', value: '45',
+    stepUp(steps) { this.value = String(Math.min(98, Math.max(0, Number(this.value) + steps))); },
+    dispatchEvent(event) { events.push([this.value, event.type, event.bubbles]); },
+  });
+  const shortcuts = [[9, 'toggle'], [4, 'prev'], [5, 'next'], [2, 'step']];
+  const controls = shortcuts.map(([, id]) => pad.button('replay-' + id));
+  pad.screen.controls.push(slider, ...controls);
+  slider.focus();
+  pad.poll();
+  for (const [i, [button]] of shortcuts.entries()) {
+    pad.press([button]);
+    pad.press([button]);
+    assert.equal(controls[i].clicks, 1);
+    assert.equal(pad.doc.activeElement, slider);
+    pad.poll();
+  }
+  controls[2].disabled = true;
+  pad.press([5]);
+  assert.equal(controls[2].clicks, 1);
+  for (const direction of [15, 15, 14, 14]) {
+    pad.poll();
+    pad.press([direction]);
+  }
+  assert.deepEqual(events, [['98', 'input', true], ['38', 'input', true], ['0', 'input', true]]);
+  assert.deepEqual(pad.pauses, []);
+  assert.equal(pad.consume().attack, null);
+  pad.mode = 'match';
+  pad.press([2]);
+  assert.equal(pad.consume().attack, null, 'no input carried out of playback');
 });

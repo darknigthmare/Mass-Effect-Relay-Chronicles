@@ -3,6 +3,7 @@ import { ARMAX_BOSSES, ARMAX_ENEMIES } from './armax-expansion-data.js';
 import { esc } from './armax-guide.js';
 import { localKeyGuide } from './armax-local.js';
 import { armaxCampaignEncounter, createArmaxCampaign } from './armax-campaign.js';
+import { challenges, challengeById } from './armax-challenges.js';
 import { teamModeOf, selectedPartners, partnerPreview, teamRulesText } from './armax-team-ui.js';
 import { createArmaxRush, armaxRushEncounter } from './armax-rush.js';
 import { ARMAX_TOURNAMENT_SIZES, armaxTournamentEncounter, createArmaxTournament } from './armax-tournament.js';
@@ -10,6 +11,7 @@ import { ARMAX_TOURNAMENT_SIZES, armaxTournamentEncounter, createArmaxTournament
 const modes = [
   ['cpu', 'Duel contre l’IA', 'Lancer le duel'],
   ['training', 'Entraînement', 'S’entraîner'],
+  ['challenge', 'Défis bonus', 'Lancer le défi'],
   ['tournament', 'Tournoi', 'Voir le tableau'],
   ['boss', 'Défi de boss', 'Défier le boss'],
   ['rush', 'Série de boss', 'Voir le parcours'],
@@ -21,6 +23,7 @@ const formats = [
   ['solo', 'Duel · 1 contre 1'],
   ['tag', 'Relais · 2 contre 2'],
   ['assist', 'Duel avec assistance'],
+  ['hybrid', 'Hybride · relais et soutien'],
 ];
 const difficultyOptions = [
   ['easy', 'Découverte'],
@@ -82,7 +85,7 @@ function resumeButtons(campaign, rush, tournament) {
   </div>`;
 }
 
-export function lobbyMarkup(selection, saved, notice, { rush, tournament } = {}) {
+export function lobbyMarkup(selection, saved, notice, { rush, tournament, replay } = {}) {
   const { mode, rules, player } = selection;
   const local = mode === 'local';
   const { opponents, opponent, stageId } = selectedDuel(selection);
@@ -93,7 +96,7 @@ export function lobbyMarkup(selection, saved, notice, { rush, tournament } = {})
   const withPartner = (html, i) =>
     !team
       ? html
-      : `<div class="armax-field-row">${html}${field(i ? 'rivalPartner' : 'partner', (team === 'tag' ? 'Réserve' : 'Soutien') + (i ? (local ? ' J2' : ' IA') : ' J1'), players, partners[i].id)}</div>`;
+      : `<div class="armax-field-row">${html}${field(i ? 'rivalPartner' : 'partner', (team === 'assist' ? 'Soutien' : 'Réserve') + (i ? (local || mode === 'training' ? ' J2' : ' IA') : ' J1'), players, partners[i].id)}</div>`;
   return `<section class="armax-screen armax-lobby" role="dialog" aria-modal="true" aria-label="Armax Relay Clash">
     <header class="armax-header"><div><p class="armax-eyebrow">ARMAX RELAY CLASH · 2185</p>
       <h1>Les Dettes de Nacre</h1></div><button class="secondary" data-armax="exit">Retour</button></header>
@@ -113,6 +116,7 @@ export function lobbyMarkup(selection, saved, notice, { rush, tournament } = {})
             : '<button class="secondary" data-armax="guide">Guide des coups</button>'
         }
         <button class="secondary" data-armax="archive">Archives de Nacre</button>
+        ${replay ? `<button class="secondary" data-armax="replay">Revoir le dernier duel · ${replay.result.wins.join(' – ')}</button>` : ''}
         ${resumeButtons(saved, rush, tournament)}
       </article>
       <form class="armax-setup">
@@ -122,7 +126,7 @@ export function lobbyMarkup(selection, saved, notice, { rush, tournament } = {})
           modes.map(([id, title]) => [id, title]),
           mode,
         )}${field('rules', 'Règles', rulesList, rules)}</div>
-        ${mode === 'cpu' || local ? `<div class="${local ? '' : 'armax-field-row'}">${field('teamMode', 'Format', formats, team ?? 'solo')}${local ? '' : field('difficulty', 'Niveau IA', difficultyOptions, selection.difficulty ?? 'standard')}</div>` : ''}
+        ${mode === 'cpu' ? `<div class="armax-field-row">${field('teamMode', 'Format', formats, team ?? 'solo')}${field('difficulty', 'Niveau IA', difficultyOptions, selection.difficulty ?? 'standard')}</div>` : local || mode === 'training' ? field('teamMode', 'Format', formats, team ?? 'solo') : ''}
         ${
           mode === 'tournament'
             ? field(
@@ -146,10 +150,21 @@ export function lobbyMarkup(selection, saved, notice, { rush, tournament } = {})
               )
             : ''
         }
+        ${
+          mode === 'challenge'
+            ? `${field(
+                'challenge',
+                'Défi',
+                challenges.map((c) => [c.id, c.name]),
+                selection.challenge ?? challenges[0].id,
+              )}
+        <p class="armax-profile">${esc(challengeById(selection.challenge).brief)}</p>`
+            : ''
+        }
         ${withPartner(field('player', local ? 'Joueur 1' : 'Votre combattant', players, player), 0)}
         ${withPartner(field('opponent', local ? 'Joueur 2' : opponents ? 'Adversaire' : 'Premier adversaire', selectable(opponents ?? [opponent]), opponent.id, !opponents), 1)}
         ${team ? `<p class="armax-profile">${teamRulesText(team, local)}</p>` : ''}
-        ${field('stage', 'Arène', selectable(ARMAX_STAGES), stageId, !['training', 'cpu', 'local'].includes(mode))}
+        ${field('stage', 'Arène', selectable(ARMAX_STAGES), stageId, !['training', 'challenge', 'cpu', 'local'].includes(mode))}
         ${local ? '<p class="armax-profile">Deux joueurs sur le même écran. Partagez le clavier ou activez une ou deux manettes avant le duel.</p>' : ''}
         ${mode === 'training' ? field('dummy', 'Cible d’entraînement', targets, selection.dummy) : ''}
         ${mode === 'campaign' ? '<p class="armax-profile">Huit combats avec sauvegarde automatique séparée. Une nouvelle route remplace la précédente.</p>' : ''}

@@ -192,3 +192,97 @@
     margin-left: 3px;
   }
 }
+.armax-team [data-armax='assist'] {
+  border-color: #5b9ab2;
+  color: #9adbf0;
+}
+.armax-team [data-armax='duo'] {
+  color: #dbc3f5;
+  border-color: #9e83bd;
+}
+.armax-team [data-armax='assist'][data-ready='true'] {
+  background: #12443f;
+  color: #c3ffec;
+  border-color: #7bceb8;
+}
+.armax-team [data-armax='duo'][data-ready='true'] {
+  background: #593879;
+  color: #fff;
+  border-color: #e0c1fc;
+}
+.armax-team .armax-meter .armax-bar {
+  position: relative;
+}
+.armax-team .armax-meter .armax-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    transparent 8.1%,
+    #e3ba7f 8.1%,
+    #e3ba7f 8.5%,
+    transparent 8.5%,
+    transparent 33%,
+    #e3f5ff 33%,
+    #e3f5ff 33.4%,
+    transparent 33.4%
+  );
+}
+.armax-match:has([data-armax='duo']) .armax-meter .armax-bar::before {
+  position: absolute;
+  content: '';
+  width: 2px;
+  height: 100%;
+  left: 66.66%;
+  background: #e4c9ff;
+  z-index: 1;
+}
+.armax-match .armax-presentation {
+  position: absolute;
+  place-items: end center;
+  min-height: 0;
+  padding: 0;
+  pointer-events: none;
+  background: none;
+}
+.armax-match .armax-presentation > div {
+  padding: 5px 9px;
+  background: #061724f0;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  width: max-content;
+  max-width: 100%;
+  border-top: 1px solid #446788;
+  font-size: 13px;
+  color: #faf1d0;
+}
+.armax-match .armax-presentation button.secondary {
+  pointer-events: auto;
+  min-height: 38px;
+  font-size: 12px;
+  padding: 5px 11px;
+}
+@media (max-width: 760px) {
+  .armax-match .armax-presentation > div {
+    font-size: 11px;
+    padding: 3px;
+  }
+  .armax-match .armax-presentation button.secondary {
+    font-size: 11px;
+  }
+  .armax-arena-wrap:has(.armax-presentation:not([hidden])) {
+    aspect-ratio: 16/9;
+  }
+  .armax-match .armax-presentation span {
+    display: none;
+  }
+  .armax-team .armax-attacks:has([data-armax='duo']) [data-armax='partner'] {
+    grid-column: auto;
+  }
+  .armax-team .armax-attacks:has([data-armax='assist']) [data-armax='duo'] {
+    grid-column: 1/-1;
+  }
+}

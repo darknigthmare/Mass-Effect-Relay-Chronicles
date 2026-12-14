@@ -1,4 +1,5 @@
 import { triageSignals } from './armax-triage.js';
+import { armaxSequence, armaxDrone } from './armax-sequence.js';
 
 // Short, local motifs over the game's effects bus. Time follows the simulation
 // for warnings and contacts, Web Audio for the envelopes within a single cue.
@@ -16,7 +17,10 @@ function impact(group, blocked, shielded) {
 // Wait for the simulation to confirm the next phase before answering.
 function teamCue(group, side, team, previous, changed) {
   const root = side ? 392 : 523.25;
-  if (team.tag) {
+  if (team.duo?.phase === 'startup' && team.duo.id !== previous.duo) {
+    group.tone(root * 0.5, 0.19, { type: 'triangle', gain: 0.095, to: root });
+    group.tone(root * 1.5, 0.1, { gain: 0.048, to: root * 2 });
+  } else if (team.tag) {
     if (changed) {
       if (team.tag.forced) {
         group.tone(root / 2, 0.16, { gain: 0.085, type: 'triangle', to: root });
@@ -29,6 +33,19 @@ function teamCue(group, side, team, previous, changed) {
     if (team.assist.phase === 'entry') group.tone(root, 0.085, { gain: 0.065, type: 'triangle' });
     if (team.assist.phase === 'action') group.tone(root * 1.25, 0.1, { gain: 0.055 });
   }
+}
+
+function sequenceCue(group, cue) {
+  if (cue === 'confirm') group.tone(294, 0.14, { gain: 0.075, to: 588 });
+  if (cue === 'partner' || cue === 'lead') {
+    const final = cue === 'lead';
+    group.tone(final ? 147 : 220, 0.19, { type: 'triangle', gain: final ? 0.2 : 0.16, to: 55 });
+    group.tone(final ? 880 : 660, 0.105, { gain: 0.064, to: 220 });
+  }
+  // The post-result tones form a quiet ascending figure, never a hit.
+  if (cue === 'locate') group.tone(330, 0.23, { gain: 0.06 });
+  if (cue === 'secure') group.tone(440, 0.24, { gain: 0.07 });
+  if (cue === 'clear') group.tone(660, 0.3, { gain: 0.07 });
 }
 
 function roundCue(group, result) {
@@ -62,7 +79,7 @@ function sustain(group, current, frequency, gain) {
  * The observer never advances the match or stores anything in its snapshots. */
 export function createArmaxAudio(audio) {
   const group = audio?.createEffectGroup?.();
-  let match, round, result, cable, probe, previousSignal;
+  let match, round, result, cable, probe, previousSignal, lastCue;
   let disposed = false;
   const contacts = [];
 
@@ -73,7 +90,7 @@ export function createArmaxAudio(audio) {
 
   function reset() {
     silence();
-    match = round = result = previousSignal = null;
+    match = round = result = previousSignal = lastCue = null;
     contacts.length = 0;
   }
 
@@ -140,11 +157,24 @@ export function createArmaxAudio(audio) {
       if (audible && state.phase === 'playing') roundCue(group);
     }
     if (!audible) silence();
+    // The match frame stays fixed throughout a confirmed duo and both
+    // finishers. Consume each phase once, including while sound is muted.
+    const sequence = armaxSequence(state);
+    if (audible && sequence && lastCue !== sequence.cue) sequenceCue(group, sequence.cue);
+    lastCue = sequence?.cue;
     for (let i = 0; i < state.players.length; i++) {
       const p = state.players[i], previous = contacts[i], team = state.teams?.[i];
+      const drone = armaxDrone(state, i), broken = p.kit?.droneDestroyed;
       if (audible && previous && state.frame !== previous.frame) {
         const changed = p.profile.id !== previous.id;
         if (team) teamCue(group, i, team, previous, changed);
+        if (broken && broken.id !== previous.broken) {
+          group.tone(920, 0.15, { type: 'triangle', gain: 0.08, to: 116 });
+        } else if (drone) {
+          if (drone.id !== previous.drone) group.tone(760, 0.09, { gain: 0.056, to: 970 });
+          else if (drone.armed === 8 && previous.armed !== 8) group.tone(1140, 0.082, { gain: 0.065 });
+          else if (!drone.armed && previous.armed) group.tone(520, 0.105, { gain: 0.085, to: 160 });
+        }
         // A reserve can return with a lingering reaction. Only count a hit
         // on the transfer step if that same fighter actually lost protection or HP.
         const contact = changed
@@ -158,6 +188,7 @@ export function createArmaxAudio(audio) {
       contacts[i] = {
         id: p.profile.id, frame: state.frame, frames: p.effectFrames, kind: p.lastHit, shield: p.shield,
         tag: !!team?.tag, assist: team?.assist?.phase,
+        duo: team?.duo?.id, drone: drone?.id, armed: drone?.armed, broken: broken?.id,
         partnerId: team?.partner.profile.id, partnerHP: team?.partner.hp, partnerShield: team?.partner.shield,
       };
     }

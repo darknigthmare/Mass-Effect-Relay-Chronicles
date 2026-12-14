@@ -1,7 +1,7 @@
 // Free duels only. The controller returns ordinary inputs and never writes to
 // the match, reads a rival's input buffer or changes the rules of a hit.
 import { ARMAX_RULES, armaxCPUInput } from './armax-engine.js';
-import { cpuTeamInput } from './armax-team.js';
+import { cpuSavingForDuo, cpuTeamInput } from './armax-team.js';
 
 const antiAir = { nacre_mara_vey: 'S2', nacre_ilyra_senn: 'S2', nacre_varek_hesk: 'S4', nacre_nyra_korr: 'S4' };
 const forward = (p, rival) => (rival.x < p.x ? { left: true } : { right: true });
@@ -13,11 +13,11 @@ const canSuper = (p, rival, distance) =>
 
 // A confirmed contact can be followed by a medium, then a damaging special.
 // Avoid utility moves and command grabs against a rival already in hitstun.
-function followUp(p, rival, distance) {
+function followUp(state, p, rival, distance) {
   const action = p.action;
   if (!action.hit || p.y || !rival.hitstun || rival.effectFrames > 11) return;
   if (action.kind === 'L' && distance <= 1.48) return 'M';
-  if (action.kind === 'S' && canSuper(p, rival, distance)) return 'super';
+  if (action.kind === 'S' && !cpuSavingForDuo(state) && canSuper(p, rival, distance)) return 'super';
   if (!['M', 'H'].includes(action.kind) || distance > 1.85) return;
   if (!p.kit) return ['shield', 'trap'].includes(p.profile.specialKind) ? null : 'S';
   switch (p.profile.id) {
@@ -110,13 +110,21 @@ function decide(state, p, rival, distance, veteran, turn) {
   if (defense) return defense;
   if (state.teams && (veteran || turn % 4 === 0)) {
     const input = cpuTeamInput(state);
-    if (input && (state.teamMode !== 'tag' || distance > 1.8 || rival.hitstun)) return input;
+    // Withdrawal needs breathing room. The duo opener needs close range,
+    // even in a tag-only match or when the partner has both roles.
+    if (input && (input.team !== 'tag' || distance > 1.8 || rival.hitstun)) return input;
   }
   if (!veteran && turn % 3 === 0) return {};
   if (veteran && p.kit && rival.y > 0.8 && distance < 1.85) {
     if (antiAir[p.profile.id]) return { attack: antiAir[p.profile.id] };
   }
-  if (!rival.guarding && rival.y < 1.2 && canSuper(p, rival, distance) && (veteran || turn % 2 === 0))
+  if (
+    !cpuSavingForDuo(state) &&
+    !rival.guarding &&
+    rival.y < 1.2 &&
+    canSuper(p, rival, distance) &&
+    (veteran || turn % 2 === 0)
+  )
     return { attack: 'super' };
   if (veteran && rival.guarding && distance < 1.4 && !rival.blockstun) {
     if (!canThrow(rival, distance)) return forward(p, rival);
@@ -137,7 +145,7 @@ export function createArmaxOpponent(difficulty) {
   const cadence = veteran ? 5 : 18;
   let fighter, target, next, held, turn;
   return (state) => {
-    if (state.mode !== 'cpu' || state.phase !== 'playing' || state.paused || state.hitstop) return {};
+    if (state.mode !== 'cpu' || state.phase !== 'playing' || state.paused || state.hitstop || state.duo) return {};
     const [rival, p] = state.players;
     if (p.encounterState) return armaxCPUInput(state);
     // New matches, rounds and either side's tag replace actor identities.
@@ -158,7 +166,7 @@ export function createArmaxOpponent(difficulty) {
       // Leave an opening after a commitment. Only confirmed hits can be cancelled.
       next = state.frame + (veteran ? 3 : 16);
       if (!veteran || !p.action || p.hitstun || p.blockstun || state.teams?.[1].tag) return {};
-      const attack = followUp(p, rival, distance);
+      const attack = followUp(state, p, rival, distance);
       return attack ? { attack } : {};
     }
     if (state.frame < next) return held;

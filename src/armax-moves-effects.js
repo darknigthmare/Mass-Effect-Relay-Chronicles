@@ -1,3 +1,5 @@
+import { armaxMeleeHits } from './armax-hitboxes.js';
+
 // Nacre-specific effects run on simulation steps, never on render frames.
 // The caller owns the arena bounds, the contact queue and damage resolution.
 const ownedDevice = (shot, owner, id) => shot.owner === owner && shot.ownerFighterId === id && shot.device;
@@ -7,6 +9,7 @@ const lightProjectile = (m) => m.ranged && m.kind === 'S' && m.effect !== 'bioti
 
 export function tickRepertoire(player) {
   const k = player.kit;
+  if (k.droneDestroyed && --k.droneDestroyed.frames <= 0) k.droneDestroyed = null;
   for (const key of ['cloak', 'reading', 'cooldown', 'slow', 'stasis', 'immunity']) {
     if (k[key] > 0) k[key]--;
   }
@@ -150,13 +153,45 @@ export function spawnRepertoireShot(state, shot) {
   shot.device = true;
   if (move.effect === 'drone') {
     shot.x = move.targetX;
+    shot.hp = 1;
     shot.armed = 30;
     shot.radius = 0.85;
     shot.life = shot.armed + 4;
   }
 }
 
-export function advanceRepertoireShot(state, shot) {
+// The drone's anchor is exposed through the last warning step. A grounded
+// low strike can spend its one contact here instead of hitting a fighter.
+// Natural discharge, expiry, recall and a hand-off are not destructions.
+function interceptDrone(state, shot, event) {
+  if (!shot.armed || shot.hp !== 1 || shot.ownerFighterId !== 'nacre_keela_vess') return false;
+  const opponent = state.players[1 - shot.owner],
+    attack = opponent.action;
+  if (
+    opponent.y !== 0 ||
+    !active(attack) ||
+    attack.level !== 'low' ||
+    !attack.damage ||
+    attack.contacted ||
+    attack.trap ||
+    attack.ranged ||
+    attack.reactive ||
+    !armaxMeleeHits(opponent, attack, shot)
+  )
+    return false;
+  const source = state.players[shot.owner];
+  if (source.profile.id !== shot.ownerFighterId) return false;
+  attack.contacted = true;
+  shot.hp = shot.life = 0;
+  shot.destroyed = true;
+  source.kit.droneDestroyed = { id: shot.id, x: shot.x, y: shot.y, frames: 20 };
+  source.kit.cooldown = 180;
+  event(state, 'Drone détruit · Décharge annulée · Récupération de 3 s');
+  return true;
+}
+
+export function advanceRepertoireShot(state, shot, event) {
+  if (shot.move.effect === 'drone' && interceptDrone(state, shot, event)) return;
   if (shot.vy) shot.y += shot.vy;
   if (shot.device) {
     // Only the oldest live beacon can arm. Its replacement still has to wait.
@@ -184,7 +219,7 @@ function countDevices(state, owner, p) {
 export function countRepertoireDevices(state) {
   for (const [owner, p] of state.players.entries()) {
     countDevices(state, owner, p);
-    if (state.teamMode === 'tag') countDevices(state, owner, state.teams[owner].partner);
+    if (state.teamMode === 'tag' || state.teamMode === 'hybrid') countDevices(state, owner, state.teams[owner].partner);
   }
 }
 

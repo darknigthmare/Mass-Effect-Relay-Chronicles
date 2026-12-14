@@ -1,7 +1,8 @@
 import { armaxMeleeBounds, armaxShotBounds } from './armax-hitboxes.js';
 import { FLOOR } from './armax-view.js';
+import { canTag } from './armax-team.js';
 import { practiceLabel } from './armax-practice.js';
-import { createPracticeLab, practiceDummies, practiceLessons } from './armax-practice-lab.js';
+import { createPracticeLab, practiceDummies, practiceLessons, practiceLineup } from './armax-practice-lab.js';
 
 const button = (id, label, extra = '') =>
   `<button type="button" class="secondary" data-armax="practice-${id}" ${extra}>${label}</button>`;
@@ -12,11 +13,17 @@ function field(key, title, values, selected) {
     .join('')}</select></label>`;
 }
 
-function playerFields(index) {
-  return `<fieldset><legend>J${index + 1}</legend>
-    ${field('hp' + index, 'Vie', { 25: '25 %', 50: '50 %', 100: '100 %' }, 100)}
+function playerFields(index, teamMode) {
+  const reserve = index >= 2;
+  const hp = { 25: '25 %', 50: '50 %', 100: '100 %' };
+  if (reserve) hp[0] = 'KO';
+  const meter = teamMode
+    ? { 0: 0, 25: 25, 50: 50, 100: 100, 200: 200, 300: 300 }
+    : { 0: 0, 100: 100, 200: 200, 300: 300 };
+  return `<fieldset><legend>J${1 + (index % 2)}${reserve ? ' · Réserve' : ''}</legend>
+    ${field('hp' + index, 'Vie', hp, 100)}
     ${field('shield' + index, 'Protection', { 0: 'Vide', 50: '50 %', 100: '100 %' }, 100)}
-    ${field('meter' + index, 'Jauge', { 0: 0, 100: 100, 200: 200, 300: 300 }, 0)}
+    ${reserve ? '' : field('meter' + index, teamMode ? 'Coordination' : 'Jauge', meter, 0)}
     ${field('salvos' + index, 'Salves', [0, 1, 2, 3], 3)}
     ${field('reserves' + index, 'Réserves', [0, 1, 2], 2)}
   </fieldset>`;
@@ -33,6 +40,7 @@ export function practiceMarkup(dummy) {
       ${button('lessons', 'Exercices')}${button('settings', 'Réglages')}${button('analysis', 'Analyse')}${button('reset', 'Réinitialiser')}
     </div>
     <div class="practice-nav" data-practice-tape>
+      ${button('demo', 'Démo duo J2', 'hidden')}
       ${button('close', 'Au contact')}${button('meter', 'Jauge max')}${button('record', 'Enregistrer')}${button('play', 'Boucle')}${button('stop', 'Arrêter')}
     </div>
     <section class="practice-drawer" data-practice-panel="lessons" hidden>
@@ -46,9 +54,9 @@ export function practiceMarkup(dummy) {
         ${field('position', 'Position', { start: 'Départ', mid: 'Mi-distance', close: 'Au contact', wall: 'Cible au mur' }, 'start')}
         ${field('dummy', 'Mannequin', practiceDummies, dummy)}
       </div>
-      <div class="practice-players">${playerFields(0)}${playerFields(1)}</div>
+      <div class="practice-players"></div>
       ${button('apply', 'Appliquer en mode libre')}
-      <small>Une protection incomplète commence à se recharger après cinq secondes sans combat.</small>
+      <small data-practice-reset-info>Une protection incomplète commence à se recharger après cinq secondes sans combat.</small>
     </section>
     <section class="practice-drawer" data-practice-panel="analysis" hidden>
       <div class="practice-readout"><strong data-practice-result></strong><span data-practice-distance></span></div>
@@ -96,8 +104,11 @@ function drawBoxes(root, state, show) {
       .join('') +
     state.projectiles
       .map((shot) => {
-        const bounds = armaxShotBounds(state.players[1 - shot.owner], shot);
-        return box(bounds, 'target', shot.armed > 0) + point(shot.x, shot.y);
+        const side = 1 - shot.owner,
+          team = state.teams?.[side];
+        const bounds = armaxShotBounds(state.players[side], shot);
+        const support = team?.assist && !shot.trap ? box(armaxShotBounds(team.partner, shot), 'target') : '';
+        return box(bounds, 'target', shot.armed > 0) + support + point(shot.x, shot.y);
       })
       .join('');
 }
@@ -132,10 +143,11 @@ export function createPracticeSession(dummy) {
         ]),
       );
     const next = lab.control(action, state, data);
-    if (next !== state && ['apply', 'lesson', 'free', 'next'].includes(action)) {
+    if (next !== state && ['apply', 'lesson', 'free', 'next', 'demo'].includes(action)) {
       tab = '';
       panel.querySelector('[data-armax="practice-reset"]').focus({ preventScroll: true });
       if (lab.task) reveal = 'goal';
+      else if (lab.demo) reveal = 'demo';
       else root.querySelector('.armax-screen').scrollTop = 0;
     }
     return next;
@@ -146,20 +158,37 @@ export function createPracticeSession(dummy) {
     const el = (selector) => panel.querySelector(selector);
     const command = (id) => el(`[data-armax="practice-${id}"]`);
     panel.hidden = state.phase !== 'playing' || state.paused;
-    drawBoxes(root, state, boxes && !panel.hidden);
+    drawBoxes(root, state, boxes && !panel.hidden && !state.duo);
     if (panel.hidden) return;
     if (!choices) {
       choices = practiceLessons(state);
       el('[data-practice-lesson]').innerHTML = choices
         .map((item, index) => `<option value="${item.id}">${index + 1}. ${item.label}</option>`)
         .join('');
-      state.players.forEach((p, i) => {
+      const lineup = practiceLineup(state);
+      const fields = el('.practice-players');
+      fields.innerHTML = lineup.map((p, i) => playerFields(i, state.teamMode)).join('');
+      command('demo').hidden = !canTag(state.teamMode);
+      if (state.teams) {
+        const dummy = el('[data-practice-field="dummy"]');
+        for (const item of choices) dummy.add(new Option(item.label + ' J2', item.id));
+        el('[data-practice-reset-info]').textContent =
+          'Les actions du mannequin utilisent la coordination de J2. Réinitialiser rétablit les meneurs de départ et les réglages des réserves.';
+      }
+      lineup.forEach((p, i) => {
+        if (state.teams) fields.children[i].querySelector('legend').append(' · ' + p.profile.name);
         el(`[data-practice-field="salvos${i}"]`).parentElement.hidden = p.kit?.salvos == null;
         el(`[data-practice-field="reserves${i}"]`).parentElement.hidden = p.specialCharges == null;
       });
     }
     const status =
-      lab.mode === 'record' ? 'Enregistrement J2' : lab.mode === 'play' ? 'Boucle J2' : 'Entraînement';
+      lab.mode === 'record'
+        ? 'Enregistrement J2'
+        : lab.mode === 'play'
+          ? 'Boucle J2'
+          : lab.demo
+            ? 'Démo duo J2 · Garde pour bloquer · Réinitialiser pour quitter'
+            : 'Entraînement';
     const labels = state.players.map(
       (p, i) =>
         `J${i + 1} · ${practiceLabel(p)}${p.combo?.count ? ' · ' + p.combo.count + (p.combo.count === 1 ? ' coup / ' : ' coups / ') + p.combo.damage + ' dégâts' : ''}`,
@@ -186,7 +215,12 @@ export function createPracticeSession(dummy) {
       command(drawer.dataset.practicePanel).setAttribute('aria-expanded', String(!drawer.hidden));
     }
     if (reveal) {
-      const block = reveal === 'goal' ? goal : el(`[data-practice-panel="${reveal}"]`);
+      const block =
+        reveal === 'goal'
+          ? goal
+          : reveal === 'demo'
+            ? el('[data-practice]')
+            : el(`[data-practice-panel="${reveal}"]`);
       block.scrollIntoView({ block: 'nearest' });
       reveal = '';
     }

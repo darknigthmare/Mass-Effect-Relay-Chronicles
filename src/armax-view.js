@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 import { createArmaxTeamView, prepareArmaxCast } from './armax-team-view.js';
+import { armaxSequence } from './armax-sequence.js';
+import { createSequenceView } from './armax-sequence-view.js';
+import { createDroneView } from './armax-drone-view.js';
 import { createArmaxStage } from './armax-stage.js';
 import { createEncounterView } from './armax-encounter-view.js';
 import { armaxShotKind, paintArmaxEffects } from './armax-fx.js';
@@ -43,6 +46,19 @@ export function armaxPortraitPositions(players, layouts) {
   bx = clamp(bx + clippedA - ax, -EDGE + wb, EDGE - wb);
   ax = clamp(bx - sign * (distance + spread), -EDGE + wa, EDGE - wa);
   return [ax, bx];
+}
+
+// A utility channel must not look like a live melee hit. Keep the progress
+// cue through recovery only when that is where the engine grants the benefit.
+export function armaxActionCue(move) {
+  if (!move || move.kind === 'taunt' || move.thermal || move.reactive || move.area) return null;
+  if (move.effect === 'reload' || move.effect === 'shield') return 'channel';
+  if (move.frame > move.startup + move.active) return null;
+  if (move.effect === 'drone' || move.effect === 'marker') return move.emitted ? null : 'target';
+  if (move.ranged || move.shieldRestore || move.effect === 'stasis') return move.emitted ? null : 'focus';
+  if (move.trap || move.effect === 'remote_trigger' || move.damage === 0) return move.emitted ? null : 'device';
+  if (move.level === 'throw') return 'grip';
+  return 'slash';
 }
 
 export function createView(container, profiles, textures, effects = {}, stage, propTexture, partners = []) {
@@ -142,6 +158,7 @@ export function createView(container, profiles, textures, effects = {}, stage, p
       marker: mesh(ring, 4, { color: '#ffcf60' }),
       field: mesh(field, 4, { color: '#56cfff', opacity: .33 }),
       cover: mesh(plane, 4, { color: '#69e7ff', opacity: .8 }),
+      stasis: mesh(hexagon, 4, { color: '#b7a6ff', opacity: .68 }),
       guard: mesh(crescent, 5, { color: '#9befff' }),
       action: mesh(slash, 5, {}),
       impact: mesh(ring, 7, { color: '#ffe194' }),
@@ -150,22 +167,30 @@ export function createView(container, profiles, textures, effects = {}, stage, p
   });
 
   const paintTeams = createArmaxTeamView({cast, mesh, body, plane, ring, disk, crescent, floor: FLOOR, resources, overlayLayer});
+  const paintSequence = createSequenceView({mesh, body, plane, disk, floor: FLOOR, overlayLayer});
+  const paintDrones = createDroneView({mesh, plane, ring, floor: FLOOR});
   const encounter = createEncounterView({
     profile: profiles[1], effects, mesh, plane, disk, ring, resources, floor: FLOOR, layer: overlayLayer(),
   });
 
-  function paintFighter(p, index, x, opponentX, reduced) {
+  function paintFighter(p, index, x, opponentX, reduced, staged) {
     const { width, height, foot } = layouts[index];
-    const { sprite, shadow, warning, marker, cover, field, guard, action, impact, block, link, pointer } = fighters[index];
-    const y = FLOOR + p.y, direction = p.facing;
-    const hit = p.effectFrames > 0, defended = p.lastHit === 'block';
+    const { sprite, shadow, warning, marker, cover, field, guard, action, impact, block, link, pointer, stasis } = fighters[index];
+    const y = FLOOR + (staged ? 0 : p.y), direction = staged ? (x < opponentX ? 1 : -1) : p.facing;
+    const hit = !staged && p.effectFrames > 0, defended = p.lastHit === 'block';
     sprite.position.set(x, y - foot, .2 + index * .05);
     sprite.scale.set(width * direction, height, 1);
-    sprite.material.opacity = p.kit?.cloak > 0 ? .38 : 1;
+    sprite.material.opacity = !staged && p.kit?.cloak > 0 ? .38 : 1;
     sprite.material.color.set(!hit || reduced ? '#ffffff' : defended ? '#93d9ff' : '#ffd7bd');
     shadow.position.set(x, FLOOR - .015, 0);
     shadow.scale.set(width * .36, .105, 1);
-    shadow.material.opacity = Math.max(.12, .43 - p.y * .10);
+    shadow.material.opacity = staged ? .43 : Math.max(.12, .43 - p.y * .10);
+    pointer.visible = !staged;
+    if (staged) {
+      for (const item of [warning,marker,cover,field,guard,action,impact,block,link,stasis]) item.visible = false;
+      fighters[index].overlays.clear();
+      return;
+    }
 
     // The small floor pointers always indicate collision centres, so a
     // locked area or device stays readable even beside an oversized boss.
@@ -177,6 +202,11 @@ export function createView(container, profiles, textures, effects = {}, stage, p
     }
 
     const move = p.action;
+    stasis.visible = p.kit?.stasis > 0;
+    if (stasis.visible) {
+      stasis.position.set(x, y + height * .5, .44);
+      stasis.scale.set(width * .6, height * .62, 1);
+    }
     warning.visible = !!move?.area && !move.triage && move.frame <= move.startup;
     if (warning.visible) {
       warning.material.color.set(move.thermal ? '#6cd8ff' : '#ffc66d');
@@ -203,8 +233,10 @@ export function createView(container, profiles, textures, effects = {}, stage, p
       guard.position.set(x + direction * width * .14, y + height * (low ? .24 : .58), .7);
       guard.scale.set(direction * width * .37, height * (low ? .25 : .38), 1);
     }
-    action.visible = !!move && move.kind !== 'taunt' && !move.thermal && !move.reactive && !move.area && move.frame <= move.startup + move.active;
-    if (action.visible) {
+    const cue = armaxActionCue(move);
+    action.visible = !!cue;
+    if (cue === 'slash') {
+      action.geometry = slash;
       const progress = reduced ? 1 : Math.min(1, move.frame / Math.max(1, move.startup));
       const reach = width * .46 + (move.ranged ? 0 : .36) * progress;
       const level = move.level === 'low' ? .2 : move.level === 'overhead' ? .72 : .49;
@@ -213,6 +245,17 @@ export function createView(container, profiles, textures, effects = {}, stage, p
       action.rotation.z = reduced ? 0 : direction * (progress - .8) * .65;
       action.material.color.set(move.kind === 'super' ? '#bca6ff' : active ? '#ffedb9' : '#ffae57');
       action.material.opacity = active ? 1 : .48 + progress * .3;
+    } else if (cue) {
+      const channel = cue === 'channel', grip = cue === 'grip', target = cue === 'target';
+      const duration = channel ? move.startup + move.active + move.recovery : move.startup;
+      const progress = reduced ? 1 : Math.min(1, move.frame / Math.max(duration, 1));
+      const radius = grip ? .36 : target ? .46 - progress * .16 : .14 + progress * .19;
+      action.geometry = channel || cue === 'focus' ? ring : hexagon;
+      action.position.set(target ? move.targetX : x + direction * width * .35, target ? FLOOR + .27 : y + height * .47, .72);
+      action.scale.setScalar(radius);
+      action.rotation.z = reduced || grip ? 0 : direction * progress * Math.PI / 3;
+      action.material.color.set(grip ? '#ff9061' : target ? '#ffcf60' : move.kind === 'super' ? '#c7aaff' : '#87edff');
+      action.material.opacity = .58 + progress * .37;
     }
     block.visible = hit && defended;
     impact.visible = hit && !defended;
@@ -265,9 +308,15 @@ export function createView(container, profiles, textures, effects = {}, stage, p
       layouts[i] = current.layout;
       fighters[i].sprite.material.map = current.texture;
     });
-    const positions = armaxPortraitPositions(state.players, layouts);
-    paintTeams(state, positions, reduced, compact);
-    state.players.forEach((p, i) => paintFighter(p, i, positions[i], positions[1 - i], reduced));
+    const sequence = armaxSequence(state);
+    const reserve = sequence && sequence.kind !== 'solo' && state.teams?.[sequence.owner].partner;
+    const partner = reserve?.hp > 0 ? cast[sequence.owner].get(reserve.profile.id) : null;
+    const original = armaxPortraitPositions(state.players, layouts);
+    const staged = paintSequence(sequence, original, layouts, partner, reduced, intensity);
+    const positions = staged?.xs ?? original;
+    paintTeams(state, positions, reduced, compact, sequence);
+    paintDrones(state, reduced);
+    state.players.forEach((p, i) => paintFighter(p, i, positions[i], positions[1 - i], reduced, staged));
     encounter?.paint(state.players[1], positions[1], reduced);
     const live = new Set(state.projectiles.map(shot => shot.id));
     for (const [id, object] of shots) if (!live.has(id)) removeShot(id, object);

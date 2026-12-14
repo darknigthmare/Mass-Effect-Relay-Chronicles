@@ -1,0 +1,77 @@
+.armax-replay .armax-touch,
+.armax-replay .armax-help,
+.armax-replay [data-armax="pause"],
+.armax-replay [data-armax="exit"] { display: none; }
+.armax-match.armax-replay { gap: 6px; }
+.armax-replay .armax-header > div { min-width: 0; }
+.armax-replay .armax-header h1 { overflow-wrap: anywhere; }
+.armax-replay .armax-header nav { flex-shrink: 0; }
+.armax-replay .armax-arena-wrap {
+  width: min(100%, 1180px, max(420px, calc((100dvh - 380px) * 16 / 9)));
+}
+.armax-replay.armax-team .armax-arena-wrap {
+  width: min(100%, 1180px, max(420px, calc((100dvh - 440px) * 16 / 9)));
+}
+.armax-replay-controls {
+  width: min(100%, 900px);
+  color: #bcd9e8;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #304e64;
+  background: #0a1c2b;
+  padding: 0 14px 10px;
+}
+.armax-replay-timeline,
+.armax-replay-actions {
+  display: grid;
+  align-items: center;
+  gap: 7px;
+}
+.armax-replay-timeline {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  font-size: 14px;
+  color: #bde7f7;
+}
+.armax-replay-timeline input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  cursor: pointer;
+  accent-color: #f1bd72;
+  margin: 0;
+}
+.armax-replay-timeline input:focus-visible { outline: 3px solid #8ce1f7; outline-offset: -4px; }
+.armax-replay-actions { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.armax-replay-actions :is(.secondary, .primary, select) {
+  font-size: 13px;
+  min-height: 44px;
+  padding: 7px 4px;
+  white-space: nowrap;
+}
+.armax-replay-actions select {
+  min-width: 0;
+  color: #f4d19a;
+  background: #122536;
+  border: 1px solid #38566a;
+  text-align: center;
+}
+.armax-replay-controls :disabled { opacity: .52; cursor: default; }
+.armax-replay-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  margin: 8px 0 0;
+}
+.armax-replay-controls [data-replay-result] {
+  margin: 8px 0 0;
+  color: #f5cd8c;
+  text-align: center;
+  line-height: 1.45;
+}
+.armax-replay-controls [data-replay-result]:empty { display: none; }
+@media (max-width: 760px) {
+  .armax-replay-controls { padding-inline: 8px; font-size: 12px; }
+  .armax-replay-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .armax-replay-actions :is(.secondary, .primary, select) { font-size: 12px; }
+}

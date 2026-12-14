@@ -85,7 +85,7 @@ export function armaxRushMarkup(rush, notice = '', baseUrl = import.meta.env?.BA
         </article>
       </div>
       ${notice ? `<p class="armax-message" role="status">${esc(notice)}</p>` : ''}
-      ${ready && !boss.encounter.stationary ? '<p class="armax-rush-rules">Après deux coups identiques rapprochés, ce boss prépare sa garde puis riposte au contact. Variez la hauteur de vos coups.</p>' : ''}
+      ${ready && !boss.encounter.stationary ? '<p class="armax-rush-rules">Ce boss reconnaît les coups et séquences répétés. Variez vos attaques ou bloquez sa riposte et frappez pendant sa récupération.</p>' : ''}
       <p class="armax-rush-rules">${
         ready
           ? 'Chaque victoire rend 25 % des PV max. La protection revient à son maximum et la jauge repart à zéro. Une défaite ou un abandon coûte une tentative. Vous reprenez alors ce boss avec vos PV de départ.'

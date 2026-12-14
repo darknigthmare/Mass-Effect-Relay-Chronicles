@@ -1,10 +1,12 @@
-// RC-ARMAX-TEAM-0.1, §§31 and 33–36. Nacre's ten individual sheets set
+// RC-ARMAX-TEAM-0.1, §§31 and 33–38. Nacre's ten individual sheets set
 // the assistance cost to 25. Only the current player owns the shared meter.
 import design from '../DLC/LesDettesDeNacre/nacre_roster_design.json' with { type: 'json' };
 import { tickRepertoire } from './armax-moves-effects.js';
+import { beginDuo, checkDuo, DUO_RULES } from './armax-team-duo.js';
 import { beginAssist, advanceAssist, finishAssist } from './armax-team-assist.js';
 
 export const TEAM_RULES = Object.freeze({
+  ...DUO_RULES,
   tagCost: 25,
   assistCost: 25,
   tagCooldown: 180,
@@ -25,9 +27,27 @@ const roster = new Map(
 );
 export const teamProfile = (id) => roster.get(id) ?? null;
 
+export const canTag = (mode) => mode === 'tag' || mode === 'hybrid';
+export const canAssist = (mode) => mode === 'assist' || mode === 'hybrid';
+
+export function canTeamFinish(state) {
+  const winner = state.result?.winner;
+  if (
+    state.phase !== 'match-over' ||
+    state.result?.reason !== 'KO_final' ||
+    ![0, 1].includes(winner) ||
+    state.paused ||
+    state.finisherWindow <= 0 ||
+    state.finisherFrames > 0
+  )
+    return false;
+  // The match is over. In-combat recovery no longer blocks presentation.
+  return !!state.teams?.[winner]?.partner.hp && state.players[1 - winner].profile.finisherCompatible !== false;
+}
+
 export function createTeams({ teamMode, mode, fighters, partners, repertoire }, fighter) {
   if (teamMode == null) return null;
-  if (!['tag', 'assist'].includes(teamMode) || !['local', 'cpu'].includes(mode))
+  if ((!canTag(teamMode) && !canAssist(teamMode)) || !['local', 'cpu', 'training'].includes(mode))
     throw new TypeError('Mode d’équipe indisponible');
   if (!Array.isArray(partners) || partners.length !== 2) throw new TypeError('Un partenaire est requis par équipe');
   return fighters.map((leader, i) => {
@@ -43,6 +63,7 @@ export function createTeams({ teamMode, mode, fighters, partners, repertoire }, 
       partner: fighter(partner, i, repertoire),
       cooldown: 0,
       tag: null,
+      duo: null,
       assist: null,
       screen: null,
     };
@@ -55,19 +76,19 @@ export function teamRefusal(state, side, command) {
   if (
     !p ||
     !teamProfile(p.profile.id) ||
-    !['tag', 'assist', 'taunt'].includes(command) ||
-    (command !== 'taunt' && (!team || command !== state.teamMode))
+    !['tag', 'assist', 'taunt', 'duo'].includes(command) ||
+    (command !== 'taunt' && (!team || !(command === 'assist' ? canAssist(state.teamMode) : canTag(state.teamMode))))
   )
     return 'Commande indisponible dans ce mode';
-  if (state.phase !== 'playing' || state.paused || state.hitstop || state.throwPending || !p.hp)
+  if (state.phase !== 'playing' || state.paused || state.duo || state.hitstop || state.throwPending || !p.hp)
     return 'Combat suspendu ou en transition';
-  if (team?.tag || team?.assist) return 'Partenaire engagé';
+  if (team?.tag || team?.assist || team?.duo) return 'Partenaire engagé';
   if (command !== 'taunt' && !team.partner.hp) return 'Partenaire KO';
   if (p.y > 0 || p.action || p.hitstun || p.blockstun || p.guarding) return 'Revenir au neutre au sol';
   if (command === 'taunt') return '';
   if (team.cooldown) return 'Partenaire en récupération';
-  if (p.meter < (command === 'tag' ? TEAM_RULES.tagCost : TEAM_RULES.assistCost))
-    return 'Coordination insuffisante (25)';
+  const cost = TEAM_RULES[command + 'Cost'];
+  if (p.meter < cost) return 'Coordination insuffisante (' + cost + ')';
   if (command === 'assist' && team.partner.profile.id === 'nacre_dalo_ruun' && p.shield >= p.profile.shield)
     return 'Protection déjà pleine';
   return '';
@@ -93,6 +114,9 @@ function request(state, side, command, clampX, event) {
       recovery: 18,
     };
     event(state, `${p.profile.name} · ${line}`);
+  } else if (command === 'duo') {
+    beginDuo(state, side);
+    event(state, team.duo.name + ' · ' + p.profile.name + ' et ' + team.partner.profile.name);
   } else if (command === 'tag') {
     p.meter -= TEAM_RULES.tagCost;
     team.tag = { frame: 0, forced: false };
@@ -122,14 +146,14 @@ function transfer(state, side, forced) {
   if (forced) {
     // A lethal projectile can coincide with a grab. The pending grab
     // belongs to the two previous bodies, never to their replacements.
-    state.throwPending = null;
+    if (team.assist) finishAssist(team, TEAM_RULES.assistCooldown);
+    state.throwPending = team.duo = null;
     team.tag = { frame: TEAM_RULES.tagTransfer, forced: true };
-    team.cooldown = 0;
   }
 }
 
 export function resolveForcedTags(state) {
-  if (state.teamMode !== 'tag') return;
+  if (!canTag(state.teamMode)) return;
   for (const [side, team] of state.teams.entries()) {
     if (!state.players[side].hp && team.partner.hp > 0) transfer(state, side, true);
   }
@@ -137,7 +161,7 @@ export function resolveForcedTags(state) {
 
 export function teamTimeoutTotals(state, side) {
   const p = state.players[side],
-    other = state.teamMode === 'tag' ? state.teams[side].partner : null;
+    other = canTag(state.teamMode) ? state.teams[side].partner : null;
   if (!other) return p;
   return {
     hp: p.hp + other.hp,
@@ -158,37 +182,57 @@ export function advanceTeams(state, inputs, clampX, event) {
     // Recovery timers tick in reserve. Neither health nor shields regenerate.
     if (bench.kit) tickRepertoire(bench);
     if (bench.shieldDelay) bench.shieldDelay--;
+    if (bench.throwImmune) bench.throwImmune--;
     if (bench.effectFrames) bench.effectFrames--;
     if (team.assist) advanceAssist(team, state.players[1 - i], clampX);
   }
 }
 
-export function finishTeamStep(state) {
+export function finishTeamStep(state, clampX, event) {
   for (const [i, team] of state.teams.entries()) {
     const p = state.players[i];
+    if (team.duo) checkDuo(state, i, clampX, event);
     if (team.tag) {
       const interrupted = team.tag.frame < TEAM_RULES.tagTransfer && (p.hitstun || state.throwPending?.owner === 1 - i);
       if (interrupted || team.tag.frame === TEAM_RULES.tagDuration) {
         team.tag = null;
-        team.cooldown = TEAM_RULES.tagCooldown;
+        team.cooldown = Math.max(team.cooldown, TEAM_RULES.tagCooldown);
       }
     }
-    if (team.assist && (team.assist.frame === TEAM_RULES.assistDuration || !team.partner.hp || team.assist.interrupted))
+    if (
+      team.assist &&
+      (team.assist.frame === TEAM_RULES.assistDuration || !team.partner.hp || team.assist.interrupted)
+    ) {
+      if (!team.partner.hp) {
+        // A defeated support cannot leave a live trap on the field.
+        state.projectiles = state.projectiles.filter(
+          (shot) => shot.owner !== i || shot.ownerFighterId !== team.partner.profile.id,
+        );
+        team.screen = null;
+      }
       finishAssist(team, TEAM_RULES.assistCooldown);
+    }
   }
+}
+
+export function cpuSavingForDuo(state) {
+  if (!canTag(state.teamMode)) return false;
+  const p = state.players[1];
+  return state.teams[1].partner.hp > 0 && p.hp > p.profile.life * 0.25;
 }
 
 export function cpuTeamInput(state) {
   const team = state.teams[1],
     p = state.players[1];
-  if (team.tag) return {};
-  if (teamRefusal(state, 1, state.teamMode)) return null;
-  if (state.teamMode === 'assist') return { team: 'assist' };
-  const partner = team.partner;
-  if (
+  if (team.tag || team.duo || state.duo) return {};
+  const target = state.players[0],
+    partner = team.partner;
+  const distance = Math.abs(p.x - target.x);
+  if (distance <= TEAM_RULES.duoRange && !target.y && !teamRefusal(state, 1, 'duo')) return { team: 'duo' };
+  const needRelief =
     p.hp / p.profile.life < partner.hp / partner.profile.life - 0.12 ||
-    (p.shield === 0 && partner.shield > 0 && p.hp <= partner.hp)
-  )
-    return { team: 'tag' };
+    (p.shield === 0 && partner.shield > 0 && p.hp <= partner.hp);
+  if (needRelief && !teamRefusal(state, 1, 'tag')) return { team: 'tag' };
+  if ((!cpuSavingForDuo(state) || p.meter < 100) && !teamRefusal(state, 1, 'assist')) return { team: 'assist' };
   return null;
 }

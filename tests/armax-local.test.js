@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { ARMAX_FIGHTERS, ARMAX_STAGES } from '../src/armax-data.js';
 import { ARMAX_BOSSES } from '../src/armax-expansion-data.js';
 import { lobbyMarkup, selectedDuel } from '../src/armax-lobby.js';
-import { createLocalOpponent } from '../src/armax-local.js';
+import { createLocalOpponent, teamOrder } from '../src/armax-local.js';
 import { armaxCPUInput, createArmaxMatch, nextArmaxRound, stepArmaxMatch } from '../src/armax-engine.js';
 
 const fighters = ARMAX_FIGHTERS.slice(0, 2);
@@ -158,7 +158,8 @@ test('P2 taps 0 or Backspace once for an order, and never captures P1 commands',
 });
 
 test('P2 prioritizes a partner over simultaneous taunts and clears pending commands on pause', () => {
-  const local = createLocalOpponent(), state = { teamMode: 'assist' };
+  const local = createLocalOpponent(),
+    state = { teamMode: 'assist' };
   press(local, 'Digit0');
   assert.equal(local.consume({ team: 'taunt' }, state).team, 'assist');
   press(local, 'Backspace');
@@ -171,10 +172,78 @@ test('P2 prioritizes a partner over simultaneous taunts and clears pending comma
 });
 
 test('P2 cannot complete a 214S motion started by a teammate before a swap', () => {
-  const local = createLocalOpponent(), state = duel(true);
+  const local = createLocalOpponent(),
+    state = duel(true);
   local.consume({ down: true }, state);
   local.consume({ down: true, right: true }, state);
   state.players[1].profile = fighters[0];
   const input = local.consume({ right: true, attack: 'S' }, state);
   assert.equal(input.attack, 'S');
+});
+
+test('the same order wins on both seats independently of device sampling order', () => {
+  for (const [mode, primary, allowed] of [
+    ['hybrid', 'tag', ['duo', 'tag', 'assist', 'taunt']],
+    ['tag', 'tag', ['duo', 'tag', 'taunt']],
+    ['assist', 'assist', ['assist', 'taunt']],
+    [undefined, undefined, ['taunt']],
+  ]) {
+    assert.equal(teamOrder(mode, 'primary'), primary);
+    assert.equal(teamOrder(mode, 'secondary'), mode === 'hybrid' ? 'assist' : undefined);
+    assert.equal(teamOrder(mode, null, 'hybrid', 'invalid'), undefined);
+    for (const a of ['duo', 'tag', 'assist', 'taunt', undefined]) {
+      for (const b of ['duo', 'tag', 'assist', 'taunt', undefined]) {
+        const expected = allowed.find((cmd) => cmd === a || cmd === b);
+        assert.equal(teamOrder(mode, a, b), expected);
+        assert.equal(teamOrder(mode, b, a), expected);
+      }
+    }
+  }
+});
+
+test('P2 can relay, call the same teammate or start a duo from either keyboard row', () => {
+  const local = createLocalOpponent();
+  const state = { ...duel(true), teamMode: 'hybrid' };
+  for (const code of ['KeyE', 'KeyY']) assert.equal(press(local, code), false);
+  for (const [primary, support, duo] of [
+    ['Digit0', 'Minus', 'Equal'],
+    ['Numpad0', 'NumpadSubtract', 'NumpadAdd'],
+  ]) {
+    for (const [code, expected] of [
+      [primary, 'tag'],
+      [support, 'assist'],
+      [duo, 'duo'],
+    ]) {
+      assert.equal(press(local, code), true);
+      press(local, code, true);
+      local.keyup(code);
+      const input = local.consume({}, state);
+      assert.equal(input.team, expected);
+      assert.equal(input.attack, null);
+      assert.equal(local.consume({}, state).team, undefined);
+    }
+    press(local, support);
+    press(local, primary);
+    assert.equal(local.consume({ team: 'taunt' }, state).team, 'tag');
+    press(local, duo);
+    assert.equal(local.consume({ team: 'tag' }, state).team, 'duo');
+    local.reset();
+    press(local, primary);
+    assert.equal(local.consume({ team: 'duo' }, state).team, 'duo');
+    press(local, duo);
+    local.reset();
+    assert.equal(local.consume({}, state).team, undefined);
+  }
+});
+
+test('A motion entered during a duo cannot trigger a different special on the first free step', () => {
+  const local = createLocalOpponent(),
+    state = duel(true);
+  state.duo = { frame: 69 };
+  for (const input of [{ down: true }, { down: true, right: true }, { right: true }]) {
+    assert.deepEqual(local.consume(input, state), {});
+    state.ticks++;
+  }
+  state.duo = null;
+  assert.equal(local.consume({ attack: 'S' }, state).attack, 'S');
 });
