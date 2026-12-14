@@ -487,7 +487,13 @@ export function mountArmax(root, { onExit, audio, baseUrl = import.meta.env.BASE
     // resumes with a reset clock, so a menu needs no continuous WebGL pass.
     if (disposed || mode !== 'match' || state.paused) return;
     const batch = clock.advance(now, { suspended: document.hidden });
-    if (batch.interrupted && state.phase === 'playing') return pause(true);
+    if (batch.interrupted && state.phase === 'playing') {
+      // First presentation on a software GPU can outlast the suspension
+      // threshold. The clock already discarded this gap. Before tick one
+      // there is no action to interrupt. Blur/visibility still pause directly.
+      if (state.ticks === 0 && document.hasFocus() && !document.hidden) return;
+      return pause(true);
+    }
     for (let i = 0; i < batch.steps; i++) {
       if (challenge) {
         if (challenge.completed !== null) break;
