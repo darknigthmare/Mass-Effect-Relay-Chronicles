@@ -8,6 +8,7 @@ import { OPPOSITION_SCENARIOS } from './universe-opposition-scenarios.js';
 import { createEditionEquipmentScenarios } from './universe-equipment-scenarios.js';
 import { getActorPowerKit, unresolvedPowerNames, SHEPARD_CLASS_PREPARATIONS, RYDER_SKILL_PREPARATIONS, getPreparationPowers, ME2_CLASS_PRIMARY_REFERENCE } from './universe-powers.js';
 import { getAmmoActionProfile } from './universe-ammo.js';
+import { SIGNATURE_ACTIONS } from './completion-chronicles-powers.js';
 
 const freeze = value => {
   if (value && typeof value === 'object' && !Object.isFrozen(value)) {
@@ -77,7 +78,8 @@ actor('RED-ACT-LIARA', 'biotic', 'asari', ['pistol'], [], ['Manifestations bioti
 actor('RED-ACT-FERON', 'soldier', 'drell', ['pistol'], [], ['Techniques exactes non relevées']);
 
 const overlays = new Map(definitions.map(definition => [definition.id, definition]));
-export const UNIVERSE_ACTORS = freeze(UNIVERSE_GROUPS.actors.map(record => {
+// Keep production priority out of gameplay profiles and serialized snapshots.
+export const UNIVERSE_ACTORS = freeze(UNIVERSE_GROUPS.actors.map(({ priority: _priority, ...record }) => {
   const definition = overlays.get(record.id);
   const scope = record.availability.find(item => item.mediaId === record.mediaId);
   const kit = definition && scope?.periodIds[0] ? getActorPowerKit(record.id, { mediaId: record.mediaId, periodId: scope.periodIds[0] }) : null;
@@ -254,7 +256,7 @@ export function universeActorFor(actorId, context, buildId = 'default', scenario
     ammoModeId: null,
     allowedWeapons: [...build.allowedWeapons], biotic: build.biotic, tech: build.tech,
     powerCatalogIds: [...build.powerCatalogIds], powerProvenance: copy(build.powerProvenance), lockedPowers: copy(build.lockedPowers),
-    ...(build.powers.some(id => ['bioticCharge', 'tacticalCloak', 'techArmor', 'nova'].includes(id))
+    ...(build.powers.some(id => Object.hasOwn(SIGNATURE_ACTIONS, id))
       ? { chronicleSignaturePeriod: normalizeContext(context)?.periodId } : {}),
     ...(build.powers.some(id => ['fragGrenade', 'stickyGrenade'].includes(id))
       ? { grenadeCapacity: 3, grenadeCharges: 3, grenadeResourceBasis: 'Échantillon ATB de trois charges pour cet essai ; acquisition et réapprovisionnement non simulés.' } : {}),

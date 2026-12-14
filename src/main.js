@@ -18,6 +18,9 @@ import { resolveTrackedPOI, beginEncounterRecovery, advanceEncounterRecovery, en
 import './continuation-catalogue.css';
 import './campaign-talents.css';
 import { renderTacticalToolbar } from './tactical-ui.js';
+import './comic-field.css';
+import './mission-progress-journal.css';
+import { renderJournalProgress } from './mission-progress-journal-ui.js';
 import { createGamepadControls, GAMEPAD_HELP } from './gamepad-controls.js';
 import './gamepad-controls.css';
 import './priority-ui.css';
@@ -38,7 +41,9 @@ import './horizon-ui.css';
 import { renderHorizonArchive } from './horizon-archive-ui.js';
 import { getExploreInteraction } from './frontier-ui.js';
 import { createVehicleExercise, VEHICLE_EXERCISE } from './vehicle-exercise.js';
-import { FRONTIER_NPCS, getFrontierNPCFrame } from './frontier-characters.js';
+import { nextShipTopic, renderShipExchanges } from './ship-conversations.js';
+import './ship-conversations.css';
+import { getFrontierNPCFrame } from './frontier-characters.js';
 import { getHorizonNPC, getHorizonNPCFrame } from './horizon-characters.js';
 import { atlasFrameSVG, nearbyConversationOperation } from './horizon-ui.js';
 import './loadout-ui.css';
@@ -420,6 +425,11 @@ function readChroniclePage(index){
   if(!chronicleSession||!universeUI.readingId||chronicleBattle&&!chronicleBattle.winner)return;
   acceptChronicle(universeModules.engine.readChroniclePage(chronicleSession,universeUI.readingId,index),'Lecture enregistrée.');
 }
+function focusComicActivity(field){
+  const root=$(field?'[data-comic-field]':'[data-comic-briefing]');
+  const next=field&&root?.querySelector('[data-field-focus]:not(:disabled)');
+  (next||root)?.focus();
+}
 function openComicActivity(id,field){
   const engine=universeModules.engine;
   const getActivity=field?engine.getComicField:engine.getComicBriefing;
@@ -428,7 +438,7 @@ function openComicActivity(id,field){
   universeUI.comicId=field?null:id;
   universeUI.feedback=null;
   renderScreen();
-  $(field?'[data-comic-field]':'[data-comic-briefing]')?.focus();
+  focusComicActivity(field);
 }
 function updateComicActivity(action,value,field){
   const id=field?universeUI.comicFieldId:universeUI.comicId;
@@ -442,7 +452,7 @@ function updateComicActivity(action,value,field){
   chronicleSession=result.session;
   universeUI.feedback=null;
   renderScreen();
-  if(document.activeElement?.id==='chronicle-media')$(field?'[data-comic-field]':'[data-comic-briefing]')?.focus();
+  if(field||document.activeElement?.id==='chronicle-media')focusComicActivity(field);
 }
 function closeComicActivity(field){
   const key=field?'comicFieldId':'comicId';
@@ -569,7 +579,7 @@ function renderScreen(){
   else if(ui.screen==='defeat')html=screen('Le commando est hors combat','Intervention interrompue',`<p class="brief-copy">Reprenez la rencontre depuis votre état précédent ou revenez à la dernière sauvegarde.</p>`,`<button class="secondary" data-do="load">Dernière sauvegarde</button><button class="primary" data-do="retry">Reprendre le combat</button>`,'pause-screen');
   else if(ui.screen==='ending')html=endingScreen();
   else if(ui.screen==='map')html=localMapScreen();
-  else if(ui.screen==='help')html=screen('Commandes','Manuel du commando',`<div class="journal-layout"><div><div class="section-label">Exploration</div><p class="brief-copy">ZQSD / WASD / flèches : déplacement<br>Maj : courir<br>E : interaction proche<br>Clic sur le sol : se déplacer<br>Clic sur un repère : rejoindre et interagir</p></div><div><div class="section-label">Menus et combat</div><p class="brief-copy">Échap : pause / fermer<br>J : journal · C : commando · I : équipement<br>M : carte · G : galaxie au Normandy<br>1, 2, 3 : choisir un équipier<br>Espace : tir contrôlé avec un équipier prêt</p><p class="small">${esc(GAMEPAD_HELP.text)}<br>${esc(GAMEPAD_HELP.keyboard)}<br>${esc(GAMEPAD_HELP.limitation)}</p></div></div>`);
+  else if(ui.screen==='help')html=screen('Commandes','Manuel du commando',`<div class="journal-layout"><div><div class="section-label">Exploration</div><p class="brief-copy">ZQSD / WASD / flèches : déplacement<br>Maj : courir<br>E : interaction proche<br>Clic sur le sol : se déplacer<br>Clic sur un repère : rejoindre et interagir</p></div><div><div class="section-label">Menus et combat</div><p class="brief-copy">Échap : pause / fermer<br>J : journal · C : commando · I : équipement<br>M : carte · G : galaxie au Normandy<br>1, 2, 3 : choisir un équipier<br>Espace : tir contrôlé avec un équipier prêt</p><p class="small">${esc(controls?.help ?? GAMEPAD_HELP.text)}<br>${esc(GAMEPAD_HELP.keyboard)}<br>${esc(GAMEPAD_HELP.limitation)}</p></div></div>`);
   else if(ui.screen==='credits'&&archiveModule)html=screen('Crédits et sources','Relay Chronicles',archiveModule.renderProductionCredits(productionUI.workId),'<button class="secondary" data-do="production-back">Retour</button><button class="secondary" data-do="production-catalogue">Catalogue de production</button>');
   if(ui.screen==='chronicles')replaceChronicleMarkup($('#overlay'),html);
   else $('#overlay').innerHTML=html;
@@ -710,13 +720,8 @@ function squadScreen(){
   }).join('');
   const canConfirm=editable&&ui.selectedCrew.length===2&&ui.selectedCrew.every(id=>!crewUnavailableReason(id));
   return screen('Votre commando','Deux équipiers · une mission',
-    `<p class="brief-copy">${editable?'Choisissez deux compagnons pour votre prochaine sortie.':'Votre groupe est engagé sur le terrain. La composition se prépare au Normandy.'}</p><div class="crew-grid">${cards}</div>${editable?conversationDirectory():''}${renderCompanionRelations(state,{editable})}`,
+    `<p class="brief-copy">${editable?'Choisissez deux compagnons pour votre prochaine sortie.':'Votre groupe est engagé sur le terrain. La composition se prépare au Normandy.'}</p><div class="crew-grid">${cards}</div>${editable?renderShipExchanges(state,esc):''}${renderCompanionRelations(state,{editable})}`,
     `<div class="squad-footer"><span class="small">${ui.selectedCrew.filter(id=>!crewUnavailableReason(id)).length}/2 équipiers sélectionnés</span><button class="secondary" data-do="dossier">Dossier Shepard</button><button class="secondary" data-do="talents" ${battle?'disabled':''}>Talents</button></div><button class="primary" data-do="crew-confirm" ${canConfirm?'':'disabled'}>Confirmer le commando</button>`);
-}
-function conversationDirectory(){
-  const conversations=['nihlus','joker','chakwas','kaidan','ashley','garrus','tali','wrex','liara',...FRONTIER_NPCS.filter(npc=>npc.zone==='normandy').map(npc=>npc.id)].map(id=>getConversation(state,id)).filter(Boolean);
-  if(!conversations.length)return '';
-  return `<div class="conversation-directory"><div class="section-label">Échanges à bord</div><div class="conversation-buttons">${conversations.map(conversation=>`<button class="secondary" data-do="conversation" data-id="${esc(conversation.id)}">Parler à ${esc(conversation.speaker)}</button>`).join('')}</div></div>`;
 }
 function equipmentScreen(){
   const id=ui.equipmentActor;
@@ -738,12 +743,13 @@ function campaignJournal(){
   }).join('');
 }
 function journalScreen(){
-  const tabs=[['missions','Missions'],['assignments','Assignations'],['reports','Rapports']];
+  const tabs=[['missions','Missions'],['assignments','Assignations'],['reports','Rapports'],['progress','Progression']];
   let body='';
   if(ui.journalTab==='assignments')body=assignmentJournal()+renderOperationsJournal(state,ui,{esc});
+  else if(ui.journalTab==='progress')body=renderJournalProgress(state);
   else if(ui.journalTab==='reports')body=`<div class="journal-reports">${state.logs.slice(0,12).map(log=>`<article class="journal-entry"><h3>${esc(log.title)}</h3><p>${esc(log.text)}</p></article>`).join('')}${renderNarrativeSummary(state)}</div>`;
   else body=`${renderCampaignMilestones(state,{esc})}${renderResolveJournal()}${renderAdvanceFerosJournal(state,{esc})}<div class="journal-missions"><div class="section-label">Campagne</div>${campaignJournal()}</div>`;
-  return screen('Journal de mission','Missions · assignations · rapports',`<nav class="tabs" aria-label="Sections du journal">${tabs.map(([id,label])=>`<button class="tab ${ui.journalTab===id?'active':''}" data-do="journal-tab" data-id="${id}" aria-pressed="${ui.journalTab===id}">${label}</button>`).join('')}</nav><div class="journal-section" data-journal-section="${ui.journalTab}">${body}</div>`,`<span class="small">Conciliation ${state.paragon} · Pragmatisme ${state.renegade}</span><span class="small">Niveau ${Math.floor(state.xp/300)+1} · ${state.xp} EXP</span>`);
+  return screen('Journal de mission','Missions · assignations · rapports · progression',`<nav class="tabs" aria-label="Sections du journal">${tabs.map(([id,label])=>`<button class="tab ${ui.journalTab===id?'active':''}" data-do="journal-tab" data-id="${id}" aria-pressed="${ui.journalTab===id}">${label}</button>`).join('')}</nav><div class="journal-section" data-journal-section="${ui.journalTab}">${body}</div>`,`<span class="small">Conciliation ${state.paragon} · Pragmatisme ${state.renegade}</span><span class="small">Niveau ${Math.floor(state.xp/300)+1} · ${state.xp} EXP</span>`);
 }
 function assignmentJournal(){
   const assignments=[...getAssignments(state),...listResolveOrigins(state)];
@@ -836,26 +842,37 @@ function showConversation(id){
   choices.push({label:'Reprendre la mission.',conversationEnd:true,run:()=>closeScreen()});
   speak(conversation.speaker,'De quoi souhaitez-vous parler ?',choices,conversation.portrait,{conversationId:id});
 }
-function showConversationTopic(id,topicId){
+function returnToCrew(id){
+  return {label:'Retour au commando.',replyId:'crew-directory',run:()=>{
+    ui.dialogue=null;
+    openScreen('squad');
+    const selector='[data-id="'+CSS.escape(id)+'"]';
+    const button=$('[data-do="ship-topic"]'+selector)||$('[data-do="conversation"]'+selector)||$('.ship-contacts button');
+    button?.focus({preventScroll:true});
+    button?.scrollIntoView({block:'center'});
+  }};
+}
+function showConversationTopic(id,topicId,fromCrew=false){
   const conversation=getConversation(state,id);
   if(!conversation)return toast('Cette personne n’est pas disponible pour le moment.');
   const result=readTopic(state,id,topicId);
   if(!result.ok)return toast('Ce sujet n’est pas disponible pour le moment.');
   autosave();
   const topic=result.topic,savedId=state.story.choices[`${id}:${topicId}`],remembered=topic.choices?.find(reply=>reply.id===savedId);
-  const choices=remembered?[]:(topic.choices||[]).map(reply=>({label:reply.label,replyId:reply.id,run:()=>showConversationReply(id,topicId,reply.id)}));
+  const choices=remembered?[]:(topic.choices||[]).map(reply=>({label:reply.label,replyId:reply.id,run:()=>showConversationReply(id,topicId,reply.id,fromCrew)}));
   choices.push({label:'Retour aux sujets.',conversationBack:true,run:()=>showConversation(id)});
+  if(fromCrew)choices.push(returnToCrew(id));
   const text=remembered?`${topic.text}\n\n${remembered.response}`:topic.text;
   speak(conversation.speaker,text,choices,conversation.portrait,{conversationId:id,topicId,replyId:remembered?.id,rememberedReply:remembered?.label});
 }
-function showConversationReply(id,topicId,replyId){
+function showConversationReply(id,topicId,replyId,fromCrew=false){
   const conversation=getConversation(state,id);
   if(!conversation)return toast('Cette personne n’est pas disponible pour le moment.');
   const result=chooseReply(state,id,topicId,replyId);
   if(!result.ok)return toast(result.reason||'Cette réponse n’est pas disponible pour le moment.',true);
   autosave();
   const selected=conversation.topics.find(topic=>topic.id===topicId)?.choices?.find(reply=>reply.id===replyId);
-  speak(conversation.speaker,result.response,[{label:'Retour aux sujets.',conversationBack:true,run:()=>showConversation(id)}],conversation.portrait,{conversationId:id,topicId,replyId,rememberedReply:selected?.label});
+  speak(conversation.speaker,result.response,[{label:'Retour aux sujets.',conversationBack:true,run:()=>showConversation(id)},...(fromCrew?[returnToCrew(id)]:[])],conversation.portrait,{conversationId:id,topicId,replyId,rememberedReply:selected?.label});
 }
 function currentObjective(){
   if(!state)return '';
@@ -889,7 +906,7 @@ function interactWithWorld(){
   state.position=world.getPosition();hudStamp='';autosave();renderHUD();
   toast(leaving?'Commando à pied.':'M35 Mako · Maj pour accélérer.');
 }
-function renderHUD(){if(!running||!state)return;const pad=document.documentElement.dataset.inputMethod==='gamepad';const chapter=CHAPTERS[state.zone];const location=currentSectorLabel(getLevelLayout(state.zone),world.getPosition()),sector=state.zone==='feros'?ferosProgressLabel(location,state.advanceFeros):location;const nearby=!ui.screen&&!battle?exploreInteraction():null;const mounted=world.isVehicleMounted();const exercise=mounted&&!ui.screen&&!battle&&!!world.getVehicleExerciseArena();const signature=[state.zone,state.name,state.classId,state.appearance,state.party.join(','),state.completed.join(','),state.cleared.join(','),state.flags.briefed,nearby?.id,missionHUDText(state),pad,mounted,exercise,!!battle,battle?.waiting,battle?.log.slice(-3).join('|'),ui.tracked,sector,currentObjective(),Math.ceil(encounterRecovery?.remaining||0)].join('~');if(signature===hudStamp){if(!battle&&$('.minimap'))$('.minimap').innerHTML=minimapSVG();return;}hudStamp=signature;$('#hud').innerHTML=`<div class="hud-top${sector&&!battle?' has-sector':''}"><div class="location"><div class="eyebrow">${state.zone==='normandy'?'SSV · ALLIANCE':`MISSION ${chapter?.number||''}`}</div><h2>${esc(WORLD_ZONES[state.zone].label)}</h2><div class="sub">${esc(chapter?.subtitle||'Centre d’information et de combat')}</div>${sector&&!battle?`<div class="sector-name">${esc(sector)}</div>`:''}</div><nav class="hud-nav"><button class="icon-button" data-do="journal" ${battle?'disabled':''}><b>${pad?'☰':'J'}</b> Journal</button><button class="icon-button" data-do="squad" ${battle?'disabled':''}><b>${pad?'◈':'C'}</b> Commando</button><button class="icon-button" data-do="equipment" ${battle?'disabled':''}><b>${pad?'▣':'I'}</b> Équipement</button><button class="icon-button" data-do="map" ${battle?'disabled':''}><b>${pad?'⌖':'M'}</b> Carte</button><button class="icon-button" data-do="pause"><b>${pad?'START':'Ⅱ'}</b> Pause</button></nav></div>${!battle?`${renderEncounterRecovery(encounterRecovery)}<div class="mission-chip"><div class="eyebrow">${state.completed.includes(state.zone)?'Rapport transmis':'Objectif de mission'}</div><p>${esc(currentObjective())}</p><div class="steps">${zoneEncounters(state.zone).map(id=>`<i class="step ${state.cleared.includes(id)?'done':''}"></i>`).join('')}</div></div><div class="minimap">${minimapSVG()}</div>${exercise?'<button class="interaction vehicle-exercise-entry" data-do="vehicle-exercise"><kbd>ATB</kbd><span>Exercice embarqué</span></button>':''}<div class="explore-party">${state.party.map(id=>`<button class="mini-member" data-do="squad"><span>${esc(id==='shepard'?state.name:CREW[id].name)}</span><small>${id==='shepard'?CLASSES[state.classId].name:CREW[id].role}</small></button>`).join('')}</div>${nearby?`<button class="interaction" data-do="interact"><kbd>${pad?'A / Croix':'E'}</kbd><span>${esc(nearby.label)}</span></button>`:''}<div class="controls-hint">${pad?'STICK GAUCHE · DÉPLACEMENT<br>A / CROIX · INTERAGIR · RT · COURIR<br>START · PAUSE':`${mounted?'M35 MAKO · ZQSD / WASD · CONDUIRE<br>E · DESCENDRE &nbsp; MAJ · ACCÉLÉRER':'ZQSD / WASD · DÉPLACEMENT<br>E · INTERAGIR &nbsp; MAJ · COURIR<br>CLIC · REJOINDRE UN POINT'}`}</div><div class="mobile-pad"><button class="up" data-key="ArrowUp">↑</button><button class="left" data-key="ArrowLeft">←</button><button class="down" data-key="ArrowDown">↓</button><button class="right" data-key="ArrowRight" aria-label="Aller à droite">→</button>${mounted?'<button class="boost" data-key="ShiftLeft" aria-label="Accélérer le Mako">ACC.</button>':''}</div>`:`<div class="combat-badge${battle.vehicleExercise?' vehicle-exercise-status':''}">${esc(battlePOI?.label||'Contact hostile')} · ${battle.waiting?'EN ATTENTE D’ORDRES':'JAUGES ACTIVES'}</div><div class="combat-log">${battle.log.slice(-3).map(l=>`<p>${esc(l)}</p>`).join('')}</div>`}`;}
+function renderHUD(){if(!running||!state)return;const pad=document.documentElement.dataset.inputMethod==='gamepad';const chapter=CHAPTERS[state.zone];const location=currentSectorLabel(getLevelLayout(state.zone),world.getPosition()),sector=state.zone==='feros'?ferosProgressLabel(location,state.advanceFeros):location;const nearby=!ui.screen&&!battle?exploreInteraction():null;const mounted=world.isVehicleMounted();const exercise=mounted&&!ui.screen&&!battle&&!!world.getVehicleExerciseArena();const signature=[state.zone,state.name,state.classId,state.appearance,state.party.join(','),state.completed.join(','),state.cleared.join(','),state.flags.briefed,nearby?.id,missionHUDText(state),pad,controls?.labels?.signature,mounted,exercise,!!battle,battle?.waiting,battle?.log.slice(-3).join('|'),ui.tracked,sector,currentObjective(),Math.ceil(encounterRecovery?.remaining||0)].join('~');if(signature===hudStamp){if(!battle&&$('.minimap'))$('.minimap').innerHTML=minimapSVG();return;}hudStamp=signature;$('#hud').innerHTML=`<div class="hud-top${sector&&!battle?' has-sector':''}"><div class="location"><div class="eyebrow">${state.zone==='normandy'?'SSV · ALLIANCE':`MISSION ${chapter?.number||''}`}</div><h2>${esc(WORLD_ZONES[state.zone].label)}</h2><div class="sub">${esc(chapter?.subtitle||'Centre d’information et de combat')}</div>${sector&&!battle?`<div class="sector-name">${esc(sector)}</div>`:''}</div><nav class="hud-nav"><button class="icon-button" data-do="journal" ${battle?'disabled':''}><b>${pad?esc(controls.labels.journal):'J'}</b> Journal</button><button class="icon-button" data-do="squad" ${battle?'disabled':''}><b>${pad?'◈':'C'}</b> Commando</button><button class="icon-button" data-do="equipment" ${battle?'disabled':''}><b>${pad?'▣':'I'}</b> Équipement</button><button class="icon-button" data-do="map" ${battle?'disabled':''}><b>${pad?esc(controls.labels.map):'M'}</b> Carte</button><button class="icon-button" data-do="pause"><b>${pad?esc(controls.labels.pause):'Ⅱ'}</b> Pause</button></nav></div>${!battle?`${renderEncounterRecovery(encounterRecovery)}<div class="mission-chip"><div class="eyebrow">${state.completed.includes(state.zone)?'Rapport transmis':'Objectif de mission'}</div><p>${esc(currentObjective())}</p><div class="steps">${zoneEncounters(state.zone).map(id=>`<i class="step ${state.cleared.includes(id)?'done':''}"></i>`).join('')}</div></div><div class="minimap">${minimapSVG()}</div>${exercise?'<button class="interaction vehicle-exercise-entry" data-do="vehicle-exercise"><kbd>ATB</kbd><span>Exercice embarqué</span></button>':''}<div class="explore-party">${state.party.map(id=>`<button class="mini-member" data-do="squad"><span>${esc(id==='shepard'?state.name:CREW[id].name)}</span><small>${id==='shepard'?CLASSES[state.classId].name:CREW[id].role}</small></button>`).join('')}</div>${nearby?`<button class="interaction" data-do="interact"><kbd>${pad?esc(controls.labels.confirm):'E'}</kbd><span>${esc(nearby.label)}</span></button>`:''}<div class="controls-hint">${pad?`${esc(controls.labels.stick)} · ${mounted?'CONDUIRE':'DÉPLACEMENT'}<br>${esc(controls.labels.confirm)} · ${mounted?'DESCENDRE':'INTERAGIR'} · ${esc(controls.labels.sprint)} · ${mounted?'ACCÉLÉRER':'COURIR'}<br>${esc(controls.labels.pause)} · PAUSE`:`${mounted?'M35 MAKO · ZQSD / WASD · CONDUIRE<br>E · DESCENDRE &nbsp; MAJ · ACCÉLÉRER':'ZQSD / WASD · DÉPLACEMENT<br>E · INTERAGIR &nbsp; MAJ · COURIR<br>CLIC · REJOINDRE UN POINT'}`}</div><div class="mobile-pad"><button class="up" data-key="ArrowUp">↑</button><button class="left" data-key="ArrowLeft">←</button><button class="down" data-key="ArrowDown">↓</button><button class="right" data-key="ArrowRight" aria-label="Aller à droite">→</button>${mounted?'<button class="boost" data-key="ShiftLeft" aria-label="Accélérer le Mako">ACC.</button>':''}</div>`:`<div class="combat-badge${battle.vehicleExercise?' vehicle-exercise-status':''}">${esc(battlePOI?.label||'Contact hostile')} · ${battle.waiting?'EN ATTENTE D’ORDRES':'JAUGES ACTIVES'}</div><div class="combat-log">${battle.log.slice(-3).map(l=>`<p>${esc(l)}</p>`).join('')}</div>`}`;}
 function minimapSVG(){const b=world.getBounds(),p=world.getPosition(),layout=getLevelLayout(state.zone),projection=layout?levelMapProjection(b,{left:12,top:12,width:126,height:126}):null;const x=projection?.x||(v=>12+(v-b.minX)/(b.maxX-b.minX)*126),z=projection?.z||(v=>12+(v-b.minZ)/(b.maxZ-b.minZ)*126);return `<svg viewBox="0 0 150 150" aria-label="Radar">${layout?renderLevelGround(layout,{left:12,top:12,width:126,height:126}):'<path d="M12 75H138M75 12V138" stroke="#81ddd418"/><rect x="12" y="12" width="126" height="126" fill="none" stroke="#81ddd433"/>'}${renderMapCollisions(b,world.getMapCollisions(),{left:12,top:12,width:126,height:126,stretch:!layout})}${world.getInteractivePOIs().filter(o=>!o.cleared).map(o=>`<circle cx="${x(o.x)}" cy="${z(o.z)}" r="${ui.tracked===o.id?4:2.6}" fill="${o.type==='encounter'?'#df8174':o.type==='objective'?'#dcbe8c':'#81ddd4'}"/>`).join('')}<circle cx="${x(p.x)}" cy="${z(p.z)}" r="3.5" fill="#fff"/><circle cx="${x(p.x)}" cy="${z(p.z)}" r="8" fill="none" stroke="#fff5"/></svg>`;}
 
 async function loadZone(zone,{resume=false}={}){
@@ -1144,6 +1161,15 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
     case 'human-nomination':showHumanNomination();break;
     case 'production-catalogue':openProductionArchive('production-catalogue');break;
     case 'production-back':closeProductionArchive();break;
+    case 'production-reset':case 'production-work':case 'production-category':case 'production-priority':
+      if(ui.screen==='production-catalogue'){
+        Object.assign(productionUI,archiveModule.productionShortcut(action,id));
+        renderScreen();
+        const target=document.getElementById(action==='production-reset'?'production-work':action);
+        target?.focus({preventScroll:true});
+        target?.closest('.production-filters')?.scrollIntoView({block:'start'});
+      }
+      break;
     case 'production-page':if(ui.screen==='production-catalogue'){productionUI.page=Number(id);productionUI.recordId=null;renderScreen();$('#production-results')?.scrollIntoView({block:'start'});}break;
     case 'production-record':if(ui.screen==='production-catalogue'){productionUI.recordId=id;$('#production-results').innerHTML=archiveModule.renderProductionResults(productionUI);}break;
     case 'chronicles':openChronicles();break;
@@ -1168,7 +1194,7 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
       if(ui.screen==='chronicles'&&universeUI.tab==='reading')closeComicActivity(action==='comic-field-back');break;
     case 'comic-briefing-method':case 'comic-briefing-pick':case 'comic-briefing-optional':case 'comic-briefing-finish':case 'comic-briefing-restart':
       if(ui.screen==='chronicles'&&universeUI.tab==='reading')updateComicActivity(action.slice('comic-briefing-'.length),action==='comic-briefing-pick'&&id!==undefined?Number(id):id,false);break;
-    case 'comic-field-route':case 'comic-field-move':case 'comic-field-work':case 'comic-field-optional':case 'comic-field-finish':case 'comic-field-restart':
+    case 'comic-field-route':case 'comic-field-move':case 'comic-field-work':case 'comic-field-guard':case 'comic-field-optional':case 'comic-field-finish':case 'comic-field-restart':
       if(ui.screen==='chronicles'&&universeUI.tab==='reading')updateComicActivity(action.slice('comic-field-'.length),id,true);break;
     case 'chronicle-save':if(chronicleSession){persistChronicle('Chronique enregistrée.');renderScreen();}break;
     case 'chronicle-import':if(!chronicleBattle||chronicleBattle.winner)$('#chronicle-import').click();break;
@@ -1198,7 +1224,7 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
     case 'dossier':if(running)openScreen('dossier');break;
     case 'dossier-back':openScreen(ui.previous==='squad'?'squad':'pause');break;
     case 'journal':if(!battle)openScreen('journal');break;
-    case 'journal-tab':if(['missions','assignments','reports'].includes(id)){ui.journalTab=id;renderScreen();}break;
+    case 'journal-tab':if(['missions','assignments','reports','progress'].includes(id)){ui.journalTab=id;renderScreen();$('[data-do="journal-tab"][aria-pressed="true"]')?.focus({preventScroll:true});}break;
     case 'squad':if(!battle){ui.selectedCrew=state.party.slice(1).filter(id=>availableCrew(state).includes(id));openScreen('squad');}break;
     case 'equipment':if(!battle){ui.equipmentActor='shepard';openScreen('equipment');}break;
     case 'customization':openCustomization();break;
@@ -1264,6 +1290,13 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
     case 'horizon-kind':if(ui.screen==='horizon-archive'&&['fleet','fauna'].includes(id)){ui.horizonKind=id;ui.horizonRecord=null;renderScreen();}break;
     case 'horizon-record':if(ui.screen==='horizon-archive'){ui.horizonRecord=id;renderScreen();}break;
     case 'conversation':if(state?.zone==='normandy'&&!battle)showConversation(id);break;
+    case 'ship-topic':{
+      if(ui.screen!=='squad'||battle||ui.busy)break;
+      const next=nextShipTopic(state,id);
+      if(!next||next.topicId!==button.dataset.topic){renderScreen();break;}
+      showConversationTopic(id,next.topicId,true);
+      break;
+    }
     case 'companion-note':{
       if(ui.screen!=='squad'||battle||ui.busy)break;
       const result=changeCompanionNote(state,id,button.dataset.choice);

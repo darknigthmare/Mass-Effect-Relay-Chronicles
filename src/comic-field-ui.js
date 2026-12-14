@@ -17,7 +17,9 @@ function fieldLinks(field) {
 
 function fieldMap(field, esc) {
   const nodes = new Map(field.nodes.map(node => [node.id, node]));
-  const active = field.phase === 'field' || field.phase === 'summary';
+  const active = !field.state?.watch?.interrupted && (field.phase === 'field' || field.phase === 'summary');
+  const station = field.watch?.station;
+  const needsWait = field.watch?.commands.includes('wait') && field.watch.occupied;
   const path = field.route?.path || [];
   const position = field.state?.position ?? -1;
   const lines = fieldLinks(field).map(({ from, to, selected }) => {
@@ -30,31 +32,93 @@ function fieldMap(field, esc) {
     const step = path.indexOf(node.id), current = step >= 0 && step === position, visited = step >= 0 && step < field.state.cleared;
     const reachable = active && step >= 0 && Math.abs(step - position) === 1 && step <= field.state.cleared;
     return `<button type="button" class="comic-field-marker ${visited ? 'visited' : ''}"
-      style="--x:${node.x}%;--y:${node.y}%" data-comic-node="${esc(node.id)}" data-do="comic-field-move" data-id="${esc(node.id)}"
+      style="--x:${node.x}%;--y:${node.y}%" data-comic-node="${esc(node.id)}" ${node.id === station ? 'data-field-station' : ''} data-do="comic-field-move" data-id="${esc(node.id)}"
       aria-label="${esc(`Secteur ${index + 1} · ${node.label}`)}" ${current ? 'aria-current="location"' : ''}
-      title="${esc(node.label)}" ${reachable ? '' : 'disabled'}>${index + 1}</button>`;
+      title="${esc(node.label)}" ${reachable ? '' : 'disabled'}
+      ${reachable && !needsWait && step === position + 1 ? 'data-field-focus' : ''}>${index + 1}</button>`;
   }).join('');
   return `<div class="comic-field-map" role="group" aria-label="Carte des liaisons">${lines}${markers}</div>
-    <ol class="comic-field-legend">${field.nodes.map(node => `<li>${esc(node.label)}</li>`).join('')}</ol>`;
+    <ol class="comic-field-legend">${field.nodes.map(node => `<li ${node.id === station ? 'data-field-station' : ''}>${esc(node.label)}${node.id === station ? ' · ronde' : ''}</li>`).join('')}</ol>`;
+}
+
+const partnerLabels = {
+  together: 'à vos côtés', posted: 'en observation', covering: 'vous guide', spent: 'signal utilisé',
+  returning: 'rejoint l’alcôve', rejoined: 'de retour',
+};
+const sealLabels = {
+  pending: 'à vérifier', secured: 'scellé', sheltered: 'à l’abri, à revérifier', confirmed: 'scellé confirmé',
+};
+
+function watchPanel(field, esc) {
+  const { watch: view, state, route, team } = field;
+  if (!view) return '';
+  const { partner, interrupted, proof, supply } = state.watch;
+  const number = id => field.nodes.findIndex(node => node.id === id) + 1;
+  const covered = partner === 'covering';
+  const anchored = proof?.fastened;
+  const blocked = view.crossing && view.occupied && !covered;
+  const risk = interrupted ? 'stopped' : blocked ? 'occupied' : 'clear';
+  const status = [];
+  if (proof) status.push(`PT-02 · porteuse · ${sealLabels[proof.seal]}${anchored ? ' · arrimé' : ''}`);
+  if (supply) {
+    const used = route.id === 'interface' ? 'veille locale coupée' : '0 / 1 · utilisé';
+    status.push(`${view.supplyLabel} · ${supply === 'spent' ? used : supply === 'ready' ? 'prêt' : '1 / 1'}`);
+  }
+  status.push(`${team[1]} · ${partnerLabels[partner]}`);
+  const orders = {
+    survey: 'Relever le cycle · 1 tour',
+    secure: 'Arrimer PT-02 · 1 tour',
+    wait: 'Attendre · 1 tour',
+    cover: 'Demander un signal · 1 usage',
+    recover: proof ? 'Revérifier PT-02 et repartir' : 'Retrouver le repère de départ',
+  };
+  let title = '', hint = '';
+  if (interrupted) {
+    title = anchored ? 'Passage interrompu · contrôle sur place' : 'Passage interrompu · retour au dernier abri';
+    hint = proof ? 'La porteuse conserve l’original. Vérifiez son scellé avant de reprendre le trajet.'
+      : 'Votre binôme vous attend au repère précédent. Vos contrôles restent acquis.';
+  } else if (view.active) {
+    title = `Ronde au secteur ${number(view.station)} · passage ${number(view.gate)}`;
+    if (covered) hint = 'Le signal ouvre le passage pour votre prochain déplacement. Un retour en arrière utilise aussi ce signal.';
+    else if (!view.crossing) hint = state.position === route.path.indexOf(view.gate)
+      ? 'Passage franchi. Terminez le contrôle local.'
+      : 'Chaque déplacement ou contrôle fait avancer la ronde d’un tour.';
+    else if (blocked) hint = `Passage occupé. Un départ immédiat impose ${anchored ? 'un contrôle sur place' : 'un repli'}. Attendez ${view.change} tour${view.change > 1 ? 's' : ''}.`;
+    else hint = `Passage libre pendant ${view.change} tour${view.change > 1 ? 's' : ''}. Déplacez-vous sur la carte.`;
+  }
+  const preview = view.cycle.length ? `<span>Ronde · secteurs à partir de maintenant</span>
+    <ol class="field-cycle" aria-label="Secteurs de la ronde">
+      ${view.cycle.map((id, index) => `<li ${!index ? 'aria-current="step"' : ''} ${id === view.gate ? 'data-blocked' : ''}>${number(id)}${id === view.gate ? ' ×' : ''}</li>`).join('')}
+    </ol>` : '';
+  return `<section class="field-watch" data-field-risk="${risk}" aria-label="État du passage">
+    <div class="field-facts">${status.map(text => `<span>${esc(text)}</span>`).join('')}</div>
+    ${title ? `<strong role="status">${esc(title)}</strong><span>${esc(hint)}</span>` : ''}
+    ${preview}
+    ${view.commands.includes('secure') ? '<span>Un support arrimé permet de vérifier le scellé sur place en cas d’interruption.</span>' : ''}
+    ${view.commands.length ? `<div class="field-orders">${view.commands.map(id =>
+      `<button class="secondary" data-do="comic-field-guard" data-id="${id}"
+        ${id === 'recover' || (blocked && id === 'wait') ? 'data-field-focus' : ''}>${esc(orders[id])}</button>`).join('')}</div>` : ''}
+  </section>`;
 }
 
 function fieldDetails(field, esc) {
   if (field.phase === 'plan') return `<div class="comic-methods">
-    ${field.routes.map(route => `<button class="secondary" data-do="comic-field-route" data-id="${esc(route.id)}">
-      <strong>${esc(route.label)}</strong><small>${esc(route.detail)}</small></button>`).join('')}</div>`;
+    ${field.routes.map((route, index) => `<button class="secondary" ${index ? '' : 'data-field-focus'} data-do="comic-field-route" data-id="${esc(route.id)}">
+      <strong>${esc(route.label)}</strong><small>${esc(route.detail)}</small>
+      ${field.costs[route.id] ? `<span class="field-cost">${esc(field.costs[route.id])}</span>` : ''}</button>`).join('')}</div>`;
   if (field.phase === 'resolved') return `<div class="comic-summary" data-field-result><h5>${esc(field.result.title)}</h5>
     <p>${esc(field.result.text)}</p><button class="secondary" data-do="comic-field-restart">Rejouer l’intervention</button></div>`;
   const node = field.nodes.find(entry => entry.id === field.currentNodeId);
   const done = field.state.position < field.state.cleared;
-  return `<div class="comic-field-location" data-field-position="${esc(node.id)}">
-    <h5>${esc(node.label)}</h5><p>${esc(node.detail)}</p>
+  return `${watchPanel(field, esc)}<div class="comic-field-location" data-field-position="${esc(node.id)}">
+    <h5>${esc(node.label)}</h5>${field.state.watch?.interrupted ? '' : `<p>${esc(node.detail)}</p>`}
     <p role="status">${field.state.cleared} / ${field.route.path.length} contrôles effectués</p>
-    ${done ? '' : `<button class="primary" data-do="comic-field-work" data-id="${esc(node.id)}">${esc(node.action)}</button>`}
+    ${done ? '' : `<button class="primary" data-field-focus data-do="comic-field-work" data-id="${esc(node.id)}">${esc(node.action)}</button>`}
     ${field.state.extra ? `<p data-field-extra>${esc(field.optional.text)}</p>`
-      : field.optional.nodeId === node.id ? `<button class="secondary" data-do="comic-field-optional">${esc(field.optional.label)} · facultatif</button>` : ''}
+      : !field.state.watch?.interrupted && field.optional.nodeId === node.id ? `<button class="secondary" data-do="comic-field-optional">${esc(field.optional.label)} · facultatif</button>` : ''}
   </div>
   ${field.phase === 'summary' ? `<div class="comic-summary">
-    <details><summary>Lire le bilan</summary><h5>${esc(field.result.title)}</h5><p>${esc(field.result.text)}</p></details>
+    <details><summary data-field-focus>Lire le bilan</summary><h5>${esc(field.result.title)}</h5><p>${esc(field.result.text)}</p></details>
     <div class="button-row"><button class="primary" data-do="comic-field-finish" data-id="archive">Classer l’intervention</button>
     <button class="secondary" data-do="comic-field-finish" data-id="skip">Passer le bilan et classer</button></div>
   </div>` : ''}`;
@@ -64,11 +128,10 @@ export function renderComicFieldWorkspace(context, id, progress, { esc, journal 
   const field = id && getComicField(context, id, progress?.[id]);
   if (field) return `<article class="comic-briefing comic-field" data-comic-field="${esc(field.id)}" data-field-phase="${field.phase}" tabindex="-1">
     <div class="comic-header"><div><span class="comic-origin">Intervention · Adaptation</span><h4>${esc(field.title)}</h4><p>${esc(field.objective)}</p></div>
-      <button class="secondary" data-do="comic-field-back">Liste des interventions</button></div>
+      <button class="secondary" data-do="comic-field-back" ${field.phase === 'resolved' ? 'data-field-focus' : ''}>Liste des interventions</button></div>
     <div data-field-team>Équipe de l’exercice · ${esc(field.team.join(' et '))}</div>
     ${field.route ? `<p data-field-route="${esc(field.route.id)}">${esc(field.route.label)}</p>` : ''}
-    ${fieldMap(field, esc)}
-    ${fieldDetails(field, esc)}
+    <div class="field-board"><div>${fieldMap(field, esc)}</div><div>${fieldDetails(field, esc)}</div></div>
     ${journal(field.anchors, true, esc, 'Intervention originale pour Relay Chronicles. Son bilan reste dans cette chronique.')}
     <div class="button-row"><button class="secondary" data-do="chronicle-export">Exporter la chronique</button></div>
   </article>`;

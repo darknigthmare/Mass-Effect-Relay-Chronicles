@@ -3,6 +3,7 @@ import { getUniverseRecord, getUniverseWork } from './universe-data.js';
 import { resolveComicAnchor } from './comic-briefings.js';
 import { comicArcFields } from './comic-field-arcs.js';
 import { comicIssueFields } from './comic-field-issues.js';
+import { advanceWatch, describeWatch, fieldWatch, initialWatch, validWatch } from './comic-field-watch.js';
 
 const keyPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const stateKeys = ['route', 'position', 'cleared', 'extra', 'closed'];
@@ -49,17 +50,21 @@ function fieldFor(context, id) {
 }
 
 function validState(field, state) {
-  if (!state || typeof state !== 'object' || ![Object.prototype, null].includes(Object.getPrototypeOf(state))
-    || Reflect.ownKeys(state).length !== stateKeys.length) return false;
+  if (!state || typeof state !== 'object' || ![Object.prototype, null].includes(Object.getPrototypeOf(state))) return false;
+  const tracked = Object.hasOwn(state, 'watch');
+  const keys = tracked ? [...stateKeys, 'watch'] : stateKeys;
+  if (Reflect.ownKeys(state).length !== keys.length) return false;
   const properties = Object.getOwnPropertyDescriptors(state);
-  if (!stateKeys.every(key => properties[key]?.enumerable && Object.hasOwn(properties[key], 'value'))) return false;
+  if (!keys.every(key => properties[key]?.enumerable && Object.hasOwn(properties[key], 'value'))) return false;
   const { route, position, cleared, extra, closed } = state;
-  const path = field.routes.find(option => option.id === route)?.path;
+  const method = field.routes.find(option => option.id === route);
+  const path = method?.path;
   return !!path && Number.isInteger(position) && Number.isInteger(cleared)
     && position >= 0 && position < path.length && cleared >= position && cleared <= path.length
     && typeof extra === 'boolean' && typeof closed === 'boolean'
     && (!extra || path.indexOf(field.optional.nodeId) <= cleared)
-    && (!closed || (position === path.length - 1 && cleared === path.length));
+    && (!closed || (position === path.length - 1 && cleared === path.length))
+    && (!tracked || validWatch(field, method, state));
 }
 
 export function validateComicFieldProgress(context, progress) {
@@ -80,10 +85,17 @@ export function getComicField(rawContext, id, state) {
   const field = fieldFor(normalizeContext(rawContext), id);
   if (!field || (state !== undefined && !validState(field, state))) return null;
   const route = field.routes.find(option => option.id === state?.route);
+  if (route && !state.closed && !Object.hasOwn(state, 'watch')) {
+    const watch = initialWatch(field, route, state);
+    if (watch) state = { ...state, watch };
+  }
   const inExit = route && state.position === route.path.length - 1;
   const phase = !state ? 'plan' : state.closed ? 'resolved'
     : inExit && state.cleared === route.path.length ? 'summary' : 'field';
   const view = { ...field, phase, state, route, currentNodeId: route?.path[state.position] };
+  if (phase === 'plan') view.costs = Object.fromEntries(field.routes.map(method =>
+    [method.id, fieldWatch(field.id, method.id)?.cost]));
+  if (state?.watch) view.watch = describeWatch(field, route, state);
   if (phase !== 'summary' && phase !== 'resolved') delete view.result;
   return structuredClone(view);
 }
@@ -92,21 +104,32 @@ export function actOnComicField(context, id, state, action, value) {
   const field = getComicField(context, id, state);
   if (!field) return fail('Cette intervention appartient à un autre chapitre.');
   const { phase, route, currentNodeId } = field;
-  if (action === 'route' && phase === 'plan' && field.routes.some(option => option.id === value))
-    return { ok: true, state: { route: value, position: 0, cleared: 0, extra: false, closed: false } };
+  if (action === 'route' && phase === 'plan') {
+    const method = field.routes.find(option => option.id === value);
+    if (!method) return fail('Cette approche est indisponible.');
+    const start = { route: value, position: 0, cleared: 0, extra: false, closed: false };
+    const watch = initialWatch(field, method, start);
+    return { ok: true, state: watch ? { ...start, watch } : start };
+  }
+  state = field.state;
   if (action === 'restart' && phase === 'resolved') return { ok: true, state: undefined };
-  if (action === 'finish' && phase === 'summary' && ['archive', 'skip'].includes(value))
-    return { ok: true, state: { ...state, closed: true } };
+  if (action === 'finish' && phase === 'summary' && ['archive', 'skip'].includes(value)) {
+    // The closed record carries no active encounter or transferable resources.
+    return { ok: true, state: { route: state.route, position: state.position,
+      cleared: state.cleared, extra: state.extra, closed: true } };
+  }
   if (phase !== 'field' && phase !== 'summary') return fail('Choisissez une approche avant d’intervenir.');
+  const commit = next => field.watch ? advanceWatch(field, next, action, value) : { ok: true, state: next };
+  if (action === 'guard' && field.watch) return commit(state);
   if (action === 'move') {
     const next = route.path.indexOf(value);
     if (next >= 0 && Math.abs(next - state.position) === 1 && next <= state.cleared)
-      return { ok: true, state: { ...state, position: next } };
+      return commit({ ...state, position: next });
     return fail('Ce passage exige une liaison accessible et un contrôle effectué.');
   }
   if (action === 'work' && state.position === state.cleared && value === currentNodeId)
-    return { ok: true, state: { ...state, cleared: state.cleared + 1 } };
+    return commit({ ...state, cleared: state.cleared + 1 });
   if (action === 'optional' && !state.extra && currentNodeId === field.optional.nodeId)
-    return { ok: true, state: { ...state, extra: true } };
+    return commit({ ...state, extra: true });
   return fail('Cette action est indisponible depuis votre position.');
 }

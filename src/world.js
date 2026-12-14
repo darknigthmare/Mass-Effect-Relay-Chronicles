@@ -26,6 +26,7 @@ import { HORIZON_FAUNA, normalizeHorizonFaunaAtlas, getHorizonFaunaFrame, getHor
 import { HORIZON_FLEET, normalizeHorizonFleetAtlas, getHorizonFleetFrame, canShowHorizonFleet } from './horizon-fleet.js';
 import { BOSS_ANIMATION_IDS, normalizeBossAnimation, canShowBossAnimation } from './boss-animation-data.js';
 import { createMakoState, boardMako, stepMako, dismountMako, makoDirectionFrame, normalizeMakoDirections } from './frontier-vehicles.js';
+import { canDriveTherum, therumDrivePath } from './therum-route.js';
 import { vehicleExerciseArena, vehicleExercisePosition } from './vehicle-exercise.js';
 import { resolveNoveriaContactAvailable } from './resolve-noveria.js';
 import { getMiraStations, installMiraPanels, updateMiraPanels } from './noveria-stations.js';
@@ -543,13 +544,8 @@ export class WorldView {
   _vehicleGround(x, z, radius = 1.45, { encounters = true } = {}) {
     if (this.zoneId !== 'therum' || !this.levelLayout || !isLevelGround(this.levelLayout, x, z, radius)) return false;
     if (this.colliders.some(c => this._insideCollider(x,z,c,radius))) return false;
-    // The condensed mission progresses northward. A vehicle cannot drive past
-    // an uncleared ATB checkpoint on an optional flank, or start combat aboard.
-    if (encounters && radius > .5) for (const suffix of ['encounter-1','encounter-2','boss']) {
-      const id = `therum:${suffix}`, p = this.levelLayout.pois[suffix];
-      if (!this.cleared.has(id) && z < p.z + 9 + radius) return false;
-    }
-    return true;
+    if (!encounters) return !this.therumRoute?.barriers.some(c => this._insideCollider(x, z, c, radius));
+    return canDriveTherum(this.cleared, z, radius);
   }
 
   getNearbyVehicle() {
@@ -1281,6 +1277,7 @@ export class WorldView {
     this.zone = zone; this.zoneId = zone.id; this.levelLayout = getLevelLayout(zone.id); this.battleArena = null;
     this.stageState = stage; this.rand = randomGenerator(hash(zone.id));
     this.cleared = new Set(cleared instanceof Set ? cleared : Array.isArray(cleared) ? cleared : []);
+    this.therumRoute = null;
     this._clearEffects(); this.animations = []; this.colliders = []; this.combatOccluders = []; this.walkableSurfaces = []; this.targetPath = null; this.pendingPOI = null; this._pendingProps = []; this._pendingVehicles = [];
     this.keys?.clear(); this.gamepadInput = { right: 0, forward: 0, sprint: false };
     this.setBattle(null);
@@ -1604,6 +1601,7 @@ export class WorldView {
 
   setCleared(ids = []) {
     this.cleared = new Set(ids instanceof Set ? ids : Array.isArray(ids) ? ids : []);
+    this.therumRoute?.setCleared(this.cleared);
     for (const view of this.poiViews || []) { const hidden = this.cleared.has(view.poi.id) && view.poi.type === 'encounter' || view.poi.horizonNPC&&!horizonNPCVisible(this._horizonPresenceContext(),view.poi.horizonNPC); view.group.visible = !hidden && this.mode !== 'combat'; if (hidden) view.label.style.opacity = '0'; }
     for (const actor of this.ambientActors || []) actor.group.visible=this._ambientActorVisible(actor);
     if(this.pendingPOI&&!this.getInteractivePOIs().some(p=>p.id===this.pendingPOI.id)){this.pendingPOI=null;this.targetPath=null;}
@@ -1884,7 +1882,9 @@ export class WorldView {
     if (this.levelLayout) return true;
   }
   getBounds() { return { ...this.zone.bounds }; }
-  getMapCollisions() { return mapCollisionFootprints(this.colliders); }
+  getMapCollisions() {
+    return mapCollisionFootprints(this.therumRoute ? this.colliders.concat(this.therumRoute.barriers) : this.colliders);
+  }
   getPOIs() {
     const progress = this.zoneId === 'feros' ? this.storyContext?.advanceFeros : null;
     return this.zone.pois.map(poi => ({ ...poi, label: ferosProgressLabel(poi.label, progress), cleared: this.cleared.has(poi.id) }));
@@ -1989,11 +1989,12 @@ export class WorldView {
   _walkable(x, z) {
     const b = this.zone.bounds; if (x < b.minX + .4 || x > b.maxX - .4 || z < b.minZ + .4 || z > b.maxZ - .4) return false;
     if (this.levelLayout && !isLevelGround(this.levelLayout, x, z)) return false;
+    if (this.therumRoute?.barriers.some(c => this._insideCollider(x, z, c))) return false;
     return !this.colliders.some(c => this._insideCollider(x, z, c));
   }
 
   _pathTo(destination) {
-    if (this.isVehicleMounted()) return findLevelPath({ bounds: this.zone.bounds, start: this.player, destination, isWalkable: (x,z) => this._vehicleGround(x,z,1.45) });
+    if (this.isVehicleMounted()) return therumDrivePath(this.player, destination, this.cleared, (x,z) => this._vehicleGround(x,z));
     if (this.levelLayout) return findLevelPath({ bounds: this.zone.bounds, start: this.player, destination, isWalkable: (x, z) => this._walkable(x, z) });
     const step = .75, b = this.zone.bounds;
     const cell = (x, z) => [Math.round((x - b.minX) / step), Math.round((z - b.minZ) / step)];
@@ -2076,14 +2077,17 @@ export class WorldView {
         this.targetPath = null; this.pendingPOI = null;
         const side = new THREE.Vector2(this.cameraOffset.z, -this.cameraOffset.x).normalize(), up = new THREE.Vector2(-this.cameraOffset.x, -this.cameraOffset.z).normalize();
         const direction = side.multiplyScalar(right).add(up.multiplyScalar(forward)).normalize().multiplyScalar(Math.min(1,Math.hypot(right,forward))); dx = direction.x; dz = direction.y;
-      } else if (this.targetPath?.length) {
+      } else if (this.targetPath?.length && !this.isVehicleMounted()) {
         const target = this.targetPath[0], x = target.x - this.player.x, z = target.z - this.player.z, d = Math.hypot(x, z);
-        if (d < (this.isVehicleMounted() ? .7 : .16)) this.targetPath.shift(); else { dx = x / d; dz = z / d; }
+        if (d < .16) this.targetPath.shift(); else { dx = x / d; dz = z / d; }
       }
       const speed = (sprint ? 6.6 : 4.35) * dt;
       if (this.isVehicleMounted()) {
         const previous = { ...this.player };
-        this.makoState = stepMako(this.makoState, { x: dx, z: dz, boost: sprint }, dt, (x,z,radius) => this._vehicleGround(x,z,radius));
+        const goal = this.targetPath?.[0];
+        this.makoState = stepMako(this.makoState, { x: dx, z: dz, boost: sprint, goal }, dt,
+          (x,z,radius) => this._vehicleGround(x,z,radius), this.levelLayout);
+        if (goal && Math.hypot(goal.x-this.makoState.position.x,goal.z-this.makoState.position.z) < .02) this.targetPath.shift();
         this.player = { ...this.makoState.position };
         moving = Math.hypot(this.player.x-previous.x,this.player.z-previous.z)>.001;
         this._syncMakoSprite();
@@ -2100,6 +2104,7 @@ export class WorldView {
       }
       this._moveReport -= dt; if (moving && this._moveReport <= 0) { this._moveReport = .12; this.onMove?.({ ...this.player, zone: this.zoneId }); }
     }
+    this.therumRoute?.update(this, dt);
     const cameraPoint = this.mode === 'combat' ? this.battleArena || this.zone.arena : this.player;
     const desired = this._cameraFocus(cameraPoint, this.mode);
     this.cameraTarget.lerp(desired, 1 - Math.exp(-dt * 3));
@@ -2213,6 +2218,7 @@ export class WorldView {
 
   dispose() {
     if (this._disposed) return; this._disposed = true;
+    this.therumRoute = null;
     this.resizeObserver?.disconnect(); window.removeEventListener('keydown', this._keydown); window.removeEventListener('keyup', this._keyup); window.removeEventListener('blur', this._blur);
     this.renderer.domElement.removeEventListener('pointerdown', this._pointerdown);
     this._clearCommanderTextures();

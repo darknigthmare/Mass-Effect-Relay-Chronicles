@@ -62,3 +62,164 @@ html[data-input-method="keyboard"] [data-gamepad-focus] {
 @media (max-width: 420px) {
   .gamepad-keyboard-grid { gap: 6px; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 }
+
+/* RPG controller settings live in a modal dialog above the existing Options
+   screen. The fields scroll independently of the dismiss/apply controls. */
+.gamepad-settings {
+  --pad-scale: var(--completion-text-scale, 1);
+  --pad-edge: #3f6271;
+  --pad-accent: #98efe4;
+  background: #081724;
+  color: #e6f4fb;
+  padding: 0;
+  margin: auto;
+  width: min(900px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  border: 1px solid var(--pad-edge);
+  border-top: 2px solid var(--pad-accent);
+  overflow: auto;
+}
+.gamepad-settings::backdrop { background: #020a13dc; }
+.gamepad-settings [hidden] { display: none !important; }
+.gamepad-settings .pad-editor {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 36px);
+  font-size: calc(14px * var(--pad-scale));
+  line-height: 1.4;
+}
+.gamepad-settings header, .gamepad-settings footer {
+  flex: 0 0 auto;
+  padding: 16px 24px;
+  background: linear-gradient(100deg,#123246,#0a1b29);
+}
+.gamepad-settings header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--pad-edge);
+}
+.gamepad-settings header h2 { font-size: 1.55em; font-weight: 500; letter-spacing: .015em; }
+.gamepad-settings header button {
+  font: 26px/1 system-ui;
+  color: #e6f4fb;
+  background: #0b2334;
+  border: 1px solid var(--pad-edge);
+  min-width: 44px;
+  min-height: 44px;
+}
+.gamepad-settings .pad-scroll {
+  overflow-y: auto;
+  min-height: 100px;
+  overscroll-behavior: contain;
+  scroll-padding-block: 16px;
+  padding: 16px 24px;
+  scrollbar-color: #4c7686 #07131f;
+}
+.gamepad-settings p { overflow-wrap: anywhere; }
+.gamepad-settings .pad-scroll p, .gamepad-settings footer p { color: #bcd4e0; }
+.gamepad-settings .pad-fields {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.gamepad-settings fieldset {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 14px 12px;
+  gap: 8px;
+  border: 1px solid var(--pad-edge);
+  background: #0b1e2e;
+}
+.gamepad-settings legend { padding: 0 6px; font-size: 1.05em; font-weight: 600; color: var(--pad-accent); }
+.gamepad-settings label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0,1.25fr) minmax(130px,1fr);
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.gamepad-settings select, .gamepad-settings input[type="range"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  margin: 0;
+  accent-color: var(--pad-accent);
+}
+.gamepad-settings select {
+  border: 1px solid #527789;
+  background: #061421;
+  color: #f0faff;
+  padding: 6px;
+  border-radius: 0;
+  font-size: 1em;
+}
+.gamepad-settings [data-pad-percent] { white-space: nowrap; }
+.gamepad-settings footer { border-top: 1px solid var(--pad-edge); }
+.gamepad-settings footer p { font-size: .94em; }
+.gamepad-settings footer [role="status"] { color: #ffdda0; font-size: 1em; margin-bottom: 4px; }
+.gamepad-settings .pad-buttons { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+.gamepad-settings footer button { min-height: 44px; padding: 7px; }
+.gamepad-settings .pad-test-readings {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-block: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.gamepad-settings .pad-test-stick {
+  position: relative;
+  width: 112px;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 1px solid #6198ae;
+  background: linear-gradient(#475f71,#475f71) center / 1px 100% no-repeat,
+    linear-gradient(90deg,#475f71,#475f71) center / 100% 1px no-repeat,#0e2a3d;
+}
+.gamepad-settings .pad-test-stick i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12%;
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: #ffdda0;
+}
+.gamepad-settings [data-pad-actions] { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.gamepad-settings [data-pad-index] {
+  padding: 8px 12px;
+  background: #112c40;
+  border: 1px solid var(--pad-edge);
+  color: #d0e3ec;
+  overflow-wrap: anywhere;
+}
+.gamepad-settings [data-pad-index] strong { display: block; color: var(--pad-accent); }
+.gamepad-settings [data-pad-index].pressed { color: #061421; background: var(--pad-accent); }
+.gamepad-settings [data-pad-index].pressed strong { color: inherit; }
+.gamepad-settings [data-pad-index].pressed strong::before { content: "✓ "; }
+@media (max-width: 730px) {
+  .gamepad-settings .pad-fields { grid-template-columns: minmax(0,1fr); }
+  .gamepad-settings .pad-buttons, .gamepad-settings [data-pad-actions] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .gamepad-settings header, .gamepad-settings footer, .gamepad-settings .pad-scroll { padding: 12px 15px; }
+  .gamepad-settings .pad-test-stick { width: 72px; }
+  .gamepad-settings .pad-test-readings { gap: 10px; }
+  .gamepad-settings .pad-buttons { gap: 8px; }
+  .gamepad-settings header h2 { font-size: 1.25em; }
+}
+@media (max-width: 420px) {
+  .gamepad-settings { width: calc(100vw - 18px); }
+  .gamepad-settings label { grid-template-columns: minmax(0,1fr); gap: 2px; }
+  .gamepad-settings fieldset { padding: 6px 10px 12px; }
+}
+@media (max-height: 580px) {
+  .gamepad-settings .pad-editor { max-height: none; }
+  .gamepad-settings .pad-scroll { overflow: visible; }
+  .gamepad-settings { scroll-padding: 16px; }
+}

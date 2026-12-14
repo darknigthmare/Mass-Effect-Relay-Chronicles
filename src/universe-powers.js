@@ -15,12 +15,14 @@ const ACTION_SUFFIXES = {
   ME2: { PULL: 'pull', THROW: 'throw', WARP: 'warp', SINGULARITY: 'singularity', SHOCKWAVE: 'shockwave', SLAM: 'slam',
     REAVE: 'reave', DOMINATE: 'dominate', BARRIER: 'barrier', OVERLOAD: 'overload', INCINERATE: 'incinerate',
     CRYO: 'cryoBlast', HACK: 'hack', 'ENERGY-DRAIN': 'energyDrain', FORTIFICATION: 'fortification', CONCUSSIVE: 'concussiveShot', STASIS: 'stasis',
+    ADRENALINE: 'adrenalineRush', NEURAL: 'neuralShock', 'GETH-SHIELD': 'gethShieldBoost',
     DRONE: 'combatDrone', CHARGE: 'bioticCharge', TACTICAL: 'tacticalCloak', 'TECH-ARMOR': 'techArmor', 'AMMO-INCENDIARY': 'ammoIncendiary', 'AMMO-CRYO': 'ammoCryo', 'AMMO-DISRUPTOR': 'ammoDisruptor',
     'AMMO-AP': 'ammoArmorPiercing', 'AMMO-WARP': 'ammoWarp', 'AMMO-SHREDDER': 'ammoShredder' },
   ME3: { PULL: 'pull', THROW: 'throw', WARP: 'warp', SINGULARITY: 'singularity', SHOCKWAVE: 'shockwave', SLAM: 'slam',
     REAVE: 'reave', DOMINATE: 'dominate', BARRIER: 'barrier', OVERLOAD: 'overload', INCINERATE: 'incinerate',
     CRYO: 'cryoBlast', 'ENERGY-DRAIN': 'energyDrain', FORTIFICATION: 'fortification', CONCUSSIVE: 'concussiveShot', STASIS: 'stasis', SABOTAGE: 'sabotage',
     FRAG: 'fragGrenade', STICKY: 'stickyGrenade', DRONE: 'combatDrone', SENTRY: 'sentryTurret', 'DEFENSE-DRONE': 'defenseDrone',
+    ADRENALINE: 'adrenalineRush', 'DEFENSE-MATRIX': 'defenseMatrix',
     CHARGE: 'bioticCharge', TACTICAL: 'tacticalCloak', 'TECH-ARMOR': 'techArmor', NOVA: 'nova',
     'AMMO-INCENDIARY': 'ammoIncendiary', 'AMMO-CRYO': 'ammoCryo', 'AMMO-DISRUPTOR': 'ammoDisruptor',
     'AMMO-AP': 'ammoArmorPiercing', 'AMMO-WARP': 'ammoWarp' },
@@ -55,7 +57,7 @@ function kit(actorId, suffixes, loyalty = []) {
 }
 kit('ME2-CHR-MIRANDA', ['WARP', 'OVERLOAD', 'SLAM'], ['SLAM']);
 kit('ME2-CHR-JACOB', ['PULL', 'AMMO-INCENDIARY', 'BARRIER'], ['BARRIER']);
-kit('ME2-CHR-MORDIN', ['INCINERATE', 'CRYO']);
+kit('ME2-CHR-MORDIN', ['INCINERATE', 'CRYO', 'NEURAL'], ['NEURAL']);
 kit('ME2-CHR-GARRUS', ['OVERLOAD', 'CONCUSSIVE', 'AMMO-AP'], ['AMMO-AP']);
 kit('ME2-CHR-GRUNT', ['CONCUSSIVE', 'AMMO-INCENDIARY', 'FORTIFICATION'], ['FORTIFICATION']);
 kit('ME2-CHR-JACK', ['PULL', 'SHOCKWAVE', 'AMMO-WARP'], ['AMMO-WARP']);
@@ -63,14 +65,14 @@ kit('ME2-CHR-TALI', ['HACK', 'DRONE', 'ENERGY-DRAIN'], ['ENERGY-DRAIN']);
 kit('ME2-CHR-THANE', ['THROW', 'WARP', 'AMMO-SHREDDER'], ['AMMO-SHREDDER']);
 kit('ME2-CHR-SAMARA', ['THROW', 'PULL', 'REAVE'], ['REAVE']);
 kit('ME2-CHR-MORINTH', ['THROW', 'PULL', 'DOMINATE'], ['DOMINATE']);
-kit('ME2-CHR-LEGION', ['HACK', 'DRONE']);
+kit('ME2-CHR-LEGION', ['HACK', 'DRONE', 'GETH-SHIELD'], ['GETH-SHIELD']);
 kit('ME2-CHR-KASUMI', ['OVERLOAD']);
 kit('ME2-CHR-ZAEED', ['CONCUSSIVE', 'AMMO-DISRUPTOR']);
 kit('ME2-CHR-LIARA', ['WARP', 'SINGULARITY', 'STASIS']);
 kit('ME3-CHR-JAMES', ['FORTIFICATION', 'FRAG']);
 kit('ME3-CHR-LIARA', ['WARP', 'SINGULARITY', 'STASIS']);
 kit('ME3-CHR-GARRUS', ['OVERLOAD', 'CONCUSSIVE', 'AMMO-AP']);
-kit('ME3-CHR-EDI', ['OVERLOAD', 'INCINERATE']);
+kit('ME3-CHR-EDI', ['OVERLOAD', 'INCINERATE', 'DEFENSE-MATRIX']);
 kit('ME3-CHR-JAVIK', ['SLAM']);
 kit('ME3-CHR-ASHLEY', ['CONCUSSIVE', 'AMMO-DISRUPTOR']);
 kit('ME3-CHR-KAIDAN', ['OVERLOAD', 'BARRIER', 'REAVE', 'CRYO']);
@@ -106,7 +108,10 @@ export function getActorPowerKit(actorId, rawContext, scenarioId) {
       ? preparedLoyaltyScenarios.has(scenarioId) : scenarioId === workshopFor(context.mediaId))) locked.push(provenance);
     else unlocked.push(provenance);
   }
-  return { powers: unlocked.map(power => power.actionId), powerCatalogIds: unlocked.map(power => power.catalogId),
+  const powers = unlocked.map(power => power.actionId);
+  // Purging is a second order for the same power, not a second catalogue entry.
+  if (powers.includes('defenseMatrix')) powers.push('purgeDefenseMatrix');
+  return { powers, powerCatalogIds: unlocked.map(power => power.catalogId),
     powerProvenance: unlocked, lockedPowers: locked };
 }
 

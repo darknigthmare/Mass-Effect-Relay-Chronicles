@@ -3,3 +3,129 @@
 @media(max-width:700px){.production-filters,.production-scope,.production-layout{grid-template-columns:minmax(0,1fr)}.production-detail dl{grid-template-columns:minmax(0,1fr)}.production-detail dt{color:#9debe3}.production-detail dd{margin-bottom:8px}#exploration-banter{bottom:180px;font-size:calc(12px * var(--completion-text-scale,1));max-height:25dvh;overflow:hidden}}
 
 .chronicle-position-map{padding:14px;border:1px solid #395e70;margin:16px 0;max-width:100%;box-sizing:border-box}.chronicle-position-map svg{display:block;width:100%;max-width:480px;height:auto}.chronicle-position-map ol{display:flex;flex-wrap:wrap;gap:8px 24px;padding-left:24px;font-size:13px}.chronicle-position-map li{min-width:0;overflow-wrap:anywhere}
+
+/* The global register and the currently filtered results have different denominators. */
+[data-production-catalogue] {
+  --prod-line:#315768;
+  --prod-accent:#88f4e2;
+  --prod-dim:#acc7d5;
+  font-variant-numeric:tabular-nums;
+}
+.production-overview {
+  border:1px solid var(--prod-line);
+  background:linear-gradient(120deg,#0b2d3f,#081b29 60%,#051623);
+  padding:clamp(12px,2vw,22px);
+  box-shadow:inset 3px 0 var(--prod-accent);
+}
+.production-validation,.production-backlog {
+  display:grid;
+  grid-template-columns: minmax(155px,1fr) 3fr;
+  align-items:center;
+  gap:clamp(10px,2vw,24px);
+}
+.production-validation>div:first-child {
+  color:#c1dce8;
+  font-size:14px;
+}
+.production-validation>div>strong {
+  color:var(--prod-accent);
+  font-size:clamp(36px,4vw,50px);
+  letter-spacing:-.04em;
+  display:block;
+  line-height:1.15;
+}
+.production-overview .production-counts {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+}
+.production-counts span:nth-child(1), .production-rail i:nth-child(1){--prod-status:#84a9c4}
+.production-counts span:nth-child(2), .production-rail i:nth-child(2){--prod-status:#ffc382}
+.production-counts span:nth-child(3), .production-rail i:nth-child(3){--prod-status:#adaafa}
+.production-counts span:nth-child(4), .production-rail i:nth-child(4){--prod-status:var(--prod-accent)}
+.production-overview .production-counts span {
+  min-width:0;
+  border:none;
+  background:none;
+  padding:0;
+  color:#d5e9f2;
+  font-size:14px;
+}
+.production-counts span strong {
+  color:var(--prod-status);
+  font-size:clamp(23px,2.5vw,32px);
+}
+.production-rail {
+  display:flex;
+  height:8px;
+  margin-top:12px;
+  transform:skewX(-20deg);
+}
+.production-rail i { background:var(--prod-status); box-shadow:inset -2px 0 #06131e; }
+.production-backlog {
+  border-top:1px solid var(--prod-line);
+  margin:18px 0 12px;
+  padding-top:14px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  color:var(--prod-dim);
+}
+.production-backlog b {color:#eee;}
+.production-backlog button,.production-breakdown button {
+  border:1px solid var(--prod-line);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#081b26;
+  color:#cddfeb;
+  font:inherit;
+  font-size:14px;
+  min-height:42px;
+  letter-spacing:normal;
+  text-transform:none;
+  padding:7px 12px;
+}
+.production-backlog button span:last-child {color:var(--prod-accent);margin-left:auto}
+.production-backlog button:first-of-type b {color:#ffc382}
+.production-tables {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:10px;}
+.production-tables:has(details[open]) {grid-template-columns:minmax(0,1fr)}
+.production-overview summary {padding:10px 0;cursor:pointer;color:#c3eafa}
+.production-breakdown { min-width:0;border-top:1px solid var(--prod-line); }
+.production-breakdown summary span {color:var(--prod-accent);margin-left:.3em}
+.production-breakdown>div {max-height:min(335px,40dvh);overflow:auto;overscroll-behavior:contain}
+.production-breakdown table {width:100%;font-size:14px;border-spacing:0;text-align:right}
+.production-breakdown :is(td,th) {padding:4px 10px;border-bottom:1px solid var(--prod-line)}
+.production-breakdown th:first-child {text-align:left}
+.production-breakdown thead th {position:sticky;top:0;background:#142f40;padding-block:10px;z-index:1}
+.production-breakdown button {text-align:left;border:none;background:transparent;color:var(--prod-accent);min-height:36px;white-space:normal;overflow-wrap:anywhere;width:100%;padding:5px 0}
+.production-overview :is(summary,button):hover {color:white;background:#154357}
+.production-overview :is(summary,button):focus-visible {outline:2px solid white;outline-offset:-2px}
+.production-method {border-top:1px solid var(--prod-line);font-size:14px;color:var(--prod-dim);line-height:1.5}
+.production-method summary {padding-bottom:0;color:var(--prod-dim)}
+[data-production-catalogue] .production-filters {align-items:end;grid-template-columns:1.5fr 1.3fr .8fr 1fr;margin:18px 0 12px;gap:12px;scroll-margin-top:12px}
+.production-filters .field {margin:0;min-width:0}
+.production-filters label:last-of-type {grid-column:span 3}
+.production-filters button {min-height:44px}
+.production-selection {display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0 16px}
+.production-selection p {margin:0;color:var(--prod-accent)}
+.production-selection span {font-size:14px;color:var(--prod-dim)}
+.production-records>button,.production-detail h3 {overflow-wrap:anywhere}
+@media(max-width:850px) {
+  .production-validation {grid-template-columns:minmax(0,1fr)}
+  .production-validation>div:first-child {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .production-backlog {grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-production-catalogue] .production-filters {grid-template-columns: repeat(2,minmax(0,1fr))}
+  .production-filters label:last-of-type {grid-column:auto}
+}
+@media(max-width:550px) {
+  .production-overview .production-counts {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .production-tables,.production-backlog,[data-production-catalogue] .production-filters {grid-template-columns:minmax(0,1fr)}
+  .production-overview .production-counts span {font-size:13px}
+  .production-overview .production-counts span strong {font-size:22px}
+  .production-backlog {gap:5px}
+  .production-breakdown table {font-size:12px;table-layout:fixed}
+  .production-breakdown :is(td,th) {padding:5px 2px;overflow-wrap:anywhere}
+  .production-breakdown :is(th,td):first-child {width:34%}
+  .production-breakdown thead th {position:static}
+  .production-breakdown button {font-size:12px}
+}

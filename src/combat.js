@@ -15,7 +15,7 @@ import { tacticalEnabled, initializeTacticalBattle, getTacticalState, getTactica
 import { createBossPhasePlan, advanceBossPhases, bossDamageBlocked, getBossTargetReason, bossActorCanAct } from './boss-phases.js';
 import { CAMPAIGN_TALENT_ACTIONS, campaignTalentActionAllowed, campaignTalentActionDescription,
   campaignTalentDamageMultiplier, applyCampaignTalentAction } from './campaign-talents.js';
-import { SIGNATURE_ACTIONS, signatureActionAllowed, planSignatureAction, planSignatureArmorBreak,
+import { SIGNATURE_ACTIONS, signatureActionAllowed, planSignatureAction, planSignatureArmorBreak, signatureATBTime,
   signatureTargetable, signatureDamageMultiplier, signatureIncomingDamageMultiplier, signatureOffensiveAction } from './completion-chronicles-powers.js';
 import { chroniclePositionsEnabled, planChronicleMove, chronicleChargeTargetCheck, commitChronicleDisplacement,
   CHRONICLE_CHARGE_RANGE } from './continuation-chronicles-positions.js';
@@ -79,8 +79,9 @@ const BASE_ACTIONS = ['shoot', 'burst', 'cover', 'reposition'];
 const PRIMARY_ACTIONS = new Set(['shoot', 'burst', 'reload', 'strike', 'acid', 'cover', 'reposition', 'advance', 'withdraw']);
 const WEAPON_ACTIONS = new Set(['shoot', 'burst', 'signature']);
 const BIOTIC_ACTIONS = new Set(['throw', 'lift', 'warp', 'singularity', 'barrier', 'stasis', 'pull', 'reave', 'shockwave', 'slam', 'dominate', 'bioticCharge', 'nova']);
-const TECH_ACTIONS = new Set(['overload', 'sabotage', 'hack', 'incinerate', 'cryoBlast', 'energyDrain', 'tacticalCloak', 'techArmor', 'techArmorDetonate']);
-const DISABLING_STATUSES = ['stasis', 'lift', 'singularity', 'stagger', 'pull', 'frozen', 'slam'];
+const TECH_ACTIONS = new Set(['overload', 'sabotage', 'hack', 'incinerate', 'cryoBlast', 'energyDrain', 'tacticalCloak', 'techArmor', 'techArmorDetonate',
+  'neuralShock', 'gethShieldBoost', 'defenseMatrix', 'purgeDefenseMatrix']);
+const DISABLING_STATUSES = ['stasis', 'lift', 'singularity', 'stagger', 'pull', 'frozen', 'slam', 'neuralShock'];
 const DIFFICULTY = {
   story: { enemyDamage: 0.65, enemySpeed: 0.8, focusChance: 0.2 },
   easy: { enemyDamage: 0.8, enemySpeed: 0.9, focusChance: 0.4 },
@@ -1226,6 +1227,11 @@ export function performAction(battle, { actorId, actionId, targetId } = {}) {
     delete actor.statuses.tacticalCloak;
     emit(battle, { type: 'cloakEnd', actorId, actionId, message: `${actor.name} se révèle en lançant son ordre offensif.` });
   }
+  if (actor.statuses.adrenalineRush > EPSILON && actionId !== 'adrenalineRush') {
+    delete actor.statuses.adrenalineRush;
+    emit(battle, { type: 'adrenalineEnd', actorId, actionId, message: WEAPON_ACTIONS.has(actionId)
+      ? `${actor.name} utilise son bonus d’adrénaline.` : `${actor.name} renonce au bonus de tir.` });
+  }
   updateWinner(battle);
   battle.waiting = !battle.winner && waitingForDecision(battle);
   return { ok: true, reason: null, events: battle.events.slice(startIndex) };
@@ -1262,6 +1268,9 @@ function tickActor(battle, actor, dt) {
   }
   if (!living(actor)) return;
   const channelTime = tickChannel(battle, actor, dt);
+  const atbTime = signatureATBTime(actor, dt);
+  const gethTime = actor.statuses.gethShieldBoost > EPSILON && signatureActionAllowed(actor, 'gethShieldBoost')
+    ? Math.min(dt, actor.statuses.gethShieldBoost) : 0;
   for (const key of Object.keys(actor.cooldowns)) {
     actor.cooldowns[key] = Math.max(0, finite(actor.cooldowns[key], 0) - dt);
     if (actor.cooldowns[key] <= EPSILON) delete actor.cooldowns[key];
@@ -1278,13 +1287,20 @@ function tickActor(battle, actor, dt) {
   }
   const boosted = actor.statuses.shieldBoost > EPSILON;
   const shieldDelay = boosted ? 1 : actor.cover ? SHIELD_RECHARGE.coverDelay : SHIELD_RECHARGE.exposedDelay;
-  const shieldRate = (actor.cover ? SHIELD_RECHARGE.coverRate : SHIELD_RECHARGE.exposedRate) + (boosted ? 6 : 0);
-  if (battle.elapsed - actor.lastDamagedAt >= shieldDelay && actor.shield < actor.maxShield) {
+  const baseRate = actor.cover ? SHIELD_RECHARGE.coverRate : SHIELD_RECHARGE.exposedRate;
+  const shieldRate = baseRate + (boosted ? 6 : 0);
+  if (gethTime > 0 && actor.shield < actor.maxShield) {
+    // Split a step at both the one-second recovery delay and the end of the boost.
+    const sinceHit = battle.elapsed - actor.lastDamagedAt, remainder = dt - gethTime;
+    const accelerated = clamp(sinceHit - remainder - 1, 0, gethTime);
+    const regular = clamp(sinceHit - shieldDelay, 0, remainder);
+    actor.shield = Math.min(actor.maxShield, actor.shield + accelerated * (baseRate + 6) + regular * shieldRate);
+  } else if (battle.elapsed - actor.lastDamagedAt >= shieldDelay && actor.shield < actor.maxShield) {
     actor.shield = Math.min(actor.maxShield, actor.shield + dt * shieldRate);
   }
   if (!disabled(actor)) {
     const modifier = actor.team === 'enemy' ? DIFFICULTY[battle.difficulty].enemySpeed : 1;
-    actor.atb = Math.min(100, actor.atb + dt * 20 * actor.speed * modifier);
+    actor.atb = Math.min(100, actor.atb + atbTime * 20 * actor.speed * modifier);
   }
 }
 

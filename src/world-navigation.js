@@ -1,6 +1,6 @@
 // Navigation for the larger authored ground mask. Other legacy tableaux keep
 // their existing pathfinder; no combat or progression state is owned here.
-function clearWalkableSegment(start, end, isWalkable, spacing) {
+export function clearWalkableSegment(start, end, isWalkable, spacing = .1) {
   const dx = end.x - start.x, dz = end.z - start.z;
   const samples = Math.max(1, Math.ceil(Math.hypot(dx, dz) / spacing));
   for (let i = 1; i <= samples; i++) {
