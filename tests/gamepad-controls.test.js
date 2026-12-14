@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createGamepadSampler, createGamepadControls, gamepadVector, gamepadFocusNeighbor, gamepadFocusables } from '../src/gamepad-controls.js';
+import { createGamepadSampler, createGamepadControls, gamepadVector, gamepadFocusNeighbor, gamepadFocusables, getGamepadBackControl } from '../src/gamepad-controls.js';
 
 const pad = (buttons = [], axes = [0, 0, 0, 0], extra = {}) => ({ index: 0, id: 'Standard test pad', mapping: 'standard', connected: true,
   buttons: Array.from({ length: 18 }, (_, index) => ({ pressed: buttons.includes(index), value: buttons.includes(index) ? 1 : 0 })), axes, ...extra });
@@ -227,4 +227,21 @@ test('collapsed disclosure links are skipped without skipping the summary or ope
   assert.deepEqual(gamepadFocusables(fixture.root), [summary, next]);
   open = true;
   assert.deepEqual(gamepadFocusables(fixture.root), [summary, link, next]);
+});
+
+test('Retour suspend le sujet en cours et reprend la conversation avant de fermer le menu', () => {
+  const elements = new Map();
+  const root = { querySelector: (key) => elements.get(key) };
+  const close = {}, subjects = {}, suspend = {}, resume = {};
+  elements.set('[data-do="close"]', close);
+  elements.set('[data-conversation-back]', subjects);
+  elements.set('[data-do="dialogue-suspend"]', suspend);
+  assert.equal(getGamepadBackControl(root), suspend);
+  suspend.disabled = true;
+  assert.equal(getGamepadBackControl(root), subjects);
+  elements.delete('[data-conversation-back]');
+  elements.set('[data-do="dialogue-resume"]', resume);
+  assert.equal(getGamepadBackControl(root), resume);
+  elements.delete('[data-do="dialogue-resume"]');
+  assert.equal(getGamepadBackControl(root), close);
 });

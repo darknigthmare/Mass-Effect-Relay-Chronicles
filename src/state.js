@@ -1,3 +1,6 @@
+import { resolveDialogueNode } from './dialogue-resume.js';
+import { createMissionDialogues, normalizeMissionDialogues } from './mission-dialogues.js';
+import { createShipDispatch, normalizeShipDispatch } from './ship-dispatch.js';
 import { createMissionProgress, normalizeMissionProgress, canCompleteMission } from './mission-progress.js';
 import { createTalentState, normalizeTalents } from './campaign-talents.js';
 import { initialInventory, normalizeInventory } from './loadout.js';
@@ -17,7 +20,7 @@ import { createResolveVirmireState, normalizeResolveVirmireState, isResolveVirmi
 import { createResolveOrigins, normalizeResolveOrigins } from './resolve-origins.js';
 import { createResolveEndgameState, normalizeResolveEndgame } from './resolve-endgame.js';
 import { createCompanionBonds, normalizeCompanionBonds, normalizeCompanionRelations } from './companion-relations.js';
-import { ashleySupportPending, edenDigReportAvailable } from './eden-prologue.js';
+import { EDEN_SUPPORT_OPTIONS, ashleySupportPending, edenDigReportAvailable } from './eden-prologue.js';
 
 export const SAVE_KEY = 'relay-chronicles.save.v1';
 const SAVE_VERSION = 1;
@@ -50,6 +53,8 @@ export function newGame({ name = 'Shepard', classId = 'soldier', difficulty = 'n
     mode: MODES.has(mode) ? mode : 'wait',
     zone: 'normandy', party: ['shepard', 'kaidan', 'jenkins'], recruited: ['kaidan', 'jenkins'],
     lost: [], completed: [], cleared: [], collected: [], flags: {}, choices: {},
+    shipDispatch: createShipDispatch(),
+    missionDialogues: createMissionDialogues(),
     story: createStoryState(), companionRelations: {}, companionBonds: createCompanionBonds(),
     missionProgress: createMissionProgress(), talents: createTalentState(),
     assignments: createAssignmentState(), campaignProgress: createCampaignProgress({ guidedPrologue }), advanceFeros: createAdvanceFerosState(),
@@ -297,19 +302,21 @@ export function availableCrew(state) {
   return state.recruited.filter(id => OWN(CREW, id) && !state.lost.includes(id) && !['shepard', 'jenkins'].includes(id) && !away.includes(id));
 }
 
-export function confirmEdenSupport(state) {
+export function confirmEdenSupport(state, tone = 'support') {
+  if (!EDEN_SUPPORT_OPTIONS.some(option => option.replyId === tone)) return { ok: false, reason: 'Réponse indisponible.' };
   const current = decodeSave({ format: 'relay-chronicles', version: SAVE_VERSION, state });
   if (!ashleySupportPending(current) || !recruit(current, 'ashley')) return { ok: false, reason: 'Ce soutien est déjà consigné ou indisponible.' };
   state.recruited = current.recruited;
   state.party = ['shepard', 'kaidan', 'ashley'];
   state.logs = current.logs;
+  state.campaignProgress = { ...current.campaignProgress, prologue: { ...current.campaignProgress.prologue, supportTone: tone } };
   return { ok: true };
 }
 
 export function recordEdenDigClue(state) {
   const current = decodeSave({ format: 'relay-chronicles', version: SAVE_VERSION, state });
   if (!edenDigReportAvailable(current)) return { ok: false, reason: 'Ce relevé est déjà consigné ou indisponible.' };
-  state.campaignProgress = { ...current.campaignProgress, prologue: { digClue: true } };
+  state.campaignProgress = { ...current.campaignProgress, prologue: { ...current.campaignProgress.prologue, digClue: true } };
   addLog(state, 'Recherche de la balise', 'Le relevé du site de fouille indique le spatioport comme prochaine destination.');
   return { ok: true };
 }
@@ -602,6 +609,9 @@ export function decodeSave(raw) {
     if (state.party.some(id => getResolveVirmireAwayCrew(state).includes(id))) return null;
     state.story = migrateStoryState(OWN(input, 'story') ? input.story : undefined, state);
     if (!state.story) return null;
+    if (OWN(input, 'shipDispatch') && input.shipDispatch === undefined) return null;
+    state.shipDispatch = normalizeShipDispatch(input.shipDispatch, state);
+    if (!state.shipDispatch) return null;
     state.companionRelations = normalizeCompanionRelations(OWN(input, 'companionRelations') ? input.companionRelations : undefined, state);
     if (!state.companionRelations) return null;
     state.companionBonds = normalizeCompanionBonds(OWN(input, 'companionBonds') ? input.companionBonds : undefined, state);
@@ -624,6 +634,13 @@ export function decodeSave(raw) {
     if (trackedOperation !== null && (typeof trackedOperation !== 'string'
       || !listOperations(state).some(operation => operation.id === trackedOperation))) return null;
     state.trackedOperation = trackedOperation;
+    if (OWN(input, 'missionDialogues') && input.missionDialogues === undefined) return null;
+    state.missionDialogues = normalizeMissionDialogues(input.missionDialogues, state);
+    if (!state.missionDialogues) return null;
+    if (OWN(input, 'dialogueResume')) {
+      if (!resolveDialogueNode(state, input.dialogueResume)) return null;
+      state.dialogueResume = { ...input.dialogueResume };
+    }
     return state;
   } catch {
     return null;

@@ -111,3 +111,27 @@
   text-transform: none;
   line-height: 1.45;
 }
+
+.comic-field .field-compass {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.field-compass span {
+  flex: 1 1 112px;
+  min-width: 0;
+  padding: 6px 10px;
+  overflow-wrap: anywhere;
+  color: #b8ddeb;
+  background: #0b2436;
+  border-left: 2px solid currentColor;
+}
+.field-compass [data-field-exit] { color: #89efcf; }
+.field-compass [data-field-alert] { color: #ffc29d; border-left-style: dashed; }
+.field-compass b { display: block; }
+.comic-reading .comic-field-marker[data-field-destination] {
+  border: 3px double #89efcf;
+}

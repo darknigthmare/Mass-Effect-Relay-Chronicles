@@ -1,0 +1,794 @@
+{
+  "passed": true,
+  "at": "2026-12-14T03:54:01.403Z",
+  "errors": [],
+  "captures": [
+    {
+      "file": "noveria.png",
+      "sha256": "d5aadf1f0f978d9a8aa9929ae513989d0d142adcf63459c2872529db7e966e5f",
+      "viewport": {
+        "width": 860,
+        "height": 540
+      }
+    },
+    {
+      "file": "feros.png",
+      "sha256": "ec6192a9543c1b214c7ab35b379aacc553e547d57e9975db6c7cbcff35a7bd2b",
+      "viewport": {
+        "width": 860,
+        "height": 540
+      }
+    },
+    {
+      "file": "portrait.png",
+      "sha256": "e491101c204ccccf4b4a39966b325e41d7fcafff56c35e2ecd4448d3102eaac9",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "file": "protection.png",
+      "sha256": "322a6c73b8d47902d07bd69c8b015408637c17e977ae41e1ab45e749f4ef5fdd",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "file": "combat.png",
+      "sha256": "9427e8568c3154d9b0ddfc3b1ae3c094147c89c2661d9e12838455362f966793",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "file": "portrait-etroit.png",
+      "sha256": "d670759584622eaa7f075e9af9c25c8baca8b911d4f5ab20d85b7ec4692787c2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ],
+  "criteria": [
+    {
+      "id": "QA-rapport-de-tailles",
+      "passed": true,
+      "complete": false,
+      "observed": "40 mesures sur les quatre poses et la couverture de deux groupes à Novéria et Féros. Hauteurs visibles, ancrage au sol, rapports entre silhouettes et trois caisses proches par arène.",
+      "limits": "Deux compositions imposées dans WorldView. Aucun étalon commun aux cinq silhouettes et au décor dans les références consultées."
+    },
+    {
+      "id": "QA-source-de-costume",
+      "passed": true,
+      "complete": false,
+      "observed": "Les 16 fiches de protection de l’atelier compilé correspondent à cinq familles du catalogue ME1. Les 25 ensembles ME2, ME3 et Andromeda conservent leurs sources séparées.",
+      "limits": "Provenance documentaire interne. Les 16 costumes n’ont pas chacun une capture de référence comparable."
+    },
+    {
+      "id": "CUST-QA-art-review",
+      "passed": true,
+      "complete": false,
+      "observed": "Deux apparences, quatre directions et quatre poses par apparence contrôlées sur le canevas du jeu compilé. Comparaison des pixels après changement de coiffure, teint et casque, retour à la configuration actuelle et au brouillon.",
+      "limits": "Les silhouettes N7 sont partagées entre modèles. La fidélité artistique, les détails du matériel et toutes les transitions animées restent à revoir."
+    }
+  ],
+  "baseline": "816ce2368c714c0ab3fc8b2091c97c766b5f7628",
+  "node": "v24.19.0",
+  "command": "node scripts/lot30-visuels-browser.mjs",
+  "sources": {
+    "scripts/lot30-visuels-browser.mjs": "7e305e9df5b778ed2c38558988a9672386d85cde3335edcab90088c94a3e6b5e",
+    "scripts/lot30-visuels-checks.mjs": "a9afcf777e839cf31145ad3df41c85d0829e878802b0e0f6f77492dc525c92ae",
+    "tests/lot30-visuels.test.js": "b35921c5b9db5b04aa94f463aec644c2133b0337fa8e28efe59030083cd2464c",
+    "src/customization-visuals.js": "187817c3c4f65b41086bf56ca30181968619f087882ae6cfb96b11f892fe4263",
+    "src/customization-ui.js": "80c1a90f036a88c460293a301ed82d1ae9a5033ddbe1062142e3df00d0fdf65b",
+    "src/customization-ui.css": "41e28f98fe7fc25c5de8193496aa3b9ff29077407a306d11f57af84ed8c2ada5",
+    "src/customization-render.js": "8a3b0a8950e8ce381c3476938f4a592085523dc98e67c4a011a56030eae7ca52",
+    "src/customization.js": "503936af25e0256c1812de4493a1001ec37e6b36bc2c08a3b7d899792711a932",
+    "src/loadout.js": "2b28edeaa1d7555e180de56c683ad1726e982d43bba572e30b2316b115b35207",
+    "src/world.js": "3fafb6f1be0d7068a649d95d23059f0a6386d30984022949f932b63bc8ead039",
+    "src/universe-equipment.js": "842eba9e2108ac108216118f49d1bb94e337b214f0ff5e21bb179430ec15bd34",
+    "public/assets/shepard-male-animation.json": "085002781eb0274b650e5358129383b87a59dc717822512e532ff569b75d8d52",
+    "public/assets/shepard-female-animation.json": "ea8a657353a4f8e837b6809a5bbbcd627d3938ffc57fa50c851d5b8709092f1f",
+    "public/assets/companion-garrus-animation.json": "377703bdafc9be87dd802005cb2a083fe13f3a4d4c8675330d370daa2a90e59b",
+    "public/assets/companion-wrex-animation.json": "d613dbb747e4342b9f1915124fd8796f5392b2a5b8f8078f61d65ab434420702",
+    "public/assets/enemy-geth-destroyer-animation.json": "6d3bb6b6a834bda4e79396a32d1d4bc1485c64ba97ae69a4cbf0ee49fc4b1a04"
+  },
+  "chromium": "154.0.8037.57",
+  "arenas": [
+    {
+      "zone": "noveria",
+      "appearance": "male",
+      "arena": {
+        "x": -24,
+        "z": 27
+      },
+      "crates": [
+        {
+          "x": -25.7,
+          "z": 24.1,
+          "height": 0.9599999785423279
+        },
+        {
+          "x": -25.7,
+          "z": 29.9,
+          "height": 0.9599999785423279
+        },
+        {
+          "x": -22.3,
+          "z": 24.1,
+          "height": 0.9599999785423279
+        }
+      ],
+      "measurements": [
+        {
+          "key": "shepard",
+          "pose": "aim",
+          "frame": "shepard-combat-aim",
+          "visibleHeight": 2.79051,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "garrus",
+          "pose": "aim",
+          "frame": "garrus-combat-aim",
+          "visibleHeight": 2.76461,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "wrex",
+          "pose": "aim",
+          "frame": "wrex-combat-aim",
+          "visibleHeight": 3.14903,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "geth-destroyer",
+          "pose": "aim",
+          "frame": "geth-destroyer-combat-aim",
+          "visibleHeight": 3.15317,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "shepard",
+          "pose": "power",
+          "frame": "shepard-combat-power",
+          "visibleHeight": 2.79051,
+          "groundClearance": 0.04459
+        },
+        {
+          "key": "garrus",
+          "pose": "power",
+          "frame": "garrus-combat-power",
+          "visibleHeight": 2.79114,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "wrex",
+          "pose": "power",
+          "frame": "wrex-combat-power",
+          "visibleHeight": 3.21378,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "geth-destroyer",
+          "pose": "power",
+          "frame": "geth-destroyer-combat-power",
+          "visibleHeight": 3.15317,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "shepard",
+          "pose": "hit",
+          "frame": "shepard-combat-hit",
+          "visibleHeight": 2.43833,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "garrus",
+          "pose": "hit",
+          "frame": "garrus-combat-hit",
+          "visibleHeight": 2.28045,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "wrex",
+          "pose": "hit",
+          "frame": "wrex-combat-hit",
+          "visibleHeight": 2.95401,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "geth-destroyer",
+          "pose": "hit",
+          "frame": "geth-destroyer-combat-hit",
+          "visibleHeight": 2.69778,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "shepard",
+          "pose": "down",
+          "frame": "shepard-combat-down",
+          "visibleHeight": 0.66133,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "garrus",
+          "pose": "down",
+          "frame": "garrus-combat-down",
+          "visibleHeight": 0.7011,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "wrex",
+          "pose": "down",
+          "frame": "wrex-combat-down",
+          "visibleHeight": 1.19097,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "geth-destroyer",
+          "pose": "down",
+          "frame": "geth-destroyer-combat-down",
+          "visibleHeight": 1.0683,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "shepard",
+          "pose": "cover",
+          "frame": "shepard-combat-aim",
+          "visibleHeight": 2.45565,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "garrus",
+          "pose": "cover",
+          "frame": "garrus-combat-aim",
+          "visibleHeight": 2.43285,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "wrex",
+          "pose": "cover",
+          "frame": "wrex-combat-aim",
+          "visibleHeight": 2.77115,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "geth-destroyer",
+          "pose": "cover",
+          "frame": "geth-destroyer-combat-aim",
+          "visibleHeight": 2.77479,
+          "groundClearance": 0.05
+        }
+      ]
+    },
+    {
+      "zone": "feros",
+      "appearance": "female",
+      "arena": {
+        "x": -20,
+        "z": -10
+      },
+      "crates": [
+        {
+          "x": -21.7,
+          "z": -12.9,
+          "height": 0.9599999785423279
+        },
+        {
+          "x": -21.7,
+          "z": -7.1,
+          "height": 0.9599999785423279
+        },
+        {
+          "x": -18.3,
+          "z": -12.9,
+          "height": 0.9599999785423279
+        }
+      ],
+      "measurements": [
+        {
+          "key": "femshep",
+          "pose": "aim",
+          "frame": "femshep-combat-aim",
+          "visibleHeight": 2.81885,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "garrus",
+          "pose": "aim",
+          "frame": "garrus-combat-aim",
+          "visibleHeight": 2.76461,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "wrex",
+          "pose": "aim",
+          "frame": "wrex-combat-aim",
+          "visibleHeight": 3.14903,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "geth-destroyer",
+          "pose": "aim",
+          "frame": "geth-destroyer-combat-aim",
+          "visibleHeight": 3.15317,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "femshep",
+          "pose": "power",
+          "frame": "femshep-combat-power",
+          "visibleHeight": 2.78782,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "garrus",
+          "pose": "power",
+          "frame": "garrus-combat-power",
+          "visibleHeight": 2.79114,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "wrex",
+          "pose": "power",
+          "frame": "wrex-combat-power",
+          "visibleHeight": 3.21378,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "geth-destroyer",
+          "pose": "power",
+          "frame": "geth-destroyer-combat-power",
+          "visibleHeight": 3.15317,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "femshep",
+          "pose": "hit",
+          "frame": "femshep-combat-hit",
+          "visibleHeight": 2.2487,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "garrus",
+          "pose": "hit",
+          "frame": "garrus-combat-hit",
+          "visibleHeight": 2.28045,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "wrex",
+          "pose": "hit",
+          "frame": "wrex-combat-hit",
+          "visibleHeight": 2.95401,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "geth-destroyer",
+          "pose": "hit",
+          "frame": "geth-destroyer-combat-hit",
+          "visibleHeight": 2.69778,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "femshep",
+          "pose": "down",
+          "frame": "femshep-combat-down",
+          "visibleHeight": 0.63664,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "garrus",
+          "pose": "down",
+          "frame": "garrus-combat-down",
+          "visibleHeight": 0.7011,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "wrex",
+          "pose": "down",
+          "frame": "wrex-combat-down",
+          "visibleHeight": 1.19097,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "geth-destroyer",
+          "pose": "down",
+          "frame": "geth-destroyer-combat-down",
+          "visibleHeight": 1.0683,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "femshep",
+          "pose": "cover",
+          "frame": "femshep-combat-aim",
+          "visibleHeight": 2.48059,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "garrus",
+          "pose": "cover",
+          "frame": "garrus-combat-aim",
+          "visibleHeight": 2.43285,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "wrex",
+          "pose": "cover",
+          "frame": "wrex-combat-aim",
+          "visibleHeight": 2.77115,
+          "groundClearance": 0.05
+        },
+        {
+          "key": "geth-destroyer",
+          "pose": "cover",
+          "frame": "geth-destroyer-combat-aim",
+          "visibleHeight": 2.77479,
+          "groundClearance": 0.05
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "previous": 7445,
+    "adjusted": 8134,
+    "unobstructed": 8134,
+    "occluded": 0
+  },
+  "workshop": {
+    "indexSHA256": "13c3f635fb6a579ae4d05361ca73bf077cc9ef71f741088fad1646bf5f1cf922",
+    "clock": "paused",
+    "compositing": "software",
+    "entry": "new/customization-create",
+    "files": [
+      "/assets/index-DPU0dCDG.js",
+      "/assets/index-C1DIB7uP.css"
+    ]
+  },
+  "origins": [
+    {
+      "episode": "ME1",
+      "sourceId": "ME1-GEAR-ONYX-ARMOR",
+      "catalogId": "GEAR-onyx-human-i"
+    },
+    {
+      "episode": "ME1",
+      "sourceId": "ME1-GEAR-PHOENIX-ARMOR",
+      "catalogId": "GEAR-phoenix-human-iii"
+    },
+    {
+      "episode": "ME1",
+      "sourceId": "ME1-GEAR-COLOSSUS-ARMOR",
+      "catalogId": "GEAR-colossus-human-vii"
+    },
+    {
+      "episode": "ME1",
+      "sourceId": "ME1-GEAR-H-ARMOR",
+      "catalogId": "GEAR-predator-human-vii"
+    },
+    {
+      "episode": "ME1",
+      "sourceId": "ME1-GEAR-ONYX-ARMOR",
+      "catalogId": "GEAR-onyx-turian-i"
+    },
+    {
+      "episode": "ME1",
+      "sourceId": "ME1-GEAR-PHOENIX-ARMOR",
+      "catalogId": "GEAR-phoenix-turian-iii"
+    },
+    {
+      "episode": "ME1",
+      "sourceId": "ME1-GEAR-COLOSSUS-ARMOR",
+      "catalogId": "GEAR-colossus-turian-vii"
+    },
+    {
+      "episode": "ME1",
+      "sourceId": "ME1-GEAR-H-ARMOR",
+      "catalogId": "GEAR-predator-turian-vii"
+    },
+    {
+      "episode": "ME1",
+      "sourceId": "ME1-GEAR-ONYX-ARMOR",
+      "catalogId": "GEAR-onyx-quarian-i"
+    },
+    {
+      "episode": "ME1",
+      "sourceId": "ME1-GEAR-PHOENIX-ARMOR",
+      "catalogId": "GEAR-phoenix-quarian-iii"
+    },
+    {
+      "episode": "ME1",
+      "sourceId": "ME1-GEAR-COLOSSUS-ARMOR",
+      "catalogId": "GEAR-colossus-quarian-vii"
+    },
+    {
+      "episode": "ME1",
+      "sourceId": "ME1-GEAR-LIBERATOR-ARMOR",
+      "catalogId": "GEAR-liberator-quarian-v"
+    },
+    {
+      "episode": "ME1",
+      "sourceId": "ME1-GEAR-ONYX-ARMOR",
+      "catalogId": "GEAR-onyx-krogan-i"
+    },
+    {
+      "episode": "ME1",
+      "sourceId": "ME1-GEAR-PHOENIX-ARMOR",
+      "catalogId": "GEAR-phoenix-krogan-iii"
+    },
+    {
+      "episode": "ME1",
+      "sourceId": "ME1-GEAR-COLOSSUS-ARMOR",
+      "catalogId": "GEAR-colossus-krogan-vii"
+    },
+    {
+      "episode": "ME1",
+      "sourceId": "ME1-GEAR-H-ARMOR",
+      "catalogId": "GEAR-predator-krogan-vii"
+    }
+  ],
+  "otherEpisodes": {
+    "ME2": 7,
+    "ME3": 7,
+    "MEA": 11
+  },
+  "comparisons": {
+    "terrain": {
+      "initial": "1b64d325ca40d905df92372dfb2a841d88c9162bd8400b0a3def9a45c6406dde",
+      "hairstyleUnchanged": true,
+      "skin": "3a9755f20bae98bd73636908ce90f3a9ab50bd88191958dd24a03b1e7cc0d222",
+      "compareRestored": true
+    },
+    "combat": {
+      "noHelmet": "d5377e9150924a69a89e520c2a0c9030385a939ff2487aaa4f3799d2b82c6817",
+      "helmet": "4dc8e335a49ad51efa990b41c63b512ae4059b99162a9f60da268bc6c93d6e40",
+      "compareRestored": true
+    }
+  },
+  "previews": [
+    {
+      "appearance": "male",
+      "view": "front",
+      "frame": "male-field-front",
+      "width": 720,
+      "height": 900,
+      "count": 151892,
+      "bounds": [
+        168,
+        45,
+        551,
+        863
+      ],
+      "pngSHA256": "f733ef68a471f0825befb45d9538956c253e0e0432d261370ccb7f56abb5e6ce"
+    },
+    {
+      "appearance": "male",
+      "view": "right",
+      "frame": "male-field-right",
+      "width": 720,
+      "height": 900,
+      "count": 140335,
+      "bounds": [
+        87,
+        84,
+        633,
+        863
+      ],
+      "pngSHA256": "8c3c5d1dc5952d4012801a5149779c88729cb9950c45bdbb893e8a083b665688"
+    },
+    {
+      "appearance": "male",
+      "view": "back",
+      "frame": "male-field-back",
+      "width": 720,
+      "height": 900,
+      "count": 150141,
+      "bounds": [
+        167,
+        45,
+        552,
+        863
+      ],
+      "pngSHA256": "f7ac2d0fac4430a1743d3ebdcbebf41c5f9dadd1821d732cdc12ff0ce7e631dd"
+    },
+    {
+      "appearance": "male",
+      "view": "left",
+      "frame": "male-field-left",
+      "width": 720,
+      "height": 900,
+      "count": 140382,
+      "bounds": [
+        86,
+        97,
+        632,
+        863
+      ],
+      "pngSHA256": "668e16a2d92abd07c0d0e9537040f72d4e9c9bfafac5724ecd75677c273a8278"
+    },
+    {
+      "appearance": "male",
+      "view": "aim",
+      "frame": "shepard-combat-aim",
+      "width": 960,
+      "height": 720,
+      "count": 114278,
+      "bounds": [
+        263,
+        71,
+        753,
+        675
+      ],
+      "pngSHA256": "eea68e325fa81c0d7a51fa114d5d5089fe02b65e5c9b2946db9f961cc137f43e"
+    },
+    {
+      "appearance": "male",
+      "view": "power",
+      "frame": "shepard-combat-power",
+      "width": 960,
+      "height": 720,
+      "count": 114702,
+      "bounds": [
+        290,
+        72,
+        770,
+        676
+      ],
+      "pngSHA256": "d5377e9150924a69a89e520c2a0c9030385a939ff2487aaa4f3799d2b82c6817"
+    },
+    {
+      "appearance": "male",
+      "view": "hit",
+      "frame": "shepard-combat-hit",
+      "width": 960,
+      "height": 720,
+      "count": 104816,
+      "bounds": [
+        225,
+        147,
+        698,
+        675
+      ],
+      "pngSHA256": "be00bba704d772d002807d45886eb17ee8e75d53fbd1e52bdb2c934ebc82a9d6"
+    },
+    {
+      "appearance": "male",
+      "view": "down",
+      "frame": "shepard-combat-down",
+      "width": 960,
+      "height": 720,
+      "count": 59700,
+      "bounds": [
+        184,
+        533,
+        775,
+        675
+      ],
+      "pngSHA256": "344ea7013d0fe7a7cf6a404ac389f2d2ac6d37716792070fcc0e65992aba0921"
+    },
+    {
+      "appearance": "female",
+      "view": "front",
+      "frame": "femshep-walk-front-0",
+      "width": 720,
+      "height": 900,
+      "count": 158491,
+      "bounds": [
+        145,
+        46,
+        574,
+        862
+      ],
+      "pngSHA256": "bee798534848f3af7d4b01fed14ed8b573b5f0e6194ff8f3748699f5406ae5d7"
+    },
+    {
+      "appearance": "female",
+      "view": "right",
+      "frame": "femshep-walk-right-0",
+      "width": 720,
+      "height": 900,
+      "count": 154020,
+      "bounds": [
+        86,
+        68,
+        632,
+        862
+      ],
+      "pngSHA256": "5d2d69d078afafda013139c1a61f9176d2628015a6e5cb4a930fce5fdaa71841"
+    },
+    {
+      "appearance": "female",
+      "view": "back",
+      "frame": "femshep-walk-back-0",
+      "width": 720,
+      "height": 900,
+      "count": 161768,
+      "bounds": [
+        140,
+        45,
+        579,
+        863
+      ],
+      "pngSHA256": "5229f410f8c640240225c01f1c139129734ee1d4f6d364c2c0ae4d27340886b5"
+    },
+    {
+      "appearance": "female",
+      "view": "left",
+      "frame": "femshep-walk-left-0",
+      "width": 720,
+      "height": 900,
+      "count": 143121,
+      "bounds": [
+        86,
+        128,
+        633,
+        863
+      ],
+      "pngSHA256": "cee275bba4c7cb60c925843b96de8b74ecc63303f1f48e1912d630aa72b5e6ef"
+    },
+    {
+      "appearance": "female",
+      "view": "aim",
+      "frame": "femshep-combat-aim",
+      "width": 960,
+      "height": 720,
+      "count": 104281,
+      "bounds": [
+        270,
+        71,
+        741,
+        676
+      ],
+      "pngSHA256": "d533bb3a32c75c51e5a15d94a2312f5b75ef5949849fc650f859d780a0901aaa"
+    },
+    {
+      "appearance": "female",
+      "view": "power",
+      "frame": "femshep-combat-power",
+      "width": 960,
+      "height": 720,
+      "count": 113909,
+      "bounds": [
+        277,
+        78,
+        821,
+        676
+      ],
+      "pngSHA256": "628745e7ff14551d3ba8cece0c8b37b3cb46f1e41ea6299d285b756c72df119e"
+    },
+    {
+      "appearance": "female",
+      "view": "hit",
+      "frame": "femshep-combat-hit",
+      "width": 960,
+      "height": 720,
+      "count": 74714,
+      "bounds": [
+        315,
+        194,
+        633,
+        676
+      ],
+      "pngSHA256": "1aad7055ce035f8fa48896ad7e1ffaf3592893941d8c8571658766dc340bfd08"
+    },
+    {
+      "appearance": "female",
+      "view": "down",
+      "frame": "femshep-combat-down",
+      "width": 960,
+      "height": 720,
+      "count": 70202,
+      "bounds": [
+        103,
+        541,
+        857,
+        676
+      ],
+      "pngSHA256": "543956ae8b27efc71a031434a33da22b16c3373ad227d5af67363e8269eb7b0a"
+    }
+  ]
+}

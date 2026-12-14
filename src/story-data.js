@@ -2,6 +2,7 @@
 // references identify the intended subjects; they do not certify 1:1 fidelity.
 import { FRONTIER_STORY_CONVERSATIONS } from './frontier-characters.js';
 import { HORIZON_STORY_CONVERSATIONS } from './horizon-characters.js';
+import { clanDebate, familyLetters, medicalFollowup, unitLoss } from './commando-topics.js';
 
 export const STORY_CONVERSATIONS = {
   ...FRONTIER_STORY_CONVERSATIONS,
@@ -23,7 +24,7 @@ export const STORY_CONVERSATIONS = {
   chakwas: {
     speaker: 'Dr Chakwas', portrait: 'chakwas',
     topics: [
-      { id: 'vision', label: 'La vision de la balise', text: 'Vous avez perdu connaissance après le contact avec la balise. Les examens médicaux ne suffisent pas à expliquer les images que vous décrivez. Nous devons distinguer votre état physique du sens de cette expérience.', gate: 'after-eden', codex: ['protheans'], catalogId: 'DIA-chakwas-etat-de-shepard' },
+      medicalFollowup,
       { id: 'medigel', label: 'Les soins du commando', text: 'Le médi-gel permet de stabiliser et de soigner rapidement les blessures sur le terrain. Gardez une réserve pour les urgences et préparez votre équipement avant le déploiement.' },
       { id: 'commander-history', label: 'Mon dossier de service', text: 'Votre dossier de service accompagne le suivi médical de cette mission.', catalogId: 'CHC-origine-de-shepard' },
       { id: 'virmire-loss', label: 'Les absents après Virmire', text: 'Nous devons prendre soin du commando après cette perte.', gate: 'after-virmire', catalogId: 'CHC-mort-narrative' },
@@ -39,8 +40,8 @@ export const STORY_CONVERSATIONS = {
   ashley: {
     speaker: 'Ashley Williams', portrait: 'ashley', companion: 'ashley',
     topics: [
-      { id: 'service', label: 'Votre unité sur Eden Prime', text: 'Mon unité a été frappée pendant l’attaque de la colonie. J’ai survécu, et je dois continuer à servir malgré la perte de mes camarades. Rejoindre votre commando ne les remplace pas.', catalogId: 'DIA-ashley-apres-recrutement' },
-      { id: 'famille', label: 'Votre famille et l’Alliance', text: 'Le service dans l’Alliance tient une grande place dans ma famille. Mes sœurs comptent beaucoup pour moi. Derrière l’uniforme, il y a aussi les proches que nous voulons retrouver et protéger.', catalogId: 'DIA-ashley-famille' },
+      unitLoss,
+      familyLetters,
       { id: 'virmire-return', label: 'Le retour de Virmire', text: 'Nous devons continuer sans oublier ceux que nous avons perdus.', gate: 'after-virmire', catalogId: 'CHC-survivant-de-virmire' },
     ],
   },
@@ -65,7 +66,7 @@ export const STORY_CONVERSATIONS = {
   wrex: {
     speaker: 'Urdnot Wrex', portrait: 'wrex', companion: 'wrex',
     topics: [
-      { id: 'genophage', label: 'Le génophage et les Krogans', text: 'Le génophage a réduit les naissances viables chez les Krogans. Il pèse sur notre peuple depuis des générations. Nos divisions et notre violence font aussi partie du problème. Je suis mercenaire, mais ce qui arrive aux Krogans me concerne.', codex: ['krogan'], catalogId: 'DIA-wrex-genophage' },
+      clanDebate,
     ],
   },
   liara: {

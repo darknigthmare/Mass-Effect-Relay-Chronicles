@@ -1,3 +1,4 @@
+import { hardcoverDates, renderHardcoverDates } from './comic-library-dates.js';
 import { getUniverseRecord, getUniverseWork } from './universe-data.js';
 import { productionSourceURL } from './continuation-catalogue.js';
 import { renderLibraryDirectory } from './library-directory.js';
@@ -12,7 +13,7 @@ const volumes = [
   { number: 1, works: [['RED', 4], ['EVO', 4], ['INV', 4], ['HOM', 4], ['INC'], ['INQ'], ['CON']],
     bonusIds: ['LIB-BONUS-VOL1BONUS'] },
   { number: 2, works: [['FOU', 13], ['HWB', 0, 'Récit FCBD 2013'], ['BLA', 0, 'Récit autonome']],
-    announcementId: 'LIB-REF-VOL2', isbn: '9781616556365',
+    announcementId: 'LIB-REF-VOL2',
     bonusIds: ['LIB-BONUS-ANNOTATIONS', 'LIB-BONUS-COVERS', 'LIB-BONUS-SKETCHES'] },
 ];
 const editionReferences = [
@@ -69,7 +70,7 @@ function ownerIndex(workId, issueCount = 0, singleLabel = 'Récit court') {
 
 export function getComicLibraryIndex() {
   const annotated = volumes.map(volume => ({
-    number: volume.number, format: 'Édition reliée', isbn: volume.isbn || null,
+    number: volume.number, format: 'Édition reliée', isbn: hardcoverDates(volume.number).isbn,
     announcement: documentaryRecord(volume.announcementId),
     works: volume.works.map(spec => ownerIndex(...spec)).filter(work => work?.locator),
     bonuses: volume.bonusIds.map(id => documentaryRecord(id)).filter(Boolean).map(record => ({ ...record, page: null })),
@@ -217,6 +218,7 @@ export function renderComicLibrary({ esc = escapeDefault, preferences: rawPrefer
     ${index.volumes.map(volume => `<section class="comic-library-volume" data-comic-volume="${volume.number}" aria-labelledby="comic-library-volume-${volume.number}">
       <h4 id="comic-library-volume-${volume.number}">Volume ${volume.number}</h4>
       <p class="small">${esc(volume.format)}${volume.isbn ? ` · ISBN ${esc(volume.isbn)}` : ''}</p>
+      ${renderHardcoverDates(volume.number, esc)}
       ${volume.announcement ? `<details ${openSection(`notice:${volume.number}`, preferences, esc)}><summary>Notice du volume ${volume.number}</summary>${recordCard(volume.announcement, esc)}</details>` : ''}
       <div class="comic-library-works">${workOrder(volume.works, preferences).map(work =>
         workCard(work, index.report.rows.find(row => row.workId === work.id).appearances, esc, preferences, readOnly)).join('')}</div>

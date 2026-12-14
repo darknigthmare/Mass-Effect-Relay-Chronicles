@@ -1,3 +1,4 @@
+import { hasNormandyCommand } from './advance-progression.js';
 import { objectiveReady, unlockedZones } from './state.js';
 
 // Concise French adaptations of the campaign beats in docs/DESIGN.md. These
@@ -84,13 +85,36 @@ const FLOWS = {
     handoff: line('Capitaine Anderson', 'anderson', 'Le Normandy vous est confié. Vous aurez besoin d’un vaisseau et de son équipage pour poursuivre Saren. Je vous passe le commandement.', [
       choice('orders', 'Quelles pistes avons-nous ?', 'orders'),
       choice('thanks', 'Merci, capitaine. Je prendrai soin du Normandy.', 'thanks', { tone: 'paragon' }),
-      choice('ready', 'Je suis prêt à prendre le commandement.', 'ready'),
+      choice('ready', 'Je prends le commandement.', 'ready'),
     ], TRANSMISSION),
     orders: line('Capitaine Anderson', 'anderson', 'Vous pouvez enquêter sur Féros et Novéria ou rechercher Liara T’Soni dans le secteur de Thérum. Consultez la carte galactique à bord et choisissez votre première piste.', [choice('back', 'Revenir à la passation.', 'handoff')], TRANSMISSION),
     thanks: line('Capitaine Anderson', 'anderson', 'L’équipage est prêt. À vous de le conduire et de décider quelle piste suivre.', [choice('continue', 'Prendre le commandement.', 'ready')], TRANSMISSION),
-    ready: line('Capitaine Anderson', 'anderson', 'Le Normandy est à vous, Shepard. Rejoignez votre équipage et poursuivez l’enquête.', [choice('finish', 'Passation terminée. Rejoindre le Normandy.', null, { effect: 'complete-citadel' })], TRANSMISSION),
+    ready: line('Capitaine Anderson', 'anderson', 'Shepard, votre confirmation transférera le commandement du Normandy. Au poste de briefing, Joker vous présentera les trois pistes. À vous de donner le premier ordre de vol.', [choice('finish', 'Passation terminée. Rejoindre le Normandy.', null, { effect: 'complete-citadel' })], TRANSMISSION),
   },
 };
+
+// A command preselects a destination on the normal navigation screen.
+// Only a successful deployment records the first investigation and moves the ship.
+export function getNormandyCommand(state) {
+  if (state?.zone !== 'normandy' || !hasNormandyCommand(state)) return null;
+  const routes = [
+    ['therum', 'Thérum', 'Retrouver la chercheuse'],
+    ['feros', 'Féros', 'Secourir la colonie'],
+    ['noveria', 'Novéria', 'Enquêter sur le site privé'],
+  ].map(([id, name, objective]) => {
+    const done = state.completed.includes(id);
+    return { id, done, label: name + ' · ' + (done ? 'Revenir sur place' : objective) };
+  });
+  const remaining = routes.filter(route => !route.done).length;
+  const status = remaining === 0 ? 'Les trois pistes ont été examinées.'
+    : remaining === 1 ? 'Il reste une piste à examiner.' : 'Pistes à examiner · ' + remaining + ' sur 3.';
+  return {
+    speaker: 'Joker',
+    text: 'Normandy SR-1 · Poste de commandement\n' + status
+      + ' Donnez-moi une destination et je prépare la carte. Le départ attendra votre confirmation.',
+    routes,
+  };
+}
 
 export const CAMPAIGN_DIALOGUE_IDS = Object.freeze(Object.keys(FLOWS));
 const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);

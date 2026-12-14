@@ -1,0 +1,471 @@
+{
+  "baseCommit": "816ce2368c714c0ab3fc8b2091c97c766b5f7628",
+  "generatedAt": "2026-12-14T03:48:59.663Z",
+  "passed": true,
+  "scope": "Les huit repères de série restent À vérifier. Le contrôle porte sur la localisation documentaire des segments. Aucune validation du contenu d’un exemplaire ou de sa pagination.",
+  "observations": "La revue visuelle a conduit à espacer le focus de la date et l’ISBN, puis à retirer le symbole de lien absent de la police. Les repères de carte restent numérotés sur les deux formats.",
+  "files": {
+    "src/comic-library.js": "e93cc664276a910bfaa2b27c5cdcb5a2de5a5145548860a7fadd39cafcacdeda",
+    "src/comic-library-dates.js": "410ef5a81b5bb3f82e67d03f1c38ef377c2c92476c53c423bb693206455f61c8",
+    "src/comic-library-markers.js": "bda2ae9d315783dfe61f79881dac9aaa9a4b7500c10e8b5bed3ba8c35b2084c7",
+    "src/comic-field-ui.js": "e8ecf2143e59e2b380b5bd7d12743fdfbf42f4b11d027c82e5b351182d06454b",
+    "src/comic-field.css": "127dc89ce3ee804ad361447f5e35f9bbf4a32ce911350222d1b37577c50747de",
+    "src/library-directory.js": "94cdfb63ec459ed315e69b50f0f3ddfc929056773c789ef3fc64a366d10294b1",
+    "src/library-directory-data.js": "e14f9d9535de610ab21d4d20046d67f70c31cb3797544e53d8bdc9ef638b9e6f",
+    "src/library-directory.css": "a42a8556dc430d97c76ff3ad5e4572d17f11262179360bd434b7f71aa8e195d9",
+    "scripts/lot30-archives-browser.mjs": "4bed548376585a34a0d629435f3835c9f1bf075febe0c9134614fee000f3613f",
+    "tests/lot30-archives.test.js": "2077cc1f0658724303276528b1ad0e64288d29c37a21678197453d31d3a6daaa",
+    "docs/lot30/qa/sources-archives.json": "d21eeb0669bf78332c9422d5ac6f081cf59e0d1b7fda4b29b574b20a79abd44e"
+  },
+  "sourcesFile": "docs/lot30/qa/sources-archives.json",
+  "build": {
+    "command": "npm run build -- --outDir /tmp/lot30-archives/build3",
+    "passed": true,
+    "note": "Avertissement Vite sur la taille des blocs après minification."
+  },
+  "native": {
+    "command": "node --test --test-reporter=tap --test-concurrency=2 tests/comic-*.test.js tests/library*.test.js tests/lot30-archives.test.js",
+    "node": "v24.19.0",
+    "passed": 106,
+    "failed": 0,
+    "skipped": 0,
+    "libraryUnits": 34,
+    "contexts": 27,
+    "briefings": 37,
+    "graph": {
+      "fields": 10,
+      "states": 3299,
+      "views": 194
+    }
+  },
+  "command": "GAME_URL=http://127.0.0.1:4399/ ARCHIVES_OUTPUT=/tmp/lot30-archives/run3 node scripts/lot30-archives-browser.mjs",
+  "browser": {
+    "passed": true,
+    "url": "http://127.0.0.1:4399/",
+    "views": [
+      {
+        "name": "volume-2",
+        "width": 1180,
+        "height": 800,
+        "sha256": "bac2991c5e2b3a148fc45eee8ba300464260b709c6f5a9ef8c2a1dd5ed936c20",
+        "file": "docs/lot30/qa/archives-volume-2.png"
+      },
+      {
+        "name": "comparaison",
+        "width": 1180,
+        "height": 800,
+        "sha256": "e8797fe7ac96218593a752d39c51ed55dbf3ad184ceea4e330b4604ad460c880"
+      },
+      {
+        "name": "sommaire-mobile",
+        "width": 360,
+        "height": 800,
+        "sha256": "16c8070bc3ec510dc09dfa29163a98c15faf1ec1cd3a6f75a40e4836aaa7eff3"
+      },
+      {
+        "name": "passage-mobile",
+        "width": 360,
+        "height": 800,
+        "sha256": "596d007aad9d222abcc1a4a62e9fca02c0e33f63bed351ccbdd3ff63e4bde43b",
+        "file": "docs/lot30/qa/archives-passage-mobile.png"
+      },
+      {
+        "name": "passage",
+        "width": 1180,
+        "height": 800,
+        "sha256": "054605a75bcbfbfcfd0291cef3f6b084efee951f3c627be3bcd178869e43f7f4"
+      }
+    ],
+    "checks": [
+      "Deux ISBN et sept dates de précision distincte. Aucune date d’exemplaire ou de distribution observée inventée.",
+      "Huit repères comparables et réserves affichées, dont la fiction interne hors campagne.",
+      "Titres, volumes, portées, unités et mentions de provenance visibles dans les dix dossiers à 360 px.",
+      "Sur le plan de Homeworlds, texte et boutons situent la position, la sortie et la ronde. Le passage se libère au deuxième tour d’attente."
+    ],
+    "markers": [
+      {
+        "id": "RED-SC-CONTACT-REF",
+        "witnesses": [
+          "RED-REF-FERON"
+        ]
+      },
+      {
+        "id": "RED-SC-AFTERLIFE-REF",
+        "witnesses": [
+          "RED-ACT-ARIA",
+          "RED-WRL-OMEGA"
+        ]
+      },
+      {
+        "id": "CON-SC-NEWS-REF",
+        "witnesses": [
+          "CON-REF-OMEGA",
+          "CON-REF-ANDERSON"
+        ]
+      },
+      {
+        "id": "CON-SC-BAR-REF",
+        "witnesses": [
+          "CON-REF-OMEGA",
+          "CON-WRL-OMEGA",
+          "CON-EN-BRAWL"
+        ]
+      },
+      {
+        "id": "HWB-SC-DECISION-REF",
+        "witnesses": [
+          "HWB-SC-FLIGHT-REF",
+          "HWB-ACT-ANDERSON",
+          "HWB-REF-PILOT"
+        ]
+      },
+      {
+        "id": "INV-SC-BREACH-REF",
+        "witnesses": [
+          "INV-EN-ADJ",
+          "INV-WRL-OMEGA"
+        ]
+      },
+      {
+        "id": "INV-SC-AVERNUS-REF",
+        "witnesses": [
+          "INV-WRL-AVERNUS"
+        ]
+      },
+      {
+        "id": "BLA-SC-TIME-REF",
+        "witnesses": [
+          "BLA-REF-KRONUS",
+          "BLA-EN-KRONUS-FIGHT"
+        ]
+      }
+    ],
+    "errors": [],
+    "files": {
+      "/assets/index-DdpT4LFD.css": "f8c673f2295c187a5f12d8d61d8afb758e37848685dbe2d4f7cf22bccbc39200",
+      "/assets/three-DzUmNSTZ.js": "37ec181450de9e3f80aea5793edfd5069088b4b2b763b4c5b8a837aa25854e38",
+      "/assets/index-D7L6tmLP.js": "658a08b3ca534130c1242abcf5f5a4b2bf9167a474ab5c2ad82c8031ddea5696",
+      "/assets/universe-ui-C6bJLGiN.css": "555d5baf5a9f4eea336dc0414c4b1a2410c99164322d6ed5a5e0b7a34f8eb39d",
+      "/assets/universe-actors-BWjhEejY.js": "58a9224153e6b55f69dbd470e1ee47b7fcf030d54e2ab8c4d4eba870db13db9c",
+      "/assets/continuity-BhzQpTmD.js": "0ab643e751e59e93f75bcd0987219383f5b3d52e69a06767d1677213cc349d2c",
+      "/assets/chronicles-3sG9lSqj.js": "c7cea83e0d03a48412819c879cb0b6d2089bed5052b4a76b2c73bf7b147c8216",
+      "/assets/continuation-catalogue-fpr5pGJw.js": "8960a1cb6e4d3a7562dc3ec14db498fd66397112ee2c9aa0c99f3159e421032f",
+      "/assets/universe-ui-BG3Fk--8.js": "59159cc1a72f82fd830a8382be8b750860ee4ab6c9f88d48c0c798cde2f45134",
+      "/assets/comic-field-CJbNqLQX.js": "71de3452ae1eee902fdc9030fc7dffcc8e58d2589d72262b620a7e5834c7d82a",
+      "/assets/universe-equipment-CEmDwmLK.js": "197cd4145344817718da206497dcccd29cbbaf14a78369ab981b8a7a4b8b0215",
+      "/assets/expansion-Q2GUZSF2.js": "816db268ce7fe499eadb798ec71a4931b545dc3260b9b2698d785f28c2a66b51",
+      "/assets/universe-data-Cb9NclgD.js": "cc6f0d13cc0e187895e651b04f092e2b4af619a2d027c0b86fa0c19f73baaf14"
+    },
+    "chromium": "154.0.8037.57"
+  },
+  "checks": [
+    {
+      "id": "LIB-QA-DATES",
+      "passed": true,
+      "fromStatus": "Défini",
+      "originalNature": "Extrapolation",
+      "catalogSources": [],
+      "exactDescription": "Comparer la date annoncée du catalogue, la date de distribution et la date de l’exemplaire retenu.",
+      "exactCriterion": "Chaque date possède un format et une source; les valeurs inconnues restent vides.",
+      "observation": "Sept valeurs liées au bon ISBN et au format relié. Année seule conservée pour Open Library volume 2. La distribution observée et les dates des exemplaires restent inconnues.",
+      "editions": [
+        {
+          "isbn": "9781616551117",
+          "editionFormat": "Édition reliée",
+          "market": "Édition américaine en anglais",
+          "dates": [
+            {
+              "kind": "publisher",
+              "date": "2013-05-15",
+              "source": "mass-effect-library-edition-volume-1-hc"
+            },
+            {
+              "kind": "announcement",
+              "date": null,
+              "source": null
+            },
+            {
+              "kind": "google",
+              "date": "2013-05-14",
+              "source": "book1"
+            },
+            {
+              "kind": "library",
+              "date": "2013-05-28",
+              "source": "open1"
+            },
+            {
+              "kind": "distribution",
+              "date": null,
+              "source": null
+            },
+            {
+              "kind": "copy",
+              "date": null,
+              "source": null
+            }
+          ]
+        },
+        {
+          "isbn": "9781616556365",
+          "editionFormat": "Édition reliée",
+          "market": "Édition américaine en anglais",
+          "dates": [
+            {
+              "kind": "publisher",
+              "date": "2015-05-13",
+              "source": "mass-effect-library-edition-volume-2-hc"
+            },
+            {
+              "kind": "announcement",
+              "date": "2015-05-19",
+              "source": "LIB-S-CAT2015"
+            },
+            {
+              "kind": "google",
+              "date": "2015-05-26",
+              "source": "books2"
+            },
+            {
+              "kind": "library",
+              "date": "2015",
+              "source": "open2"
+            },
+            {
+              "kind": "distribution",
+              "date": null,
+              "source": null
+            },
+            {
+              "kind": "copy",
+              "date": null,
+              "source": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LIB-QA-NARRATIVE",
+      "passed": true,
+      "fromStatus": "Défini",
+      "originalNature": "Extrapolation",
+      "catalogSources": [],
+      "exactDescription": "Ne jamais transformer une compilation ou une galerie en nouvelle aventure canon. Aucun objet, pouvoir, personnage ou choix n’est débloqué dans la campagne par la seule présence d’un récit dans une édition.",
+      "exactCriterion": "Jouer chaque choix local et passer chaque cinématique produit les mêmes ancrages de conclusion; les divergences restent marquées adaptation.",
+      "observation": "Les conclusions archivées et passées concordent pour les deux méthodes et l’option de chaque dossier et intervention. Les ancrages et la chronique restent identiques hors progression de l’exercice. Le navigateur confirme que la sauvegarde de campagne est intacte."
+    },
+    {
+      "id": "LIB-QA-VISIBILITY",
+      "passed": true,
+      "fromStatus": "Défini",
+      "originalNature": "Extrapolation",
+      "catalogSources": [],
+      "exactDescription": "Vérifier la lisibilité des titres, volumes, numéros et badges de provenance dans le sommaire, sans dépendre de miniatures de couverture.",
+      "exactCriterion": "Le personnage contrôlé, les sorties et le signal de danger restent localisables sans désactiver le décor.",
+      "observation": "Les dix récits affichent leur portée et leur provenance. Les repères de la carte suivent la position, la sortie et la ronde sur les dix terrains. Vérification en jeu dans Homeworlds, secteur 6, danger en 7 et sortie 8."
+    },
+    {
+      "id": "RED-SC-CONTACT-REF",
+      "passed": true,
+      "fromStatus": "Défini",
+      "originalNature": "À vérifier",
+      "catalogSources": [
+        "RED-S-FERON"
+      ],
+      "exactDescription": "Liara et Feron se rencontrent pendant la recherche. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Redemption nº 1 · recherche de Shepard",
+      "reservation": "Le scénariste rattache le duo au nº 1 et l’éditeur confirme leur association. Les circonstances du premier échange restent à vérifier.",
+      "witnesses": [
+        "RED-REF-FERON"
+      ],
+      "citedSources": [
+        "RED-S-COMPLETE"
+      ],
+      "additionalPublicNotices": [
+        "RED-S-AUTHOR1",
+        "darkhorse"
+      ]
+    },
+    {
+      "id": "RED-SC-AFTERLIFE-REF",
+      "passed": true,
+      "fromStatus": "Défini",
+      "originalNature": "À vérifier",
+      "catalogSources": [
+        "RED-S-FERON"
+      ],
+      "exactDescription": "Aria intervient dans la recherche du duo. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Redemption · recherche sur Oméga",
+      "reservation": "Dans ses notes sur Invasion, le scénariste confirme la présence d’Aria dans Redemption. Le lieu de l’entretien et le numéro exact restent à vérifier.",
+      "witnesses": [
+        "RED-ACT-ARIA",
+        "RED-WRL-OMEGA"
+      ],
+      "citedSources": [
+        "RED-S-FERON",
+        "RED-S-AUTHOR2"
+      ],
+      "additionalPublicNotices": [
+        "INV-S-AUTHOR1"
+      ]
+    },
+    {
+      "id": "CON-SC-NEWS-REF",
+      "passed": true,
+      "fromStatus": "Défini",
+      "originalNature": "À vérifier",
+      "catalogSources": [
+        "CON-S-WIKI"
+      ],
+      "exactDescription": "Vega réagit à une information diffusée sur Shepard. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Conviction · annonce sur Oméga, avant l’incident",
+      "reservation": "Le relevé du récit court situe l’annonce avant l’arrivée d’Anderson. Le contenu exact de la diffusion reste à contrôler.",
+      "witnesses": [
+        "CON-REF-OMEGA",
+        "CON-REF-ANDERSON"
+      ],
+      "citedSources": [
+        "CON-S-WIKI"
+      ],
+      "additionalPublicNotices": []
+    },
+    {
+      "id": "CON-SC-BAR-REF",
+      "passed": true,
+      "fromStatus": "Défini",
+      "originalNature": "À vérifier",
+      "catalogSources": [
+        "CON-S-WIKI"
+      ],
+      "exactDescription": "Le wiki décrit une altercation entre Vega et des individus batariens. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Conviction · incident au bar d’Oméga",
+      "reservation": "Le lieu et l’incident sont repérés ensemble. L’identité des personnes impliquées reste à vérifier.",
+      "witnesses": [
+        "CON-REF-OMEGA",
+        "CON-WRL-OMEGA",
+        "CON-EN-BRAWL"
+      ],
+      "citedSources": [
+        "CON-S-WIKI"
+      ],
+      "additionalPublicNotices": []
+    },
+    {
+      "id": "HWB-SC-DECISION-REF",
+      "passed": true,
+      "fromStatus": "Défini",
+      "originalNature": "À vérifier",
+      "catalogSources": [
+        "HWB-S-WIKI"
+      ],
+      "exactDescription": "Le récit rapporté se conclut par une décision favorable à Joker comme pilote. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Récit du Free Comic Book Day · décision après l’essai",
+      "reservation": "La notice du recueil identifie le récit. La décision concernant le pilote relève du compte rendu secondaire.",
+      "witnesses": [
+        "HWB-SC-FLIGHT-REF",
+        "HWB-ACT-ANDERSON",
+        "HWB-REF-PILOT"
+      ],
+      "citedSources": [
+        "HWB-S-WIKI"
+      ],
+      "additionalPublicNotices": [
+        "HWB-S-OMNI2"
+      ]
+    },
+    {
+      "id": "INV-SC-BREACH-REF",
+      "passed": true,
+      "fromStatus": "Défini",
+      "originalNature": "À vérifier",
+      "catalogSources": [
+        "INV-S-ADJ"
+      ],
+      "exactDescription": "Le récit décrit des Adjutants libérés par un transport sur Omega. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Invasion · attaque initiale sur Oméga",
+      "reservation": "Le nº 2 décrit déjà l’attaque en cours. Le transport et le numéro du premier incident restent à vérifier.",
+      "witnesses": [
+        "INV-EN-ADJ",
+        "INV-WRL-OMEGA"
+      ],
+      "citedSources": [
+        "INV-S-ADJ",
+        "INV-S-BOOK"
+      ],
+      "additionalPublicNotices": [
+        "mass-effect-invasion-2-massimo-carnevale-cover"
+      ]
+    },
+    {
+      "id": "INV-SC-AVERNUS-REF",
+      "passed": true,
+      "fromStatus": "Défini",
+      "originalNature": "À vérifier",
+      "catalogSources": [
+        "INV-S-ADJ"
+      ],
+      "exactDescription": "Le récit rapporte une opération à Avernus Station liée aux Adjutants. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Invasion nº 2 · repère d’Avernus",
+      "reservation": "Le scénariste commente le nom dans ses notes du nº 2. Seul le relevé secondaire associe ce lieu aux Adjutants.",
+      "witnesses": [
+        "INV-WRL-AVERNUS"
+      ],
+      "citedSources": [
+        "INV-S-ADJ"
+      ],
+      "additionalPublicNotices": [
+        "invasion2"
+      ]
+    },
+    {
+      "id": "BLA-SC-TIME-REF",
+      "passed": true,
+      "fromStatus": "Défini",
+      "originalNature": "À vérifier",
+      "catalogSources": [
+        "BLA-S-WIKI"
+      ],
+      "exactDescription": "Le récit de film rapporte une immobilisation de Blasto liée au dispositif de Kronus. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Film fictif · confrontation avec Kronus",
+      "reservation": "La notice éditeur situe la mission. Le dispositif et son effet sont rapportés par le wiki.",
+      "witnesses": [
+        "BLA-REF-KRONUS",
+        "BLA-EN-KRONUS-FIGHT"
+      ],
+      "citedSources": [
+        "BLA-S-WIKI"
+      ],
+      "additionalPublicNotices": [
+        "mass-effect-blasto-eternity-is-forever-digital-exclusive"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "ids": [
+        "LIB-DOMAIN-QA",
+        "LIB-QA-SOURCE"
+      ],
+      "reason": "Absence d’exemplaire examiné et de relevé de pagination."
+    },
+    {
+      "ids": [
+        "BLA-SC-ESCAPE-REF",
+        "RED-SC-DOCKS-REF",
+        "HWB-SC-ARRIVAL-REF",
+        "INV-SC-ALLIANCE-REF",
+        "INV-SC-TRAP-REF"
+      ],
+      "reason": "Aucun second repère suffisamment précis dans les pièces examinées."
+    }
+  ]
+}

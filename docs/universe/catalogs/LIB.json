@@ -2497,7 +2497,7 @@
       }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "Comparer la date annoncée du catalogue, la date de distribution et la date de l’exemplaire retenu.",
@@ -2514,10 +2514,26 @@
       ],
       "sourceIds": [],
       "reference": "",
-      "notes": "",
+      "notes": "Lot 30 · Sept valeurs liées au bon ISBN et au format relié. Année seule conservée pour Open Library volume 2. La distribution observée et les dates des exemplaires restent inconnues.",
       "id": "LIB-QA-DATES",
       "category": "qa",
-      "name": "Dates selon format et marché"
+      "name": "Dates selon format et marché",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-dates.js"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/lot30/qa/sources-archives.json",
+        "docs/lot30/qa/archives-volume-2.png",
+        "docs/qa/lot30-archives.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-archives.json",
+        "sha256": "662789316f83f7acf3b7cfc8857b7422f8f4ca84428a569c4fd70f515517237a"
+      }
     },
     {
       "status": "Validé",
@@ -2801,7 +2817,7 @@
       "name": "Vérification des références"
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P0",
       "description": "Vérifier la lisibilité des titres, volumes, numéros et badges de provenance dans le sommaire, sans dépendre de miniatures de couverture.",
@@ -2818,13 +2834,29 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 30 · Les dix récits affichent leur portée et leur provenance. Les repères de la carte suivent la position, la sortie et la ronde sur les dix terrains. Vérification en jeu dans Homeworlds, secteur 6, danger en 7 et sortie 8.",
       "id": "LIB-QA-VISIBILITY",
       "category": "qa",
-      "name": "Lecture des sprites et du terrain"
+      "name": "Lecture des sprites et du terrain",
+      "implementationPaths": [
+        "src/comic-field-ui.js",
+        "src/comic-field.css",
+        "src/comic-library.js"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/lot30/qa/archives-passage-mobile.png",
+        "docs/qa/lot30-archives.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-archives.json",
+        "sha256": "662789316f83f7acf3b7cfc8857b7422f8f4ca84428a569c4fd70f515517237a"
+      }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P0",
       "description": "Ne jamais transformer une compilation ou une galerie en nouvelle aventure canon. Aucun objet, pouvoir, personnage ou choix n’est débloqué dans la campagne par la seule présence d’un récit dans une édition.",
@@ -2841,10 +2873,25 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 30 · Les conclusions archivées et passées concordent pour les deux méthodes et l’option de chaque dossier et intervention. Les ancrages et la chronique restent identiques hors progression de l’exercice. Le navigateur confirme que la sauvegarde de campagne est intacte.",
       "id": "LIB-QA-NARRATIVE",
       "category": "qa",
-      "name": "Convergence narrative"
+      "name": "Convergence narrative",
+      "implementationPaths": [
+        "src/comic-field.js",
+        "src/comic-library.js",
+        "src/comic-field-ui.js"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/qa/lot30-archives.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-archives.json",
+        "sha256": "662789316f83f7acf3b7cfc8857b7422f8f4ca84428a569c4fd70f515517237a"
+      }
     },
     {
       "status": "Validé",

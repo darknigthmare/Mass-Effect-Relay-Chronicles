@@ -1,4 +1,5 @@
 import { CODEX, CHAPTERS, CLASSES } from './game-data.js';
+import { unitLossText } from './commando-topics.js';
 import { STORY_CONVERSATIONS, STORY_CODEX } from './story-data.js';
 import { getFrontierNPC, frontierNPCVisible } from './frontier-characters.js';
 import { getHorizonNPC, horizonNPCVisible } from './horizon-characters.js';
@@ -172,6 +173,7 @@ export function getConversation(state, id) {
   if (!topics.length) return null;
   return { id, speaker: conversation.speaker, portrait: conversation.portrait, topics: topics.map(topic => {
     const result = topicCopy(topic);
+    if (id === 'ashley' && topic.id === 'service') result.text = unitLossText(state.campaignProgress?.prologue);
     if (id === 'garrus' && topic.id === 'followup') result.text = story.choices['garrus:procedure'] === 'procedure'
       ? 'Vous m’avez conseillé de respecter les procédures pour protéger les innocents. C’est le conseil que je garde en tête.'
       : 'Vous m’avez conseillé de privilégier les résultats lorsque les procédures bloquent une enquête. C’est la position que vous m’avez donnée.';

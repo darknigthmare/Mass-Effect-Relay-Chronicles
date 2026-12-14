@@ -122,6 +122,40 @@ const keyFor = id => typeof id === 'string' && id.startsWith('advance:feros:') ?
 const model = (id, speaker, text, choices, catalogIds) => ({ ok: true, id, speaker, text, choices, catalogIds });
 const choice = (id, label, extra = {}) => ({ id, label, ...extra });
 
+// After the encounter, only identified survivors can speak. The coordinates
+// are the same ones used for their actual bodies, not the old colony posts.
+const neighbors = FEROS_COLONIST_TARGETS.filter(person => person.characterKey);
+const neighbor = key => neighbors.find(person => key === 'neighbor-' + person.id);
+const recovery = {
+  macha: {
+    text: 'Ça fait une heure que je compte les robinets. J’ai besoin de savoir si on peut rouvrir le dispensaire. Vous avez vu les conduites ?',
+    need: 'Que faut-il vérifier au dispensaire ?',
+    answer: 'La pression au dernier étage. Si elle tient, je peux remplir les cuves et remettre les lavabos en service.',
+    memory: 'La dernière fois que j’ai fermé les yeux, je voyais tous les tunnels à la fois. Maintenant je ne vois que la petite fuite sous cet évier. Elle m’avait presque manqué.',
+  },
+  arcelia: {
+    text: 'Je rassemble les noms sur cette feuille. Les gens viennent me demander si leurs proches sont rentrés. Vous pouvez m’aider à faire le point ?',
+    need: 'Comment retrouver ceux qui manquent à l’appel ?',
+    answer: 'On se répartira les logements, par deux. Personne ne devrait avoir à frapper seul chez ses voisins après ce qui vient de se passer.',
+    memory: 'J’ai cru entendre ma voisine me demander d’ouvrir. C’était le Thorien. Aujourd’hui, elle peut frapper trois fois, comme avant, et je saurai que c’est elle.',
+  },
+  davin: {
+    text: 'La liste des rations a pris l’eau. Si vous passez au dépôt, prévenez les familles que je recommence la distribution à la main.',
+    need: 'Qui s’occupe des réserves maintenant ?',
+    answer: 'Je fais les comptes et je livre ceux qui ne peuvent pas se déplacer. Demain, on décidera ensemble de la suite.',
+    memory: 'Je me rappelle avoir fermé le dépôt à double tour. Je cherchais à vous retenir ici, avec nous. Merci de m’avoir laissé le temps de revenir à moi.',
+  },
+};
+function neighborInteraction(state, id, person, p) {
+  if (!cleared(state, 'boss') || !p.freighterOpened || !['gas', 'melee'].includes(p.colonists[person.id]))
+    return no('Cette personne ne peut pas encore répondre.');
+  const line = recovery[person.id];
+  return model(id, person.name, line.text, [
+    choice('need', line.need, { response: line.answer }),
+    choice('memory', 'De quoi vous souvenez-vous ?', { response: line.memory }),
+  ], ['DIA-colons-de-zhu-s-hope']);
+}
+
 /** The same detached model powers world markers and choice validation. */
 export function getAdvanceFerosInteraction(state, id) {
   const p = progressFor(state), key = keyFor(id), target = targetFor(id);
@@ -133,6 +167,8 @@ export function getAdvanceFerosInteraction(state, id) {
       [choice('cross', 'Franchir le passage.', { disabled: !p.shipReleased, reason: p.shipReleased ? '' : 'Actionnez d’abord la commande de la baie.' })],
       ['QST-degagement-du-vaisseau-geth']);
   }
+  const person = neighbor(key);
+  if (person) return neighborInteraction(state, id, person, p);
   if (has(state.completed, 'feros')) return no('Cette étape de Féros n’est pas disponible.');
   if (key === 'defense' && cleared(state, 'encounter-1') && !p.defense) return model(id, 'Fai Dan',
     'Les geth ont été repoussés sur la route. Zhu’s Hope a besoin de vous : vérifiez nos installations et gagnez ExoGeni pour comprendre cette attaque.',
@@ -185,7 +221,7 @@ export function transitionAdvanceFeros(state, id, choiceId) {
   if (!current.ok) return current;
   const selected = current.choices.find(entry => entry.id === choiceId);
   if (!selected || selected.disabled) return no(selected?.reason || 'Cette réponse n’est pas disponible.');
-  const key = keyFor(id), target = targetFor(id), anchor = target || STATIC_POIS[key];
+  const key = keyFor(id), target = targetFor(id), anchor = target || neighbor(key) || STATIC_POIS[key];
   if (!Number.isFinite(state.position?.x) || !Number.isFinite(state.position?.z)
     || Math.hypot(state.position.x - anchor.x, state.position.z - anchor.z) > 7) return no('Approchez cette cible avant d’intervenir.');
   const p = progressFor(state);
@@ -193,6 +229,7 @@ export function transitionAdvanceFeros(state, id, choiceId) {
     const { x, z } = STATIC_POIS[returnDestinations[key]];
     return { ok: true, progress: p, destination: { x, z }, catalogIds: [...current.catalogIds] };
   }
+  if (neighbor(key)) return { ok: true, progress: p, response: selected.response, catalogIds: [...current.catalogIds] };
   let response = '';
   if (key === 'defense') { p.defense = true; response = 'Fai Dan coordonne la défense. Les demandes des habitants restent à accomplir séparément.'; }
   else if (key === 'lizbeth') { p.lizbeth = true; response = 'Le témoignage de Lizbeth et sa carte sont enregistrés. Consultez l’interface après avoir sécurisé ExoGeni.'; }
@@ -219,6 +256,9 @@ export function listAdvanceFerosPOIs(state) {
     return { id: poiId(key), ...poi, passageTo: { id: poiId(peer), x, z } };
   });
   points.push(...FEROS_COLONIST_TARGETS.map(target => ({ id: poiId(`colonist-${target.id}`), label: target.name, x: target.x, z: target.z, targetId: target.id })));
+  if (cleared(state, 'boss')) points.push(...neighbors.map(person => ({
+    id: poiId('neighbor-' + person.id), label: person.name + ' · Après le Thorien', x: person.x, z: person.z,
+  })));
   return points.filter(poi => getAdvanceFerosInteraction(state, poi.id).ok)
     .map(poi => ({ ...poi, zone: 'feros', type: 'dialogue', advanceFeros: true, cleared: false }));
 }

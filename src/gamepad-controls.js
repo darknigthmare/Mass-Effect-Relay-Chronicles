@@ -8,7 +8,7 @@ import { createGamepadSettings } from './gamepad-settings.js';
 const DIRECTIONS = ['up', 'down', 'left', 'right'];
 const MODES = new Set(['menu', 'combat', 'explore', 'blocked']);
 const FOCUSABLE = 'button,a[href],input:not([type="hidden"]),select,textarea,summary,[tabindex]';
-const BACK_SELECTORS = ['[data-conversation-back]', '[data-conversation-end]', '[data-assignment-back]', '[data-assignment-end]',
+const BACK_SELECTORS = ['[data-do="dialogue-suspend"]', '[data-do="dialogue-resume"]', '[data-conversation-back]', '[data-conversation-end]', '[data-assignment-back]', '[data-assignment-end]',
   '[data-operation-choice="cancel"]', '[data-mission-choice="leave"]', '[data-mission-choice="cancel"]',
   '[data-do="manual-cancel"]', '[data-do="custom-cancel"]', '[data-do="coord-cancel"]',
   '[data-do="manual-back"]', '[data-do="dossier-back"]', '[data-do="chronicle-back"]', '[data-do="resume"]', '[data-do="close"]'];

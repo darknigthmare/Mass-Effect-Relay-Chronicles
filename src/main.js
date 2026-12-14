@@ -1,3 +1,8 @@
+import { resolveDialogueNode, dialogueCheckpoint, renderDialogueBreak } from './dialogue-resume.js';
+import './dialogue-resume.css';
+import { showEncounterDialogue, showBeneziaDebrief, applyEncounterDialogue } from './mission-dialogues.js';
+import './commando-consultation.css';
+import { renderShipDispatch, openShipDispatch } from './ship-dispatch-ui.js';
 import { isRepeatedConfirmation } from './activation-guard.js';
 import { getResolveCitadelInteraction, listResolveCitadelPOIs, getResolveCitadelEncounter, resolveCitadelReport } from './resolve-citadel.js';
 import { getResolveNoveriaInteraction, transitionResolveNoveria, listResolveNoveriaPOIs, resolveNoveriaEncounterGate, noveriaResolutionReport } from './resolve-noveria.js';
@@ -7,12 +12,12 @@ import { renderResolveVirmireJournal } from './resolve-virmire-ui.js';
 import { getVigilExchange, commitVigilExchange, chooseHumanRepresentative, getPoliticalEpilogue } from './resolve-endgame.js';
 import { getResolveOriginContacts, getResolveOriginConversation, chooseResolveOriginReply, listResolveOrigins } from './resolve-origins.js';
 import { createExplorationBanterController } from './continuation-banter.js';
-import { getCampaignDialogue, advanceCampaignDialogue } from './continuation-dialogues.js';
+import { getCampaignDialogue, advanceCampaignDialogue, getNormandyCommand } from './continuation-dialogues.js';
 import { getAdvanceRecruitment, advanceRecruitment } from './advance-dialogues.js';
 import { listAdvanceFerosPOIs, getAdvanceFerosInteraction, transitionAdvanceFeros, advanceFerosEncounterGate, advanceFerosCompletionGate, ferosColonyReport, ferosProgressLabel } from './advance-feros.js';
 import { advanceFerosObjective, renderAdvanceFerosJournal } from './advance-feros-ui.js';
 import { renderCampaignMilestones, getTrackedCampaignObjective } from './advance-progression.js';
-import { EDEN_SUPPORT, EDEN_CLUE, briefingContactPending, ashleySupportPending, edenDigReportAvailable, edenFieldPOIs, edenBeaconTrail } from './eden-prologue.js';
+import { EDEN_SUPPORT_OPTIONS, EDEN_SUPPORT, EDEN_CLUE, briefingContactPending, ashleySupportPending, edenDigReportAvailable, edenFieldPOIs, edenBeaconTrail } from './eden-prologue.js';
 import { renderGalaxyMap, renderEncounterRecovery, renderMapCollisions } from './advance-travel-ui.js';
 import { resolveTrackedPOI, beginEncounterRecovery, advanceEncounterRecovery, encounterRecoveryAccess } from './advance-travel.js';
 import './continuation-catalogue.css';
@@ -125,7 +130,7 @@ for (const [zone,chapter] of Object.entries(CHAPTERS)) {
 }
 
 function toast(text,error=false){const el=document.createElement('div');el.className=`toast${error?' error':''}`;el.textContent=text;$('#toasts').appendChild(el);setTimeout(()=>el.remove(),4500);}
-function syncMode(){if(activeBanter&&(activeBanter.zone!==state?.zone||activeBanter.party!==state?.party?.join(',')||activeBanter.lines.some(line=>!state?.party?.includes(line.speakerId)||state?.lost?.includes(line.speakerId)))){activeBanter=null;banterRemaining=0;}$('#exploration-banter')?.classList.toggle('hidden',!running||!!ui.screen||!!ui.busy||!!battle||!activeBanter||banterRemaining<=0);if(ui.screen||ui.busy||battle)releaseTouch();world.setMode(battle?'combat':running&&!ui.screen&&!ui.busy?'explore':'menu');$('#hud').classList.toggle('hidden',!running);}
+function syncMode(){if(activeBanter&&(activeBanter.zone!==state?.zone||activeBanter.party!==state?.party?.join(',')||activeBanter.lines.some(line=>line.speakerId!=='station'&&(!state?.party?.includes(line.speakerId)||state?.lost?.includes(line.speakerId))))){activeBanter=null;banterRemaining=0;}$('#exploration-banter')?.classList.toggle('hidden',!running||!!ui.screen||!!ui.busy||!!battle||!activeBanter||banterRemaining<=0);if(ui.screen||ui.busy||battle)releaseTouch();world.setMode(battle?'combat':running&&!ui.screen&&!ui.busy?'explore':'menu');$('#hud').classList.toggle('hidden',!running);}
 function syncStoryContext(){world.setStoryContext({...state,visitedZones:state.story.visitedZones,assignmentContacts:getAssignmentContacts(state),resolveContacts:[...listResolveCitadelPOIs(state).map(p=>({...p,zone:'citadel'})),...listResolveNoveriaPOIs(state),...listResolveVirmirePOIs(state),...getResolveOriginContacts(state).map(p=>({...p,id:`${p.zone}:resolve-${p.id}`,resolveOriginContactId:p.id}))]});}
 function refreshOperations(){
   if(!state)return;
@@ -261,7 +266,13 @@ function dismissScreen(){
   if(ui.screen==='customization')return closeCustomization();
   if(inChronicles())return closeChronicles();
   if(!running){if(ui.screen!=='title')returnToTitle();return;}
+  if(ui.screen==='dialogue-break')return restoreDialogue();
+  if(ui.screen==='saves'&&ui.manualReturn==='dialogue-break'&&state?.dialogueResume){
+    ui.manualConfirmation=null;
+    return openScreen('dialogue-break');
+  }
   if(ui.screen==='dialogue'){
+    if(state?.dialogueResume)return suspendDialogue();
     ui.dialogue?.choices.find(choice=>choice.blockedExit)?.run();
     return;
   }
@@ -577,6 +588,7 @@ function renderScreen(){
   else if(ui.screen==='horizon-archive')html=screen('Faune et vaisseaux','Archives de reconnaissance',renderHorizonArchive(state,{kind:ui.horizonKind,selectedId:ui.horizonRecord},import.meta.env.BASE_URL),'<button class="secondary" data-do="codex">Retour au Codex</button>');
   else if(ui.screen==='settings')html=settingsScreen();
   else if(ui.screen==='dialogue')html=dialogueScreen();
+  else if(ui.screen==='dialogue-break')html=screen('Conversation suspendue','Journal de mission',renderDialogueBreak(state,esc));
   else if(ui.screen==='vehicle-exercise-result')html=vehicleExerciseResultScreen();
   else if(ui.screen==='victory')html=victoryScreen();
   else if(ui.screen==='defeat')html=screen('Le commando est hors combat','Intervention interrompue',`<p class="brief-copy">Reprenez la rencontre depuis votre état précédent ou revenez à la dernière sauvegarde.</p>`,`<button class="secondary" data-do="load">Dernière sauvegarde</button><button class="primary" data-do="retry">Reprendre le combat</button>`,'pause-screen');
@@ -587,6 +599,7 @@ function renderScreen(){
   if(ui.screen==='chronicles')replaceChronicleMarkup($('#overlay'),html);
   else $('#overlay').innerHTML=html;
   syncMode();
+  if(ui.screen==='dialogue-break')$('[data-do="dialogue-resume"]')?.focus({preventScroll:true});
   if(ui.screen==='customization')paintCustomizationPreview($('#overlay'),customizationBase(),ui);
 }
 function commanderField(id,label,choices,value){
@@ -723,7 +736,7 @@ function squadScreen(){
   }).join('');
   const canConfirm=editable&&ui.selectedCrew.length===2&&ui.selectedCrew.every(id=>!crewUnavailableReason(id));
   return screen('Votre commando','Deux équipiers · une mission',
-    `<p class="brief-copy">${editable?'Choisissez deux compagnons pour votre prochaine sortie.':'Votre groupe est engagé sur le terrain. La composition se prépare au Normandy.'}</p>${renderBondShortcuts(state,{editable})}<div class="crew-grid">${cards}</div>${editable?renderShipExchanges(state,esc):''}${renderCompanionRelations(state,{editable,portraitStyle})}`,
+    `<p class="brief-copy">${editable?'Choisissez deux compagnons pour votre prochaine sortie.':'Votre groupe est engagé sur le terrain. La composition se prépare au Normandy.'}</p>${renderShipDispatch(state)}${renderBondShortcuts(state,{editable})}<div class="crew-grid">${cards}</div>${editable?renderShipExchanges(state,esc):''}${renderCompanionRelations(state,{editable,portraitStyle})}`,
     `<div class="squad-footer"><span class="small">${ui.selectedCrew.filter(id=>!crewUnavailableReason(id)).length}/2 équipiers sélectionnés</span><button class="secondary" data-do="dossier">Dossier Shepard</button><button class="secondary" data-do="talents" ${battle?'disabled':''}>Talents</button></div><button class="primary" data-do="crew-confirm" ${canConfirm?'':'disabled'}>Confirmer le commando</button>`);
 }
 function equipmentScreen(){
@@ -776,7 +789,10 @@ function codexScreen(){
 function settingsScreen(){const s=activeSettings();return screen('Options','Affichage · audio · rythme',`<div class="setting-row"><label for="sound-setting">Ambiances et effets<small>Synthèse sonore originale</small></label><input id="sound-setting" type="checkbox" ${s.sound?'checked':''}></div><div class="setting-row"><label for="volume-setting">Volume général</label><input id="volume-setting" type="range" min="0" max="1" step=".05" value="${s.volume}"></div><div class="setting-row"><label for="motion-setting">Réduire animations et flashs</label><input id="motion-setting" type="checkbox" ${s.reducedMotion?'checked':''}></div><div class="setting-row"><label for="text-setting">Texte agrandi</label><input id="text-setting" type="checkbox" ${s.largeText?'checked':''}></div>${running?`<div class="setting-row"><label for="mode-setting">Jauges ATB<small>Le mode Attente suspend le temps lorsqu’un allié est prêt.</small></label><select id="mode-setting"><option value="wait" ${state.mode==='wait'?'selected':''}>Attente</option><option value="active" ${state.mode==='active'?'selected':''}>Actif</option></select></div><div class="setting-row"><label for="difficulty-setting">Difficulté<small>Appliquée aux prochains combats.</small></label><select id="difficulty-setting"><option value="story" ${state.difficulty==='story'?'selected':''}>Histoire</option><option value="normal" ${state.difficulty==='normal'?'selected':''}>Vétéran</option><option value="hard" ${state.difficulty==='hard'?'selected':''}>Difficile</option></select></div>`:''}${displayAccessibility.renderSettings()}<div class="setting-row"><label>Plein écran<small>F11 dans l’application PC</small></label><button class="secondary" data-do="fullscreen">Basculer</button></div>`);}
 function dialogueScreen(){
   const d=ui.dialogue;if(!d)return '';const frontierArt=frontierPortrait(d.portrait);
-  return `<div class="dialogue" role="dialog" aria-label="Dialogue" ${d.accessibilityPreview?'data-readability-preview="true"':''} ${d.missionId?`data-mission-id="${esc(d.missionId)}"`: ''} ${d.operationId?`data-operation-id="${esc(d.operationId)}" data-step-id="${esc(d.stepId)}"`: ''} ${d.assignmentContact?`data-assignment-contact="${esc(d.assignmentContact)}"`:''} ${d.assignmentId?`data-assignment-id="${esc(d.assignmentId)}"`:''} ${d.conversationId?`data-conversation-id="${esc(d.conversationId)}"`:''} ${d.topicId?`data-current-topic="${esc(d.topicId)}"`:''} ${d.replyId?`data-selected-reply="${esc(d.replyId)}"`:''}><div class="dialogue-portrait ${frontierArt?'frontier-portrait':d.portrait?'':'generic'}" style="${d.portrait&&!frontierArt?portraitStyle(d.portrait):''}">${frontierArt||(d.portrait?'':'◇')}</div><div class="dialogue-body"><div class="speaker">${esc(d.speaker)}</div><p class="dialogue-text">${esc(d.text)}</p>${d.rememberedReply?`<p class="dialogue-note">Votre réponse : ${esc(d.rememberedReply)}</p>`:''}<div class="dialogue-choices">${d.choices.map((choice,index)=>`<button class="choice ${choice.tone||''}" data-do="dialogue-choice" data-index="${index}" ${choice.disabled?'disabled':''} ${choice.missionChoice?`data-mission-choice="${esc(choice.missionChoice)}"`:''} ${choice.operationChoice?`data-operation-choice="${esc(choice.operationChoice)}"`:''} ${choice.operationContact?`data-horizon-operation="${esc(choice.operationContact)}"`:''} ${choice.topicId?`data-topic-id="${esc(choice.topicId)}"`:''} ${choice.replyId?`data-reply-id="${esc(choice.replyId)}"`:''} ${choice.conversationBack?'data-conversation-back':''} ${choice.conversationEnd?'data-conversation-end':''} ${choice.assignmentChoice?`data-assignment-choice="${esc(choice.assignmentChoice)}"`:''} ${choice.assignmentEnd?'data-assignment-end':''} ${choice.assignmentBack?'data-assignment-back':''}>${esc(choice.label)}${choice.hint||choice.reason||choice.consequence?`<small>${esc(choice.reason||choice.hint||choice.consequence)}</small>`:''}</button>`).join('')}</div></div></div>`;
+  return `<div class="dialogue" role="dialog" aria-label="Dialogue" ${d.accessibilityPreview?'data-readability-preview="true"':''} ${d.missionId?`data-mission-id="${esc(d.missionId)}"`: ''} ${d.operationId?`data-operation-id="${esc(d.operationId)}" data-step-id="${esc(d.stepId)}"`: ''} ${d.assignmentContact?`data-assignment-contact="${esc(d.assignmentContact)}"`:''} ${d.assignmentId?`data-assignment-id="${esc(d.assignmentId)}"`:''} ${d.conversationId?`data-conversation-id="${esc(d.conversationId)}"`:''} ${d.topicId?`data-current-topic="${esc(d.topicId)}"`:''} ${d.replyId?`data-selected-reply="${esc(d.replyId)}"`:''}><div class="dialogue-portrait ${frontierArt?'frontier-portrait':d.portrait?'':'generic'}" style="${d.portrait&&!frontierArt?portraitStyle(d.portrait):''}">${frontierArt||(d.portrait?'':'◇')}</div><div class="dialogue-body"><div class="speaker">${esc(d.speaker)}</div><p class="dialogue-text">${esc(d.text)}</p>${d.rememberedReply?`<p class="dialogue-note">Votre réponse : ${esc(d.rememberedReply)}</p>`:''}<div class="dialogue-choices">${d.choices.map((choice,index)=>`<button class="choice ${choice.tone||''}" data-do="dialogue-choice" data-index="${index}" ${choice.disabled?'disabled':''} ${choice.missionChoice?`data-mission-choice="${esc(choice.missionChoice)}"`:''} ${choice.operationChoice?`data-operation-choice="${esc(choice.operationChoice)}"`:''} ${choice.operationContact?`data-horizon-operation="${esc(choice.operationContact)}"`:''} ${choice.topicId?`data-topic-id="${esc(choice.topicId)}"`:''} ${choice.replyId?`data-reply-id="${esc(choice.replyId)}"`:''} ${choice.conversationBack?'data-conversation-back':''} ${choice.conversationEnd?'data-conversation-end':''} ${choice.assignmentChoice?`data-assignment-choice="${esc(choice.assignmentChoice)}"`:''} ${choice.assignmentEnd?'data-assignment-end':''} ${choice.assignmentBack?'data-assignment-back':''}>${esc(choice.label)}${choice.hint||choice.reason||choice.consequence?`<small>${esc(choice.reason||choice.hint||choice.consequence)}</small>`:''}</button>`).join('')}</div>${state?.dialogueResume?`<div class="dialogue-checkpoint">
+      <span role="status" class="${d.saveFailed?'unsaved':''}">${d.saveFailed?'Sauvegarde impossible. Exportez depuis la pause.':d.restored?'Échange repris':'Reprise automatique activée'}</span>
+      <button class="secondary" data-do="dialogue-suspend">Suspendre l’échange</button>
+    </div>`:''}</div></div>`;
 }
 function localMapScreen(){return screen(WORLD_ZONES[state.zone].label,state.zone==='normandy'?'Carte locale · intérieur condensé':'Carte locale',renderLocalMap({bounds:world.getBounds(),position:world.getPosition(),pois:world.getInteractivePOIs(),objective:currentObjective(),tracked:ui.tracked,filter:ui.mapFilter,esc,layout:getLevelLayout(state.zone),collisions:world.getMapCollisions()}));}
 function victoryScreen(){
@@ -855,27 +871,66 @@ function returnToCrew(id){
     button?.scrollIntoView({block:'center'});
   }};
 }
+// A checkpoint is available only on replayable story topics. Mission gates,
+// one-shot reports and relationship confirmations keep their own transactions.
+function displayConversationNode(node,fromCrew,view,restored=false){
+  const {conversation,topic,answer}=node;
+  const id=conversation.id,topicId=topic.id;
+  const choices=answer?[]:(topic.choices||[]).map(reply=>({
+    label:reply.label,replyId:reply.id,run:()=>showConversationReply(id,topicId,reply.id,fromCrew)
+  }));
+  choices.push({label:'Retour aux sujets.',conversationBack:true,run:()=>showConversation(id)});
+  if(fromCrew)choices.push(returnToCrew(id));
+  const text=view==='answer'?answer.response:answer?`${topic.text}\n\n${answer.response}`:topic.text;
+  const mark=dialogueCheckpoint(state,id,topicId,fromCrew,view);
+  if(mark)state.dialogueResume=mark;
+  const saveFailed=!autosave();
+  speak(conversation.speaker,text,choices,conversation.portrait,{
+    conversationId:id,topicId,replyId:answer?.id,rememberedReply:answer?.label,restored,saveFailed
+  });
+  if(restored)$('.dialogue-choices button:not(:disabled)')?.focus({preventScroll:true});
+  if(mark&&!saveFailed){
+    const current=ui.dialogue;
+    setTimeout(()=>{
+      if(current!==ui.dialogue||ui.screen!=='dialogue')return;
+      const hint=$('.dialogue-checkpoint [role=status]');
+      if(hint)hint.textContent='Prenez votre temps. L’échange est sauvegardé.';
+    },45000);
+  }
+}
 function showConversationTopic(id,topicId,fromCrew=false){
   const conversation=getConversation(state,id);
   if(!conversation)return toast('Cette personne n’est pas disponible pour le moment.');
   const result=readTopic(state,id,topicId);
   if(!result.ok)return toast('Ce sujet n’est pas disponible pour le moment.');
-  autosave();
-  const topic=result.topic,savedId=state.story.choices[`${id}:${topicId}`],remembered=topic.choices?.find(reply=>reply.id===savedId);
-  const choices=remembered?[]:(topic.choices||[]).map(reply=>({label:reply.label,replyId:reply.id,run:()=>showConversationReply(id,topicId,reply.id,fromCrew)}));
-  choices.push({label:'Retour aux sujets.',conversationBack:true,run:()=>showConversation(id)});
-  if(fromCrew)choices.push(returnToCrew(id));
-  const text=remembered?`${topic.text}\n\n${remembered.response}`:topic.text;
-  speak(conversation.speaker,text,choices,conversation.portrait,{conversationId:id,topicId,replyId:remembered?.id,rememberedReply:remembered?.label});
+  const topic=result.topic,savedId=state.story.choices[`${id}:${topicId}`];
+  displayConversationNode({conversation,topic,answer:topic.choices?.find(reply=>reply.id===savedId)},fromCrew,'topic');
 }
 function showConversationReply(id,topicId,replyId,fromCrew=false){
   const conversation=getConversation(state,id);
-  if(!conversation)return toast('Cette personne n’est pas disponible pour le moment.');
+  const topic=conversation?.topics.find(t=>t.id===topicId);
+  const answer=topic?.choices?.find(reply=>reply.id===replyId);
+  if(!answer)return toast('Cette réponse n’est plus disponible.',true);
   const result=chooseReply(state,id,topicId,replyId);
   if(!result.ok)return toast(result.reason||'Cette réponse n’est pas disponible pour le moment.',true);
-  autosave();
-  const selected=conversation.topics.find(topic=>topic.id===topicId)?.choices?.find(reply=>reply.id===replyId);
-  speak(conversation.speaker,result.response,[{label:'Retour aux sujets.',conversationBack:true,run:()=>showConversation(id)},...(fromCrew?[returnToCrew(id)]:[])],conversation.portrait,{conversationId:id,topicId,replyId,rememberedReply:selected?.label});
+  displayConversationNode({conversation,topic,answer},fromCrew,'answer');
+}
+function suspendDialogue(){
+  if(ui.screen!=='dialogue'||!state?.dialogueResume||battle||ui.busy)return;
+  clearActiveInput();
+  openScreen('dialogue-break');
+}
+function discardDialogue(){
+  delete state.dialogueResume;
+  ui.dialogue=null;
+  if(!autosave())toast('La sauvegarde automatique n’a pas pu être actualisée.',true);
+}
+function restoreDialogue(){
+  const mark=state?.dialogueResume;
+  if(!mark||battle||ui.busy)return;
+  const node=resolveDialogueNode(state,mark);
+  if(!node){discardDialogue();closeScreen();return toast('Cet échange est terminé.');}
+  displayConversationNode(node,mark.fromCrew,mark.view,true);
 }
 function currentObjective(){
   if(!state)return '';
@@ -892,6 +947,7 @@ function currentObjective(){
     return 'Préparer le commando, puis choisir une destination sur la carte galactique.';
   }
   if(state.completed.includes(state.zone))return 'Mission accomplie. Rejoignez le point d’extraction.';
+  if(state.zone==='citadel'&&state.recruited.includes('tali'))return 'Présenter les preuves de Tali au Conseil.';
   if(ashleySupportPending(state))return 'Porter assistance à la survivante.';
   if(state.zone==='eden-prime'&&state.campaignProgress?.prologue&&state.recruited.includes('ashley'))return edenBeaconTrail(state).text;
   return CHAPTERS[state.zone]?.objective||'';
@@ -909,7 +965,7 @@ function interactWithWorld(){
   state.position=world.getPosition();hudStamp='';autosave();renderHUD();
   toast(leaving?'Commando à pied.':'M35 Mako · Maj pour accélérer.');
 }
-function renderHUD(){if(!running||!state)return;const pad=document.documentElement.dataset.inputMethod==='gamepad';const chapter=CHAPTERS[state.zone];const location=currentSectorLabel(getLevelLayout(state.zone),world.getPosition()),sector=state.zone==='feros'?ferosProgressLabel(location,state.advanceFeros):location;const nearby=!ui.screen&&!battle?exploreInteraction():null;const mounted=world.isVehicleMounted();const exercise=mounted&&!ui.screen&&!battle&&!!world.getVehicleExerciseArena();const signature=[state.zone,state.name,state.classId,state.appearance,state.party.join(','),state.completed.join(','),state.cleared.join(','),state.flags.briefed,nearby?.id,missionHUDText(state),pad,controls?.labels?.signature,mounted,exercise,!!battle,battle?.waiting,battle?.log.slice(-3).join('|'),ui.tracked,sector,currentObjective(),Math.ceil(encounterRecovery?.remaining||0)].join('~');if(signature===hudStamp){if(!battle&&$('.minimap'))$('.minimap').innerHTML=minimapSVG();return;}hudStamp=signature;$('#hud').innerHTML=`<div class="hud-top${sector&&!battle?' has-sector':''}"><div class="location"><div class="eyebrow">${state.zone==='normandy'?'SSV · ALLIANCE':`MISSION ${chapter?.number||''}`}</div><h2>${esc(WORLD_ZONES[state.zone].label)}</h2><div class="sub">${esc(chapter?.subtitle||'Centre d’information et de combat')}</div>${sector&&!battle?`<div class="sector-name">${esc(sector)}</div>`:''}</div><nav class="hud-nav"><button class="icon-button" data-do="journal" ${battle?'disabled':''}><b>${pad?esc(controls.labels.journal):'J'}</b> Journal</button><button class="icon-button" data-do="squad" ${battle?'disabled':''}><b>${pad?'◈':'C'}</b> Commando</button><button class="icon-button" data-do="equipment" ${battle?'disabled':''}><b>${pad?'▣':'I'}</b> Équipement</button><button class="icon-button" data-do="map" ${battle?'disabled':''}><b>${pad?esc(controls.labels.map):'M'}</b> Carte</button><button class="icon-button" data-do="pause"><b>${pad?esc(controls.labels.pause):'Ⅱ'}</b> Pause</button></nav></div>${!battle?`${renderEncounterRecovery(encounterRecovery)}<div class="mission-chip"><div class="eyebrow">${state.completed.includes(state.zone)?'Rapport transmis':'Objectif de mission'}</div><p>${esc(currentObjective())}</p><div class="steps">${zoneEncounters(state.zone).map(id=>`<i class="step ${state.cleared.includes(id)?'done':''}"></i>`).join('')}</div></div><div class="minimap">${minimapSVG()}</div>${exercise?'<button class="interaction vehicle-exercise-entry" data-do="vehicle-exercise"><kbd>ATB</kbd><span>Exercice embarqué</span></button>':''}<div class="explore-party">${state.party.map(id=>`<button class="mini-member" data-do="squad"><span>${esc(id==='shepard'?state.name:CREW[id].name)}</span><small>${id==='shepard'?CLASSES[state.classId].name:CREW[id].role}</small></button>`).join('')}</div>${nearby?`<button class="interaction" data-do="interact"><kbd>${pad?esc(controls.labels.confirm):'E'}</kbd><span>${esc(nearby.label)}</span></button>`:''}<div class="controls-hint">${pad?`${esc(controls.labels.stick)} · ${mounted?'CONDUIRE':'DÉPLACEMENT'}<br>${esc(controls.labels.confirm)} · ${mounted?'DESCENDRE':'INTERAGIR'} · ${esc(controls.labels.sprint)} · ${mounted?'ACCÉLÉRER':'COURIR'}<br>${esc(controls.labels.pause)} · PAUSE`:`${mounted?'M35 MAKO · ZQSD / WASD · CONDUIRE<br>E · DESCENDRE &nbsp; MAJ · ACCÉLÉRER':'ZQSD / WASD · DÉPLACEMENT<br>E · INTERAGIR &nbsp; MAJ · COURIR<br>CLIC · REJOINDRE UN POINT'}`}</div><div class="mobile-pad"><button class="up" data-key="ArrowUp">↑</button><button class="left" data-key="ArrowLeft">←</button><button class="down" data-key="ArrowDown">↓</button><button class="right" data-key="ArrowRight" aria-label="Aller à droite">→</button>${mounted?'<button class="boost" data-key="ShiftLeft" aria-label="Accélérer le Mako">ACC.</button>':''}</div>`:`<div class="combat-badge${battle.vehicleExercise?' vehicle-exercise-status':''}">${esc(battlePOI?.label||'Contact hostile')} · ${battle.waiting?'EN ATTENTE D’ORDRES':'JAUGES ACTIVES'}</div><div class="combat-log">${battle.log.slice(-3).map(l=>`<p>${esc(l)}</p>`).join('')}</div>`}`;}
+function renderHUD(){if(!running||!state)return;const pad=document.documentElement.dataset.inputMethod==='gamepad';const chapter=CHAPTERS[state.zone];const location=currentSectorLabel(getLevelLayout(state.zone),world.getPosition()),sector=state.zone==='feros'?ferosProgressLabel(location,state.advanceFeros):location;const nearby=!ui.screen&&!battle?exploreInteraction():null;const mounted=world.isVehicleMounted();const exercise=mounted&&!ui.screen&&!battle&&!!world.getVehicleExerciseArena();const signature=[state.zone,state.name,state.classId,state.appearance,state.party.join(','),state.completed.join(','),state.cleared.join(','),state.flags.briefed,nearby?.id,missionHUDText(state),pad,controls?.labels?.signature,mounted,exercise,!!battle,battle?.waiting,battle?.log.slice(-3).join('|'),ui.tracked,sector,currentObjective(),Math.ceil(encounterRecovery?.remaining||0)].join('~');if(signature===hudStamp){if(!battle&&$('.minimap'))$('.minimap').innerHTML=minimapSVG();return;}hudStamp=signature;$('#hud').innerHTML=`<div class="hud-top${sector&&!battle?' has-sector':''}"><div class="location"><div class="eyebrow">${state.zone==='normandy'?'SSV · ALLIANCE':`MISSION ${chapter?.number||''}`}</div><h2>${esc(WORLD_ZONES[state.zone].label)}</h2><div class="sub">${esc(chapter?.subtitle||'Centre d’information et de combat')}</div>${sector&&!battle?`<div class="sector-name">${esc(sector)}</div>`:''}</div><nav class="hud-nav"><button class="icon-button" data-do="journal" ${battle?'disabled':''}><b>${pad?esc(controls.labels.journal):'J'}</b> Journal</button><button class="icon-button" data-do="squad" ${battle?'disabled':''}><b>${pad?'◈':'C'}</b> Commando</button><button class="icon-button" data-do="equipment" ${battle?'disabled':''}><b>${pad?'▣':'I'}</b> Équipement</button><button class="icon-button" data-do="map" ${battle?'disabled':''}><b>${pad?esc(controls.labels.map):'M'}</b> Carte</button><button class="icon-button" data-do="pause"><b>${pad?esc(controls.labels.pause):'Échap'}</b> Pause</button></nav></div>${!battle?`${renderEncounterRecovery(encounterRecovery)}<div class="mission-chip"><div class="eyebrow">${state.completed.includes(state.zone)?'Rapport transmis':'Objectif de mission'}</div><p>${esc(currentObjective())}</p><div class="steps">${zoneEncounters(state.zone).map(id=>`<i class="step ${state.cleared.includes(id)?'done':''}"></i>`).join('')}</div></div><div class="minimap">${minimapSVG()}</div>${exercise?'<button class="interaction vehicle-exercise-entry" data-do="vehicle-exercise"><kbd>ATB</kbd><span>Exercice embarqué</span></button>':''}<div class="explore-party">${state.party.map(id=>`<button class="mini-member" data-do="squad"><span>${esc(id==='shepard'?state.name:CREW[id].name)}</span><small>${id==='shepard'?CLASSES[state.classId].name:CREW[id].role}</small></button>`).join('')}</div>${nearby?`<button class="interaction" data-do="interact"><kbd>${pad?esc(controls.labels.confirm):'E'}</kbd><span>${esc(nearby.label)}</span></button>`:''}<div class="controls-hint">${pad?`${esc(controls.labels.stick)} · ${mounted?'CONDUIRE':'DÉPLACEMENT'}<br>${esc(controls.labels.confirm)} · ${mounted?'DESCENDRE':'INTERAGIR'} · ${esc(controls.labels.sprint)} · ${mounted?'ACCÉLÉRER':'COURIR'}<br>${esc(controls.labels.pause)} · PAUSE`:`${mounted?'M35 MAKO · ZQSD / WASD · CONDUIRE<br>E · DESCENDRE &nbsp; MAJ · ACCÉLÉRER':'ZQSD / WASD · DÉPLACEMENT<br>E · INTERAGIR &nbsp; MAJ · COURIR<br>CLIC · REJOINDRE UN POINT'}`}</div><div class="mobile-pad"><button class="up" data-key="ArrowUp">↑</button><button class="left" data-key="ArrowLeft">←</button><button class="down" data-key="ArrowDown">↓</button><button class="right" data-key="ArrowRight" aria-label="Aller à droite">→</button>${mounted?'<button class="boost" data-key="ShiftLeft" aria-label="Accélérer le Mako">ACC.</button>':''}</div>`:`<div class="combat-badge${battle.vehicleExercise?' vehicle-exercise-status':''}">${esc(battlePOI?.label||'Contact hostile')} · ${battle.waiting?'EN ATTENTE D’ORDRES':'JAUGES ACTIVES'}</div><div class="combat-log">${battle.log.slice(-3).map(l=>`<p>${esc(l)}</p>`).join('')}</div>`}`;}
 function minimapSVG(){const b=world.getBounds(),p=world.getPosition(),layout=getLevelLayout(state.zone),projection=layout?levelMapProjection(b,{left:12,top:12,width:126,height:126}):null;const x=projection?.x||(v=>12+(v-b.minX)/(b.maxX-b.minX)*126),z=projection?.z||(v=>12+(v-b.minZ)/(b.maxZ-b.minZ)*126);return `<svg viewBox="0 0 150 150" aria-label="Radar">${layout?renderLevelGround(layout,{left:12,top:12,width:126,height:126}):'<path d="M12 75H138M75 12V138" stroke="#81ddd418"/><rect x="12" y="12" width="126" height="126" fill="none" stroke="#81ddd433"/>'}${renderMapCollisions(b,world.getMapCollisions(),{left:12,top:12,width:126,height:126,stretch:!layout})}${world.getInteractivePOIs().filter(o=>!o.cleared).map(o=>`<circle cx="${x(o.x)}" cy="${z(o.z)}" r="${ui.tracked===o.id?4:2.6}" fill="${o.type==='encounter'?'#df8174':o.type==='objective'?'#dcbe8c':'#81ddd4'}"/>`).join('')}<circle cx="${x(p.x)}" cy="${z(p.z)}" r="3.5" fill="#fff"/><circle cx="${x(p.x)}" cy="${z(p.z)}" r="8" fill="none" stroke="#fff5"/></svg>`;}
 
 async function loadZone(zone,{resume=false}={}){
@@ -929,13 +985,17 @@ async function loadZone(zone,{resume=false}={}){
     world.setZone(zone,{party:state.party,cleared:state.cleared,fromZone:resume?null:fromZone});
     if(position)world.setPosition(position);
     clearActiveInput();
-    refreshOperations();state.position=world.getPosition();audio.setZone(zone);simulationClock.reset(performance.now());autosave();
+    refreshOperations();state.position=world.getPosition();audio.setZone(zone);
+    if(!resume&&fromZone!==zone)banterController.arrive(state,fromZone);
+    simulationClock.reset(performance.now());autosave();
     return true;
   }finally{ui.busy=false;$('#transition').classList.remove('active');syncMode();renderHUD();}
 }
 
 function beginGame(){if(ui.busy)return;titleReturnAction=null;encounterRecovery=null;retreatCandidate=null;state=newGame({...ui.form,guidedPrologue:true});if(ui.form.initialEquipment){const draft=createCustomizationDraft(state);draft.equipment={...ui.form.initialEquipment};commitCustomization(state,draft);}ui.codex=null;ui.codexQuery='';ui.journalTab='missions';ui.tracked=null;state.settings={...launchSettings};running=true;battle=null;battlePOI=null;$('#battle-ui').innerHTML='';ui.screen=null;audio.unlock();applySettings();loadZone('normandy').then(()=>speak('Capitaine Anderson','Nous approchons d’Eden Prime. Rejoignez le briefing avant la descente. Préparez votre équipe, puis consultez la carte galactique.',[{label:'Je rejoins le briefing.',run:()=>closeScreen()}]));}
-function continueGame(s=loadFrom(localStorage)){if(ui.busy)return;if(!s){toast('Aucune sauvegarde valide.',true);return;}titleReturnAction=null;state=s;encounterRecovery=null;retreatCandidate=null;ui.codex=null;ui.codexQuery='';ui.journalTab='missions';ui.tracked=null;running=true;battle=null;battlePOI=null;$('#battle-ui').innerHTML='';ui.screen=null;world.setBattle(null);audio.unlock();applySettings();loadZone(state.zone,{resume:true});}
+function continueGame(s=loadFrom(localStorage)){if(ui.busy)return;if(!s){toast('Aucune sauvegarde valide.',true);return;}titleReturnAction=null;state=s;encounterRecovery=null;retreatCandidate=null;ui.codex=null;ui.codexQuery='';ui.journalTab='missions';ui.tracked=null;running=true;battle=null;battlePOI=null;$('#battle-ui').innerHTML='';ui.screen=null;world.setBattle(null);audio.unlock();applySettings();loadZone(state.zone,{resume:true}).then(loaded=>{
+  if(loaded&&state===s&&s.dialogueResume)restoreDialogue();
+});}
 
 function showEdenPrologueAction(id){
   const support=id===EDEN_SUPPORT;
@@ -944,11 +1004,11 @@ function showEdenPrologueAction(id){
   speak(support?'Kaidan Alenko':'Relevé du site de fouille',
     support?'Jenkins n’a pas survécu à la première attaque. Nous avons retrouvé Ashley Williams, isolée de sa garnison.':
       'Les relevés du site de fouille indiquent une piste vers le spatioport.',
-    [{label:support?'Porter assistance et reprendre la mission.':'Consigner la piste du spatioport.',replyId:support?'support':'record',run:()=>{
-      const result=commit(state);
+    [...(support?EDEN_SUPPORT_OPTIONS:[{label:'Consigner la piste du spatioport.',replyId:'record'}]).map(option=>({...option,run:()=>{
+      const result=commit(state,option.replyId);
       if(!result.ok)return toast(result.reason,true);
       refreshResolve();closeScreen();
-    }},{label:'Retour sur le terrain.',replyId:'leave',conversationEnd:true,run:closeScreen}],
+    }})),{label:'Retour sur le terrain.',replyId:'leave',conversationEnd:true,run:closeScreen}],
     support?'kaidan':null,{conversationId:'eden-prologue',topicId:id});
 }
 function interactPOI(poi){if(!poi||!running||battle||ui.screen||ui.busy)return;audio.play('ui');const zone=state.zone;
@@ -970,6 +1030,16 @@ function interactPOI(poi){if(!poi||!running||battle||ui.screen||ui.busy)return;a
   if(zone==='normandy'){
     const key=poi.id.split(':')[1];
     if(key==='briefing'&&showCampaignDialogue('briefing'))return;
+    if(key==='briefing'){
+      const command=getNormandyCommand(state);
+      if(command)return speak(command.speaker,command.text,[
+        ...command.routes.map(({id,label})=>({label,replyId:id,run:()=>{
+          if(!getNormandyCommand(state)?.routes.some(route=>route.id===id))return closeScreen();
+          ui.planet=id;openScreen('galaxy');
+        }})),
+        {label:'Retour sur la passerelle.',replyId:'leave',run:closeScreen}
+      ],'joker',{conversationId:'normandy-command',topicId:'routes'});
+    }
     if(key==='briefing')return speak('Capitaine Anderson',state.flags.briefed?'Votre dossier est prêt. Les destinations accessibles sont répertoriées sur la carte galactique.':'Une balise prothéenne a été découverte sur Eden Prime. Kaidan et Jenkins vous accompagneront au sol. La priorité est de sécuriser la récupération.',[{label:state.flags.briefed?'Ouvrir la carte galactique.':'Mission comprise. Préparons la descente.',run:()=>{const confirmed=confirmCampaignBriefing(state);if(!confirmed.ok)return toast(confirmed.reason,true);refreshOperations();autosave();ui.planet=unlockedZones(state).find(z=>z!=='normandy'&&!state.completed.includes(z))||'citadel';openScreen('galaxy');}}]);
     if(key==='galaxy'||key==='exit'){if(!state.flags.briefed)return toast('Le capitaine vous attend au briefing.');ui.planet=unlockedZones(state).find(z=>z!=='normandy'&&!state.completed.includes(z))||'citadel';return openScreen('galaxy');}
     if(key==='crew'){ui.selectedCrew=state.party.slice(1).filter(id=>availableCrew(state).includes(id));return openScreen('squad');}
@@ -1108,10 +1178,12 @@ function startEncounter(poi){
     const unfinished=listOperations(state).filter(item=>(item.id==='feros-geth-tunnels'||item.id==='feros-data-recovery'&&item.stage<3)&&item.status==='active');
     if(unfinished.length)return speak('Point de non-retour · ExoGeni','Affronter le Thorien ferme l’accès aux objectifs encore inachevés dans les tunnels et au terminal d’ExoGeni. Vous pouvez revenir les terminer avant de poursuivre.',[{label:'Vérifier les assignations.',run:()=>{ui.journalTab='assignments';openScreen('journal');}},{label:'Poursuivre vers le Thorien.',run:()=>{closeScreen();startEncounter({...poi,confirmed:true});}}]);
   }
+  if(showEncounterDialogue(state,poi,{speak,closeScreen,autosave,startEncounter,addLog}))return;
   battlePOI=poi;state.position=world.getPosition();autosave();
   const arena=world.getCombatArena();
   const plannedEnemies=citadel?citadel.enemies:operation?operation.enemies:enemiesFor(state.zone,encounterIndex(poi.id),state);
   const enemies=state.zone==='feros'?plannedEnemies.map(enemy=>({...enemy,name:ferosProgressLabel(enemy.name,state.advanceFeros)})):plannedEnemies;
+  applyEncounterDialogue(state,poi.id,enemies);
   presentCampaignBattle(createBattle({tactical:true,bossPhases:true,tacticalCoverAvailable:query=>world.getTacticalCoverState(query,arena),tacticalPositionAllowed:point=>world._walkable(arena.x+point.x,arena.z+point.z),party:state.party.map(id=>actorFor(id,state)),enemies,difficulty:state.difficulty,mode:state.mode,seed:state.cleared.length+2183,medigel:state.medigel}), 'shepard');
 }
 function getRetreatState(){
@@ -1152,6 +1224,7 @@ function claimVictory(){
   const won=poi.resolveCitadelEncounter?winResolveCitadelEncounter(state,id):poi.operationId?finishOperationBattle(state,poi.operationId,poi.stepId,true):winEncounter(state,id);
   if(won===false||won?.ok===false){state.medigel=previousMedigel;return false;}
   battle=null;battlePOI=null;world.setBattle(null);world.setCommanderAppearance(state.appearance);syncStoryContext();world.setParty(state.party);world.setCleared(state.cleared);refreshOperations();$('#battle-ui').innerHTML='';closeScreen();audio.setZone(state.zone);autosave();
+  if(showBeneziaDebrief(state,id,{speak,closeScreen}))return true;
   if(poi.resolveCitadelEncounter&&won.nextId){showResolveCitadel(won.nextId);return true;}
   if(id==='eden-prime:encounter-1'){
     if(ashleySupportPending(state))showEdenPrologueAction(EDEN_SUPPORT);
@@ -1180,6 +1253,13 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
     case 'chronicles':openChronicles();break;
     case 'armax':openArmax();break;
     case 'chronicle-back':closeChronicles();break;
+    case 'field-operation':
+      if(inChronicles()&&(!chronicleBattle||chronicleBattle.winner)){
+        import('./field-ui.js').then(({openField})=>{
+          if(button.isConnected&&inChronicles()&&(!chronicleBattle||chronicleBattle.winner))openField(universeUI,button);
+        }).catch(()=>{if(inChronicles()){universeUI.feedback={error:true,text:'Opération indisponible. Vérifiez le chargement du jeu.'};renderScreen();}});
+      }
+      break;
     case 'universe-tab':if(['references','session','reading','expansion','continuity'].includes(id)&&!(id==='reading'&&chronicleBattle&&!chronicleBattle.winner)){universeUI.tab=id;if(chronicleBattle&&!chronicleBattle.winner)chroniclePaused=true;if(id==='reading'&&chronicleSession&&universeUI.readingId)readChroniclePage();else renderScreen();}break;
     case 'expansion-run':if(universeUI.tab==='expansion')runExpansion();break;
     case 'universe-group':if(['all','actors','equipment','powers','story','fleet','fauna'].includes(id)){universeUI.group=id;universeUI.visibleCount=30;renderScreen();}break;
@@ -1225,7 +1305,7 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
     case 'continue':case 'load':continueGame();break;
     case 'close':dismissScreen();break;
     case 'pause':openScreen('pause');break;
-    case 'manual-saves':if(!battle&&!ui.busy){ui.manualReturn=running?'pause':'title';ui.manualNames={};ui.manualFeedback=null;ui.manualConfirmation=null;openScreen('saves');}break;
+    case 'manual-saves':if(!battle&&!ui.busy){ui.manualReturn=ui.screen==='dialogue-break'?'dialogue-break':running?'pause':'title';ui.manualNames={};ui.manualFeedback=null;ui.manualConfirmation=null;openScreen('saves');}break;
     case 'manual-save':requestManualSave(id);break;
     case 'manual-load':loadManualSave(id);break;
     case 'manual-delete':requestManualDelete(id);break;
@@ -1308,6 +1388,9 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
       showConversationTopic(id,next.topicId,true);
       break;
     }
+    case 'ship-dispatch':
+      if(ui.screen==='squad'&&!battle&&!ui.busy)openShipDispatch(state,{speak,autosave,back:()=>{ui.dialogue=null;openScreen('squad');}});
+      break;
     case 'companion-bond':case 'companion-link':{
       if(ui.screen==='squad'&&!battle&&!ui.busy)handleCompanionBond(state,button,{
         speak, openScreen:name=>{ui.dialogue=null;openScreen(name);}, autosave, toast
@@ -1334,14 +1417,28 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
     case 'credits':openProductionArchive('credits');break;
     case 'help':openScreen('help');break;
     case 'fullscreen':if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>toast('Le plein écran est indisponible.'));break;
+    case 'dialogue-suspend':suspendDialogue();break;
+    case 'dialogue-resume':if(ui.screen==='dialogue-break')restoreDialogue();break;
+    case 'dialogue-leave':
+      if(ui.screen==='dialogue-break'&&state?.dialogueResume){discardDialogue();closeScreen();}
+      break;
+    case 'dialogue-quit':
     case 'quit':
-      if(!battle)autosave();
+      if(action==='dialogue-quit'&&(ui.screen!=='dialogue-break'||!state?.dialogueResume))break;
+      if(!battle&&!autosave()&&action==='dialogue-quit'){toast('Impossible de sauvegarder. Exportez votre partie avant de quitter.',true);break;}
       battle=null;world.setBattle(null);$('#battle-ui').innerHTML='';running=false;
       launchSettings={...state.settings};
       state=null;
       returnToTitle();
       break;
-    case 'dialogue-choice':{const choice=ui.dialogue?.choices[Number(button.dataset.index)];if(!choice?.disabled)choice?.run();break;}
+    case 'dialogue-choice':{
+      const choice=ui.dialogue?.choices[Number(button.dataset.index)];
+      if(ui.screen!=='dialogue'||choice?.disabled||!choice?.run)break;
+      const previous=state?.dialogueResume;
+      if(previous&&(choice.conversationBack||choice.replyId==='crew-directory'))discardDialogue();
+      choice.run();
+      break;
+    }
     case 'talents':if(running&&!battle){ui.talentActor='shepard';openScreen('talents');}break;
     case 'talent-actor':if(running&&!battle){ui.talentActor=id;renderScreen();}break;
     case 'talent-buy':if(running&&!battle){const result=trainTalent(state,button.dataset.actor,id);if(!result.ok)toast(result.reason,true);else{autosave();toast('Talent amélioré.');}renderScreen();}break;
@@ -1480,6 +1577,9 @@ window.addEventListener('blur',()=>{focusSuspended=true;pauseForInterruption();}
 window.addEventListener('focus',()=>{focusSuspended=false;simulationClock.reset(performance.now());clearActiveInput();});
 window.addEventListener('beforeunload',()=>{if(running&&!battle)autosave();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){focusSuspended=true;pauseForInterruption();}else{focusSuspended=!document.hasFocus();simulationClock.reset(performance.now());clearActiveInput();}});
+// Static menus freeze the scene clock. Keep the DOM and input responsive
+// without submitting the same 3D view on every display refresh.
+let lastBackdrop=-Infinity,backdropScreen=null;
 function frame(now){
   if(ui.screen==='armax'){simulationClock.reset(now);lastFrame=now;requestAnimationFrame(frame);return;}
   controls?.update(now);
@@ -1500,17 +1600,21 @@ function frame(now){
     advanceChronicle(dt);
     world.update(running&&!ui.screen&&!ui.busy?dt:0,{render:index===batch.steps-1});
   }
-  if(batch.steps===0)world.update(0);
+  if(batch.steps===0&&(!ui.screen||backdropScreen!==ui.screen||now-lastBackdrop>=250)){
+    world.update(0);
+    lastBackdrop=now;
+  }
+  backdropScreen=ui.screen;
   uiAccumulator+=uiElapsed;saveAccumulator+=batch.elapsed;
   if(uiAccumulator>.16){uiAccumulator=0;if(inChronicles())renderChronicleCombat();else if(running){renderHUD();if(battle)renderCombat();}}
   if(saveAccumulator>25){saveAccumulator=0;if(running&&!ui.screen&&!battle)autosave();}
   requestAnimationFrame(frame);
 }
 controls=createGamepadControls({
-  getMode:()=>document.hidden||focusSuspended||ui.busy||['armax','armax-loading'].includes(ui.screen)?'blocked':ui.screen?'menu':battle?'combat':running?'explore':'menu',
+  getMode:()=>document.hidden||!!document.querySelector('.field-window[open]')||focusSuspended||ui.busy||['armax','armax-loading'].includes(ui.screen)?'blocked':ui.screen?'menu':battle?'combat':running?'explore':'menu',
   getFocusRoot:()=>ui.screen?$('#overlay'):battle?$('#battle-ui'):$('#hud'),
   onMove:input=>{world.gamepadInput=input;},onInteract:()=>interactWithWorld(),
-  onPause:()=>{if(inChronicles()&&chronicleBattle){chroniclePaused=!chroniclePaused;renderChronicleCombat(true);return;}if(!running)return;if(ui.screen==='pause')closeScreen();else if(!ui.screen)openScreen('pause');},
+  onPause:()=>{if(ui.screen==='dialogue-break')return restoreDialogue();if(ui.screen==='dialogue'&&state?.dialogueResume)return suspendDialogue();if(inChronicles()&&chronicleBattle){chroniclePaused=!chroniclePaused;renderChronicleCombat(true);return;}if(!running)return;if(ui.screen==='pause')closeScreen();else if(!ui.screen)openScreen('pause');},
   onBack:()=>{if(ui.screen)dismissScreen();else if(running&&!ui.busy)openScreen('pause');},
   onSquad:delta=>{if(!battle||ui.screen)return;const party=battle.actors.filter(a=>a.team==='party'&&a.hp>0),index=party.findIndex(a=>a.id===ui.actor);ui.actor=party[(index+delta+party.length)%party.length]?.id||ui.actor;renderCombat(true);},
   onQuickAction:()=>{if(!battle||ui.screen)return;const actor=battle.actors.find(a=>a.team==='party'&&getActions(battle,a.id).some(action=>action.id==='shoot'&&action.available));const target=battle.actors.find(a=>a.team==='enemy'&&a.hp>0&&!a.bossPhaseRetired&&!a.statuses.stasis);if(actor&&target){ui.actor=actor.id;ui.action='shoot';issueAction(target.id);}},

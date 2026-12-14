@@ -1,6 +1,7 @@
 import { CLASSES, actorFor } from './game-data.js';
 import { ITEMS, GEAR_CATALOG, SLOT_LABELS, WEAPON_LABELS, ARMOR_LABELS, listInventory, itemCompatibility } from './loadout.js';
 import { CUSTOMIZATION_OPTIONS, createCustomizationDraft, customizationPreviewState, validateCustomizationDraft, getCustomizationPalette, prepareCustomizationEquipment } from './customization.js';
+import { armorVisualOrigin, visualChangeScope } from './customization-visuals.js';
 import { renderCustomizationSprite } from './customization-render.js';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
@@ -63,19 +64,23 @@ function optionsFor(key) { return CUSTOMIZATION_OPTIONS[key] || []; }
 function optionLabel(key, id) { return optionsFor(key).find(option => option.id === id)?.label || id; }
 function fieldValue(draft, field) { const [group, key] = field.split('.'); return draft.customization[group][key]; }
 
-function choices(draft, field, label, swatches = false) {
+function choices(current, draft, field, label, swatches = false) {
   const key = CUSTOMIZATION_FIELDS[field], options = optionsFor(key), value = fieldValue(draft, field);
-  return `<fieldset class="custom-field"><legend>${label}<span>${esc(optionLabel(key, value))}</span></legend><div class="${swatches ? 'custom-swatches' : 'custom-options'}" role="group" aria-label="${label}">${options.map(option => `<button type="button" class="${swatches ? 'custom-swatch' : 'custom-option'} ${value === option.id ? 'selected' : ''}" data-do="custom-choice" data-field="${field}" data-id="${esc(option.id)}" aria-label="${label} : ${esc(option.label)}" aria-pressed="${value === option.id}" title="${esc(option.label)}" ${swatches ? `style="--swatch:${esc(option.color)}"` : ''}>${swatches ? `<span class="custom-swatch-fill"></span><span class="sr-custom">${esc(option.label)}</span>${value === option.id ? '<span class="custom-check" aria-hidden="true">✓</span>' : ''}` : esc(option.label)}</button>`).join('')}</div></fieldset>`;
+  const before = fieldValue(current, field);
+  const scope = visualChangeScope(field, before, value);
+  const change = scope ? `<span class="custom-change" data-visual-change="${field}"><span>Actuel · ${esc(optionLabel(key, before))}</span><b>${esc(scope)}</b></span>` : '';
+  return `<fieldset class="custom-field"><legend>${label}<span>${esc(optionLabel(key, value))}</span></legend><div class="${swatches ? 'custom-swatches' : 'custom-options'}" role="group" aria-label="${label}">${options.map(option => `<button type="button" class="${swatches ? 'custom-swatch' : 'custom-option'} ${value === option.id ? 'selected' : ''}" data-do="custom-choice" data-field="${field}" data-id="${esc(option.id)}" aria-label="${label} : ${esc(option.label)}" aria-pressed="${value === option.id}" title="${esc(option.label)}" ${swatches ? `style="--swatch:${esc(option.color)}"` : ''}>${swatches ? `<span class="custom-swatch-fill"></span><span class="sr-custom">${esc(option.label)}</span>${value === option.id ? '<span class="custom-check" aria-hidden="true">✓</span>' : ''}` : esc(option.label)}</button>`).join('')}</div>${change}</fieldset>`;
 }
 
-function characterControls(draft) {
+function characterControls(state, draft) {
+  const current = createCustomizationDraft(state);
   return `<div class="custom-section-title"><span>Identité visuelle</span><small>Shepard</small></div>
     <fieldset class="custom-field"><legend>Apparence</legend><div class="custom-options">${[['male', 'Masculine'], ['female', 'Féminine']].map(([id, label]) => `<button class="custom-option ${draft.appearance === id ? 'selected' : ''}" data-do="custom-appearance" data-id="${id}" aria-pressed="${draft.appearance === id}">${label}</button>`).join('')}</div></fieldset>
-    ${choices(draft, 'face.preset', 'Traits du visage')}
-    ${choices(draft, 'face.skinTone', 'Teint', true)}
-    ${choices(draft, 'face.eyeColor', 'Iris', true)}
-    ${choices(draft, 'face.hairStyle', 'Coiffure')}
-    ${choices(draft, 'face.hairColor', 'Cheveux', true)}`;
+    ${choices(current, draft, 'face.preset', 'Traits du visage')}
+    ${choices(current, draft, 'face.skinTone', 'Teint', true)}
+    ${choices(current, draft, 'face.eyeColor', 'Iris', true)}
+    ${choices(current, draft, 'face.hairStyle', 'Coiffure')}
+    ${choices(current, draft, 'face.hairColor', 'Cheveux', true)}`;
 }
 
 function itemName(id, slot) { return ITEMS[id]?.name || (['weapon', 'armor'].includes(slot) ? 'Dotation de base' : 'Aucun module'); }
@@ -106,16 +111,17 @@ function equipmentList(state, ui, slots) {
 }
 
 function armorControls(state, ui) {
+  const current = createCustomizationDraft(state);
   const draft = ui.customizationDraft;
   return `<div class="custom-section-title"><span>Protection & apparence</span><small>Ensemble complet</small></div>
     ${equipmentList(state, ui, ['armor', 'armorMod', 'armorMod2'])}
     <details class="custom-colors" open><summary>Revêtement de l’armure</summary>
-    ${choices(draft, 'armor.primary', 'Couleur principale', true)}
-    ${choices(draft, 'armor.secondary', 'Couleur secondaire', true)}
-    ${choices(draft, 'armor.accent', 'Marquages', true)}
-    ${choices(draft, 'armor.pattern', 'Motif')}
-    ${choices(draft, 'armor.finish', 'Finition')}
-    ${choices(draft, 'armor.helmet', 'Casque')}
+    ${choices(current, draft, 'armor.primary', 'Couleur principale', true)}
+    ${choices(current, draft, 'armor.secondary', 'Couleur secondaire', true)}
+    ${choices(current, draft, 'armor.accent', 'Marquages', true)}
+    ${choices(current, draft, 'armor.pattern', 'Motif')}
+    ${choices(current, draft, 'armor.finish', 'Finition')}
+    ${choices(current, draft, 'armor.helmet', 'Casque')}
     </details>`;
 }
 
@@ -197,6 +203,15 @@ function previewMarkup(state, ui) {
     </section>`;
 }
 
+function armorOriginMarkup(item) {
+  const origin = armorVisualOrigin(item);
+  if (!origin) return '';
+  return `<div class="custom-origin" data-armor-source="${esc(origin.sourceId)}">
+    <strong>Modèle · ${esc(origin.episode)}</strong>
+    <span>${item.armorSpecies === 'human' ? 'La protection change avec le modèle. L’aperçu conserve la silhouette N7 et votre revêtement.' : 'Modèle réservé à un équipier. L’aperçu montre la tenue de Shepard.'}</span>
+  </div>`;
+}
+
 function inspectedEquipmentMarkup(state, ui, proposed) {
   if (!['armor', 'weapons'].includes(ui.customTab)) return '';
   const slots = ui.customTab === 'armor' ? ['armor', 'armorMod', 'armorMod2'] : ['weapon', 'weaponMod', 'weaponMod2', 'ammoMod', 'omniTool', 'bioticAmp'];
@@ -216,7 +231,7 @@ function inspectedEquipmentMarkup(state, ui, proposed) {
   const warning = candidate ? itemCompatibility(candidate, 'shepard', detailed.id).warning : null;
   const returned = candidate ? trial.returnedMods : [];
   const diagram = slot === 'weapon' ? `<figure class="custom-inspected-weapon" data-weapon-family="${esc(detailed.weaponType)}">${weaponDiagram(detailed)}<figcaption>Schéma de famille · silhouette générique</figcaption></figure>` : '';
-  return `<section class="custom-item-detail" data-custom-inspection="${esc(detailed.id)}" data-inspection-id="${esc(detailed.id)}" data-inspection-slot="${slot}" data-inspection-status="${status}"><span class="eyebrow">Objet consulté · ${esc(itemCategory(detailed))}</span><h4>${esc(detailed.name)}</h4><p class="custom-maker">${esc(detailed.manufacturer)}</p>${diagram}<p>${esc(detailed.detail || detailed.description)}</p><dl><div><dt>Niveau requis</dt><dd>${detailed.level}</dd></div><div><dt>Emplacement</dt><dd>${esc(SLOT_LABELS[slot])}</dd></div>${detailed.spectre ? '<div><dt>Accès</dt><dd>Spectre</dd></div>' : ''}</dl>
+  return `<section class="custom-item-detail" data-custom-inspection="${esc(detailed.id)}" data-inspection-id="${esc(detailed.id)}" data-inspection-slot="${slot}" data-inspection-status="${status}"><span class="eyebrow">Objet consulté · ${esc(itemCategory(detailed))}</span><h4>${esc(detailed.name)}</h4><p class="custom-maker">${esc(detailed.manufacturer)}</p>${diagram}${armorOriginMarkup(detailed)}<p>${esc(detailed.detail || detailed.description)}</p><dl><div><dt>Niveau requis</dt><dd>${detailed.level}</dd></div><div><dt>Emplacement</dt><dd>${esc(SLOT_LABELS[slot])}</dd></div>${detailed.spectre ? '<div><dt>Accès</dt><dd>Spectre</dd></div>' : ''}</dl>
     <div class="custom-item-effects"><h5>Effet sur la configuration préparée</h5>${status === 'unavailable' ? `<p class="custom-item-unavailable" role="status">${esc(trial.reason || 'Cette dotation ne peut pas être préparée.')}</p>` : status === 'prepared' ? '<p>Cet objet est déjà préparé.</p>' : `<p class="custom-item-comparison-caption">Brouillon actuel → Avec cet objet</p>${rows.length ? rows.map(row => statMarkup(row, true)).join('') : '<p>Aucune variation de ces statistiques.</p>'}<p>Utilisez le bouton + pour préparer cet objet.</p>`}
     ${returned.length ? `<div class="custom-returned-modules"><p>Modules remis dans le stock au remplacement :</p><ul>${returned.map(id => `<li>${esc(ITEMS[id]?.name || id)}</li>`).join('')}</ul></div>` : ''}
     ${warning ? `<p class="custom-training-warning">${esc(warning)}</p>` : ''}</div></section>`;
@@ -235,7 +250,7 @@ function statsMarkup(state, ui) {
 /** The caller owns the draft, all mutation, persistence, and focus management. */
 export function renderCustomizationScreen(state, ui) {
   const dirty = customizationHasChanges(state, ui.customizationDraft), tab = TABS.some(([id]) => id === ui.customTab) ? ui.customTab : 'character';
-  const controls = tab === 'character' ? characterControls(ui.customizationDraft) : tab === 'armor' ? armorControls(state, ui) : `<div class="custom-section-title"><span>Armement & modules</span><small>Matériel ME1</small></div>${equipmentList(state, ui, ['weapon', 'weaponMod', 'weaponMod2', 'ammoMod', 'omniTool', 'bioticAmp'])}`;
+  const controls = tab === 'character' ? characterControls(state, ui.customizationDraft) : tab === 'armor' ? armorControls(state, ui) : `<div class="custom-section-title"><span>Armement & modules</span><small>Matériel ME1</small></div>${equipmentList(state, ui, ['weapon', 'weaponMod', 'weaponMod2', 'ammoMod', 'omniTool', 'bioticAmp'])}`;
   return `<div class="custom-toolbar"><nav class="custom-tabs" aria-label="Sections de personnalisation">${TABS.map(([id, number, label]) => `<button data-do="custom-tab" data-id="${id}" class="${tab === id ? 'selected' : ''}" aria-pressed="${tab === id}"><small>${number}</small>${label}</button>`).join('')}</nav><div class="custom-draft-status ${dirty ? 'dirty' : ''}" role="status"><i></i>${dirty ? 'Modifications en attente' : 'Configuration actuelle'}</div></div>
     <div class="custom-workspace"><div class="custom-controls" data-custom-tab="${tab}">${controls}</div>${previewMarkup(state, { ...ui, customTab: tab })}${statsMarkup(state, ui)}</div>
     <div class="custom-context"><span>Atelier visuel de Relay Chronicles</span><p>Armure complète et modules ME1. Revêtements et retouche en cours de partie : extensions cosmétiques de cette adaptation.</p></div>`;

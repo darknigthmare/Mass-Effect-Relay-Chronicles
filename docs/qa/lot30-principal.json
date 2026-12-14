@@ -1,0 +1,651 @@
+{
+  "baseCommit": "816ce2368c714c0ab3fc8b2091c97c766b5f7628",
+  "verifiedAt": "2026-12-14T04:01:51.680819+00:00",
+  "passed": true,
+  "scope": "Catalogue principal de la campagne ME1. Les tests natifs et parcours navigateur ont réussi. Seuls les critères inscrits dans checks sont validés. Les fiches dans prototypes restent ouvertes. Aucun statut artistique ne change.",
+  "native": {
+    "command": "node --test --test-concurrency=1 tests/commando-topics.test.js tests/mission-dialogues.test.js tests/ship-dispatch.test.js tests/dialogue-resume.test.js tests/lot30-visuels.test.js",
+    "version": "v24.19.0",
+    "passed": 38,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "checks": [
+    {
+      "id": "DIA-chakwas-etat-de-shepard",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Échange médical après la vision.",
+      "exactCriterion": "Portrait et animation cohérents avec le lieu.",
+      "observed": "Après la balise, la consultation sur le pont médical affiche la case de Chakwas au bon ratio et un tracé de constantes animé, désactivé en mouvement réduit. Le portrait reste fixe.",
+      "limits": "L’animation concerne les constantes médicales. La scène réutilise le portrait et ne propose ni nouvelle pose ni synchronisation labiale.",
+      "implementationPaths": [
+        "src/story-data.js",
+        "src/story.js",
+        "src/commando-topics.js",
+        "src/commando-consultation.css",
+        "src/main.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/commando-topics.test.js",
+          "sha256": "bc36a10dd9645193cc803137fb3c0cd958b97eb26997ddb504819a7b5276f9b9"
+        },
+        {
+          "path": "tests/helpers/commando-topics.js",
+          "sha256": "1558b7db1ff5aeea2a4d7dffae504124d1cff8bb9c404538f06ea0360e32beda"
+        },
+        {
+          "path": "scripts/lot30-commando-browser.mjs",
+          "sha256": "238e8d90677a9b1ef1ed54ceaf9b8dda1b591ba1595950a482032d1ddc863734"
+        },
+        {
+          "path": "docs/lot30/qa/commando.json",
+          "sha256": "d1169f6a1cd2e852741358aec89b9ebf75134f280210130fb2c314a8a1ae1721"
+        },
+        {
+          "path": "docs/lot30/qa/commando-infirmerie.png",
+          "sha256": "2f71cacdd3a73cc739c3b15e0a55884ca58f41a01482b8e0acbe237212bd5775"
+        }
+      ],
+      "note": "Après Eden Prime, Chakwas interroge Shepard sur sa vision. Son portrait accompagne le tracé animé du moniteur de l’infirmerie. Portrait fixe."
+    },
+    {
+      "id": "DIA-ashley-apres-recrutement",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Réactions à la perte de son unité.",
+      "exactCriterion": "Variantes selon le ton adopté sur Eden Prime.",
+      "observed": "Après annulation et reprise du soutien, le ton choisi sur Eden Prime est reconnu à bord. Les tests natifs comparent les trois tons et les anciennes sauvegardes.",
+      "limits": "La variante dépend de l’accueil sur Eden Prime. Une sauvegarde antérieure sans ton conserve une réplique neutre. Le texte est adapté.",
+      "implementationPaths": [
+        "src/story-data.js",
+        "src/story.js",
+        "src/commando-topics.js",
+        "src/commando-consultation.css",
+        "src/main.js",
+        "src/eden-prologue.js",
+        "src/advance-progression.js",
+        "src/state.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/commando-topics.test.js",
+          "sha256": "bc36a10dd9645193cc803137fb3c0cd958b97eb26997ddb504819a7b5276f9b9"
+        },
+        {
+          "path": "tests/helpers/commando-topics.js",
+          "sha256": "1558b7db1ff5aeea2a4d7dffae504124d1cff8bb9c404538f06ea0360e32beda"
+        },
+        {
+          "path": "scripts/lot30-commando-browser.mjs",
+          "sha256": "238e8d90677a9b1ef1ed54ceaf9b8dda1b591ba1595950a482032d1ddc863734"
+        },
+        {
+          "path": "docs/lot30/qa/commando.json",
+          "sha256": "d1169f6a1cd2e852741358aec89b9ebf75134f280210130fb2c314a8a1ae1721"
+        },
+        {
+          "path": "docs/lot30/qa/commando-soutien.json",
+          "sha256": "bc04ed414adb52f06bc938956ff28be3d3e823ca877591ac6d6c72430cf13231"
+        }
+      ],
+      "note": "Ashley revient sur la perte de son unité selon les mots de Shepard sur Eden Prime. Trois tons possibles et une réponse neutre pour les anciennes parties."
+    },
+    {
+      "id": "DIA-anderson-transmission",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Passation du commandement.",
+      "exactCriterion": "Débloquer le Normandy au terme de la scène.",
+      "observed": "La confirmation finale transfère le commandement, ramène le commando à bord et ouvre le poste de briefing de Joker. Préparer Féros ne décide pas encore de la destination.",
+      "limits": "Le déblocage concerne le commandement du Normandy et ses ordres de vol. Le vaisseau reste accessible pour le prologue et les missions autorisées avant la passation.",
+      "implementationPaths": [
+        "src/continuation-dialogues.js",
+        "src/commando-consultation.css",
+        "src/advance-travel-ui.js",
+        "src/advance-progression.js",
+        "src/main.js",
+        "src/state.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/commando-topics.test.js",
+          "sha256": "bc36a10dd9645193cc803137fb3c0cd958b97eb26997ddb504819a7b5276f9b9"
+        },
+        {
+          "path": "tests/helpers/commando-topics.js",
+          "sha256": "1558b7db1ff5aeea2a4d7dffae504124d1cff8bb9c404538f06ea0360e32beda"
+        },
+        {
+          "path": "scripts/lot30-commando-browser.mjs",
+          "sha256": "238e8d90677a9b1ef1ed54ceaf9b8dda1b591ba1595950a482032d1ddc863734"
+        },
+        {
+          "path": "docs/lot30/qa/commando.json",
+          "sha256": "d1169f6a1cd2e852741358aec89b9ebf75134f280210130fb2c314a8a1ae1721"
+        },
+        {
+          "path": "docs/lot30/qa/commando-ordres.png",
+          "sha256": "290cb1f61f2974f204653cd71ea8412369f0a51ba4a11c7fb8d6456f1c5f32d8"
+        }
+      ],
+      "note": "La confirmation finale d’Anderson ouvre le poste de commandement du Normandy et les ordres de vol. L’équipage peut déjà circuler à bord au prologue."
+    },
+    {
+      "id": "DIA-wrex-genophage",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Échange sur les Krogans.",
+      "exactCriterion": "Nuances et positions conservées dans la réécriture concise.",
+      "observed": "Le constat démographique et la critique des clans mènent à une réponse sur la survie du peuple. L’autre voie aborde le passé de mercenaire. Réécriture originale.",
+      "limits": "La réécriture conserve le désaccord entre clans et l’espoir de Wrex pour les générations futures. Aucune transcription intégrale ni nouvelle animation.",
+      "implementationPaths": [
+        "src/story-data.js",
+        "src/story.js",
+        "src/commando-topics.js",
+        "src/commando-consultation.css",
+        "src/main.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/commando-topics.test.js",
+          "sha256": "bc36a10dd9645193cc803137fb3c0cd958b97eb26997ddb504819a7b5276f9b9"
+        },
+        {
+          "path": "tests/helpers/commando-topics.js",
+          "sha256": "1558b7db1ff5aeea2a4d7dffae504124d1cff8bb9c404538f06ea0360e32beda"
+        },
+        {
+          "path": "scripts/lot30-commando-browser.mjs",
+          "sha256": "238e8d90677a9b1ef1ed54ceaf9b8dda1b591ba1595950a482032d1ddc863734"
+        },
+        {
+          "path": "docs/lot30/qa/commando.json",
+          "sha256": "d1169f6a1cd2e852741358aec89b9ebf75134f280210130fb2c314a8a1ae1721"
+        }
+      ],
+      "note": "Wrex évoque le sort des enfants krogans, les querelles des clans et l’espoir d’un remède. Shepard peut l’interroger sur la réunion des clans ou sur leur avenir."
+    },
+    {
+      "id": "DIA-ashley-famille",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Dialogue sur sa famille et son service.",
+      "exactCriterion": "Ton personnel distinct du briefing militaire.",
+      "observed": "Le sujet sur les messages de ses sœurs mène à une confidence sur les absences aux anniversaires. La réponse persiste à la relecture sur écran étroit.",
+      "limits": "Conversation familiale originale dans la campagne ME1. Elle ne couvre pas toute la biographie d’Ashley ni les scènes de relation.",
+      "implementationPaths": [
+        "src/story-data.js",
+        "src/story.js",
+        "src/commando-topics.js",
+        "src/commando-consultation.css",
+        "src/main.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/commando-topics.test.js",
+          "sha256": "bc36a10dd9645193cc803137fb3c0cd958b97eb26997ddb504819a7b5276f9b9"
+        },
+        {
+          "path": "tests/helpers/commando-topics.js",
+          "sha256": "1558b7db1ff5aeea2a4d7dffae504124d1cff8bb9c404538f06ea0360e32beda"
+        },
+        {
+          "path": "scripts/lot30-commando-browser.mjs",
+          "sha256": "238e8d90677a9b1ef1ed54ceaf9b8dda1b591ba1595950a482032d1ddc863734"
+        },
+        {
+          "path": "docs/lot30/qa/commando.json",
+          "sha256": "d1169f6a1cd2e852741358aec89b9ebf75134f280210130fb2c314a8a1ae1721"
+        }
+      ],
+      "note": "Ashley raconte ses échanges de lettres avec ses sœurs et les anniversaires manqués pendant le service. Deux réponses personnelles au choix."
+    },
+    {
+      "id": "DIA-colons-de-zhu-s-hope",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Demandes et inquiétudes locales.",
+      "exactCriterion": "Disponibilité liée à la survie des interlocuteurs.",
+      "observed": "Après le Thorien, seules Arcelia et Macha peuvent répondre dans ce parcours. Davin est absent. Souvenir de Macha puis retour sur le terrain, bilan conservé.",
+      "limits": "Trois interlocuteurs identifiés sur Féros après la confrontation. Les autres habitants ne reçoivent pas de dialogue individuel.",
+      "implementationPaths": [
+        "src/advance-feros.js",
+        "src/horizon-characters.js",
+        "src/main.js",
+        "src/state.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/mission-dialogues.test.js",
+          "sha256": "e53194badd294e5724fbeee8fda857fc3385055a73eb237a0197933e4d9c62c5"
+        },
+        {
+          "path": "tests/helpers/mission-dialogues.js",
+          "sha256": "3892af155e0df073baad424c08e01669be605500e2ee281ddd7d3701a67cceb3"
+        },
+        {
+          "path": "tests/helpers/campaign-links.js",
+          "sha256": "fb4c5d21c6267de76611cd3374f1a0149874b7441165b9e8bedf78e321a1e293"
+        },
+        {
+          "path": "scripts/helpers/campaign-battle.mjs",
+          "sha256": "86e1b873a52cbcd2e16bedafabb70e8cab5be6c4271a97d8a8346051c958960c"
+        },
+        {
+          "path": "scripts/lot30-mission-browser.mjs",
+          "sha256": "3371f78a90681d03f65772a59a167f0192df44a74a65b282a43267e86587f3fb"
+        },
+        {
+          "path": "docs/lot30/qa/mission.json",
+          "sha256": "e8e48cd87132bd0ce3a4a361b2cc59c0507f5dd3921f2bcd61dd5a5c81dedba8"
+        }
+      ],
+      "note": "À Zhu’s Hope, Macha, Arcelia et Davin peuvent évoquer les besoins du quartier et leurs souvenirs du Thorien si la personne a survécu."
+    },
+    {
+      "id": "DIA-benezia-revelations",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Moments de lucidité pendant la confrontation.",
+      "exactCriterion": "Combats et dialogues ne se déclenchent pas ensemble.",
+      "observed": "Question sur la mémoire, réponse sur le signal, victoire ATB enregistrée et dernier échange après fermeture du combat. Retour au laboratoire.",
+      "limits": "La dernière confidence vient après la victoire. Bénézia conserve le symbole générique. L’intervention de Liara dépend du groupe déployé.",
+      "implementationPaths": [
+        "src/mission-dialogues.js",
+        "src/main.js",
+        "src/state.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/mission-dialogues.test.js",
+          "sha256": "e53194badd294e5724fbeee8fda857fc3385055a73eb237a0197933e4d9c62c5"
+        },
+        {
+          "path": "tests/helpers/mission-dialogues.js",
+          "sha256": "3892af155e0df073baad424c08e01669be605500e2ee281ddd7d3701a67cceb3"
+        },
+        {
+          "path": "tests/helpers/campaign-links.js",
+          "sha256": "fb4c5d21c6267de76611cd3374f1a0149874b7441165b9e8bedf78e321a1e293"
+        },
+        {
+          "path": "scripts/helpers/campaign-battle.mjs",
+          "sha256": "86e1b873a52cbcd2e16bedafabb70e8cab5be6c4271a97d8a8346051c958960c"
+        },
+        {
+          "path": "scripts/lot30-mission-browser.mjs",
+          "sha256": "3371f78a90681d03f65772a59a167f0192df44a74a65b282a43267e86587f3fb"
+        },
+        {
+          "path": "docs/lot30/qa/mission.json",
+          "sha256": "e8e48cd87132bd0ce3a4a361b2cc59c0507f5dd3921f2bcd61dd5a5c81dedba8"
+        },
+        {
+          "path": "docs/lot30/qa/mission-benezia.png",
+          "sha256": "b1bcbaa6a04dac37a85776fce07c4d4e6c25e4938b6f12156f353f0466959e18"
+        }
+      ],
+      "note": "Sur Novéria, Bénézia reprend ses esprits avant le combat puis après la victoire. L’échange se termine avant le déclenchement du combat."
+    },
+    {
+      "id": "DIA-wrex-virmire",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Conflit sur les expériences de Saren.",
+      "exactCriterion": "Persuasion conditionnelle vérifiée.",
+      "observed": "Retour sans bloquer le choix, question sur les cuves et réponse conciliante sauvegardée avant le premier combat. Pression indisponible avec son motif.",
+      "limits": "L’échange est réservé à Wrex recruté et vivant. Une trêve reste possible sans le seuil de persuasion. Les autres issues de son histoire restent hors de ce contrôle.",
+      "implementationPaths": [
+        "src/mission-dialogues.js",
+        "src/main.js",
+        "src/state.js",
+        "src/commando-consultation.css"
+      ],
+      "proofs": [
+        {
+          "path": "tests/mission-dialogues.test.js",
+          "sha256": "e53194badd294e5724fbeee8fda857fc3385055a73eb237a0197933e4d9c62c5"
+        },
+        {
+          "path": "tests/helpers/mission-dialogues.js",
+          "sha256": "3892af155e0df073baad424c08e01669be605500e2ee281ddd7d3701a67cceb3"
+        },
+        {
+          "path": "tests/helpers/campaign-links.js",
+          "sha256": "fb4c5d21c6267de76611cd3374f1a0149874b7441165b9e8bedf78e321a1e293"
+        },
+        {
+          "path": "scripts/helpers/campaign-battle.mjs",
+          "sha256": "86e1b873a52cbcd2e16bedafabb70e8cab5be6c4271a97d8a8346051c958960c"
+        },
+        {
+          "path": "scripts/lot30-mission-browser.mjs",
+          "sha256": "3371f78a90681d03f65772a59a167f0192df44a74a65b282a43267e86587f3fb"
+        },
+        {
+          "path": "docs/lot30/qa/mission.json",
+          "sha256": "e8e48cd87132bd0ce3a4a361b2cc59c0507f5dd3921f2bcd61dd5a5c81dedba8"
+        }
+      ],
+      "note": "Wrex conteste la destruction du laboratoire. La persuasion dépend de la réputation et la confiance peut s’appuyer sur une discussion préalable du génophage."
+    },
+    {
+      "id": "DIA-saren-final",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Confrontation verbale avant l’issue.",
+      "exactCriterion": "Persuasion et échec mènent à un état jouable.",
+      "observed": "Deux entrées en combat après négociation. Le bouclier initial passe à la moitié du maximum en cas de persuasion et reste plein après le refus.",
+      "limits": "Le dialogue agit sur le début de la rencontre finale de la campagne. La variante condensée conserve le même adversaire dans les deux cas.",
+      "implementationPaths": [
+        "src/mission-dialogues.js",
+        "src/main.js",
+        "src/state.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/mission-dialogues.test.js",
+          "sha256": "e53194badd294e5724fbeee8fda857fc3385055a73eb237a0197933e4d9c62c5"
+        },
+        {
+          "path": "tests/helpers/mission-dialogues.js",
+          "sha256": "3892af155e0df073baad424c08e01669be605500e2ee281ddd7d3701a67cceb3"
+        },
+        {
+          "path": "tests/helpers/campaign-links.js",
+          "sha256": "fb4c5d21c6267de76611cd3374f1a0149874b7441165b9e8bedf78e321a1e293"
+        },
+        {
+          "path": "scripts/helpers/campaign-battle.mjs",
+          "sha256": "86e1b873a52cbcd2e16bedafabb70e8cab5be6c4271a97d8a8346051c958960c"
+        },
+        {
+          "path": "scripts/lot30-mission-browser.mjs",
+          "sha256": "3371f78a90681d03f65772a59a167f0192df44a74a65b282a43267e86587f3fb"
+        },
+        {
+          "path": "docs/lot30/qa/mission.json",
+          "sha256": "e8e48cd87132bd0ce3a4a361b2cc59c0507f5dd3921f2bcd61dd5a5c81dedba8"
+        }
+      ],
+      "note": "Saren peut résister ou céder à la persuasion. La rencontre finale reste jouable, avec un bouclier de départ complet en cas de refus et réduit de moitié en cas de succès."
+    },
+    {
+      "id": "DIA-apres-virmire",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Deuil et réactions des survivants.",
+      "exactCriterion": "Personnage perdu absent de chaque variante.",
+      "observed": "Deux extractions alternatives et deux réponses distinctes, relecture et refus d’une nouvelle décision après import. Groupe et inventaire conservés.",
+      "limits": "Les deux issues du sauvetage déterminent le portrait et la prise de parole. Les réactions couvrent le retour à bord, sans reconstituer toutes les scènes de deuil.",
+      "implementationPaths": [
+        "src/ship-dispatch.js",
+        "src/ship-dispatch-ui.js",
+        "src/main.js",
+        "src/state.js",
+        "src/completion-narrative.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/ship-dispatch.test.js",
+          "sha256": "855c2392ffddf551c5969f0b4b8d5abff0b019c3d5b084d5c870860713204cb5"
+        },
+        {
+          "path": "tests/helpers/ship-dispatch.js",
+          "sha256": "1e1c5b0f32a0209b25e104370067091bd564feb351226b6277508d3b62b25814"
+        },
+        {
+          "path": "scripts/lot30-deuil-browser.mjs",
+          "sha256": "e907c1c793e30224b8bc1ffbb932b535cc3defa11f36202f0e14429402cf3905"
+        },
+        {
+          "path": "docs/lot30/qa/deuil.json",
+          "sha256": "b67f441da1c184f65a871146efe2b46f5a5df268dbd112c988e40f36ca0c974d"
+        }
+      ],
+      "note": "Après Virmire, seul le membre du binôme revenu à bord participe au deuil. Shepard peut lui proposer de retrouver le groupe ou d’écrire à la famille."
+    },
+    {
+      "id": "DIA-conseil-apres-virmire",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rapport politique et frustration.",
+      "exactCriterion": "Réponse selon les événements accomplis.",
+      "observed": "Deux rapports joués dans le même parcours avant et après Novéria. Le Conseil réclame d’abord le dossier absent puis se prononce sur les trois enquêtes. Frustration de Shepard visible.",
+      "limits": "La scène politique résume les événements de la campagne ME1. Elle ne transfère aucune décision vers un autre épisode.",
+      "implementationPaths": [
+        "src/ship-dispatch.js",
+        "src/ship-dispatch-ui.js",
+        "src/main.js",
+        "src/state.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/ship-dispatch.test.js",
+          "sha256": "855c2392ffddf551c5969f0b4b8d5abff0b019c3d5b084d5c870860713204cb5"
+        },
+        {
+          "path": "tests/helpers/ship-dispatch.js",
+          "sha256": "1e1c5b0f32a0209b25e104370067091bd564feb351226b6277508d3b62b25814"
+        },
+        {
+          "path": "scripts/lot30-deuil-browser.mjs",
+          "sha256": "e907c1c793e30224b8bc1ffbb932b535cc3defa11f36202f0e14429402cf3905"
+        },
+        {
+          "path": "docs/lot30/qa/deuil.json",
+          "sha256": "b67f441da1c184f65a871146efe2b46f5a5df268dbd112c988e40f36ca0c974d"
+        }
+      ],
+      "note": "Le Conseil réagit aux enquêtes terminées et aux décisions de Shepard. Une dernière enquête peut donner lieu à une actualisation du rapport."
+    },
+    {
+      "id": "DIA-annonce-d-ascenseur",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Actualités et conversations dans les transitions.",
+      "exactCriterion": "Éviter répétition et audio superposé.",
+      "observed": "Actualité et réplique sur le canal unique de sous-titres. Le trajet rejoué après import ne répète pas le bulletin. Aucun son dédié.",
+      "limits": "Transition du Normandy vers la Citadelle. Les répliques textuelles se succèdent sans doublage ni ajout de piste audio.",
+      "implementationPaths": [
+        "src/ship-dispatch.js",
+        "src/continuation-banter.js",
+        "src/main.js",
+        "src/state.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/ship-dispatch.test.js",
+          "sha256": "855c2392ffddf551c5969f0b4b8d5abff0b019c3d5b084d5c870860713204cb5"
+        },
+        {
+          "path": "tests/helpers/ship-dispatch.js",
+          "sha256": "1e1c5b0f32a0209b25e104370067091bd564feb351226b6277508d3b62b25814"
+        },
+        {
+          "path": "scripts/lot30-deuil-browser.mjs",
+          "sha256": "e907c1c793e30224b8bc1ffbb932b535cc3defa11f36202f0e14429402cf3905"
+        },
+        {
+          "path": "docs/lot30/qa/deuil.json",
+          "sha256": "b67f441da1c184f65a871146efe2b46f5a5df268dbd112c988e40f36ca0c974d"
+        }
+      ],
+      "note": "À l’arrivée à la Citadelle, un bulletin du dernier chapitre est suivi d’une réaction du groupe. Chaque bulletin est mémorisé pour éviter les doublons."
+    },
+    {
+      "id": "DIA-reponse-au-joueur-inactif",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Dialogue interrompu puis repris proprement.",
+      "exactCriterion": "Sauvegarde et reprise à un nœud valide.",
+      "observed": "Question non tranchée conservée après suspension, copie manuelle et retour au titre. La réponse enregistrée revient mot pour mot après rechargement de la page. Aucun second choix ou gain de ressources. Export depuis la pause, reprise tactile du point manuel antérieur, seconde branche indépendante et effacement du repère en revenant au commando.",
+      "limits": "Le parcours sur une compilation intermédiaire couvre la reprise de sujets, avant et après réponse. Les décisions de mission et les combats gardent leurs propres règles.",
+      "implementationPaths": [
+        "src/dialogue-resume.js",
+        "src/dialogue-resume.css",
+        "src/gamepad-controls.js",
+        "src/story.js",
+        "src/state.js",
+        "src/main.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/dialogue-resume.test.js",
+          "sha256": "507b1590211d3cf9d47534886f4d705cfdb5c7b33b32ec0e98a9071bab50fdcd"
+        },
+        {
+          "path": "tests/helpers/dialogue-resume.js",
+          "sha256": "b845eaa531db1359c6a2324f4364e01065584ce9eb47fb44f8b25f994a599504"
+        },
+        {
+          "path": "scripts/lot30-reprise-browser.mjs",
+          "sha256": "2b6113995d97796ba813330edc571eb42184922e2640ffd8c1eb933c4c1c26db"
+        },
+        {
+          "path": "docs/lot30/qa/reprise.json",
+          "sha256": "fd7fada4db41ef50c4d72120cc410e28aee2befbcfcf808855dd321ebdea8830"
+        },
+        {
+          "path": "docs/lot30/qa/pause-mobile.png",
+          "sha256": "3d991773dd4bccbc43cf4c979115ed1bbbc16eb0d1d4a227cc61fa936e213cee"
+        }
+      ],
+      "note": "Un rappel après 45 secondes d’inactivité laisse la réponse libre. La sauvegarde permet de reprendre au sujet ou à la réponse mémorisée après vérification du nœud."
+    }
+  ],
+  "prototypes": [
+    {
+      "id": "QA-source-de-costume",
+      "fromStatus": "Défini",
+      "toStatus": "Prototype",
+      "passed": false,
+      "exactDescription": "Comparer chaque tenue aux captures de son épisode.",
+      "exactCriterion": "Aucune tenue de ME3 déclarée ME1 par erreur.",
+      "observed": "Les 16 fiches de protection de l’atelier compilé correspondent à cinq familles du catalogue ME1. Les 25 ensembles ME2, ME3 et Andromeda conservent leurs sources séparées.",
+      "limits": "Les sources des cinq familles et les identifiants des autres épisodes confirment la classification interne. La revue des captures par épisode reste à faire.",
+      "implementationPaths": [
+        "src/customization-visuals.js",
+        "src/customization-ui.js",
+        "src/customization-ui.css",
+        "src/loadout.js",
+        "src/universe-equipment.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/lot30-visuels.test.js",
+          "sha256": "b35921c5b9db5b04aa94f463aec644c2133b0337fa8e28efe59030083cd2464c"
+        },
+        {
+          "path": "scripts/lot30-visuels-checks.mjs",
+          "sha256": "a9afcf777e839cf31145ad3df41c85d0829e878802b0e0f6f77492dc525c92ae"
+        },
+        {
+          "path": "docs/lot30/visuels.md",
+          "sha256": "62a39042f65620d50de0b3d7f645e736e97d60cce167d47f1c0f5ec832c7e46d"
+        },
+        {
+          "path": "scripts/lot30-visuels-browser.mjs",
+          "sha256": "7e305e9df5b778ed2c38558988a9672386d85cde3335edcab90088c94a3e6b5e"
+        },
+        {
+          "path": "docs/lot30/qa/visuels.json",
+          "sha256": "f167e86a98da3a29bcdf6df4e49c66578d4d13c95a8b3c95bf504e423f2d1398"
+        }
+      ],
+      "note": "Les 16 tenues ME1 couvrent cinq familles. Les 25 ensembles des autres épisodes restent séparés. La comparaison de chaque tenue aux captures reste à faire."
+    },
+    {
+      "id": "QA-rapport-de-tailles",
+      "fromStatus": "Prototype",
+      "toStatus": "Prototype",
+      "passed": false,
+      "exactDescription": "Comparer humain, turien, krogan, geth lourd et décor.",
+      "exactCriterion": "Échelle cohérente avec les références disponibles.",
+      "observed": "40 mesures sur les quatre poses et la couverture de deux groupes à Novéria et Féros. Hauteurs visibles, ancrage au sol, rapports entre silhouettes et trois caisses proches par arène.",
+      "limits": "Les mesures WebGL décrivent la scène locale. Aucune comparaison à une échelle commune avec des prises de vue de référence ne permet de certifier les écarts.",
+      "implementationPaths": [
+        "src/world.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/lot30-visuels.test.js",
+          "sha256": "b35921c5b9db5b04aa94f463aec644c2133b0337fa8e28efe59030083cd2464c"
+        },
+        {
+          "path": "scripts/lot30-visuels-checks.mjs",
+          "sha256": "a9afcf777e839cf31145ad3df41c85d0829e878802b0e0f6f77492dc525c92ae"
+        },
+        {
+          "path": "docs/lot30/visuels.md",
+          "sha256": "62a39042f65620d50de0b3d7f645e736e97d60cce167d47f1c0f5ec832c7e46d"
+        },
+        {
+          "path": "scripts/lot30-visuels-browser.mjs",
+          "sha256": "7e305e9df5b778ed2c38558988a9672386d85cde3335edcab90088c94a3e6b5e"
+        },
+        {
+          "path": "docs/lot30/qa/visuels.json",
+          "sha256": "f167e86a98da3a29bcdf6df4e49c66578d4d13c95a8b3c95bf504e423f2d1398"
+        }
+      ],
+      "note": "40 mesures des silhouettes et des appuis à Novéria et Féros. Une référence commune aux personnages et au décor reste nécessaire pour comparer les proportions."
+    },
+    {
+      "id": "CUST-QA-art-review",
+      "fromStatus": "Défini",
+      "toStatus": "Prototype",
+      "passed": false,
+      "exactDescription": "Comparer chaque silhouette, détail d’armure, arme et coiffure aux références de son opus.",
+      "exactCriterion": "Documenter les différences et conserver le statut à produire jusqu’au contrôle des vues et animations.",
+      "observed": "Deux apparences, quatre directions et quatre poses par apparence contrôlées sur le canevas du jeu compilé. Comparaison des pixels après changement de coiffure, teint et casque, retour à la configuration actuelle et au brouillon.",
+      "limits": "Le contrôle technique ne couvre pas tous les détails graphiques, toutes les vues ni les animations de chaque variante. La dépendance CUST-ART-faithful-variants reste ouverte.",
+      "implementationPaths": [
+        "src/customization-visuals.js",
+        "src/customization-ui.js",
+        "src/customization-ui.css",
+        "src/customization-render.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/lot30-visuels.test.js",
+          "sha256": "b35921c5b9db5b04aa94f463aec644c2133b0337fa8e28efe59030083cd2464c"
+        },
+        {
+          "path": "scripts/lot30-visuels-checks.mjs",
+          "sha256": "a9afcf777e839cf31145ad3df41c85d0829e878802b0e0f6f77492dc525c92ae"
+        },
+        {
+          "path": "docs/lot30/visuels.md",
+          "sha256": "62a39042f65620d50de0b3d7f645e736e97d60cce167d47f1c0f5ec832c7e46d"
+        },
+        {
+          "path": "scripts/lot30-visuels-browser.mjs",
+          "sha256": "7e305e9df5b778ed2c38558988a9672386d85cde3335edcab90088c94a3e6b5e"
+        },
+        {
+          "path": "docs/lot30/qa/visuels.json",
+          "sha256": "f167e86a98da3a29bcdf6df4e49c66578d4d13c95a8b3c95bf504e423f2d1398"
+        }
+      ],
+      "note": "Deux apparences, quatre vues et quatre poses contrôlées. Les silhouettes partagées et les animations de chaque variante restent à comparer aux références."
+    }
+  ]
+}

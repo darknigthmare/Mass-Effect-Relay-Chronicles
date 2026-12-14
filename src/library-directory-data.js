@@ -8,7 +8,7 @@ export const PUBLICATIONS = Object.freeze({
     'Fascicule nº 1',
     'RED-S-AUTHOR1',
     'J. J. Miller, scénario · Mac Walters, histoire · Omar Francia, dessin',
-    'Daryl Manrayk',
+    'Daryl Mandryk',
   ],
   EVO: [
     '2011-01-19',

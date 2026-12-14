@@ -1,3 +1,4 @@
+import { fightCampaignBattle } from './helpers/campaign-battle.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -21,36 +22,17 @@ async function interact(id){await page.evaluate(p=>window.__RELAY_TEST__.interac
 async function validateSave(){return page.evaluate(async()=>{const {decodeSave,encodeSave}=await import('/src/state.js');const s=window.__RELAY_TEST__.getState();const loaded=decodeSave(encodeSave(s));if(!loaded)throw Error('State is no longer serializable after '+s.zone);return{zone:loaded.zone,completed:loaded.completed.length,cleared:loaded.cleared.length};});}
 async function battle(id){
   await page.evaluate(p=>window.__RELAY_TEST__.startBattle(p),id);
-  const result=await page.evaluate(async()=>{
-    const {getActions,performAction,tickBattle,summarizeBattle}=await import('/src/combat.js');
-    const qa=window.__RELAY_TEST__, b=qa.getBattle();
-    if(!b)throw Error('Battle did not start');
-    let iterations=0;
-    while(!b.winner&&iterations++<6000){
-      for(const a of b.actors.filter(a=>a.team==='party'&&a.hp>0)){
-        const available=getActions(b,a.id).filter(x=>x.available);
-        if(!available.length)continue;
-        const party=b.actors.filter(x=>x.team==='party'),enemies=b.actors.filter(x=>x.team==='enemy'&&x.hp>0);
-        const target=enemies.find(x=>!x.statuses.stasis)||enemies[0];
-        if(!target)break;
-        const low=party.filter(x=>x.hp>0).sort((x,y)=>x.hp/x.maxHp-y.hp/y.maxHp)[0];
-        const priorities=[];
-        if(party.some(x=>x.hp<=0))priorities.push(['unity',a.id]);
-        if(low.hp/low.maxHp<.42)priorities.push(['medigel',low.id]);
-        if(target.shield>0)priorities.push(['overload',target.id]);
-        if(target.statuses.lift>0||target.statuses.singularity>0)priorities.push(['throw',target.id]);
-        priorities.push(['signature',target.id],['warp',target.id],['burst',target.id],['shoot',target.id],['throw',target.id],['overload',target.id],['barrier',a.id],['cover',a.id]);
-        for(const [actionId,targetId] of priorities){if(!available.some(x=>x.id===actionId))continue;const r=performAction(b,{actorId:a.id,actionId,targetId});if(r.ok)break;}
-      }
-      tickBattle(b,.5);
-    }
-    qa.step(.001);
-    return {...summarizeBattle(b),iterations};
-  });
+  const reply={'virmire:encounter-1':'truce','noveria:boss':'influence','citadel-finale:boss':'refused'}[id];
+  if(reply&&await page.locator('[data-conversation-id^="mission-"]').count()){
+    await page.locator(`[data-reply-id="${reply}"]`).press('Enter');
+    await page.locator('[data-reply-id=start]').press('Enter');
+  }
+  const result=await fightCampaignBattle(page);
   assert.equal(result.winner,'party',`Legitimate victory at ${id}`);
   encounters.push({id,winner:result.winner,seconds:Math.round(result.elapsed),actions:result.actionCount});
   await page.locator('[data-do="claim-victory"]').click();
   if(id==='eden-prime:encounter-1')await clickChoice();
+  if(id==='noveria:boss'&&await page.locator('[data-current-topic=aftermath]').count())await page.locator('[data-reply-id=return]').press('Enter');
   await validateSave();
   console.log(JSON.stringify(encounters.at(-1)));
 }

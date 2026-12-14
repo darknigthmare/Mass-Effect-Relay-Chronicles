@@ -9381,7 +9381,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Prototype",
+      "status": "Validé",
       "assetStatus": "Prototype",
       "reference": "Réécriture de production à valider contre la scène ME1 ; pas de transcription intégrale fournie.",
       "sourceId": "PROJECT",
@@ -9393,7 +9393,26 @@
       "plannedPath": "content/dialogues/DIA-chakwas-etat-de-shepard.json",
       "assetPath": "src/story-data.js",
       "gameKey": "STORY_CONVERSATIONS.chakwas",
-      "notes": "Sujet sur la vision disponible après Eden Prime et conservé dans l’historique. Portrait statique ; animation, scène médicale et texte intégral restent à produire. Texte français réécrit, sans certification mot à mot. Contrôles : tests/story.test.js, tests/recruitment.test.js, tests/story-world.test.js et scripts/story-browser.mjs ; preuve conservée dans docs/qa/story-and-recruitment-report.json."
+      "notes": "Sujet sur la vision disponible après Eden Prime et conservé dans l’historique. Portrait statique ; animation, scène médicale et texte intégral restent à produire. Texte français réécrit, sans certification mot à mot. Contrôles : tests/story.test.js, tests/recruitment.test.js, tests/story-world.test.js et scripts/story-browser.mjs ; preuve conservée dans docs/qa/story-and-recruitment-report.json.\nLot 30 · Après Eden Prime, Chakwas interroge Shepard sur sa vision. Son portrait accompagne le tracé animé du moniteur de l’infirmerie. Portrait fixe.",
+      "implementationPaths": [
+        "src/story-data.js",
+        "src/story.js",
+        "src/commando-topics.js",
+        "src/commando-consultation.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/commando-topics.test.js",
+        "tests/helpers/commando-topics.js",
+        "scripts/lot30-commando-browser.mjs",
+        "docs/lot30/qa/commando.json",
+        "docs/lot30/qa/commando-infirmerie.png",
+        "docs/qa/lot30-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-principal.json",
+        "sha256": "275ce85620a8d6896eb915aa70e600a05cef8ab30b9c9fda21d984ce27a9fcab"
+      }
     },
     {
       "id": "DIA-ashley-apres-recrutement",
@@ -9402,7 +9421,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Prototype",
+      "status": "Validé",
       "assetStatus": "Prototype",
       "reference": "Réécriture de production à valider contre la scène ME1 ; pas de transcription intégrale fournie.",
       "sourceId": "PROJECT",
@@ -9414,7 +9433,29 @@
       "plannedPath": "content/dialogues/DIA-ashley-apres-recrutement.json",
       "assetPath": "src/story-data.js",
       "gameKey": "STORY_CONVERSATIONS.ashley",
-      "notes": "Sujet sur la perte de son unité après recrutement, absent si elle est perdue. Les variantes selon le ton adopté sur Eden Prime ne sont pas encore implémentées. Texte français réécrit, sans certification mot à mot. Contrôles : tests/story.test.js, tests/recruitment.test.js, tests/story-world.test.js et scripts/story-browser.mjs ; preuve conservée dans docs/qa/story-and-recruitment-report.json."
+      "notes": "Sujet sur la perte de son unité après recrutement, absent si elle est perdue. Les variantes selon le ton adopté sur Eden Prime ne sont pas encore implémentées. Texte français réécrit, sans certification mot à mot. Contrôles : tests/story.test.js, tests/recruitment.test.js, tests/story-world.test.js et scripts/story-browser.mjs ; preuve conservée dans docs/qa/story-and-recruitment-report.json.\nLot 30 · Ashley revient sur la perte de son unité selon les mots de Shepard sur Eden Prime. Trois tons possibles et une réponse neutre pour les anciennes parties.",
+      "implementationPaths": [
+        "src/story-data.js",
+        "src/story.js",
+        "src/commando-topics.js",
+        "src/commando-consultation.css",
+        "src/main.js",
+        "src/eden-prologue.js",
+        "src/advance-progression.js",
+        "src/state.js"
+      ],
+      "evidence": [
+        "tests/commando-topics.test.js",
+        "tests/helpers/commando-topics.js",
+        "scripts/lot30-commando-browser.mjs",
+        "docs/lot30/qa/commando.json",
+        "docs/lot30/qa/commando-soutien.json",
+        "docs/qa/lot30-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-principal.json",
+        "sha256": "275ce85620a8d6896eb915aa70e600a05cef8ab30b9c9fda21d984ce27a9fcab"
+      }
     },
     {
       "id": "DIA-premiere-audience",
@@ -9583,7 +9624,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Prototype",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Réécriture de production à valider contre la scène ME1 ; pas de transcription intégrale fournie.",
       "sourceId": "PROJECT",
@@ -9595,18 +9636,32 @@
       "plannedPath": "content/dialogues/DIA-anderson-transmission.json",
       "assetPath": "src/continuation-dialogues.js",
       "gameKey": "getCampaignDialogue:investiture",
-      "notes": "Après l’intronisation, Anderson passe le commandement et présente les trois pistes. Seule sa confirmation finale déclenche completeZone(citadel), la récompense existante unique puis le retour au Normandy. La scène peut être relue après une interruption avant son terme sans gain intermédiaire. Texte et cinématique originaux complets restent à produire. Critère fonctionnel partiel ; 39 tests natifs ciblés réussis, parcours public DEV01 réussi (7 contrôles, 7 exports, 11 captures réellement ouvertes). Preuves : docs/qa/continuation-dialogues-native-01-report.json ; docs/qa/continuation-dialogues-public-dev-01-report.json ; docs/qa/continuation-dialogues-public-dev-01-review.json. Le Normandy reste accessible avant la passation ; son premier déblocage physique n’est pas réalisé. Les réserves artistiques et de transcription complète sont conservées ; aucun asset visuel nouveau n’est validé.",
+      "notes": "Après l’intronisation, Anderson passe le commandement et présente les trois pistes. Seule sa confirmation finale déclenche completeZone(citadel), la récompense existante unique puis le retour au Normandy. La scène peut être relue après une interruption avant son terme sans gain intermédiaire. Texte et cinématique originaux complets restent à produire. Critère fonctionnel partiel ; 39 tests natifs ciblés réussis, parcours public DEV01 réussi (7 contrôles, 7 exports, 11 captures réellement ouvertes). Preuves : docs/qa/continuation-dialogues-native-01-report.json ; docs/qa/continuation-dialogues-public-dev-01-report.json ; docs/qa/continuation-dialogues-public-dev-01-review.json. Le Normandy reste accessible avant la passation ; son premier déblocage physique n’est pas réalisé. Les réserves artistiques et de transcription complète sont conservées ; aucun asset visuel nouveau n’est validé.\nLot 30 · La confirmation finale d’Anderson ouvre le poste de commandement du Normandy et les ordres de vol. L’équipage peut déjà circuler à bord au prologue.",
       "implementationPaths": [
         "src/continuation-dialogues.js",
-        "src/main.js"
+        "src/main.js",
+        "src/commando-consultation.css",
+        "src/advance-travel-ui.js",
+        "src/advance-progression.js",
+        "src/state.js"
       ],
       "evidence": [
         "docs/qa/continuation-dialogues-native-01-report.json",
         "tests/continuation-dialogues.test.js",
         "docs/research/continuation-dialogues.md",
         "docs/qa/continuation-dialogues-public-dev-01-report.json",
-        "docs/qa/continuation-dialogues-public-dev-01-review.json"
-      ]
+        "docs/qa/continuation-dialogues-public-dev-01-review.json",
+        "tests/commando-topics.test.js",
+        "tests/helpers/commando-topics.js",
+        "scripts/lot30-commando-browser.mjs",
+        "docs/lot30/qa/commando.json",
+        "docs/lot30/qa/commando-ordres.png",
+        "docs/qa/lot30-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-principal.json",
+        "sha256": "275ce85620a8d6896eb915aa70e600a05cef8ab30b9c9fda21d984ce27a9fcab"
+      }
     },
     {
       "id": "DIA-tali-vie-de-la-flotte",
@@ -9648,7 +9703,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Prototype",
+      "status": "Validé",
       "assetStatus": "Prototype",
       "reference": "Réécriture de production à valider contre la scène ME1 ; pas de transcription intégrale fournie.",
       "sourceId": "PROJECT",
@@ -9660,7 +9715,25 @@
       "plannedPath": "content/dialogues/DIA-wrex-genophage.json",
       "assetPath": "src/story-data.js",
       "gameKey": "STORY_CONVERSATIONS.wrex",
-      "notes": "Sujet sur le génophage après recrutement. Présence et conversation conditionnées au compagnon. Réécriture courte à comparer avec l’original. Texte français réécrit, sans certification mot à mot. Contrôles : tests/story.test.js, tests/recruitment.test.js, tests/story-world.test.js et scripts/story-browser.mjs ; preuve conservée dans docs/qa/story-and-recruitment-report.json."
+      "notes": "Sujet sur le génophage après recrutement. Présence et conversation conditionnées au compagnon. Réécriture courte à comparer avec l’original. Texte français réécrit, sans certification mot à mot. Contrôles : tests/story.test.js, tests/recruitment.test.js, tests/story-world.test.js et scripts/story-browser.mjs ; preuve conservée dans docs/qa/story-and-recruitment-report.json.\nLot 30 · Wrex évoque le sort des enfants krogans, les querelles des clans et l’espoir d’un remède. Shepard peut l’interroger sur la réunion des clans ou sur leur avenir.",
+      "implementationPaths": [
+        "src/story-data.js",
+        "src/story.js",
+        "src/commando-topics.js",
+        "src/commando-consultation.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/commando-topics.test.js",
+        "tests/helpers/commando-topics.js",
+        "scripts/lot30-commando-browser.mjs",
+        "docs/lot30/qa/commando.json",
+        "docs/qa/lot30-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-principal.json",
+        "sha256": "275ce85620a8d6896eb915aa70e600a05cef8ab30b9c9fda21d984ce27a9fcab"
+      }
     },
     {
       "id": "DIA-garrus-procedures",
@@ -9768,7 +9841,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Prototype",
+      "status": "Validé",
       "assetStatus": "Prototype",
       "reference": "Réécriture de production à valider contre la scène ME1 ; pas de transcription intégrale fournie.",
       "sourceId": "PROJECT",
@@ -9780,7 +9853,25 @@
       "plannedPath": "content/dialogues/DIA-ashley-famille.json",
       "assetPath": "src/story-data.js",
       "gameKey": "STORY_CONVERSATIONS.ashley",
-      "notes": "Sujet personnel sur ses sœurs et le service de l’Alliance après recrutement. Réécriture courte ; détails et variantes complets restent à produire. Texte français réécrit, sans certification mot à mot. Contrôles : tests/story.test.js, tests/recruitment.test.js, tests/story-world.test.js et scripts/story-browser.mjs ; preuve conservée dans docs/qa/story-and-recruitment-report.json."
+      "notes": "Sujet personnel sur ses sœurs et le service de l’Alliance après recrutement. Réécriture courte ; détails et variantes complets restent à produire. Texte français réécrit, sans certification mot à mot. Contrôles : tests/story.test.js, tests/recruitment.test.js, tests/story-world.test.js et scripts/story-browser.mjs ; preuve conservée dans docs/qa/story-and-recruitment-report.json.\nLot 30 · Ashley raconte ses échanges de lettres avec ses sœurs et les anniversaires manqués pendant le service. Deux réponses personnelles au choix.",
+      "implementationPaths": [
+        "src/story-data.js",
+        "src/story.js",
+        "src/commando-topics.js",
+        "src/commando-consultation.css",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/commando-topics.test.js",
+        "tests/helpers/commando-topics.js",
+        "scripts/lot30-commando-browser.mjs",
+        "docs/lot30/qa/commando.json",
+        "docs/qa/lot30-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-principal.json",
+        "sha256": "275ce85620a8d6896eb915aa70e600a05cef8ab30b9c9fda21d984ce27a9fcab"
+      }
     },
     {
       "id": "DIA-colons-de-zhu-s-hope",
@@ -9789,7 +9880,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Réécriture de production à valider contre la scène ME1 ; pas de transcription intégrale fournie.",
       "sourceId": "PROJECT",
@@ -9801,7 +9892,26 @@
       "plannedPath": "content/dialogues/DIA-colons-de-zhu-s-hope.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 30 · À Zhu’s Hope, Macha, Arcelia et Davin peuvent évoquer les besoins du quartier et leurs souvenirs du Thorien si la personne a survécu.",
+      "implementationPaths": [
+        "src/advance-feros.js",
+        "src/horizon-characters.js",
+        "src/main.js",
+        "src/state.js"
+      ],
+      "evidence": [
+        "tests/mission-dialogues.test.js",
+        "tests/helpers/mission-dialogues.js",
+        "tests/helpers/campaign-links.js",
+        "scripts/helpers/campaign-battle.mjs",
+        "scripts/lot30-mission-browser.mjs",
+        "docs/lot30/qa/mission.json",
+        "docs/qa/lot30-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-principal.json",
+        "sha256": "275ce85620a8d6896eb915aa70e600a05cef8ab30b9c9fda21d984ce27a9fcab"
+      }
     },
     {
       "id": "DIA-exogeni-temoignage",
@@ -9986,7 +10096,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Réécriture de production à valider contre la scène ME1 ; pas de transcription intégrale fournie.",
       "sourceId": "PROJECT",
@@ -9998,7 +10108,26 @@
       "plannedPath": "content/dialogues/DIA-benezia-revelations.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 30 · Sur Novéria, Bénézia reprend ses esprits avant le combat puis après la victoire. L’échange se termine avant le déclenchement du combat.",
+      "implementationPaths": [
+        "src/mission-dialogues.js",
+        "src/main.js",
+        "src/state.js"
+      ],
+      "evidence": [
+        "tests/mission-dialogues.test.js",
+        "tests/helpers/mission-dialogues.js",
+        "tests/helpers/campaign-links.js",
+        "scripts/helpers/campaign-battle.mjs",
+        "scripts/lot30-mission-browser.mjs",
+        "docs/lot30/qa/mission.json",
+        "docs/lot30/qa/mission-benezia.png",
+        "docs/qa/lot30-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-principal.json",
+        "sha256": "275ce85620a8d6896eb915aa70e600a05cef8ab30b9c9fda21d984ce27a9fcab"
+      }
     },
     {
       "id": "DIA-reine-rachni",
@@ -10042,7 +10171,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Réécriture de production à valider contre la scène ME1 ; pas de transcription intégrale fournie.",
       "sourceId": "PROJECT",
@@ -10054,7 +10183,26 @@
       "plannedPath": "content/dialogues/DIA-wrex-virmire.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 30 · Wrex conteste la destruction du laboratoire. La persuasion dépend de la réputation et la confiance peut s’appuyer sur une discussion préalable du génophage.",
+      "implementationPaths": [
+        "src/mission-dialogues.js",
+        "src/main.js",
+        "src/state.js",
+        "src/commando-consultation.css"
+      ],
+      "evidence": [
+        "tests/mission-dialogues.test.js",
+        "tests/helpers/mission-dialogues.js",
+        "tests/helpers/campaign-links.js",
+        "scripts/helpers/campaign-battle.mjs",
+        "scripts/lot30-mission-browser.mjs",
+        "docs/lot30/qa/mission.json",
+        "docs/qa/lot30-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-principal.json",
+        "sha256": "275ce85620a8d6896eb915aa70e600a05cef8ab30b9c9fda21d984ce27a9fcab"
+      }
     },
     {
       "id": "DIA-kirrahe-briefing",
@@ -10141,7 +10289,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Réécriture de production à valider contre la scène ME1 ; pas de transcription intégrale fournie.",
       "sourceId": "PROJECT",
@@ -10153,7 +10301,25 @@
       "plannedPath": "content/dialogues/DIA-apres-virmire.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 30 · Après Virmire, seul le membre du binôme revenu à bord participe au deuil. Shepard peut lui proposer de retrouver le groupe ou d’écrire à la famille.",
+      "implementationPaths": [
+        "src/ship-dispatch.js",
+        "src/ship-dispatch-ui.js",
+        "src/main.js",
+        "src/state.js",
+        "src/completion-narrative.js"
+      ],
+      "evidence": [
+        "tests/ship-dispatch.test.js",
+        "tests/helpers/ship-dispatch.js",
+        "scripts/lot30-deuil-browser.mjs",
+        "docs/lot30/qa/deuil.json",
+        "docs/qa/lot30-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-principal.json",
+        "sha256": "275ce85620a8d6896eb915aa70e600a05cef8ab30b9c9fda21d984ce27a9fcab"
+      }
     },
     {
       "id": "DIA-conseil-apres-virmire",
@@ -10162,7 +10328,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Réécriture de production à valider contre la scène ME1 ; pas de transcription intégrale fournie.",
       "sourceId": "PROJECT",
@@ -10174,7 +10340,24 @@
       "plannedPath": "content/dialogues/DIA-conseil-apres-virmire.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 30 · Le Conseil réagit aux enquêtes terminées et aux décisions de Shepard. Une dernière enquête peut donner lieu à une actualisation du rapport.",
+      "implementationPaths": [
+        "src/ship-dispatch.js",
+        "src/ship-dispatch-ui.js",
+        "src/main.js",
+        "src/state.js"
+      ],
+      "evidence": [
+        "tests/ship-dispatch.test.js",
+        "tests/helpers/ship-dispatch.js",
+        "scripts/lot30-deuil-browser.mjs",
+        "docs/lot30/qa/deuil.json",
+        "docs/qa/lot30-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-principal.json",
+        "sha256": "275ce85620a8d6896eb915aa70e600a05cef8ab30b9c9fda21d984ce27a9fcab"
+      }
     },
     {
       "id": "DIA-vigil-histoire",
@@ -10221,7 +10404,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Réécriture de production à valider contre la scène ME1 ; pas de transcription intégrale fournie.",
       "sourceId": "PROJECT",
@@ -10233,7 +10416,25 @@
       "plannedPath": "content/dialogues/DIA-saren-final.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 30 · Saren peut résister ou céder à la persuasion. La rencontre finale reste jouable, avec un bouclier de départ complet en cas de refus et réduit de moitié en cas de succès.",
+      "implementationPaths": [
+        "src/mission-dialogues.js",
+        "src/main.js",
+        "src/state.js"
+      ],
+      "evidence": [
+        "tests/mission-dialogues.test.js",
+        "tests/helpers/mission-dialogues.js",
+        "tests/helpers/campaign-links.js",
+        "scripts/helpers/campaign-battle.mjs",
+        "scripts/lot30-mission-browser.mjs",
+        "docs/lot30/qa/mission.json",
+        "docs/qa/lot30-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-principal.json",
+        "sha256": "275ce85620a8d6896eb915aa70e600a05cef8ab30b9c9fda21d984ce27a9fcab"
+      }
     },
     {
       "id": "DIA-epilogue-politique",
@@ -10310,7 +10511,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Réécriture de production à valider contre la scène ME1 ; pas de transcription intégrale fournie.",
       "sourceId": "PROJECT",
@@ -10322,7 +10523,24 @@
       "plannedPath": "content/dialogues/DIA-annonce-d-ascenseur.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 30 · À l’arrivée à la Citadelle, un bulletin du dernier chapitre est suivi d’une réaction du groupe. Chaque bulletin est mémorisé pour éviter les doublons.",
+      "implementationPaths": [
+        "src/ship-dispatch.js",
+        "src/continuation-banter.js",
+        "src/main.js",
+        "src/state.js"
+      ],
+      "evidence": [
+        "tests/ship-dispatch.test.js",
+        "tests/helpers/ship-dispatch.js",
+        "scripts/lot30-deuil-browser.mjs",
+        "docs/lot30/qa/deuil.json",
+        "docs/qa/lot30-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-principal.json",
+        "sha256": "275ce85620a8d6896eb915aa70e600a05cef8ab30b9c9fda21d984ce27a9fcab"
+      }
     },
     {
       "id": "DIA-reponse-au-joueur-inactif",
@@ -10331,7 +10549,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Réécriture de production à valider contre la scène ME1 ; pas de transcription intégrale fournie.",
       "sourceId": "PROJECT",
@@ -10343,7 +10561,27 @@
       "plannedPath": "content/dialogues/DIA-reponse-au-joueur-inactif.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 30 · Un rappel après 45 secondes d’inactivité laisse la réponse libre. La sauvegarde permet de reprendre au sujet ou à la réponse mémorisée après vérification du nœud.",
+      "implementationPaths": [
+        "src/dialogue-resume.js",
+        "src/dialogue-resume.css",
+        "src/gamepad-controls.js",
+        "src/story.js",
+        "src/state.js",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/dialogue-resume.test.js",
+        "tests/helpers/dialogue-resume.js",
+        "scripts/lot30-reprise-browser.mjs",
+        "docs/lot30/qa/reprise.json",
+        "docs/lot30/qa/pause-mobile.png",
+        "docs/qa/lot30-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-principal.json",
+        "sha256": "275ce85620a8d6896eb915aa70e600a05cef8ab30b9c9fda21d984ce27a9fcab"
+      }
     },
     {
       "id": "CIN-ouverture-au-normandy",
@@ -22557,7 +22795,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Défini",
+      "status": "Prototype",
       "assetStatus": "Sans objet",
       "reference": "Décisions du fan game ; aucune prétention de canon officiel",
       "sourceId": "PROJECT",
@@ -22569,7 +22807,22 @@
       "plannedPath": "tests/",
       "assetPath": null,
       "gameKey": null,
-      "notes": "Cas défini ; résultat non exécuté tant qu’aucune preuve de test n’est ajoutée."
+      "notes": "Cas défini ; résultat non exécuté tant qu’aucune preuve de test n’est ajoutée.\nLot 30 · Les 16 tenues ME1 couvrent cinq familles. Les 25 ensembles des autres épisodes restent séparés. La comparaison de chaque tenue aux captures reste à faire.",
+      "implementationPaths": [
+        "src/customization-visuals.js",
+        "src/customization-ui.js",
+        "src/customization-ui.css",
+        "src/loadout.js",
+        "src/universe-equipment.js"
+      ],
+      "evidence": [
+        "tests/lot30-visuels.test.js",
+        "scripts/lot30-visuels-checks.mjs",
+        "docs/lot30/visuels.md",
+        "scripts/lot30-visuels-browser.mjs",
+        "docs/lot30/qa/visuels.json",
+        "docs/qa/lot30-principal.json"
+      ]
     },
     {
       "id": "QA-normandy-sr-1",
@@ -22689,7 +22942,7 @@
       "plannedPath": "tests/",
       "assetPath": null,
       "gameKey": null,
-      "notes": "Cas défini ; résultat non exécuté tant qu’aucune preuve de test n’est ajoutée.\nFormation et caisses mesurées. Hauteurs de scène : humain 2,79, turien 2,76, krogan et Destructeur 3,15. Le cadrage de Garrus est corrigé. Les références consultées ne donnent pas d’échelle commune.",
+      "notes": "Cas défini ; résultat non exécuté tant qu’aucune preuve de test n’est ajoutée.\nFormation et caisses mesurées. Hauteurs de scène : humain 2,79, turien 2,76, krogan et Destructeur 3,15. Le cadrage de Garrus est corrigé. Les références consultées ne donnent pas d’échelle commune.\nLot 30 · 40 mesures des silhouettes et des appuis à Novéria et Féros. Une référence commune aux personnages et au décor reste nécessaire pour comparer les proportions.",
       "implementationPaths": [
         "src/world.js"
       ],
@@ -22697,7 +22950,13 @@
         "docs/qa/p0-sprite-scale-review.json",
         "scripts/p0-sprite-scale-browser.mjs",
         "tests/companion-combat-world.test.js",
-        "tests/world-camera.test.js"
+        "tests/world-camera.test.js",
+        "tests/lot30-visuels.test.js",
+        "scripts/lot30-visuels-checks.mjs",
+        "docs/lot30/visuels.md",
+        "scripts/lot30-visuels-browser.mjs",
+        "docs/lot30/qa/visuels.json",
+        "docs/qa/lot30-principal.json"
       ]
     },
     {
@@ -38087,7 +38346,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Défini",
+      "status": "Prototype",
       "assetStatus": "À produire",
       "reference": "Atelier de Relay Chronicles. Interface et réglages propres au fan game ; contrôle de fidélité distinct.",
       "sourceId": "PROJECT",
@@ -38101,11 +38360,22 @@
       "plannedPath": "docs/research/customization-art-review.md",
       "assetPath": "",
       "gameKey": "customization:QA-art-review",
-      "notes": "Revue artistique non réalisée. Aucune certification de fidélité 1:1.",
+      "notes": "Revue artistique non réalisée. Aucune certification de fidélité 1:1.\nLot 30 · Deux apparences, quatre vues et quatre poses contrôlées. Les silhouettes partagées et les animations de chaque variante restent à comparer aux références.",
       "deliveryVersion": "0.3.0",
-      "implementationPaths": [],
+      "implementationPaths": [
+        "src/customization-visuals.js",
+        "src/customization-ui.js",
+        "src/customization-ui.css",
+        "src/customization-render.js"
+      ],
       "evidence": [
-        "docs/CUSTOMIZATION.md"
+        "docs/CUSTOMIZATION.md",
+        "tests/lot30-visuels.test.js",
+        "scripts/lot30-visuels-checks.mjs",
+        "docs/lot30/visuels.md",
+        "scripts/lot30-visuels-browser.mjs",
+        "docs/lot30/qa/visuels.json",
+        "docs/qa/lot30-principal.json"
       ],
       "recordType": "acceptance-scenario"
     },

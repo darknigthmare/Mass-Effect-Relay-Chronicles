@@ -1,6 +1,7 @@
 {
   "id": "CON",
   "title": "Mass Effect: Conviction",
+  "generatedAt": "2026-12-14T03:52:35.523Z",
   "records": 68,
   "sheets": 28,
   "sourceCount": 2,
@@ -10,7 +11,7 @@
     "after": 1,
     "restored": "Défini"
   },
-  "dashboard": "{\"kind\":\"table\",\"sheet\":\"Dashboard\",\"address\":\"A37:M37\",\"rows\":1,\"cols\":13,\"values\":[[\"TOTAL\",68,68,0,0,0,0,13,55,0,0,0,12]]}",
+  "dashboard": "{\"kind\":\"table\",\"sheet\":\"Dashboard\",\"address\":\"A37:M37\",\"rows\":1,\"cols\":13,\"values\":[[\"TOTAL\",68,59,0,0,9,0,13,55,0,0,0,12]]}",
   "counts": {
     "characters": 1,
     "npcs": 3,
@@ -39,34 +40,346 @@
     "qa": 6,
     "continuity": 2
   },
-  "rendered": [
-    "Dashboard",
-    "Personnages",
-    "PNJ",
-    "Especes_factions",
-    "Mondes",
-    "Zones",
-    "Liaisons",
-    "Decors",
-    "Props",
-    "Ennemis_boss",
-    "Missions",
-    "Secondaires_DLC",
-    "Choix_relations",
-    "Dialogues",
-    "Cinematiques",
-    "Armes",
-    "Armures_equipement",
-    "Pouvoirs",
-    "Movesets_allies",
-    "Movesets_ennemis",
-    "Animations",
-    "Sprites",
-    "VFX",
-    "Audio",
-    "UI_systemes",
-    "QA",
-    "Continuite",
-    "Guide"
-  ]
+  "statusCounts": {
+    "Défini": 59,
+    "Prototype": 0,
+    "Intégré": 0,
+    "Validé": 9
+  },
+  "implementationProofs": [
+    {
+      "id": "CON-REF-SCOPE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "CON-REF-OMEGA",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "CON-REF-ANDERSON",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "CON-SC-NEWS-REF",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library-markers.js",
+          "sha256": "bda2ae9d315783dfe61f79881dac9aaa9a4b7500c10e8b5bed3ba8c35b2084c7"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "94cdfb63ec459ed315e69b50f0f3ddfc929056773c789ef3fc64a366d10294b1"
+        },
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "e14f9d9535de610ab21d4d20046d67f70c31cb3797544e53d8bdc9ef638b9e6f"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "a42a8556dc430d97c76ff3ad5e4572d17f11262179360bd434b7f71aa8e195d9"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot30-archives.test.js",
+          "sha256": "2077cc1f0658724303276528b1ad0e64288d29c37a21678197453d31d3a6daaa"
+        },
+        {
+          "path": "scripts/lot30-archives-browser.mjs",
+          "sha256": "4bed548376585a34a0d629435f3835c9f1bf075febe0c9134614fee000f3613f"
+        },
+        {
+          "path": "docs/lot30/qa/archives.json",
+          "sha256": "91dd3b498b070b57144be7693556e1cb4a24875daab26b96b3215038f6b0583d"
+        },
+        {
+          "path": "docs/lot30/qa/sources-archives.json",
+          "sha256": "d21eeb0669bf78332c9422d5ac6f081cf59e0d1b7fda4b29b574b20a79abd44e"
+        },
+        {
+          "path": "docs/qa/lot30-archives.json",
+          "sha256": "662789316f83f7acf3b7cfc8857b7422f8f4ca84428a569c4fd70f515517237a"
+        }
+      ]
+    },
+    {
+      "id": "CON-SC-BAR-REF",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library-markers.js",
+          "sha256": "bda2ae9d315783dfe61f79881dac9aaa9a4b7500c10e8b5bed3ba8c35b2084c7"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "94cdfb63ec459ed315e69b50f0f3ddfc929056773c789ef3fc64a366d10294b1"
+        },
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "e14f9d9535de610ab21d4d20046d67f70c31cb3797544e53d8bdc9ef638b9e6f"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "a42a8556dc430d97c76ff3ad5e4572d17f11262179360bd434b7f71aa8e195d9"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot30-archives.test.js",
+          "sha256": "2077cc1f0658724303276528b1ad0e64288d29c37a21678197453d31d3a6daaa"
+        },
+        {
+          "path": "scripts/lot30-archives-browser.mjs",
+          "sha256": "4bed548376585a34a0d629435f3835c9f1bf075febe0c9134614fee000f3613f"
+        },
+        {
+          "path": "docs/lot30/qa/archives.json",
+          "sha256": "91dd3b498b070b57144be7693556e1cb4a24875daab26b96b3215038f6b0583d"
+        },
+        {
+          "path": "docs/lot30/qa/sources-archives.json",
+          "sha256": "d21eeb0669bf78332c9422d5ac6f081cf59e0d1b7fda4b29b574b20a79abd44e"
+        },
+        {
+          "path": "docs/qa/lot30-archives.json",
+          "sha256": "662789316f83f7acf3b7cfc8857b7422f8f4ca84428a569c4fd70f515517237a"
+        }
+      ]
+    },
+    {
+      "id": "CON-SC-DUTY-REF",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-short-briefings.js",
+          "sha256": "fb7e3a1b62c2f85a4aeb707f3e01d992603aa6832ff910506852d6aec408dc76"
+        },
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-short-briefings.test.js",
+          "sha256": "0e145eaae03dca3b311062c268074b6f86e465945140db516f6ac5b59ec19a30"
+        }
+      ]
+    },
+    {
+      "id": "CON-SYS-CANON",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "1f56d4b1d1f95f7d578b5c732d659cd14337904047f00028f9771df01cbe9a17"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "673a9e73ec1b682b947d9f38f21568f87e7231af4b8e417f765166b3c0f049f7"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "d7ca98a72078e42d5e883ab894c2937a2fe0fae13294e3dbf28217152262849b"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        }
+      ]
+    },
+    {
+      "id": "CON-SYS-SAVE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "1f56d4b1d1f95f7d578b5c732d659cd14337904047f00028f9771df01cbe9a17"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "673a9e73ec1b682b947d9f38f21568f87e7231af4b8e417f765166b3c0f049f7"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "d7ca98a72078e42d5e883ab894c2937a2fe0fae13294e3dbf28217152262849b"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        }
+      ]
+    },
+    {
+      "id": "CON-CNT-PLACE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "d7ca98a72078e42d5e883ab894c2937a2fe0fae13294e3dbf28217152262849b"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "1f56d4b1d1f95f7d578b5c732d659cd14337904047f00028f9771df01cbe9a17"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        }
+      ]
+    }
+  ],
+  "renderOptions": {
+    "ids": [
+      "LIB",
+      "RED",
+      "INV",
+      "BLA",
+      "CON",
+      "HWB"
+    ],
+    "renderSheets": null,
+    "focusStatus": null,
+    "focusIds": null,
+    "noRender": true,
+    "planPreviews": false,
+    "help": false
+  },
+  "previewPlan": [],
+  "rendered": [],
+  "renderedImages": [],
+  "xlsxSha256": "5ea8a29fe455cf5bf6053e30240cca2abdc1f2294eb6ee763fc9255ce0e412ce",
+  "catalogSha256": "07ef39ca9f53a543190e896846bb5cf94b496119e545ca566751336b8ef9f22d",
+  "builderSha256": "8d8c13274f7011eb9024421611082b6072f47422cdcd4a6cbded187fb5b128df"
 }

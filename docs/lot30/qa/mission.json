@@ -1,0 +1,86 @@
+{
+  "baseCommit": "816ce2368c714c0ab3fc8b2091c97c766b5f7628",
+  "passed": true,
+  "errors": [],
+  "criteria": [
+    {
+      "id": "DIA-wrex-virmire",
+      "passed": true,
+      "observed": "Retour sans bloquer le choix, question sur les cuves et réponse conciliante sauvegardée avant le premier combat. Pression indisponible avec son motif."
+    },
+    {
+      "id": "DIA-benezia-revelations",
+      "passed": true,
+      "observed": "Question sur la mémoire, réponse sur le signal, victoire ATB enregistrée et dernier échange après fermeture du combat. Retour au laboratoire."
+    },
+    {
+      "id": "DIA-saren-final",
+      "passed": true,
+      "observed": "Deux entrées en combat après négociation. Le bouclier initial passe à la moitié du maximum en cas de persuasion et reste plein après le refus."
+    },
+    {
+      "id": "DIA-colons-de-zhu-s-hope",
+      "passed": true,
+      "observed": "Après le Thorien, seules Arcelia et Macha peuvent répondre dans ce parcours. Davin est absent. Souvenir de Macha puis retour sur le terrain, bilan conservé."
+    }
+  ],
+  "checks": [
+    {
+      "id": "virmire:encounter-1",
+      "choice": "appeal",
+      "initial": {
+        "battle": true,
+        "dialogue": false
+      }
+    },
+    {
+      "id": "noveria:boss",
+      "choice": "influence",
+      "initial": {
+        "battle": true,
+        "dialogue": false
+      },
+      "aftermath": {
+        "winner": "party",
+        "actions": 33
+      }
+    },
+    {
+      "id": "citadel-finale:boss",
+      "choice": "appeal",
+      "initial": {
+        "battle": true,
+        "dialogue": false,
+        "shield": 90,
+        "maxShield": 180
+      }
+    },
+    {
+      "id": "citadel-finale:boss",
+      "choice": "refused",
+      "initial": {
+        "battle": true,
+        "dialogue": false,
+        "shield": 180,
+        "maxShield": 180
+      }
+    },
+    {
+      "id": "feros:boss",
+      "active": [
+        "advance:feros:neighbor-arcelia",
+        "advance:feros:neighbor-macha"
+      ],
+      "memory": "macha"
+    }
+  ],
+  "browser": "154.0.8037.57",
+  "viewport": {
+    "width": 820,
+    "height": 610
+  },
+  "url": "http://127.0.0.1:4354/?qa=1",
+  "generatedAt": "2026-12-14T04:00:28.837Z",
+  "command": "GAME_URL=http://127.0.0.1:4354/ PLAYWRIGHT_EXECUTABLE_PATH=/usr/bin/chromium node scripts/lot30-mission-browser.mjs",
+  "scope": "Vite dev avec accès QA. Sauvegardes préparées par transactions natives et chargées depuis le titre. Déclenchement des rencontres par leur point interactif et lecture de l’état via QA. Les réponses passent par les boutons de dialogue. Combat de Novéria automatisé par les actions ATB du jeu. Deux ouvertures de combat à la Citadelle et une à Virmire. Cette passe ne vérifie pas les trajets à pied ni le rendu de production."
+}

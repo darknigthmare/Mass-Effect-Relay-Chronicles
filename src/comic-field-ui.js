@@ -29,6 +29,20 @@ function officePlan() {
   </svg>`;
 }
 
+function fieldCompass(field, esc) {
+  const location = id => {
+    const index = field.nodes.findIndex(node => node.id === id);
+    return `${index + 1} · ${esc(field.nodes[index].label)}`;
+  };
+  const watch = field.watch;
+  const hazard = field.state?.watch?.interrupted ? 'Interception' : watch?.occupied ? 'Passage surveillé' : 'Ronde';
+  return `<div class="field-compass" role="status" aria-label="Orientation">
+    <span data-field-here>${field.route ? 'Vous' : 'Départ'} <b>${location(field.currentNodeId || field.routes[0].path[0])}</b></span>
+    <span data-field-exit>Sortie <b>${location(field.routes[0].path.at(-1))}</b></span>
+    ${watch?.station ? `<span data-field-alert>${hazard} <b>${location(watch.station)}</b></span>` : ''}
+  </div>`;
+}
+
 function fieldMap(field, esc) {
   const nodes = new Map(field.nodes.map(node => [node.id, node]));
   const active = !field.state?.watch?.interrupted && (field.phase === 'field' || field.phase === 'summary');
@@ -46,12 +60,12 @@ function fieldMap(field, esc) {
     const step = path.indexOf(node.id), current = step >= 0 && step === position, visited = step >= 0 && step < field.state.cleared;
     const reachable = active && step >= 0 && Math.abs(step - position) === 1 && step <= field.state.cleared;
     return `<button type="button" class="comic-field-marker ${visited ? 'visited' : ''}"
-      style="--x:${node.x}%;--y:${node.y}%" data-comic-node="${esc(node.id)}" ${node.id === station ? 'data-field-station' : ''} data-do="comic-field-move" data-id="${esc(node.id)}"
+      style="--x:${node.x}%;--y:${node.y}%" data-comic-node="${esc(node.id)}" ${node.id === field.routes[0].path.at(-1) ? 'data-field-destination' : ''} ${node.id === station ? 'data-field-station' : ''} data-do="comic-field-move" data-id="${esc(node.id)}"
       aria-label="${esc(`Secteur ${index + 1} · ${node.label}`)}" ${current ? 'aria-current="location"' : ''}
       title="${esc(node.label)}" ${reachable ? '' : 'disabled'}
       ${reachable && !needsWait && step === position + 1 ? 'data-field-focus' : ''}>${index + 1}</button>`;
   }).join('');
-  return `<div class="comic-field-map" role="group" aria-label="Carte des liaisons">${field.id === 'inq-bureau-des-constats' ? officePlan() : ''}${lines}${markers}</div>
+  return `${fieldCompass(field, esc)}<div class="comic-field-map" role="group" aria-label="Carte des liaisons">${field.id === 'inq-bureau-des-constats' ? officePlan() : ''}${lines}${markers}</div>
     <ol class="comic-field-legend">${field.nodes.map(node => `<li ${node.id === station ? 'data-field-station' : ''}>${esc(node.label)}${node.id === station ? ' · ronde' : ''}</li>`).join('')}</ol>`;
 }
 

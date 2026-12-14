@@ -1,0 +1,281 @@
+.field-window {
+  --glow: #68f6ee;
+  color: #e8f3ff;
+  background: linear-gradient(125deg, #0c2133, #07101c 72%);
+  width: min(1180px, 99vw, 138dvh);
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(12px, 2vw, 28px);
+  border: 1px solid #47728a;
+  border-top: 3px solid var(--glow);
+  box-shadow: 0 0 60px #000a;
+  font-size: 16px;
+  line-height: 1.46;
+}
+.field-window[data-operation='inf'] {
+  --glow: #bfd3ff;
+}
+.field-window[data-operation='rescue'] {
+  --glow: #e9bfff;
+}
+.field-window::backdrop {
+  background: #010915ed;
+}
+.field-window :is(button, summary) {
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+  background: #112839;
+  border: 1px solid #39677e;
+  font: inherit;
+  padding: 0.55em 0.8em;
+  min-height: 44px;
+  line-height: 1.22;
+}
+.field-window button:is(:hover, :focus-visible):enabled,
+.field-window summary:focus-visible {
+  background: #20485f;
+  border-color: var(--glow);
+}
+.field-window :focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.field-window :is(button[aria-pressed='true'], .field-use:enabled) {
+  color: #001828;
+  background: var(--glow);
+  font-weight: bold;
+}
+.field-window :is(button[aria-pressed='true'], .field-use):is(:hover, :focus-visible):enabled {
+  background: white;
+}
+.field-window button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+.field-head,
+.field-radar,
+.field-window footer,
+.field-steer,
+.field-erase,
+.field-window nav,
+.field-pad {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.field-window nav {
+  justify-content: start;
+  margin: 0.85rem 0 0;
+}
+.field-head h2,
+.field-log h3 {
+  font-weight: 500;
+  font-size: clamp(21px, 2.2vw, 30px);
+  margin: 0;
+  line-height: 1.2;
+}
+.field-log h3 {
+  font-size: 1.28em;
+  margin-top: 0.7rem;
+}
+.field-window small,
+.field-radar {
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--glow);
+}
+.field-deck {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(285px, 1fr);
+  gap: clamp(12px, 2vw, 24px);
+  margin: 1rem 0;
+}
+.field-radar {
+  letter-spacing: 0.05em;
+  padding-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+.field-stage {
+  isolation: isolate;
+  position: relative;
+  aspect-ratio: 3/2;
+  background: radial-gradient(ellipse at 50% 20%, #193a53, #04101d 77%);
+  border: 1px solid #294a61;
+}
+.field-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+.field-points button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #082236de;
+  border: 2px solid var(--glow);
+  font-weight: bold;
+  font-size: 18px;
+  color: var(--glow);
+  padding: 0;
+}
+.field-points button:disabled {
+  pointer-events: none;
+  background: #0c1e2a;
+  border: 1px solid #9daebd;
+  color: white;
+}
+.field-steer {
+  margin-top: 0.65rem;
+}
+.field-use {
+  flex: 1;
+}
+.field-pad button {
+  width: 46px;
+  font-size: 22px;
+  padding: 0;
+}
+.field-help,
+.field-window footer,
+.field-kit p {
+  font-size: 0.88em;
+  color: #b7cde0;
+}
+.field-window p {
+  margin: 0.65em 0;
+}
+.field-log {
+  padding: 1em;
+  border-left: 2px solid #3e637c;
+  background: #0c1e2dcc;
+  overflow: auto;
+  min-height: 100%;
+  height: 0;
+}
+.field-log button {
+  margin-bottom: 0.5em;
+  width: 100%;
+}
+.field-window summary {
+  text-align: left;
+  background: none;
+  border: 0;
+  color: var(--glow);
+  padding: 0.7em 0;
+}
+.field-log details,
+.field-kit,
+.field-window footer {
+  border-top: 1px solid #284558;
+}
+.field-log details p {
+  margin-top: 0;
+}
+.field-kit,
+.field-window footer {
+  padding-top: 1em;
+}
+.field-kit :is(small, strong) {
+  display: block;
+  margin-bottom: 0.6rem;
+}
+.field-erase,
+.field-window footer {
+  flex-wrap: wrap;
+}
+@media (max-width: 850px), (max-height: 615px) {
+  .field-window {
+    width: 100vw;
+    font-size: 15px;
+  }
+  .field-deck {
+    grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr);
+  }
+  .field-pad {
+    gap: 3px;
+  }
+  .field-pad button {
+    width: 44px;
+  }
+  .field-steer {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 690px) {
+  .field-window {
+    height: 100dvh;
+    padding: 12px 10px;
+  }
+  .field-deck {
+    display: block;
+    margin: 0.6em 0;
+  }
+  .field-log {
+    height: auto;
+    min-height: auto;
+    overflow: visible;
+    padding: 0.8em;
+  }
+  .field-window nav button {
+    flex: 1;
+    font-size: 0.93em;
+    padding: 0.4em;
+  }
+  .field-radar {
+    font-size: 0.68rem;
+    gap: 0.25em;
+  }
+  .field-steer {
+    gap: 0.3em;
+  }
+  .field-use {
+    font-size: 0.92em;
+    padding: 0.35em;
+  }
+  .field-erase {
+    margin-left: auto;
+  }
+}
+
+.field-routes {
+  margin: 1em 0;
+}
+.field-routes button {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  text-align: left;
+}
+.field-routes b {
+  color: var(--glow);
+  width: 1.1em;
+  flex-shrink: 0;
+}
+.field-routes span {
+  margin-left: auto;
+  font-size: 0.83em;
+  white-space: nowrap;
+}
+.field-rank {
+  margin-top: 1.75em;
+  border-left: 2px solid var(--glow);
+  padding-left: 1em;
+}
+.field-points .field-here {
+  opacity: 0;
+}
+.field-points .field-here:focus-visible {
+  opacity: 1;
+}

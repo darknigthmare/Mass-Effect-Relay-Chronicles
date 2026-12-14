@@ -1470,7 +1470,11 @@ export class WorldView {
     const width = vehicle ? 5 : target ? height : boss ? height * (2 / 3) : large ? 2.55 : 2.1;
     const body = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material); body.position.y = height / 2 + .05;
     body.userData.characterKey = key; body.userData.enemy = enemy; group.add(body);
-    const shadow = new THREE.Mesh(new THREE.CircleGeometry(vehicle ? 1.65 : large ? .67 : .46, 24), new THREE.MeshBasicMaterial({ color: 0x020a10, transparent: true, opacity: .28, depthWrite: false }));
+    // Path surfaces land at .005 + .03, exactly the shadow plane. Bias
+    // only its depth test so coplanar triangles cannot cut holes in the disk.
+    const shadow = new THREE.Mesh(new THREE.CircleGeometry(vehicle ? 1.65 : large ? .67 : .46, 24), new THREE.MeshBasicMaterial({
+      color: 0x020a10, transparent: true, opacity: .28, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -.1, polygonOffsetUnits: -4,
+    }));
     shadow.rotation.x = -Math.PI / 2; shadow.position.y = .035; group.add(shadow);
     const statusShell = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshBasicMaterial({ color: 0xa69cea, transparent: true, opacity: .18, wireframe: true, depthWrite: false }));
     statusShell.scale.set(large ? 1.35 : 1.05, height * .6, .8); statusShell.position.y = height * .48; statusShell.visible = false; group.add(statusShell);

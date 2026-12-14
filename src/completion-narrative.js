@@ -82,8 +82,24 @@ export function narrativeTopicText(state, conversationId, topicId, fallback) {
     return context ? `${context.text}\n\n${fallback}` : fallback;
   }
   const virmire = getVirmireConsequence(state);
-  if (topicId === 'virmire-return' && virmire && conversationId === virmire.survivor) return `Nous sommes revenus de Virmire, mais ${virmire.lostName} n’est plus là. Vous avez choisi mon extraction. Je continuerai à servir dans ce commando, sans oublier la personne que nous avons perdue.`;
-  if (conversationId === 'chakwas' && topicId === 'virmire-loss' && virmire) return `${virmire.lostName} ne reviendra pas à bord. Les soins que nous apportons aux blessés et les réanimations sur le terrain ne peuvent pas annuler ce décès. ${virmire.survivorName} reste parmi nous ; nous devons aussi prendre soin de ceux qui continuent la mission.`;
+  if (virmire) {
+    const remembrance = state.shipDispatch?.memorial?.reply;
+    if (topicId === 'virmire-return' && conversationId === virmire.survivor) {
+      const memory = conversationId === 'kaidan'
+        ? `Je repense aux cafés du matin avec ${virmire.lostName}. Il y avait toujours une histoire à raconter.`
+        : `Je revois ${virmire.lostName} à la relève. Pour un peu, je vérifierais encore le tableau des quarts.`;
+      const response = remembrance === 'letter' ? 'J’ai trouvé comment commencer la lettre à la famille.'
+        : remembrance === 'together' ? 'Au mess, on a parlé jusqu’à la relève. Ça m’a fait du bien.'
+        : 'J’ai du mal à trouver les mots depuis notre retour.';
+      return memory + ' ' + response;
+    }
+    if (conversationId === 'chakwas' && topicId === 'virmire-loss') {
+      const support = remembrance === 'letter' ? 'L’infirmerie peut accueillir ceux qui veulent écrire aux proches, au calme.'
+        : remembrance === 'together' ? 'Parler ensemble aide. Certains auront aussi besoin de silence.'
+        : `${virmire.survivorName} a besoin de votre présence, même sans rien dire.`;
+      return `Je viens de ranger le dossier de ${virmire.lostName}. Chaque fois, c’est le même geste. Il ne devient jamais plus facile. ${support}`;
+    }
+  }
   if (conversationId === 'chakwas' && topicId === 'commander-history') {
     const origin = ORIGINS[state?.origin], profile = PSYCHOLOGICAL_PROFILES[state?.psychologicalProfile];
     return origin && profile ? `Votre dossier porte la mention « ${origin.name} ». ${origin.description}\n\nPour vos états de service : « ${profile.name} ». ${profile.description} Ces événements font partie de votre histoire ; ils ne dispensent pas de suivre votre état aujourd’hui.` : fallback;

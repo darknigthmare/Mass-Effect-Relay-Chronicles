@@ -1,3 +1,4 @@
+import { renderLibraryMarker } from './comic-library-markers.js';
 import { buildLibraryDirectory, SHELVES } from './library-directory-data.js';
 import { productionSourceURL } from './continuation-catalogue.js';
 
@@ -9,7 +10,7 @@ const esc = (value) =>
 function citation(source) {
   const href = productionSourceURL(source?.url);
   return href
-    ? `<a data-ld-source="${esc(source.id)}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(source.title)} ↗</a>`
+    ? `<a data-ld-source="${esc(source.id)}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(source.title)}</a>`
     : '';
 }
 const dateLabel = (iso) => (iso ? iso.split('-').reverse().join('/') : 'Date non établie');
@@ -27,6 +28,7 @@ function reading(item) {
     <dt>Marque-page</dt><dd>${esc(item.id)} · ${esc(owner.range)} · suivi individuel dans le sommaire</dd>
     <dt>Création</dt><dd>${esc(item.credit ?? 'Attribution du récit à vérifier')}</dd>
     <dt>Couverture</dt><dd>${esc(item.cover ?? 'Crédit à relever')}</dd>
+    ${item.id === 'RED' ? '<dt>Source de couverture</dt><dd><a rel="noopener noreferrer" target="_blank" href="https://www.darkhorse.com/comics/16-421/mass-effect-redemption-1/">Dark Horse · nº 1</a></dd>' : ''}
     <dt>Fabrication du volume relié</dt><dd>Crédits et pages à relever sur l’exemplaire</dd></dl>
     <h6>Bonus du volume ${owner.volume}</h6>
     ${owner.bonuses
@@ -57,6 +59,7 @@ function occurrence(row) {
     <h5>${esc(row.name)}</h5>
     <p class="ld-scope">${esc(text)}</p>
     <p>${esc(row.description)}</p>
+    ${renderLibraryMarker(row.id, esc)}
     ${row.context ? `<p class="small">${esc(row.context)}</p>` : ''}
     <p class="small">${periods || esc(row.periodNote)}${periods ? ' · ' + esc(row.reference) : ''}</p>
     <p>${row.sources.map(citation).join(' · ') || 'Proposition de Relay Chronicles · aucune source primaire liée'}</p>
