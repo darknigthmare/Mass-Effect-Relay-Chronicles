@@ -224,6 +224,24 @@ test('Live and late-mounted SVGs share the camera projection through pause, repl
   framing.paint(state, duo, false);
   assert.ok(Math.abs(title.position.x) - title.scale.x / 2 > 2);
   assert.ok(title.position.x - title.scale.x / 2 > camera.left && title.position.x + title.scale.x / 2 < camera.right);
+  // On a live duo the central caption sits below the touch target.
+  let reads = 0;
+  match.querySelector = () => ({
+    getBoundingClientRect: () => {
+      reads++;
+      return { bottom: 178 };
+    },
+  });
+  framing.resize(1280, 850);
+  for (let i = 0; i < 3; i++) {
+    title.position.set(0, 12, 0);
+    title.scale.set(2.6, 0.65, 1);
+    duo.frame++;
+    framing.paint(state, duo, false);
+    const topPx = ((camera.top - title.position.y - title.scale.y / 2) / (camera.top - camera.bottom)) * 850;
+    assert.ok(topPx >= 181.99);
+  }
+  assert.equal(reads, 1);
   composition.captions.pop();
   framing.resize(390, 844);
   state.frame = 0;

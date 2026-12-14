@@ -60,12 +60,7 @@ async function capture(name) {
   );
   const overflow = await panel.evaluate((element) => element.scrollWidth - element.clientWidth);
   assert.ok(overflow <= 1, name + ' overflows by ' + overflow);
-  await snapshot(name);
-}
 
-// Timed presentations last two seconds. Check already loaded images and
-// overflow on the result panel, outside the short window for the skip input.
-async function snapshot(name) {
   const file = name + '.png';
   const bytes = await page.screenshot({ path: resolve(out, file) });
   report.captures.push({ file, ...page.viewportSize(), sha256: createHash('sha256').update(bytes).digest('hex') });
@@ -282,8 +277,9 @@ async function finish() {
     );
   });
   assert.ok(lowBar, 'Skip must sit below the fighters');
-  await snapshot('team-finish');
-  await button('skip').click({ timeout: 2500 });
+  // The presentation lasts two seconds. PNG encoding can exhaust this
+  // interval on a software renderer. Capture the verified result after input.
+  await button('skip').click({ timeout: 2000 });
   await button('restart').waitFor();
   assert.equal(await button('finish').count(), 0);
   assert.match(await text('.armax-match-overlay h2'), /J2 · Tavin Rhex/);

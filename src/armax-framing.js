@@ -121,7 +121,7 @@ export function armaxBackdrop(frame, aspect, pan) {
   return { width, height, x, y: FLOOR + height * 0.3 };
 }
 
-function fitCaptions(captions, frame, bounds, sequence) {
+function fitCaptions(captions, frame, bounds, sequence, clockFraction) {
   if (!captions.length) return;
   const panels = captions.filter((item) => item.visible).sort((a, b) => a.position.x - b.position.x);
   if (!panels.length) return;
@@ -131,7 +131,8 @@ function fitCaptions(captions, frame, bounds, sequence) {
   if (sequence) panels[0].position.x = frame.centre;
   const total = panels.reduce((n, item) => n + item.scale.x, 0);
   const widthScale = Math.min(1, (frame.width - 0.36) / total);
-  const room = Math.max(0.62, frame.safeTop - FLOOR - bounds.high - 0.12);
+  const ceiling = Math.min(frame.safeTop, frame.top - frame.height * clockFraction);
+  const room = Math.max(0.62, ceiling - FLOOR - bounds.high - 0.12);
   // With the replay timeline open on very short screens the title may no
   // longer fit above the trio. The wings are free during a staged sequence.
   if (sequence && room < panels[0].scale.y) {
@@ -142,7 +143,7 @@ function fitCaptions(captions, frame, bounds, sequence) {
     if (Math.max(west, east) > required) {
       const onLeft = east <= required || (west > required && sequence.owner === 0);
       title.position.x = onLeft ? frame.left + west / 2 : frame.right - east / 2;
-      title.position.y = Math.min(title.position.y, frame.safeTop - title.scale.y / 2);
+      title.position.y = Math.min(title.position.y, ceiling - title.scale.y / 2);
       return;
     }
   }
@@ -154,7 +155,7 @@ function fitCaptions(captions, frame, bounds, sequence) {
     const half = item.scale.x / 2;
     const reserve = panels[i + 1] ? panels[i + 1].scale.x * widthScale + 0.12 : 0;
     item.position.x = clamp(item.position.x, left + half, frame.right - 0.1 - half - reserve);
-    item.position.y = Math.min(item.position.y, frame.safeTop - item.scale.y / 2);
+    item.position.y = Math.min(item.position.y, ceiling - item.scale.y / 2);
     left = item.position.x + half + 0.12;
   }
 }
@@ -173,7 +174,7 @@ export function createArmaxFraming({ camera, container, backdrop, aspect, compos
     last,
     previous,
     viewBox;
-  let overlays, beacon;
+  let overlays, beacon, clockFraction;
   function syncOverlays() {
     if (!viewBox) return;
     for (const svg of overlays) {
@@ -193,7 +194,10 @@ export function createArmaxFraming({ camera, container, backdrop, aspect, compos
   if (wrap) additions.observe(wrap, { childList: true });
 
   function resize(w, h, controlsTop = h) {
-    if (width !== w || height !== h || controlsTop !== replayTop) previous = null;
+    if (width !== w || height !== h || controlsTop !== replayTop) {
+      previous = null;
+      clockFraction = undefined;
+    }
     width = w;
     height = h;
     replayTop = controlsTop;
@@ -228,7 +232,14 @@ export function createArmaxFraming({ camera, container, backdrop, aspect, compos
       previous,
       steps,
     });
-    fitCaptions(composition.captions, frame, bounds, sequence);
+    // Only a duo can have both a centred title and a live pause control.
+    // Measure once at entry or after rotation, never on every hit.
+    if (sequence?.kind !== 'duo' || state.paused) clockFraction = undefined;
+    else if (clockFraction === undefined) {
+      const bottom = match?.querySelector?.('.armax-chrono')?.getBoundingClientRect().bottom ?? 0;
+      clockFraction = (bottom + 4) / height;
+    }
+    fitCaptions(composition.captions, frame, bounds, sequence, clockFraction ?? 0);
     const shade = composition.shade;
     if (shade?.visible) {
       shade.position.x = frame.centre;
