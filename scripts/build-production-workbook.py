@@ -212,6 +212,7 @@ def page(book, name, widths, compact=False, tab=TEAL):
     ws.page_setup.fitToHeight = int(compact)
     ws.page_margins.left = ws.page_margins.right = 0.25
     ws.page_margins.top = ws.page_margins.bottom = 0.45
+    ws.page_margins.header = ws.page_margins.footer = 0.20
     ws.oddFooter.left.text = f'Relay Chronicles   /   Lot {LOT}   /   {name}'
     ws.oddFooter.right.text = '&P / &N'
     for index, width in enumerate(widths, 1):
