@@ -27,9 +27,15 @@
 | Systèmes de Library Edition | 3/6 | **6/6** | [Formation, rythme et provenance](../../tests/library-chronicles.test.js) |
 | Quêtes principales d’Inquisition | 2/3 | **3/3** | [Les deux voies du bureau des constats](qa/enquete.json) |
 
-Ces six domaines regroupent plusieurs critères chacun. Le [bilan](avancement.md) liste aussi les catégories d’une seule fiche. Le total de Library Edition passe de 37/80 à 70/80. Les 19 trajets de campagne couvrent neuf allers-retours et le trajet aller du Conduit. Le refus du retour est testé séparément.
+Ces six domaines regroupent plusieurs critères chacun. Au total, 26 des 92 domaines ayant au moins une validation ont atteint 100 %, y compris les catégories d’une seule fiche. Le [bilan](avancement.md) en donne la liste et les effectifs. Le total de Library Edition passe de 37/80 à 70/80. Les 19 trajets de campagne couvrent neuf allers-retours et le trajet aller du Conduit. Le refus du retour est testé séparément.
 
 **5 643 Défini · 627 Prototype · 0 Intégré · 441 Validé**. Sur 6 270 critères ouverts, 523 sont P0, 5 633 sont P1 et 114 sont P2. Les systèmes du catalogue principal sont tous validés sur leur critère individuel. Trois contrôles visuels du principal restent ouverts sur les costumes, les tailles et les silhouettes. Aucune de ces mesures ne certifie une reproduction intégrale ou la durée de production restante.
+
+## Vérifications du 14 décembre 2026
+
+Les 1 790 tests natifs passent sans exclusion. L’audit des 6 711 identifiants ne trouve aucune dépendance manquante ni doublon entre catalogues. Les 27 classeurs complémentaires concordent avec leurs 5 326 fiches. Le classeur du principal conserve ses 274 formules. La comparaison du bilan avec le lot 28 relève 47 changements de statut.
+
+Les 439 fichiers servis correspondent aux sorties de Vite. Les douze modules JavaScript de production ne contiennent aucun accès de test public. Vite signale des fichiers de plus de 500 ko après minification. Le [registre](qa/registre.png) et le [répertoire sur petit écran](qa/notice-mobile.png) ont été contrôlés sous Chromium sur ordinateur, y compris avec des dimensions de téléphone simulées. Les essais matériels sur mobile et sous Windows restent à faire.
 
 ## Refaire les contrôles
 
