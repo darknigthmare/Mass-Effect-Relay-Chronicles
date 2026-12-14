@@ -13,11 +13,15 @@ La [bible intégrée](bible/BIBLE_ARMAX_INTEGREE.md) relie les **68 rubriques** 
 - [Campagnes et scènes](bible/CAMPAGNES_ET_SCENES.md) : six routes pilotes, 30 combats de route, 36 plans à produire ; campagne globale distincte en deux volumes et douze chapitres.
 - [Fiches A–J et liaisons](bible/FICHES_ET_LIAISONS.md), [sources et décisions](bible/SOURCES_ET_DECISIONS.md).
 
-**Portée de la bible : conception documentaire.** Les 36 briefs narratifs initiaux et les 32 nouveaux briefs du lot 18 restent des plans à produire ; leur écriture ne prouve aucune image ni aucun parcours jouable. Le suivi artistique courant est celui du lot 25 ci-dessous. Les anciens lots conservent leurs comptes historiques. Ce suivi de manquants ne contient pas tous les kits et récupérations précédents.
+**Portée de la bible : conception documentaire.** Les 36 briefs narratifs initiaux et les 32 nouveaux briefs du lot 18 restent des plans à produire ; leur écriture ne prouve aucune image ni aucun parcours jouable. Le suivi artistique courant est celui du lot 26 ci-dessous. Les anciens lots conservent leurs comptes historiques. Ce suivi de manquants ne contient pas tous les kits et récupérations précédents.
+
+## Lot 26 — Équipes hybrides, défis bonus et relecture
+
+Le [guide actuel](lot26/README.md) présente l’équipe hybride, la super duo, la neutralisation coordonnée, la relecture des duels libres et les quatre défis de Nacre. En entraînement, treize exercices solo et trois exercices d’équipe sont disponibles selon la sélection. Le [complément du catalogue](lot26/production-catalog-delta.json) et le [classeur](lot26/Armax_Nacre_Lot26.xlsx) conservent les 326 fiches. Les [vérifications](lot26/qa/verification.json) couvrent aussi la destruction du drone de Keela, les [simulations de séries](lot26/qa/rush-balance.json) et les [relectures de duels hybrides](lot26/qa/replay-check.json).
 
 ## Lot 25 — Équipes, entraînement et séries de boss
 
-Le [bilan courant](lot25/README.md) présente les deux formats d’équipe, les dix assistances et provocations, les niveaux d’IA du duel libre, les douze exercices, le tournoi à taille variable, les deux séries de boss et les Archives. Le [complément du catalogue](lot25/production-catalog-delta.json) et le [classeur](lot25/Armax_Nacre_Lot25.xlsx) conservent les références du lot 24. Les [contrôles du prototype](lot25/qa/verification.json) et les [simulations d’équilibrage](lot25/qa/rush-balance.json) restent distincts des revues artistiques.
+Le [bilan du lot 25](lot25/README.md) présente les deux formats d’équipe, les dix assistances et provocations, les niveaux d’IA du duel libre, les douze exercices, le tournoi à taille variable, les deux séries de boss et les Archives. Le [complément du catalogue](lot25/production-catalog-delta.json) et le [classeur](lot25/Armax_Nacre_Lot25.xlsx) conservent les références du lot 24. Les [contrôles du prototype](lot25/qa/verification.json) et les [simulations d’équilibrage](lot25/qa/rush-balance.json) restent distincts des revues artistiques.
 
 ## Lot 24 — Duel local, arènes et défis de Nacre
 

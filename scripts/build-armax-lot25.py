@@ -54,6 +54,14 @@ catalogue = {row[0]: row[6] for row in list(book['Catalogue'].values)[1:] if row
 assert dict(runtime['archive']) == catalogue and len(runtime['archive']) == 110
 assert len(set(catalogue.values())) == len(catalogue)
 assert all((ROOT / image).is_file() for image in catalogue.values())
+# Keep this historical export reproducible when later lots add lessons
+# and coordination rules. Missing or changed lot 25 data still fails --check.
+lesson_ids = ('distance', 'high', 'low', 'throw', 'punish', 'confirm', 'shield', 'super',
+              'approach', 'reload', 'interrupt', 'biotic')
+rule_names = ('tagCost', 'assistCost', 'tagCooldown', 'assistCooldown', 'tagTransfer',
+              'tagDuration', 'assistDuration', 'tauntDuration')
+runtime['sessions'] = {key: runtime['sessions'][key] for key in lesson_ids}
+runtime['team'] = {key: runtime['team'][key] for key in rule_names}
 assert len(runtime['profiles']) == 10 and len(runtime['sessions']) == 12
 assert runtime['tournament'] == [4, 8, 16]
 profiles = {}

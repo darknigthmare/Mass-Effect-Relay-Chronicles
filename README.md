@@ -62,11 +62,19 @@ Les conversations sont des adaptations françaises condensées ; les profils et 
 
 ## Armax Relay Clash — mode annexe de combat
 
+### Défis, jeu en équipe et relecture — lot 26
+
+Dans **Armax · duel 2D → Défis bonus**, essayez les gardes annoncées, les cibles mobiles, l’évacuation du quai ou la couverture croisée. Pour apprendre les commandes, choisissez **Entraînement → Format → Hybride → Exercices**. Avec le même partenaire, **E** appelle un soutien et **R** passe le relais. Au contact, **Y** lance la super duo à partir de 200 points de coordination.
+
+Après un duel libre contre l’IA ou un autre joueur, choisissez **Revoir le duel** pour examiner une manche au ralenti ou avancer pas à pas. Le dernier duel terminé reste disponible jusqu’à la sortie d’Armax, dans la limite de quinze minutes de jeu enregistrées.
+
+Le [guide du lot 26](docs/armax/lot26/README.md) détaille les commandes des deux joueurs, le drone de Keela et les ripostes des boss. Le [classeur courant](docs/armax/lot26/Armax_Nacre_Lot26.xlsx) recense les quatre défis, les treize exercices solo et les trois exercices d’équipe.
+
 ### Relais, assistances et séries de boss de Nacre — lot 25
 
 Depuis le titre ou la pause, ouvrir **Armax · duel 2D**. En **Duel contre l’IA** ou **Duel local**, choisir **Format → Relais** pour jouer à deux combattants par équipe ou **Duel avec assistance** pour appeler un soutien. Avec 25 points de coordination, utiliser **R** pour J1, **0** pour J2 ou **L3** à la manette. Les trois niveaux d’IA concernent le duel libre.
 
-Le [lot 25](docs/armax/lot25/README.md) ajoute aussi les tournois à 4, 8 ou 16 places, les séries de 5 ou 20 boss, douze exercices d’entraînement et les Archives de Nacre. Le [classeur courant](docs/armax/lot25/Armax_Nacre_Lot25.xlsx) précise quelles rencontres permettent de travailler chaque exercice. Les sauvegardes du tournoi, de la série et de la route sont séparées.
+Le [lot 25](docs/armax/lot25/README.md) ajoute aussi les tournois à 4, 8 ou 16 places, les séries de 5 ou 20 boss, douze exercices d’entraînement et les Archives de Nacre. Le [classeur du lot 25](docs/armax/lot25/Armax_Nacre_Lot25.xlsx) précise quelles rencontres permettent de travailler chaque exercice. Les sauvegardes du tournoi, de la série et de la route sont séparées.
 
 ### Duel local et défis de Nacre — lot 24
 
