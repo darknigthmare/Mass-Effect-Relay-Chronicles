@@ -1,3 +1,4 @@
+import { fitCommanderWalk, fitCrewCrop } from './world-sprite-scale.js';
 import { getTacticalPosition } from './tactical-positions.js';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -349,8 +350,12 @@ export class WorldView {
     const [top, bottom] = this.walkConfig.rowBounds[row], width = this.walkConfig.cellWidth - 2, height = bottom - top - 2;
     const image = this.atlases.walk.image;
     texture.repeat.set(width / image.width, height / image.height);
-    texture.offset.set((this.walkConfig.columns[frame] + 1) / image.width, 1 - (bottom - 1) / image.height);
-    actor.walkAspect = width / height; return texture;
+    const x = this.walkConfig.columns[frame] + 1;
+    texture.offset.set(x / image.width, 1 - (bottom - 1) / image.height);
+    if (!fitCommanderWalk(actor, image, x, top + 1, width, height)) {
+      actor.body.scale.set(actor.height * width / height / actor.body.geometry.parameters.width, 1, 1);
+    }
+    return texture;
   }
 
   // Metadata is bundled by Vite, so Electron loadFile needs no file:// fetch.
@@ -2161,8 +2166,9 @@ export class WorldView {
         actor.body.material.map = walkingFrame
           ? this._walkingTexture(actor, movementX, movementZ, actorMoving)
           : this._spriteTexture(actor.key, false);
-        actor.body.scale.x = walkingFrame ? actor.walkAspect / (2.1 / actor.height) : 1;
+        if (!walkingFrame) actor.body.scale.set(1, 1, 1);
       }
+      if (!walkingFrame) fitCrewCrop(actor);
       if (actor.id === 'shepard' && !actor.enemy) updateCarriedWeapon(actor, this.commanderWeapon, actor.walkDirection, walkingFrame);
       else if (this.partyWeapons?.has(actor.id)) this._applyCrewWeapon(actor, this.partyWeapons.get(actor.id));
     });

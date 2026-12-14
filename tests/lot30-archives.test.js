@@ -92,15 +92,8 @@ for (const id of [
   });
 }
 
-test('les cinq repères sans recoupement demeurent hors des comparaisons', () => {
-  for (const id of [
-    'RED-SC-DOCKS-REF',
-    'BLA-SC-ESCAPE-REF',
-    'INV-SC-TRAP-REF',
-    'INV-SC-ALLIANCE-REF',
-    'HWB-SC-ARRIVAL-REF',
-    '__proto__',
-  ]) {
+test('les identifiants étrangers au répertoire demeurent hors des comparaisons', () => {
+  for (const id of ['__proto__', 'UNKNOWN-SC-MISSING', '', null]) {
     assert.equal(libraryMarker(id), null);
     assert.equal(renderLibraryMarker(id, String), '');
   }

@@ -1,0 +1,473 @@
+{
+  "baseCommit": "9654988221ea3ad84741be609d9a521a209fed38",
+  "verifiedAt": "2026-12-14T08:32:21.014949+00:00",
+  "passed": true,
+  "scope": "Catalogue principal de la campagne ME1. Les tests natifs et les parcours navigateur ont réussi. Seuls les critères inscrits dans checks sont validés. Les fiches dans prototypes restent ouvertes. Aucun statut artistique ne change.",
+  "native": {
+    "command": "node --test --test-concurrency=1 tests/lot31-commando.test.js tests/lot31-mission.test.js tests/lot31-departures.test.js tests/lot31-echelle.test.js",
+    "version": "v24.19.0",
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "checks": [
+    {
+      "id": "QST-quais-d-eden-prime",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Découvrir les événements liés à Nihlus.",
+      "exactCriterion": "Témoignages conditionnels accessibles.",
+      "observed": "Déposition privée reprise au quai, second récit de la régulatrice, recoupement de Kaidan et rapport au journal. La preuve de Tali reste à acquérir.",
+      "limits": "Le témoignage facultatif fournit un indice sur Saren. La preuve à présenter au Conseil reste celle de Tali.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/field-interviews.js",
+        "src/eden-quay.js",
+        "src/level-layout-data.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/lot31-commando.test.js",
+          "sha256": "9d7a00ed45ae08ef033bb0dd91d421ee9a5c29dc21b15c422843e7a95d689f3e"
+        },
+        {
+          "path": "tests/helpers/lot31-commando.js",
+          "sha256": "fa51d8f9192601ffdb4e00cb3c28eeb528f06e31cd18b5554cc6c81d8525c67d"
+        },
+        {
+          "path": "tests/helpers/commando-topics.js",
+          "sha256": "1558b7db1ff5aeea2a4d7dffae504124d1cff8bb9c404538f06ea0360e32beda"
+        },
+        {
+          "path": "scripts/lot31-commando-browser.mjs",
+          "sha256": "fc7c462ba41f74b397d53ad6ffc4d1721e51c90c881f800f0c122245bc2f0856"
+        },
+        {
+          "path": "docs/lot31/qa/commando-quai.png",
+          "sha256": "4547436ef21153109f62c59f11e05196a0ae7faf8e0cc2c3d3b6bb903a0be755"
+        },
+        {
+          "path": "docs/lot31/qa/commando.json",
+          "sha256": "1fcb3aa2550168f300e098d840e23b1ea4f71dab7f3126e59c01da19d5a4c7fb"
+        }
+      ],
+      "note": "Après le deuxième affrontement, les survivants du quai racontent la mort de Nihlus. Le témoin peut rester anonyme ou accepter de déposer."
+    },
+    {
+      "id": "QST-briefing-de-virmire",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Contacter le STG et traiter le conflit de Wrex.",
+      "exactCriterion": "Composition de l’équipe et conditions de persuasion respectées.",
+      "observed": "Kirrahe présente les deux formations. Ashley rejoint le STG. Wrex, en réserve, répond par liaison après une interruption. La pression reste verrouillée et la confiance acquise à bord règle le conflit sans valider le combat.",
+      "limits": "L’échange se limite au camp et au désaccord avec Wrex. Une trêve permet de poursuivre sans atteindre un seuil de persuasion. Le sauvetage et l’extraction ont leurs propres critères.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/field-interviews.js",
+        "src/virmire-camp.js",
+        "src/resolve-virmire.js",
+        "src/mission-dialogues.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/lot31-commando.test.js",
+          "sha256": "9d7a00ed45ae08ef033bb0dd91d421ee9a5c29dc21b15c422843e7a95d689f3e"
+        },
+        {
+          "path": "tests/helpers/lot31-commando.js",
+          "sha256": "fa51d8f9192601ffdb4e00cb3c28eeb528f06e31cd18b5554cc6c81d8525c67d"
+        },
+        {
+          "path": "tests/helpers/commando-topics.js",
+          "sha256": "1558b7db1ff5aeea2a4d7dffae504124d1cff8bb9c404538f06ea0360e32beda"
+        },
+        {
+          "path": "scripts/lot31-commando-browser.mjs",
+          "sha256": "fc7c462ba41f74b397d53ad6ffc4d1721e51c90c881f800f0c122245bc2f0856"
+        },
+        {
+          "path": "docs/lot31/qa/commando-camp.png",
+          "sha256": "2f5fa846a683860c6f0ea585269a3eb0e185fe76aff516fb5f11eba750441c7f"
+        },
+        {
+          "path": "docs/lot31/qa/commando.json",
+          "sha256": "1fcb3aa2550168f300e098d840e23b1ea4f71dab7f3126e59c01da19d5a4c7fb"
+        }
+      ],
+      "note": "Au camp du STG, chaque affectation indique qui accompagne Shepard. Le désaccord avec Wrex se règle sur place ou par liaison, selon le groupe et la persuasion."
+    },
+    {
+      "id": "CHC-reponse-aux-survivants-eden-prime",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Ton de Shepard durant le sauvetage.",
+      "exactCriterion": "Aucune branche supprimant une révélation nécessaire.",
+      "observed": "Les trois tons du secours restent proposés. Après le rapport, le témoin protégé révèle la mort de Nihlus et le nom entendu.",
+      "limits": "Les tests natifs croisent le ton du secours et le mode de témoignage. Le contrôle porte sur les révélations des quais de la campagne ME1.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/field-interviews.js",
+        "src/eden-quay.js",
+        "src/eden-prologue.js",
+        "src/advance-progression.js",
+        "src/commando-topics.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/lot31-commando.test.js",
+          "sha256": "9d7a00ed45ae08ef033bb0dd91d421ee9a5c29dc21b15c422843e7a95d689f3e"
+        },
+        {
+          "path": "tests/helpers/lot31-commando.js",
+          "sha256": "fa51d8f9192601ffdb4e00cb3c28eeb528f06e31cd18b5554cc6c81d8525c67d"
+        },
+        {
+          "path": "tests/helpers/commando-topics.js",
+          "sha256": "1558b7db1ff5aeea2a4d7dffae504124d1cff8bb9c404538f06ea0360e32beda"
+        },
+        {
+          "path": "scripts/lot31-commando-browser.mjs",
+          "sha256": "fc7c462ba41f74b397d53ad6ffc4d1721e51c90c881f800f0c122245bc2f0856"
+        },
+        {
+          "path": "docs/lot31/qa/commando.json",
+          "sha256": "1fcb3aa2550168f300e098d840e23b1ea4f71dab7f3126e59c01da19d5a4c7fb"
+        }
+      ],
+      "note": "Les trois tons du secours changent l’accueil au quai. Les deux témoignages restent disponibles et révèlent le lien entre Nihlus et Saren."
+    },
+    {
+      "id": "QST-investigation-des-laboratoires",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Accéder au personnel et comprendre la contamination.",
+      "exactCriterion": "États de sécurité et de quarantaine suivis.",
+      "observed": "Accès à Bénézia bloqué avant enquête. Escorte, quarantaine confirmée dans le journal puis reprise au personnel, lecture des transferts et déplacement au refuge. Le point disparaît et le bilan enregistré reflète le choix.",
+      "limits": "Le laboratoire est représenté par un poste interactif. Le contrôle porte sur la sécurité, les témoignages et le sort du personnel, sans reconstituer tout le site.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/mission-confrontations.js",
+        "src/mission-dialogues.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/lot31-mission.test.js",
+          "sha256": "44f3e15db90f3f9c723b719de5c93db3ee398439287b1ed3bebde291d58de22f"
+        },
+        {
+          "path": "tests/helpers/lot31-mission.js",
+          "sha256": "f36db57c6638f1cd55e80f1a55785cda157c8ace95c4d29fb8b19ce2c7d73d2f"
+        },
+        {
+          "path": "tests/helpers/campaign-links.js",
+          "sha256": "fb4c5d21c6267de76611cd3374f1a0149874b7441165b9e8bedf78e321a1e293"
+        },
+        {
+          "path": "tests/helpers/mission-dialogues.js",
+          "sha256": "3892af155e0df073baad424c08e01669be605500e2ee281ddd7d3701a67cceb3"
+        },
+        {
+          "path": "scripts/lot31-mission-browser.mjs",
+          "sha256": "5c8d54184fd925b87cd208230f41ef18f729b2ac9e2c60d9155f4d02f0730efa"
+        },
+        {
+          "path": "scripts/helpers/campaign-battle.mjs",
+          "sha256": "86e1b873a52cbcd2e16bedafabb70e8cab5be6c4271a97d8a8346051c958960c"
+        },
+        {
+          "path": "docs/lot31/qa/mission-laboratoires.png",
+          "sha256": "8bfcbe70f4bbb2c3c2266a32d872421b8114e9d102c2ce84e80641ee8a08f932"
+        },
+        {
+          "path": "docs/lot31/qa/mission.json",
+          "sha256": "650d747a1e4e4f594c31128b38a5309745c95b17ba90092129d2946bf410079b"
+        }
+      ],
+      "note": "Sur Novéria, Shepard obtient un accès sécurisé, recueille des informations auprès du personnel et choisit le lieu de quarantaine. Le journal garde les trois étapes."
+    },
+    {
+      "id": "QST-confrontation-benezia",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Affronter la matriarche et obtenir ses informations.",
+      "exactCriterion": "Phases de combat et phases de dialogue distinctes.",
+      "observed": "L’entretien se ferme avant le combat. Les phases de renforts et la phase directe sont franchies avant la victoire. Bénézia révèle le relais Mu après la fermeture du combat. La précision supplémentaire et le journal sont accessibles sans décider du sort de la reine.",
+      "limits": "Les vagues, le rythme et les échanges sont adaptés. La décision sur la reine rachni conserve sa progression distincte.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/mission-confrontations.js",
+        "src/mission-dialogues.js",
+        "src/boss-phases.js",
+        "src/combat.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/lot31-mission.test.js",
+          "sha256": "44f3e15db90f3f9c723b719de5c93db3ee398439287b1ed3bebde291d58de22f"
+        },
+        {
+          "path": "tests/helpers/lot31-mission.js",
+          "sha256": "f36db57c6638f1cd55e80f1a55785cda157c8ace95c4d29fb8b19ce2c7d73d2f"
+        },
+        {
+          "path": "tests/helpers/campaign-links.js",
+          "sha256": "fb4c5d21c6267de76611cd3374f1a0149874b7441165b9e8bedf78e321a1e293"
+        },
+        {
+          "path": "tests/helpers/mission-dialogues.js",
+          "sha256": "3892af155e0df073baad424c08e01669be605500e2ee281ddd7d3701a67cceb3"
+        },
+        {
+          "path": "scripts/lot31-mission-browser.mjs",
+          "sha256": "5c8d54184fd925b87cd208230f41ef18f729b2ac9e2c60d9155f4d02f0730efa"
+        },
+        {
+          "path": "scripts/helpers/campaign-battle.mjs",
+          "sha256": "86e1b873a52cbcd2e16bedafabb70e8cab5be6c4271a97d8a8346051c958960c"
+        },
+        {
+          "path": "docs/lot31/qa/mission-transmission.png",
+          "sha256": "17390b7f883764c8e4811864eb448b02edebd7f4accfe60ed173bea92452050f"
+        },
+        {
+          "path": "docs/lot31/qa/mission.json",
+          "sha256": "650d747a1e4e4f594c31128b38a5309745c95b17ba90092129d2946bf410079b"
+        }
+      ],
+      "note": "Les deux échanges encadrent le combat. Après la victoire sur Bénézia, le journal précise comment Saren a retrouvé le relais Mu grâce à la mémoire de la reine."
+    },
+    {
+      "id": "QST-derniere-confrontation",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Résoudre dialogue et combat contre Saren.",
+      "exactCriterion": "Issue de persuasion compatible avec la phase finale.",
+      "observed": "Deux victoires ATB après persuasion et refus. Boucliers initiaux de 90 et 180 sur 180. Le bilan et les ordres à la flotte restent distincts de chaque victoire.",
+      "limits": "Les deux victoires ont été jouées sur un serveur de développement avec des sauvegardes préparées. Les ordres à la flotte et les décisions d’épilogue sont traités séparément.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/mission-confrontations.js",
+        "src/mission-dialogues.js",
+        "src/boss-phases.js",
+        "src/combat.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/lot31-mission.test.js",
+          "sha256": "44f3e15db90f3f9c723b719de5c93db3ee398439287b1ed3bebde291d58de22f"
+        },
+        {
+          "path": "tests/helpers/lot31-mission.js",
+          "sha256": "f36db57c6638f1cd55e80f1a55785cda157c8ace95c4d29fb8b19ce2c7d73d2f"
+        },
+        {
+          "path": "tests/helpers/campaign-links.js",
+          "sha256": "fb4c5d21c6267de76611cd3374f1a0149874b7441165b9e8bedf78e321a1e293"
+        },
+        {
+          "path": "tests/helpers/mission-dialogues.js",
+          "sha256": "3892af155e0df073baad424c08e01669be605500e2ee281ddd7d3701a67cceb3"
+        },
+        {
+          "path": "scripts/lot31-mission-browser.mjs",
+          "sha256": "5c8d54184fd925b87cd208230f41ef18f729b2ac9e2c60d9155f4d02f0730efa"
+        },
+        {
+          "path": "scripts/helpers/campaign-battle.mjs",
+          "sha256": "86e1b873a52cbcd2e16bedafabb70e8cab5be6c4271a97d8a8346051c958960c"
+        },
+        {
+          "path": "docs/lot31/qa/mission.json",
+          "sha256": "650d747a1e4e4f594c31128b38a5309745c95b17ba90092129d2946bf410079b"
+        }
+      ],
+      "note": "Le résultat de la négociation avec Saren détermine la protection initiale de son enveloppe. Dans les deux cas, le combat doit être remporté."
+    },
+    {
+      "id": "QST-extraction-de-virmire",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Affronter Saren puis quitter le site.",
+      "exactCriterion": "Cinématique et sauvegarde sans doublon de personnages.",
+      "observed": "Victoire ATB contre Saren, trajet du littoral, reprise pendant l’embarquement et deux retours au Normandy. Aucun membre du commando en double dans le monde, le groupe ou la sauvegarde. Le personnage perdu reste absent.",
+      "limits": "Le trajet est illustré par une carte interactive. Le navigateur utilise la réduction des mouvements et le parcours littoral avec Ashley. Les deux trajets et les quatre affectations sont contrôlés sous Node.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/lot31-departures.js",
+        "src/lot31-departures-ui.js",
+        "src/lot31-departures.css",
+        "src/resolve-virmire.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/lot31-departures.test.js",
+          "sha256": "64357d114b8b78560585a25fdd92c57c1d8cd97f2473b98da4cd062676a74377"
+        },
+        {
+          "path": "tests/helpers/lot31-departures.js",
+          "sha256": "304e9b741c0ef55ca54140240a817e1f024a33f29861b88c3cf2c9f27e67a230"
+        },
+        {
+          "path": "tests/helpers/ship-dispatch.js",
+          "sha256": "1e1c5b0f32a0209b25e104370067091bd564feb351226b6277508d3b62b25814"
+        },
+        {
+          "path": "scripts/lot31-deuil-browser.mjs",
+          "sha256": "baef912bac2869d80f9e55e9c1ee60e5f6f0a38fceab24bf361fb7ca3f72ff53"
+        },
+        {
+          "path": "scripts/helpers/campaign-battle.mjs",
+          "sha256": "86e1b873a52cbcd2e16bedafabb70e8cab5be6c4271a97d8a8346051c958960c"
+        },
+        {
+          "path": "docs/lot31/qa/deuil.json",
+          "sha256": "d0c2bea2b3a34b349a7176ce7b7ff1a795cd14b5dcfce79e237ac2504f786dc8"
+        }
+      ],
+      "note": "Après Saren, Shepard guide l’extraction par la côte ou la crête. Le retour au Normandy conserve le membre sauvé et la perte en mission, sans doublon."
+    },
+    {
+      "id": "QST-blocus-de-la-citadelle",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Obtenir le départ malgré les contraintes politiques.",
+      "exactCriterion": "Méthode d’Anderson et réactions enregistrées.",
+      "observed": "Départ différé sans engagement, puis deux départs vers Ilos par le contrôle portuaire et le bureau d’Udina. Les méthodes et les deux réactions choisies sont conservées à destination.",
+      "limits": "La liaison avec Anderson part du Normandy. Deux méthodes et deux réponses sont jouées dans le navigateur. Les quatre combinaisons sont contrôlées sous Node.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/lot31-departures.js",
+        "src/lot31-departures-ui.js",
+        "src/lot31-departures.css"
+      ],
+      "proofs": [
+        {
+          "path": "tests/lot31-departures.test.js",
+          "sha256": "64357d114b8b78560585a25fdd92c57c1d8cd97f2473b98da4cd062676a74377"
+        },
+        {
+          "path": "tests/helpers/lot31-departures.js",
+          "sha256": "304e9b741c0ef55ca54140240a817e1f024a33f29861b88c3cf2c9f27e67a230"
+        },
+        {
+          "path": "tests/helpers/ship-dispatch.js",
+          "sha256": "1e1c5b0f32a0209b25e104370067091bd564feb351226b6277508d3b62b25814"
+        },
+        {
+          "path": "scripts/lot31-deuil-browser.mjs",
+          "sha256": "baef912bac2869d80f9e55e9c1ee60e5f6f0a38fceab24bf361fb7ca3f72ff53"
+        },
+        {
+          "path": "scripts/helpers/campaign-battle.mjs",
+          "sha256": "86e1b873a52cbcd2e16bedafabb70e8cab5be6c4271a97d8a8346051c958960c"
+        },
+        {
+          "path": "docs/lot31/qa/deuil.json",
+          "sha256": "d0c2bea2b3a34b349a7176ce7b7ff1a795cd14b5dcfce79e237ac2504f786dc8"
+        }
+      ],
+      "note": "Avant Ilos, Anderson obtient le départ par le contrôle portuaire ou le bureau d’Udina. Le jeu enregistre sa méthode et la réponse de Shepard."
+    },
+    {
+      "id": "CHC-anderson-et-le-depart",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Méthode permettant de quitter la Citadelle.",
+      "exactCriterion": "Scène et dialogue reflètent la méthode choisie.",
+      "observed": "Les deux tracés de départ, les explications d’Anderson et les confirmations de Joker diffèrent selon la méthode. Chaque branche atteint Ilos.",
+      "limits": "Deux scènes originales de la campagne ME1. Le contrôle ne porte pas sur une transcription ou une reproduction cinématographique.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/lot31-departures.js",
+        "src/lot31-departures-ui.js",
+        "src/lot31-departures.css"
+      ],
+      "proofs": [
+        {
+          "path": "tests/lot31-departures.test.js",
+          "sha256": "64357d114b8b78560585a25fdd92c57c1d8cd97f2473b98da4cd062676a74377"
+        },
+        {
+          "path": "tests/helpers/lot31-departures.js",
+          "sha256": "304e9b741c0ef55ca54140240a817e1f024a33f29861b88c3cf2c9f27e67a230"
+        },
+        {
+          "path": "tests/helpers/ship-dispatch.js",
+          "sha256": "1e1c5b0f32a0209b25e104370067091bd564feb351226b6277508d3b62b25814"
+        },
+        {
+          "path": "scripts/lot31-deuil-browser.mjs",
+          "sha256": "baef912bac2869d80f9e55e9c1ee60e5f6f0a38fceab24bf361fb7ca3f72ff53"
+        },
+        {
+          "path": "scripts/helpers/campaign-battle.mjs",
+          "sha256": "86e1b873a52cbcd2e16bedafabb70e8cab5be6c4271a97d8a8346051c958960c"
+        },
+        {
+          "path": "docs/lot31/qa/deuil.json",
+          "sha256": "d0c2bea2b3a34b349a7176ce7b7ff1a795cd14b5dcfce79e237ac2504f786dc8"
+        }
+      ],
+      "note": "La scène et le dialogue distinguent le transfert au contrôle portuaire de la dérogation au bureau d’Udina. Joker confirme la voie choisie."
+    }
+  ],
+  "prototypes": [
+    {
+      "id": "QA-rapport-de-tailles",
+      "fromStatus": "Prototype",
+      "toStatus": "Prototype",
+      "passed": false,
+      "exactDescription": "Comparer humain, turien, krogan, geth lourd et décor.",
+      "exactCriterion": "Échelle cohérente avec les références disponibles.",
+      "observed": "32 images de marche dans quatre directions, deux apparences et passage du groupe de trois au combat face au Destructeur à Novéria. Au repos, pieds à 0,050 et proportions des textures préservées.",
+      "limits": "Les hauteurs sont mesurées dans le moteur. À un quart de la hauteur, la largeur de Wrex atteint 53 % de sa taille, contre environ 37 % sur la vue de face de référence. Aucun étalon commun aux silhouettes et au décor.",
+      "implementationPaths": [
+        "src/world.js",
+        "src/world-sprite-scale.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/lot31-echelle.test.js",
+          "sha256": "2103640a821e7f7fc01f5f08667ed47046c98a84830824b3725a7437430404a3"
+        },
+        {
+          "path": "scripts/lot31-echelle-browser.mjs",
+          "sha256": "0d4f7ce1dda8cc938cbcd993b339e40fc5a20473fa6cc8dd7ab783fd925d3a84"
+        },
+        {
+          "path": "docs/lot31/echelle.md",
+          "sha256": "d46f003c1b70186e83c67d0eac91bb10333097732a7b6b694c3913d268bd682f"
+        },
+        {
+          "path": "docs/lot31/qa/references-echelle.json",
+          "sha256": "713bd54b1fc37d53035857e4053ec27fe62e2a1098bbd9b3fab3f28619cb2e5a"
+        },
+        {
+          "path": "docs/lot31/qa/visuels.json",
+          "sha256": "4517caf4b316644d806b28b1bc0095bd8b6347569051d4e43d3d5296439b6e31"
+        }
+      ],
+      "note": "32 images de marche contrôlées. Profil gauche de Shepard corrigé. Wrex reste plus large que sur la vue d’EA. Aucun étalon commun aux personnages et au décor."
+    }
+  ]
+}

@@ -308,12 +308,23 @@ export function showBeneziaDebrief(state, id, { speak, closeScreen }) {
     records:
       'Les relevés sont partis vers Saren. Les transmettre était son ordre. Vous dire d’où ils viennent est ma décision. La reine peut encore vous répondre.',
   }[reply];
-  speak(
-    'Matriarche Bénézia',
-    text,
-    [{ replyId: 'return', label: 'Rejoindre le laboratoire.', run: closeScreen }],
-    null,
-    { conversationId: 'mission-benezia', topicId: 'aftermath' },
-  );
+  const end = { replyId: 'return', label: 'Rejoindre le laboratoire.', run: closeScreen };
+  const transmission =
+    'Dans la mémoire de la reine, j’ai trouvé les coordonnées du relais Mu. Saren les a reçues avant votre arrivée.';
+  const context = { conversationId: 'mission-benezia', topicId: 'aftermath' };
+  const ask = {
+    replyId: 'relay',
+    label: 'Pourquoi cherchait-il ce relais ?',
+    run: () => {
+      speak(
+        'Matriarche Bénézia',
+        'Il savait où regarder au-delà de la nébuleuse. Il lui manquait seulement un chemin pour y parvenir.',
+        [end],
+        null,
+        { ...context, topicId: 'relay' },
+      );
+    },
+  };
+  speak('Matriarche Bénézia', text + ' ' + transmission, [end, ask], null, context);
   return true;
 }

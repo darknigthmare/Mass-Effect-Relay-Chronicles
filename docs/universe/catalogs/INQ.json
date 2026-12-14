@@ -568,7 +568,7 @@
       "name": "Citadelle — enquête de Bailey — paysage sonore"
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "À vérifier",
       "priority": "P1",
       "description": "Udina demande à Bailey d’enquêter sur Pallin. ",
@@ -585,10 +585,26 @@
         "INQ-S-WIKI"
       ],
       "reference": "Mass Effect: Inquisition, récit court",
-      "notes": "Ne remplace pas la lecture du numéro.",
+      "notes": "Ne remplace pas la lecture du numéro. Lot 31 · Inquisition · mission confiée par Udina · La notice situe l’enquête à la Citadelle. CBR relie Udina, Bailey et Pallin. La teneur exacte des accusations reste à vérifier. Repère consultable sous « À vérifier ». Aucun exemplaire relié contrôlé.",
       "id": "INQ-SC-BRIEF-REF",
       "category": "lore",
-      "name": "Recevoir les accusations"
+      "name": "Recevoir les accusations",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/reperes.json",
+        "docs/lot31/qa/sources-reperes.json",
+        "scripts/lot31-reperes-browser.mjs",
+        "tests/lot31-reperes.test.js",
+        "docs/qa/lot31-reperes.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-reperes.json",
+        "sha256": "d7a0c7cd45b0148b8f829138531107b8a6d45ad5e666149f1db7f2a4c2bd96b7"
+      }
     },
     {
       "status": "Validé",
@@ -793,7 +809,7 @@
       "name": "Recevoir les accusations — contrôle du parcours"
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "À vérifier",
       "priority": "P1",
       "description": "Bailey découvre des agents morts puis affronte Pallin dans le récit rapporté. ",
@@ -810,10 +826,26 @@
         "INQ-S-WIKI"
       ],
       "reference": "Mass Effect: Inquisition, récit court",
-      "notes": "Ne remplace pas la lecture du numéro.",
+      "notes": "Ne remplace pas la lecture du numéro. Lot 31 · Inquisition · confrontation avec Pallin · CBR identifie la cible de l’enquête. Le relevé du wiki situe la confrontation. Le lieu précis et le sort des autres agents restent à vérifier. Repère consultable sous « À vérifier ». Aucun exemplaire relié contrôlé.",
       "id": "INQ-SC-OFFICE-REF",
       "category": "lore",
-      "name": "Lieu d’enquête et confrontation"
+      "name": "Lieu d’enquête et confrontation",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/reperes.json",
+        "docs/lot31/qa/sources-reperes.json",
+        "scripts/lot31-reperes-browser.mjs",
+        "tests/lot31-reperes.test.js",
+        "docs/qa/lot31-reperes.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-reperes.json",
+        "sha256": "d7a0c7cd45b0148b8f829138531107b8a6d45ad5e666149f1db7f2a4c2bd96b7"
+      }
     },
     {
       "status": "Validé",
@@ -1019,7 +1051,7 @@
       "name": "Lieu d’enquête et confrontation — contrôle du parcours"
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "À vérifier",
       "priority": "P1",
       "description": "Bailey expose ses doutes avant sa promotion dans le récit rapporté. ",
@@ -1036,10 +1068,26 @@
         "INQ-S-WIKI"
       ],
       "reference": "Mass Effect: Inquisition, récit court",
-      "notes": "Ne remplace pas la lecture du numéro.",
+      "notes": "Ne remplace pas la lecture du numéro. Lot 31 · Inquisition · bilan de l’enquête et promotion · CBR situe la promotion après l’enquête. Les doutes de Bailey viennent du relevé secondaire. Le détail du rapport reste à vérifier. Repère consultable sous « À vérifier ». Aucun exemplaire relié contrôlé.",
       "id": "INQ-SC-REPORT-REF",
       "category": "lore",
-      "name": "Rendre un rapport incertain"
+      "name": "Rendre un rapport incertain",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/reperes.json",
+        "docs/lot31/qa/sources-reperes.json",
+        "scripts/lot31-reperes-browser.mjs",
+        "tests/lot31-reperes.test.js",
+        "docs/qa/lot31-reperes.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-reperes.json",
+        "sha256": "d7a0c7cd45b0148b8f829138531107b8a6d45ad5e666149f1db7f2a4c2bd96b7"
+      }
     },
     {
       "status": "Validé",
@@ -1415,7 +1463,7 @@
       }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "Bailey est seul sur le terrain; soutien d’enquête par interface, sans groupe d’assaut inventé.",
@@ -1432,13 +1480,33 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 31 · Recevoir les accusations · Bailey · 3 ordres identiques après rechargement. Exercice isolé dans la chronique de la période, sans modifier la lecture.",
       "id": "INQ-SYS-GROUP",
       "category": "systems",
-      "name": "Groupe propre au chapitre"
+      "name": "Groupe propre au chapitre",
+      "implementationPaths": [
+        "src/comic-atb-roster.js",
+        "src/comic-atb.js",
+        "src/comic-atb-ui.js",
+        "src/comic-atb.css",
+        "src/universe-ui.js",
+        "src/main.js",
+        "src/continuity.js",
+        "src/chronicles.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/coordination.json",
+        "scripts/lot31-coordination-browser.mjs",
+        "tests/lot31-coordination.test.js",
+        "docs/qa/lot31-coordination.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-coordination.json",
+        "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+      }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "ATB réduit à la confrontation proposée; enquête et lecture sans chronomètre, pause complète pour examiner les informations.",
@@ -1455,10 +1523,30 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 31 · Pause à 0,3 s / 1,8 s à ×0,5. Reprise à ×1,5, 5/5. Bilan et journal conservés, campagne inchangée. Exercice isolé dans la chronique de la période, sans modifier la lecture.",
       "id": "INQ-SYS-ATB",
       "category": "systems",
-      "name": "Rythme ATB proposé"
+      "name": "Rythme ATB proposé",
+      "implementationPaths": [
+        "src/comic-atb-roster.js",
+        "src/comic-atb.js",
+        "src/comic-atb-ui.js",
+        "src/comic-atb.css",
+        "src/universe-ui.js",
+        "src/main.js",
+        "src/continuity.js",
+        "src/chronicles.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/coordination.json",
+        "scripts/lot31-coordination-browser.mjs",
+        "tests/lot31-coordination.test.js",
+        "docs/qa/lot31-coordination.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-coordination.json",
+        "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+      }
     },
     {
       "status": "Validé",

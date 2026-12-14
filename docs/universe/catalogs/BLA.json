@@ -1374,7 +1374,7 @@
       "name": "Dispositif temporel de film — contrôle du parcours"
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "À vérifier",
       "priority": "P1",
       "description": "Le récit rapporté se termine par la fuite du duo hors de l’installation. ",
@@ -1391,10 +1391,26 @@
         "BLA-S-WIKI"
       ],
       "reference": "Blasto: Eternity is Forever, récit autonome",
-      "notes": "Ne remplace pas la lecture du numéro.",
+      "notes": "Ne remplace pas la lecture du numéro. Lot 31 · Film fictif · sortie de l’installation · L’extrait du résumé de film situe la fuite de Blasto et Cerulean Star. Le déroulement exact de cette fin fictive reste à vérifier. Repère consultable sous « À vérifier ». Aucun exemplaire relié contrôlé.",
       "id": "BLA-SC-ESCAPE-REF",
       "category": "lore",
-      "name": "Sortie de film"
+      "name": "Sortie de film",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/reperes.json",
+        "docs/lot31/qa/sources-reperes.json",
+        "scripts/lot31-reperes-browser.mjs",
+        "tests/lot31-reperes.test.js",
+        "docs/qa/lot31-reperes.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-reperes.json",
+        "sha256": "d7a0c7cd45b0148b8f829138531107b8a6d45ad5e666149f1db7f2a4c2bd96b7"
+      }
     },
     {
       "status": "Défini",
@@ -1845,7 +1861,7 @@
       }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "Duo Blasto/Cerulean Star dans le film; aucune conversion automatique du héros médiatique en équipier canon de Shepard.",
@@ -1862,13 +1878,31 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 31 · Fiction interne · Plateau de cinéma · Blasto et Cerulean Star · 6 ordres identiques après rechargement. Répétition de cinéma locale, sans période ni transfert.",
       "id": "BLA-SYS-GROUP",
       "category": "systems",
-      "name": "Groupe propre au chapitre"
+      "name": "Groupe propre au chapitre",
+      "implementationPaths": [
+        "src/comic-atb-roster.js",
+        "src/comic-atb.js",
+        "src/comic-atb-ui.js",
+        "src/comic-atb.css",
+        "src/universe-ui.js",
+        "src/main.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/coordination.json",
+        "scripts/lot31-coordination-browser.mjs",
+        "tests/lot31-coordination.test.js",
+        "docs/qa/lot31-coordination.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-coordination.json",
+        "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+      }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "ATB de spectacle proposé : coordination du duo et fenêtres d’action figées; l’arrêt du temps est une règle locale de cinéma, pas un système global.",
@@ -1885,13 +1919,31 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 31 · Pause à 0,3 s / 1,5 s à ×0,5. Reprise à ×1,5, 5/5. Bilan et journal conservés, campagne inchangée. Répétition de cinéma locale, sans période ni transfert.",
       "id": "BLA-SYS-ATB",
       "category": "systems",
-      "name": "Rythme ATB proposé"
+      "name": "Rythme ATB proposé",
+      "implementationPaths": [
+        "src/comic-atb-roster.js",
+        "src/comic-atb.js",
+        "src/comic-atb-ui.js",
+        "src/comic-atb.css",
+        "src/universe-ui.js",
+        "src/main.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/coordination.json",
+        "scripts/lot31-coordination-browser.mjs",
+        "tests/lot31-coordination.test.js",
+        "docs/qa/lot31-coordination.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-coordination.json",
+        "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+      }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "Conserver la progression de Blasto: Eternity is Forever sans exporter une issue hypothétique vers la continuité des jeux.",
@@ -1908,10 +1960,28 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 31 · Deux rechargements du jeu, avant et après le montage. Une seule conclusion locale, cinq ordres inchangés, sauvegardes des autres périodes et de la campagne intactes. Répétition de cinéma locale, sans période ni transfert.",
       "id": "BLA-SYS-SAVE",
       "category": "systems",
-      "name": "Sauvegarde des modules"
+      "name": "Sauvegarde des modules",
+      "implementationPaths": [
+        "src/comic-atb-roster.js",
+        "src/comic-atb.js",
+        "src/comic-atb-ui.js",
+        "src/comic-atb.css",
+        "src/universe-ui.js",
+        "src/main.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/coordination.json",
+        "scripts/lot31-coordination-browser.mjs",
+        "tests/lot31-coordination.test.js",
+        "docs/qa/lot31-coordination.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-coordination.json",
+        "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+      }
     },
     {
       "status": "Défini",

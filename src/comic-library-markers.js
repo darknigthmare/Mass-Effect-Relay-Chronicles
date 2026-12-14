@@ -5,12 +5,40 @@ import { productionSourceURL } from './continuation-catalogue.js';
 // are independent of combat, session state and the sorting of the directory.
 const issueSources = {
   first: ['RED', 'RED-S-AUTHOR1'],
+  second: ['RED', 'RED-S-AUTHOR2'],
+  third: ['RED', 'RED-S-AUTHOR3'],
   complete: ['RED', 'RED-S-COMPLETE'],
   aria: ['INV', 'INV-S-AUTHOR1'],
   invasion: ['INV', 'INV-S-BOOK'],
   joker: ['HWB', 'HWB-S-OMNI2'],
+  incursion: ['INC', 'INC-S-PAIR'],
+  inquisition: ['INQ', 'INQ-S-PAIR'],
 };
 const publicNotices = {
+  shuttle: [
+    'Mass Effect Wiki · Invectus, extrait indexé par Yahoo! Japon',
+    'https://search.yahoo.co.jp/search?p=%22Invectus%22%20%22Joker%22%20%22shuttle%22',
+  ],
+  escape: [
+    'Mass Effect Wiki · récit de Blasto, extrait indexé par Yahoo! Japon',
+    'https://search.yahoo.co.jp/search?p=%22Kronus%22%20%22Blasto%22%20%22escape%22',
+  ],
+  ashe: [
+    'Mass Effect Wiki · Raymond Ashe, extrait indexé par Yahoo! Japon',
+    'https://search.yahoo.co.jp/search?p=%22Ashe%22%20%22Aria%22%20%22Adjutant%22%20Mass%20Effect',
+  ],
+  tazzik: [
+    'TheGamer · Jerrad Wyche, rubrique 4 sur Tazzik',
+    'https://www.thegamer.com/mass-effect-legendary-edition-best-memorable-salarian-characters/',
+  ],
+  trilogy: [
+    'Mass Effect Universe · dossier des comics de la trilogie',
+    'https://masseffectuniverse.fr/univers/comics-saga-shepard/',
+  ],
+  bailey: [
+    'CBR · Jennifer Melzer, portrait de Bailey',
+    'https://www.cbr.com/mass-effect-bailey-true-hero/',
+  ],
   blasto: [
     'Dark Horse · récit numérique du 7 novembre 2012',
     'https://www.darkhorse.com/comics/22-887/mass-effect-blasto-eternity-is-forever-digital-exclusive/',
@@ -25,6 +53,33 @@ const publicNotices = {
   ],
 };
 const locators = new Map([
+  [
+    'BLA-SC-ESCAPE-REF',
+    [
+      'Film fictif · sortie de l’installation',
+      ['BLA-REF-SCOPE', 'BLA-ACT-CERULEAN', 'BLA-EN-GUARDS'],
+      ['escape'],
+      'L’extrait du résumé de film situe la fuite de Blasto et Cerulean Star. Le déroulement exact de cette fin fictive reste à vérifier.',
+    ],
+  ],
+  [
+    'HWB-SC-ARRIVAL-REF',
+    [
+      'He Who Laughs Best · navette avant le vol d’essai',
+      ['HWB-ACT-INVECTUS', 'HWB-SC-FLIGHT-REF'],
+      ['shuttle'],
+      'L’extrait sur Invectus situe Joker aux commandes de la navette avant l’essai du Normandy. Le détail du trajet reste à vérifier.',
+    ],
+  ],
+  [
+    'INV-SC-TRAP-REF',
+    [
+      'Invasion · piège au club Afterlife',
+      ['INV-ACT-ASHE', 'INV-WRL-AFTERLIFE', 'INV-EN-ADJ'],
+      ['ashe'],
+      'L’extrait sur Ashe situe l’Adjutant au club, face à Aria. Le numéro et la chronologie du piège restent à vérifier.',
+    ],
+  ],
   [
     'BLA-SC-TIME-REF',
     [
@@ -50,6 +105,69 @@ const locators = new Map([
       ['RED-ACT-ARIA', 'RED-WRL-OMEGA'],
       ['aria'],
       'Dans ses notes sur Invasion, le scénariste confirme la présence d’Aria dans Redemption. Le lieu de l’entretien et le numéro exact restent à vérifier.',
+    ],
+  ],
+  [
+    'RED-SC-DOCKS-REF',
+    [
+      'Redemption · départ de Tazzik d’Oméga',
+      ['RED-ACT-TAZZIK', 'RED-WRL-OMEGA', 'RED-WRL-ALINGON'],
+      ['tazzik', 'second', 'third'],
+      'TheGamer situe le départ de Tazzik avec la dépouille de Shepard. Le scénariste cite Tazzik au nº 2 et le trajet vers la base au nº 3. Le quai et le numéro du transfert restent à vérifier.',
+    ],
+  ],
+  [
+    'INC-SC-CHECK-REF',
+    [
+      'Incursion · intervention d’Aria sur Oméga',
+      ['INC-REF-SCOPE', 'INC-ACT-GUARDS'],
+      ['incursion', 'trilogy'],
+      'La notice situe Aria face aux Récolteurs. Le relevé secondaire signale ses gardes. Le motif du premier contrôle reste à vérifier.',
+    ],
+  ],
+  [
+    'INC-SC-RAID-REF',
+    [
+      'Incursion · intervention auprès des captifs humains',
+      ['INC-REF-SCOPE', 'INC-EN-SUNS'],
+      ['incursion', 'trilogy'],
+      'Le dossier francophone évoque les captifs et les Récolteurs. Seul le relevé du wiki attribue la transaction aux Soleils bleus.',
+    ],
+  ],
+  [
+    'INC-SC-REPORT-REF',
+    [
+      'Incursion · données sur les populations humaines',
+      ['INC-REF-INTEL', 'INC-REF-SCOPE'],
+      ['incursion'],
+      'L’éditeur situe l’attaque. Le document de population provient du relevé secondaire. Le moment et les conditions de sa remise restent à vérifier.',
+    ],
+  ],
+  [
+    'INQ-SC-BRIEF-REF',
+    [
+      'Inquisition · mission confiée par Udina',
+      ['INQ-REF-SCOPE', 'INQ-ACT-UDINA'],
+      ['inquisition', 'bailey'],
+      'La notice situe l’enquête à la Citadelle. CBR relie Udina, Bailey et Pallin. La teneur exacte des accusations reste à vérifier.',
+    ],
+  ],
+  [
+    'INQ-SC-OFFICE-REF',
+    [
+      'Inquisition · confrontation avec Pallin',
+      ['INQ-ACT-PALLIN', 'INQ-REF-DOUBT'],
+      ['inquisition', 'bailey'],
+      'CBR identifie la cible de l’enquête. Le relevé du wiki situe la confrontation. Le lieu précis et le sort des autres agents restent à vérifier.',
+    ],
+  ],
+  [
+    'INQ-SC-REPORT-REF',
+    [
+      'Inquisition · bilan de l’enquête et promotion',
+      ['INQ-REF-DOUBT', 'INQ-REF-PROMOTION'],
+      ['inquisition', 'bailey'],
+      'CBR situe la promotion après l’enquête. Les doutes de Bailey viennent du relevé secondaire. Le détail du rapport reste à vérifier.',
     ],
   ],
   [
@@ -86,6 +204,15 @@ const locators = new Map([
       ['INV-EN-ADJ', 'INV-WRL-OMEGA'],
       ['omega'],
       'Le nº 2 décrit déjà l’attaque en cours. Le transport et le numéro du premier incident restent à vérifier.',
+    ],
+  ],
+  [
+    'INV-SC-ALLIANCE-REF',
+    [
+      'Invasion · aide de Petrovsky pendant la défense d’Oméga',
+      ['INV-ACT-ARIA', 'INV-ACT-PETROVSKY', 'INV-EN-ADJ'],
+      ['trilogy', 'avernus'],
+      'Le dossier francophone situe l’aide de Petrovsky à Aria. Le scénariste les réunit au nº 2. Le numéro et les termes de l’accord restent à vérifier.',
     ],
   ],
   [

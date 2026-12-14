@@ -735,7 +735,7 @@
       "name": "Normandy SR-1 — espace d’essai — paysage sonore"
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "À vérifier",
       "priority": "P1",
       "description": "Joker transporte Invectus avant l’essai du Normandy. ",
@@ -752,10 +752,26 @@
         "HWB-S-WIKI"
       ],
       "reference": "He Who Laughs Best, récit autonome FCBD",
-      "notes": "Ne remplace pas la lecture du numéro.",
+      "notes": "Ne remplace pas la lecture du numéro. Lot 31 · He Who Laughs Best · navette avant le vol d’essai · L’extrait sur Invectus situe Joker aux commandes de la navette avant l’essai du Normandy. Le détail du trajet reste à vérifier. Repère consultable sous « À vérifier ». Aucun exemplaire relié contrôlé.",
       "id": "HWB-SC-ARRIVAL-REF",
       "category": "lore",
-      "name": "Arrivée et jugement préalable"
+      "name": "Arrivée et jugement préalable",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/reperes.json",
+        "docs/lot31/qa/sources-reperes.json",
+        "scripts/lot31-reperes-browser.mjs",
+        "tests/lot31-reperes.test.js",
+        "docs/qa/lot31-reperes.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-reperes.json",
+        "sha256": "d7a0c7cd45b0148b8f829138531107b8a6d45ad5e666149f1db7f2a4c2bd96b7"
+      }
     },
     {
       "status": "Défini",
@@ -1568,7 +1584,7 @@
       }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "Joker pilote; Anderson, Dillard et Invectus sont interlocuteurs de contrôle. Aucun groupe de fantassins n’est ajouté pour remplir le système ATB.",
@@ -1585,13 +1601,33 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 31 · He Who Laughs Best · Télémétrie de banc · Joker · 3 ordres identiques après rechargement. Exercice isolé dans la chronique de la période, sans modifier la lecture.",
       "id": "HWB-SYS-GROUP",
       "category": "systems",
-      "name": "Groupe propre au chapitre"
+      "name": "Groupe propre au chapitre",
+      "implementationPaths": [
+        "src/comic-atb-roster.js",
+        "src/comic-atb.js",
+        "src/comic-atb-ui.js",
+        "src/comic-atb.css",
+        "src/universe-ui.js",
+        "src/main.js",
+        "src/continuity.js",
+        "src/chronicles.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/coordination.json",
+        "scripts/lot31-coordination-browser.mjs",
+        "tests/lot31-coordination.test.js",
+        "docs/qa/lot31-coordination.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-coordination.json",
+        "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+      }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "ATB de manœuvres proposé : préparer une trajectoire, tenir un cap, lire une interception; aucune obligation de réflexe rapide, vitesse et pause réglables.",
@@ -1608,10 +1644,30 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 31 · Pause à 0,3 s / 1,8 s à ×0,5. Reprise à ×1,5, 5/5. Bilan et journal conservés, campagne inchangée. Exercice isolé dans la chronique de la période, sans modifier la lecture.",
       "id": "HWB-SYS-ATB",
       "category": "systems",
-      "name": "Rythme ATB proposé"
+      "name": "Rythme ATB proposé",
+      "implementationPaths": [
+        "src/comic-atb-roster.js",
+        "src/comic-atb.js",
+        "src/comic-atb-ui.js",
+        "src/comic-atb.css",
+        "src/universe-ui.js",
+        "src/main.js",
+        "src/continuity.js",
+        "src/chronicles.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/coordination.json",
+        "scripts/lot31-coordination-browser.mjs",
+        "tests/lot31-coordination.test.js",
+        "docs/qa/lot31-coordination.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-coordination.json",
+        "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+      }
     },
     {
       "status": "Validé",

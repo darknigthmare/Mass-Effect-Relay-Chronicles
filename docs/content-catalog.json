@@ -22942,9 +22942,10 @@
       "plannedPath": "tests/",
       "assetPath": null,
       "gameKey": null,
-      "notes": "Cas défini ; résultat non exécuté tant qu’aucune preuve de test n’est ajoutée.\nFormation et caisses mesurées. Hauteurs de scène : humain 2,79, turien 2,76, krogan et Destructeur 3,15. Le cadrage de Garrus est corrigé. Les références consultées ne donnent pas d’échelle commune.\nLot 30 · 40 mesures des silhouettes et des appuis à Novéria et Féros. Une référence commune aux personnages et au décor reste nécessaire pour comparer les proportions.",
+      "notes": "Cas défini ; résultat non exécuté tant qu’aucune preuve de test n’est ajoutée.\nFormation et caisses mesurées. Hauteurs de scène : humain 2,79, turien 2,76, krogan et Destructeur 3,15. Le cadrage de Garrus est corrigé. Les références consultées ne donnent pas d’échelle commune.\nLot 30 · 40 mesures des silhouettes et des appuis à Novéria et Féros. Une référence commune aux personnages et au décor reste nécessaire pour comparer les proportions.\nLot 31 · 32 images de marche contrôlées. Profil gauche de Shepard corrigé. Wrex reste plus large que sur la vue d’EA. Aucun étalon commun aux personnages et au décor.",
       "implementationPaths": [
-        "src/world.js"
+        "src/world.js",
+        "src/world-sprite-scale.js"
       ],
       "evidence": [
         "docs/qa/p0-sprite-scale-review.json",
@@ -22956,7 +22957,13 @@
         "docs/lot30/visuels.md",
         "scripts/lot30-visuels-browser.mjs",
         "docs/lot30/qa/visuels.json",
-        "docs/qa/lot30-principal.json"
+        "docs/qa/lot30-principal.json",
+        "tests/lot31-echelle.test.js",
+        "scripts/lot31-echelle-browser.mjs",
+        "docs/lot31/echelle.md",
+        "docs/lot31/qa/references-echelle.json",
+        "docs/lot31/qa/visuels.json",
+        "docs/qa/lot31-principal.json"
       ]
     },
     {
@@ -25073,7 +25080,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Découpage de production de l’intrigue ME1 ; déclencheurs exacts à relever.",
       "sourceId": "PRIMA-PROLOGUE",
@@ -25085,7 +25092,27 @@
       "plannedPath": "content/main_quests/QST-quais-d-eden-prime.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 31 · Après le deuxième affrontement, les survivants du quai racontent la mort de Nihlus. Le témoin peut rester anonyme ou accepter de déposer.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/field-interviews.js",
+        "src/eden-quay.js",
+        "src/level-layout-data.js"
+      ],
+      "evidence": [
+        "tests/lot31-commando.test.js",
+        "tests/helpers/lot31-commando.js",
+        "tests/helpers/commando-topics.js",
+        "scripts/lot31-commando-browser.mjs",
+        "docs/lot31/qa/commando-quai.png",
+        "docs/lot31/qa/commando.json",
+        "docs/qa/lot31-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-principal.json",
+        "sha256": "9321630892fb55e2dff7d1e44ae9ce3aac37c57d341649611be8ddfcdba6675b"
+      }
     },
     {
       "id": "QST-desamorcage-du-spatioport",
@@ -25722,7 +25749,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Découpage de production de l’intrigue ME1 ; déclencheurs exacts à relever.",
       "sourceId": "PRIMA-PROLOGUE",
@@ -25734,7 +25761,28 @@
       "plannedPath": "content/main_quests/QST-investigation-des-laboratoires.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 31 · Sur Novéria, Shepard obtient un accès sécurisé, recueille des informations auprès du personnel et choisit le lieu de quarantaine. Le journal garde les trois étapes.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/mission-confrontations.js",
+        "src/mission-dialogues.js"
+      ],
+      "evidence": [
+        "tests/lot31-mission.test.js",
+        "tests/helpers/lot31-mission.js",
+        "tests/helpers/campaign-links.js",
+        "tests/helpers/mission-dialogues.js",
+        "scripts/lot31-mission-browser.mjs",
+        "scripts/helpers/campaign-battle.mjs",
+        "docs/lot31/qa/mission-laboratoires.png",
+        "docs/lot31/qa/mission.json",
+        "docs/qa/lot31-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-principal.json",
+        "sha256": "9321630892fb55e2dff7d1e44ae9ce3aac37c57d341649611be8ddfcdba6675b"
+      }
     },
     {
       "id": "QST-confrontation-benezia",
@@ -25743,7 +25791,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Prototype",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Découpage de production de l’intrigue ME1 ; déclencheurs exacts à relever.",
       "sourceId": "PRIMA-PROLOGUE",
@@ -25755,10 +25803,14 @@
       "plannedPath": "content/main_quests/QST-confrontation-benezia.json",
       "assetPath": "src/boss-phases.js",
       "gameKey": "bossPhases:benezia",
-      "notes": "La confrontation comporte désormais des renforts successifs, une protection de ciblage/dégâts et une phase directe dans le combat natif. La décision rachni existante demeure distincte. Le dialogue intermédiaire avec Bénézia et les informations intégrales de la scène originale ne sont pas livrés ; seuils/effectifs/rythme sont adaptés.",
+      "notes": "La confrontation comporte désormais des renforts successifs, une protection de ciblage/dégâts et une phase directe dans le combat natif. La décision rachni existante demeure distincte. Le dialogue intermédiaire avec Bénézia et les informations intégrales de la scène originale ne sont pas livrés ; seuils/effectifs/rythme sont adaptés.\nLot 31 · Les deux échanges encadrent le combat. Après la victoire sur Bénézia, le journal précise comment Saren a retrouvé le relais Mu grâce à la mémoire de la reine.",
       "implementationPaths": [
         "src/boss-phases.js",
-        "src/combat.js"
+        "src/combat.js",
+        "src/main.js",
+        "src/state.js",
+        "src/mission-confrontations.js",
+        "src/mission-dialogues.js"
       ],
       "evidence": [
         "tests/boss-phases.test.js",
@@ -25768,8 +25820,21 @@
         "docs/qa/priority-bosses-dev-final-02-report.json",
         "docs/qa/priority-bosses-dev-final-02-visual-review.json",
         "docs/qa/priority-report.json",
-        "docs/qa/priority-workbook-visual-report.json"
-      ]
+        "docs/qa/priority-workbook-visual-report.json",
+        "tests/lot31-mission.test.js",
+        "tests/helpers/lot31-mission.js",
+        "tests/helpers/campaign-links.js",
+        "tests/helpers/mission-dialogues.js",
+        "scripts/lot31-mission-browser.mjs",
+        "scripts/helpers/campaign-battle.mjs",
+        "docs/lot31/qa/mission-transmission.png",
+        "docs/lot31/qa/mission.json",
+        "docs/qa/lot31-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-principal.json",
+        "sha256": "9321630892fb55e2dff7d1e44ae9ce3aac37c57d341649611be8ddfcdba6675b"
+      }
     },
     {
       "id": "QST-decision-rachni",
@@ -25819,7 +25884,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Découpage de production de l’intrigue ME1 ; déclencheurs exacts à relever.",
       "sourceId": "PRIMA-PROLOGUE",
@@ -25831,7 +25896,28 @@
       "plannedPath": "content/main_quests/QST-briefing-de-virmire.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 31 · Au camp du STG, chaque affectation indique qui accompagne Shepard. Le désaccord avec Wrex se règle sur place ou par liaison, selon le groupe et la persuasion.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/field-interviews.js",
+        "src/virmire-camp.js",
+        "src/resolve-virmire.js",
+        "src/mission-dialogues.js"
+      ],
+      "evidence": [
+        "tests/lot31-commando.test.js",
+        "tests/helpers/lot31-commando.js",
+        "tests/helpers/commando-topics.js",
+        "scripts/lot31-commando-browser.mjs",
+        "docs/lot31/qa/commando-camp.png",
+        "docs/lot31/qa/commando.json",
+        "docs/qa/lot31-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-principal.json",
+        "sha256": "9321630892fb55e2dff7d1e44ae9ce3aac37c57d341649611be8ddfcdba6675b"
+      }
     },
     {
       "id": "QST-soutien-aux-galariens",
@@ -25980,7 +26066,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Découpage de production de l’intrigue ME1 ; déclencheurs exacts à relever.",
       "sourceId": "PRIMA-PROLOGUE",
@@ -25992,7 +26078,28 @@
       "plannedPath": "content/main_quests/QST-extraction-de-virmire.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 31 · Après Saren, Shepard guide l’extraction par la côte ou la crête. Le retour au Normandy conserve le membre sauvé et la perte en mission, sans doublon.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/lot31-departures.js",
+        "src/lot31-departures-ui.js",
+        "src/lot31-departures.css",
+        "src/resolve-virmire.js"
+      ],
+      "evidence": [
+        "tests/lot31-departures.test.js",
+        "tests/helpers/lot31-departures.js",
+        "tests/helpers/ship-dispatch.js",
+        "scripts/lot31-deuil-browser.mjs",
+        "scripts/helpers/campaign-battle.mjs",
+        "docs/lot31/qa/deuil.json",
+        "docs/qa/lot31-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-principal.json",
+        "sha256": "9321630892fb55e2dff7d1e44ae9ce3aac37c57d341649611be8ddfcdba6675b"
+      }
     },
     {
       "id": "QST-blocus-de-la-citadelle",
@@ -26001,7 +26108,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Découpage de production de l’intrigue ME1 ; déclencheurs exacts à relever.",
       "sourceId": "PRIMA-PROLOGUE",
@@ -26013,7 +26120,27 @@
       "plannedPath": "content/main_quests/QST-blocus-de-la-citadelle.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 31 · Avant Ilos, Anderson obtient le départ par le contrôle portuaire ou le bureau d’Udina. Le jeu enregistre sa méthode et la réponse de Shepard.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/lot31-departures.js",
+        "src/lot31-departures-ui.js",
+        "src/lot31-departures.css"
+      ],
+      "evidence": [
+        "tests/lot31-departures.test.js",
+        "tests/helpers/lot31-departures.js",
+        "tests/helpers/ship-dispatch.js",
+        "scripts/lot31-deuil-browser.mjs",
+        "scripts/helpers/campaign-battle.mjs",
+        "docs/lot31/qa/deuil.json",
+        "docs/qa/lot31-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-principal.json",
+        "sha256": "9321630892fb55e2dff7d1e44ae9ce3aac37c57d341649611be8ddfcdba6675b"
+      }
     },
     {
       "id": "QST-poursuite-sur-ilos",
@@ -26138,7 +26265,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Découpage de production de l’intrigue ME1 ; déclencheurs exacts à relever.",
       "sourceId": "PRIMA-PROLOGUE",
@@ -26150,7 +26277,29 @@
       "plannedPath": "content/main_quests/QST-derniere-confrontation.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 31 · Le résultat de la négociation avec Saren détermine la protection initiale de son enveloppe. Dans les deux cas, le combat doit être remporté.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/mission-confrontations.js",
+        "src/mission-dialogues.js",
+        "src/boss-phases.js",
+        "src/combat.js"
+      ],
+      "evidence": [
+        "tests/lot31-mission.test.js",
+        "tests/helpers/lot31-mission.js",
+        "tests/helpers/campaign-links.js",
+        "tests/helpers/mission-dialogues.js",
+        "scripts/lot31-mission-browser.mjs",
+        "scripts/helpers/campaign-battle.mjs",
+        "docs/lot31/qa/mission.json",
+        "docs/qa/lot31-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-principal.json",
+        "sha256": "9321630892fb55e2dff7d1e44ae9ce3aac37c57d341649611be8ddfcdba6675b"
+      }
     },
     {
       "id": "QST-choix-de-la-flotte",
@@ -27860,7 +28009,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Drapeaux de narration à relever ; adaptation du stockage, sans nouvelles issues imposées.",
       "sourceId": "PRIMA-VIRMIRE",
@@ -27872,7 +28021,28 @@
       "plannedPath": "content/choices/CHC-reponse-aux-survivants-eden-prime.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 31 · Les trois tons du secours changent l’accueil au quai. Les deux témoignages restent disponibles et révèlent le lien entre Nihlus et Saren.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/field-interviews.js",
+        "src/eden-quay.js",
+        "src/eden-prologue.js",
+        "src/advance-progression.js",
+        "src/commando-topics.js"
+      ],
+      "evidence": [
+        "tests/lot31-commando.test.js",
+        "tests/helpers/lot31-commando.js",
+        "tests/helpers/commando-topics.js",
+        "scripts/lot31-commando-browser.mjs",
+        "docs/lot31/qa/commando.json",
+        "docs/qa/lot31-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-principal.json",
+        "sha256": "9321630892fb55e2dff7d1e44ae9ce3aac37c57d341649611be8ddfcdba6675b"
+      }
     },
     {
       "id": "CHC-sort-de-fist",
@@ -28554,7 +28724,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Drapeaux de narration à relever ; adaptation du stockage, sans nouvelles issues imposées.",
       "sourceId": "PRIMA-VIRMIRE",
@@ -28566,7 +28736,27 @@
       "plannedPath": "content/choices/CHC-anderson-et-le-depart.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 31 · La scène et le dialogue distinguent le transfert au contrôle portuaire de la dérogation au bureau d’Udina. Joker confirme la voie choisie.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/lot31-departures.js",
+        "src/lot31-departures-ui.js",
+        "src/lot31-departures.css"
+      ],
+      "evidence": [
+        "tests/lot31-departures.test.js",
+        "tests/helpers/lot31-departures.js",
+        "tests/helpers/ship-dispatch.js",
+        "scripts/lot31-deuil-browser.mjs",
+        "scripts/helpers/campaign-battle.mjs",
+        "docs/lot31/qa/deuil.json",
+        "docs/qa/lot31-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-principal.json",
+        "sha256": "9321630892fb55e2dff7d1e44ae9ce3aac37c57d341649611be8ddfcdba6675b"
+      }
     },
     {
       "id": "CHC-persuasion-de-saren",

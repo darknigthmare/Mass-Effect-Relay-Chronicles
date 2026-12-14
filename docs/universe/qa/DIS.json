@@ -1,7 +1,7 @@
 {
   "id": "DIS",
   "title": "Mass Effect: Discovery",
-  "generatedAt": "2026-10-26T09:50:31.866Z",
+  "generatedAt": "2026-12-14T08:46:21.568Z",
   "records": 160,
   "sheets": 28,
   "sourceCount": 6,
@@ -11,7 +11,7 @@
     "after": 1,
     "restored": "Défini"
   },
-  "dashboard": "{\"kind\":\"table\",\"sheet\":\"Dashboard\",\"address\":\"A37:M37\",\"rows\":1,\"cols\":13,\"values\":[[\"TOTAL\",160,158,2,0,0,3,28,129,0,0,0,23]]}",
+  "dashboard": "{\"kind\":\"table\",\"sheet\":\"Dashboard\",\"address\":\"A37:M37\",\"rows\":1,\"cols\":13,\"values\":[[\"TOTAL\",160,150,1,0,9,3,28,129,0,0,0,23]]}",
   "counts": {
     "characters": 4,
     "npcs": 6,
@@ -41,15 +41,15 @@
     "continuity": 2
   },
   "statusCounts": {
-    "Défini": 158,
-    "Prototype": 2,
+    "Défini": 150,
+    "Prototype": 1,
     "Intégré": 0,
-    "Validé": 0
+    "Validé": 9
   },
   "implementationProofs": [
     {
       "id": "DIS-REF-SCOPE",
-      "status": "Prototype",
+      "status": "Validé",
       "implementationPaths": [
         {
           "path": "src/chronicle-story.js",
@@ -57,11 +57,15 @@
         },
         {
           "path": "src/chronicles.js",
-          "sha256": "5a782b862058ece78e53c7d05ead2d421ada72c3270f494002fd7f47c458fdf2"
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
         },
         {
           "path": "src/universe-ui.js",
-          "sha256": "ad95eba1daefb4d815d53bfa42fd35892378554952a21b51198f073fc0f3c53b"
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
         }
       ],
       "evidence": [
@@ -80,12 +84,24 @@
         {
           "path": "docs/qa/chronicle-specialists-browser-report.json",
           "sha256": "119e574c95b25aee0e99ba9baa94ad4db079a1042d229cdeac0e7d59df83f986"
+        },
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
         }
       ]
     },
     {
       "id": "DIS-REF-TIRAN",
-      "status": "Prototype",
+      "status": "Validé",
       "implementationPaths": [
         {
           "path": "src/chronicle-story.js",
@@ -93,11 +109,15 @@
         },
         {
           "path": "src/chronicles.js",
-          "sha256": "5a782b862058ece78e53c7d05ead2d421ada72c3270f494002fd7f47c458fdf2"
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
         },
         {
           "path": "src/universe-ui.js",
-          "sha256": "ad95eba1daefb4d815d53bfa42fd35892378554952a21b51198f073fc0f3c53b"
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
         }
       ],
       "evidence": [
@@ -116,96 +136,352 @@
         {
           "path": "docs/qa/chronicle-specialists-browser-report.json",
           "sha256": "119e574c95b25aee0e99ba9baa94ad4db079a1042d229cdeac0e7d59df83f986"
+        },
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "DIS-REF-ZETA",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "DIS-REF-FOUR",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "DIS-SC-01-COVER-MAIN",
+      "status": "Prototype",
+      "implementationPaths": [
+        {
+          "path": "src/comic-arc-briefings.js",
+          "sha256": "b6eab50cb83df926e8c3829d778ed16a23f12b648ec13d27d10c2c1d616d1f6a"
+        },
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-arc-preparations.json",
+          "sha256": "c66583e5da3459f07391895d412a8665bad02aa6dbf71e10e308ebdd2ce8e294"
+        },
+        {
+          "path": "tests/comic-arc-preparations.test.js",
+          "sha256": "959880c7a05abc14231cc0283ea2bba117032c5af0e0273499ca932dbb6d0a76"
+        },
+        {
+          "path": "tests/comic-arc-briefings.test.js",
+          "sha256": "0f378e63c70cd0b1fa59dbffc998afd6c369ea68d376f7b2d09ceae9d0748531"
+        }
+      ]
+    },
+    {
+      "id": "DIS-SYS-CANON",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "7c9d1ed1fc6eeebad2b31f8a3db9a6da1e238af91c13bf375a9e61ff9b785295"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        }
+      ]
+    },
+    {
+      "id": "DIS-SYS-GROUP",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-atb-roster.js",
+          "sha256": "a92ade79821f4bbfea28499db5ce3d9e72e1b54c18fc70e1f5ff675c0bcee854"
+        },
+        {
+          "path": "src/comic-atb.js",
+          "sha256": "3dbc18a17c8297584b00afbfcf8af4fe6089aa5da03a87911aebe750b13f8b40"
+        },
+        {
+          "path": "src/comic-atb-ui.js",
+          "sha256": "a622977d049e4126ba281833113392830672b4cd2d90480a740266f19b6b6a64"
+        },
+        {
+          "path": "src/comic-atb.css",
+          "sha256": "3f81391d0d7ca1280588b16e83cfbdd8807373c255349c6306feadba66c99ebb"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8f5a85fdca1679b302d78de7ddcfa907141277b42755fe80100f2b21a0ee2e9e"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "7c9d1ed1fc6eeebad2b31f8a3db9a6da1e238af91c13bf375a9e61ff9b785295"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/lot31/qa/coordination.json",
+          "sha256": "3fb15b3d2781a4a3e12dcd93124e8ae6953d406ac6c591e97e0fb30e3c4519df"
+        },
+        {
+          "path": "scripts/lot31-coordination-browser.mjs",
+          "sha256": "5a97db87721217c5cb371b70ffae6c1ef2085bf8b0ab8866acc09f124ee539dd"
+        },
+        {
+          "path": "tests/lot31-coordination.test.js",
+          "sha256": "fc47a7cb16db8fbba34adc0f222904defa6c4d99e4bc8817c8cdb9e9246257d5"
+        },
+        {
+          "path": "docs/qa/lot31-coordination.json",
+          "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+        }
+      ]
+    },
+    {
+      "id": "DIS-SYS-ATB",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-atb-roster.js",
+          "sha256": "a92ade79821f4bbfea28499db5ce3d9e72e1b54c18fc70e1f5ff675c0bcee854"
+        },
+        {
+          "path": "src/comic-atb.js",
+          "sha256": "3dbc18a17c8297584b00afbfcf8af4fe6089aa5da03a87911aebe750b13f8b40"
+        },
+        {
+          "path": "src/comic-atb-ui.js",
+          "sha256": "a622977d049e4126ba281833113392830672b4cd2d90480a740266f19b6b6a64"
+        },
+        {
+          "path": "src/comic-atb.css",
+          "sha256": "3f81391d0d7ca1280588b16e83cfbdd8807373c255349c6306feadba66c99ebb"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8f5a85fdca1679b302d78de7ddcfa907141277b42755fe80100f2b21a0ee2e9e"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "7c9d1ed1fc6eeebad2b31f8a3db9a6da1e238af91c13bf375a9e61ff9b785295"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/lot31/qa/coordination.json",
+          "sha256": "3fb15b3d2781a4a3e12dcd93124e8ae6953d406ac6c591e97e0fb30e3c4519df"
+        },
+        {
+          "path": "scripts/lot31-coordination-browser.mjs",
+          "sha256": "5a97db87721217c5cb371b70ffae6c1ef2085bf8b0ab8866acc09f124ee539dd"
+        },
+        {
+          "path": "tests/lot31-coordination.test.js",
+          "sha256": "fc47a7cb16db8fbba34adc0f222904defa6c4d99e4bc8817c8cdb9e9246257d5"
+        },
+        {
+          "path": "docs/qa/lot31-coordination.json",
+          "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+        }
+      ]
+    },
+    {
+      "id": "DIS-SYS-SAVE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "7c9d1ed1fc6eeebad2b31f8a3db9a6da1e238af91c13bf375a9e61ff9b785295"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        }
+      ]
+    },
+    {
+      "id": "DIS-CNT-PLACE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "7c9d1ed1fc6eeebad2b31f8a3db9a6da1e238af91c13bf375a9e61ff9b785295"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
         }
       ]
     }
   ],
   "renderOptions": {
     "ids": [
-      "ME2",
-      "ME3",
-      "MEA",
-      "INF",
-      "GAL",
-      "REV",
-      "ASC",
-      "RET",
-      "DEC",
-      "NEX",
-      "INI",
-      "ANN",
-      "RED",
-      "EVO",
-      "INV",
-      "HOM",
       "FOU",
-      "INC",
-      "INQ",
       "DIS",
-      "PL"
+      "INC",
+      "INQ"
     ],
     "renderSheets": null,
     "focusStatus": null,
-    "focusIds": [
-      "ME2-ENM-LOKI",
-      "ME2-ENM-FENRIS",
-      "ME2-ENM-YMIR",
-      "ME2-ENM-COLLECTOR-DRONE",
-      "ME2-ENM-HARBINGER",
-      "ME2-ENM-PRAETORIAN",
-      "ME3-ENM-ASSAULT",
-      "ME3-ENM-HUSK",
-      "ME3-ENM-MARAUDER",
-      "ME3-ENM-BRUTE",
-      "ME3-ENM-BANSHEE",
-      "ME3-ENM-KAI",
-      "MEA-ENM-CHOSEN",
-      "MEA-ENM-ASCENDANT",
-      "MEA-ENM-CARDINAL",
-      "MEA-ENM-DESTROYER",
-      "ME3-WPN-PARTICLE",
-      "ME3-WPN-LANCER",
-      "ME3-WPN-ARC",
-      "ME3-WPN-GRAAL",
-      "ME3-WPN-JAVELIN",
-      "MEA-WPN-EQUALIZER",
-      "MEA-WPN-SCATTERSHOT",
-      "MEA-WPN-VENOM",
-      "ME2-EQP-KESTREL",
-      "ME2-EQP-CERBERUS",
-      "ME2-EQP-COLLECTOR",
-      "ME2-EQP-TERMINUS",
-      "ME2-EQP-BLOOD-DRAGON",
-      "ME2-EQP-INFERNO",
-      "ME3-EQP-AJAX",
-      "ME3-EQP-INFERNO",
-      "ME3-EQP-BLOOD-DRAGON",
-      "ME3-EQP-COLLECTOR",
-      "ME3-EQP-TERMINUS",
-      "ME3-EQP-CERBERUS",
-      "MEA-EQP-REMNANT",
-      "MEA-EQP-SCAVENGER",
-      "MEA-EQP-DEEP-SPACE",
-      "ME3-EQP-ULTRALIGHT",
-      "ME2-SPR-CHR-MORDIN",
-      "ME2-SPR-CHR-TALI",
-      "ME2-SPR-CHR-LEGION",
-      "ME2-SPR-CHR-SAMARA",
-      "ME2-SPR-ENM-LOKI",
-      "ME2-SPR-ENM-YMIR",
-      "ME2-SPR-ENM-PRAETORIAN",
-      "ME3-SPR-ENM-KAI",
-      "ME3-SPR-ENM-BRUTE",
-      "ME3-SPR-ENM-BANSHEE"
-    ],
-    "noRender": false,
+    "focusIds": null,
+    "noRender": true,
     "planPreviews": false,
     "help": false
   },
   "previewPlan": [],
   "rendered": [],
   "renderedImages": [],
-  "xlsxSha256": "c8fb47f5154365db37df6a7497bf08385dae9f2ccdb90c5a6db0b7eca667e0c6",
-  "catalogSha256": "3a754f8e26f2815085eec8a5ad91022b27f1b08fd28d9a154b07907ff46cc63b",
-  "builderSha256": "68b8ce73b155574a8a0619515dbac0ccf828dc929cc4b68e6169dd999538812c"
+  "xlsxSha256": "08667eb46c378b48614f5c795cc5f4cb325eb9b4017934ed1103a276ab160c5d",
+  "catalogSha256": "77452775cf6ac2cf772fb93de72e2daf8124938b20bbe0477e325bf9750ebbce",
+  "builderSha256": "8d8c13274f7011eb9024421611082b6072f47422cdcd4a6cbded187fb5b128df"
 }

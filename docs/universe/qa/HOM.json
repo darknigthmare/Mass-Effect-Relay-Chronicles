@@ -1,7 +1,7 @@
 {
   "id": "HOM",
   "title": "Mass Effect: Homeworlds",
-  "generatedAt": "2026-10-26T09:50:48.440Z",
+  "generatedAt": "2026-12-14T08:46:51.070Z",
   "records": 171,
   "sheets": 28,
   "sourceCount": 6,
@@ -11,7 +11,7 @@
     "after": 1,
     "restored": "Défini"
   },
-  "dashboard": "{\"kind\":\"table\",\"sheet\":\"Dashboard\",\"address\":\"A37:M37\",\"rows\":1,\"cols\":13,\"values\":[[\"TOTAL\",171,170,1,0,0,6,29,136,0,0,0,24]]}",
+  "dashboard": "{\"kind\":\"table\",\"sheet\":\"Dashboard\",\"address\":\"A37:M37\",\"rows\":1,\"cols\":13,\"values\":[[\"TOTAL\",171,146,4,0,21,6,29,136,0,0,0,24]]}",
   "counts": {
     "characters": 5,
     "npcs": 6,
@@ -41,15 +41,111 @@
     "continuity": 2
   },
   "statusCounts": {
-    "Défini": 170,
-    "Prototype": 1,
+    "Défini": 146,
+    "Prototype": 4,
     "Intégré": 0,
-    "Validé": 0
+    "Validé": 21
   },
   "implementationProofs": [
     {
+      "id": "HOM-REF-SCOPE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "HOM-REF-ISSUE1",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "HOM-REF-ISSUE2",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "HOM-REF-ISSUE3",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
       "id": "HOM-REF-ISSUE4",
-      "status": "Prototype",
+      "status": "Validé",
       "implementationPaths": [
         {
           "path": "src/chronicle-story.js",
@@ -57,11 +153,15 @@
         },
         {
           "path": "src/chronicles.js",
-          "sha256": "5a782b862058ece78e53c7d05ead2d421ada72c3270f494002fd7f47c458fdf2"
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
         },
         {
           "path": "src/universe-ui.js",
-          "sha256": "ad95eba1daefb4d815d53bfa42fd35892378554952a21b51198f073fc0f3c53b"
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
         }
       ],
       "evidence": [
@@ -80,96 +180,848 @@
         {
           "path": "docs/qa/chronicle-specialists-browser-report.json",
           "sha256": "119e574c95b25aee0e99ba9baa94ad4db079a1042d229cdeac0e7d59df83f986"
+        },
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SC-VEGA-YOUTH-REF",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/comic-issue-briefings.js",
+          "sha256": "4ad37fe41f1c01383feba9fa4c8bf38a5ad80b36a565db4e889c73a7961eaffa"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-homeworlds-objective.json",
+          "sha256": "51f5d3a21b4396d977e29e74ad6bcf55145345882c7d0c94fd15a8216058316d"
+        },
+        {
+          "path": "tests/comic-issue-briefings.test.js",
+          "sha256": "1812c68dad4c5a4baf697a10deb2c6224e9ff888a97bf69f9c9aedad794e8e55"
+        },
+        {
+          "path": "scripts/comic-issue-objective-browser.mjs",
+          "sha256": "b151bd5e3782369ee13db82e7568bc822bd9da3f0100b513c8e7c44abd152f3e"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SC-VEGA-PRESENT-REF",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/comic-issue-briefings.js",
+          "sha256": "4ad37fe41f1c01383feba9fa4c8bf38a5ad80b36a565db4e889c73a7961eaffa"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-homeworlds-objective.json",
+          "sha256": "51f5d3a21b4396d977e29e74ad6bcf55145345882c7d0c94fd15a8216058316d"
+        },
+        {
+          "path": "tests/comic-issue-briefings.test.js",
+          "sha256": "1812c68dad4c5a4baf697a10deb2c6224e9ff888a97bf69f9c9aedad794e8e55"
+        },
+        {
+          "path": "scripts/comic-issue-objective-browser.mjs",
+          "sha256": "b151bd5e3782369ee13db82e7568bc822bd9da3f0100b513c8e7c44abd152f3e"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SC-VEGA-PRESENT-MAIN",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-field.js",
+          "sha256": "7502cee6c6cbe89a72a4e17f3cb02091b31e234e77da653250d9bd688c15017a"
+        },
+        {
+          "path": "src/comic-field-ui.js",
+          "sha256": "e8ecf2143e59e2b380b5bd7d12743fdfbf42f4b11d027c82e5b351182d06454b"
+        },
+        {
+          "path": "src/comic-field-issues.js",
+          "sha256": "14a0d7ae8fd6f50141e41d75075a18e53660567192ae8083030263313cd093b4"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8f5a85fdca1679b302d78de7ddcfa907141277b42755fe80100f2b21a0ee2e9e"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-field-criteria.json",
+          "sha256": "67906e56a8c39f9e16f8d7ae9f9e6278d44ff2c18089e831209be90d0f437daa"
+        },
+        {
+          "path": "docs/qa/p0-comic-fields-browser.json",
+          "sha256": "4c7ba2fcbb0938358a62a7e6ca330faa5fdc08b41eb2bc20205c2154667cce9c"
+        },
+        {
+          "path": "docs/qa/p0-comic-fields-browser-closeout.json",
+          "sha256": "4e57eb7d56fbb394e6e58703a7b36447b55f5af52f75b3cd23e10532a9950299"
+        },
+        {
+          "path": "tests/comic-field.test.js",
+          "sha256": "cab5d8d3c24ffd622f21de3985a0fc4e0da83b0e871ebaea8de619fff1a6b0e7"
+        },
+        {
+          "path": "scripts/p0-comic-fields-browser.mjs",
+          "sha256": "1ef044554c7432d92bd8a93a2cd8c46bbf6d07d1a1b96e2ffb4e958951b275e2"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SC-VEGA-PRESENT-CHOICE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-field.js",
+          "sha256": "7502cee6c6cbe89a72a4e17f3cb02091b31e234e77da653250d9bd688c15017a"
+        },
+        {
+          "path": "src/comic-field-ui.js",
+          "sha256": "e8ecf2143e59e2b380b5bd7d12743fdfbf42f4b11d027c82e5b351182d06454b"
+        },
+        {
+          "path": "src/comic-field-issues.js",
+          "sha256": "14a0d7ae8fd6f50141e41d75075a18e53660567192ae8083030263313cd093b4"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8f5a85fdca1679b302d78de7ddcfa907141277b42755fe80100f2b21a0ee2e9e"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-field-criteria.json",
+          "sha256": "67906e56a8c39f9e16f8d7ae9f9e6278d44ff2c18089e831209be90d0f437daa"
+        },
+        {
+          "path": "docs/qa/p0-comic-fields-browser.json",
+          "sha256": "4c7ba2fcbb0938358a62a7e6ca330faa5fdc08b41eb2bc20205c2154667cce9c"
+        },
+        {
+          "path": "docs/qa/p0-comic-fields-browser-closeout.json",
+          "sha256": "4e57eb7d56fbb394e6e58703a7b36447b55f5af52f75b3cd23e10532a9950299"
+        },
+        {
+          "path": "tests/comic-field.test.js",
+          "sha256": "cab5d8d3c24ffd622f21de3985a0fc4e0da83b0e871ebaea8de619fff1a6b0e7"
+        },
+        {
+          "path": "scripts/p0-comic-fields-browser.mjs",
+          "sha256": "1ef044554c7432d92bd8a93a2cd8c46bbf6d07d1a1b96e2ffb4e958951b275e2"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SC-TALI-TRACE-REF",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/comic-issue-briefings.js",
+          "sha256": "4ad37fe41f1c01383feba9fa4c8bf38a5ad80b36a565db4e889c73a7961eaffa"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-homeworlds-objective.json",
+          "sha256": "51f5d3a21b4396d977e29e74ad6bcf55145345882c7d0c94fd15a8216058316d"
+        },
+        {
+          "path": "tests/comic-issue-briefings.test.js",
+          "sha256": "1812c68dad4c5a4baf697a10deb2c6224e9ff888a97bf69f9c9aedad794e8e55"
+        },
+        {
+          "path": "scripts/comic-issue-objective-browser.mjs",
+          "sha256": "b151bd5e3782369ee13db82e7568bc822bd9da3f0100b513c8e7c44abd152f3e"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SC-TALI-TRACE-MAIN",
+      "status": "Prototype",
+      "implementationPaths": [
+        {
+          "path": "src/comic-field.js",
+          "sha256": "7502cee6c6cbe89a72a4e17f3cb02091b31e234e77da653250d9bd688c15017a"
+        },
+        {
+          "path": "src/comic-field-ui.js",
+          "sha256": "e8ecf2143e59e2b380b5bd7d12743fdfbf42f4b11d027c82e5b351182d06454b"
+        },
+        {
+          "path": "src/comic-field-issues.js",
+          "sha256": "14a0d7ae8fd6f50141e41d75075a18e53660567192ae8083030263313cd093b4"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8f5a85fdca1679b302d78de7ddcfa907141277b42755fe80100f2b21a0ee2e9e"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-field-criteria.json",
+          "sha256": "67906e56a8c39f9e16f8d7ae9f9e6278d44ff2c18089e831209be90d0f437daa"
+        },
+        {
+          "path": "docs/qa/p0-comic-fields-browser.json",
+          "sha256": "4c7ba2fcbb0938358a62a7e6ca330faa5fdc08b41eb2bc20205c2154667cce9c"
+        },
+        {
+          "path": "docs/qa/p0-comic-fields-browser-closeout.json",
+          "sha256": "4e57eb7d56fbb394e6e58703a7b36447b55f5af52f75b3cd23e10532a9950299"
+        },
+        {
+          "path": "tests/comic-field.test.js",
+          "sha256": "cab5d8d3c24ffd622f21de3985a0fc4e0da83b0e871ebaea8de619fff1a6b0e7"
+        },
+        {
+          "path": "scripts/p0-comic-fields-browser.mjs",
+          "sha256": "1ef044554c7432d92bd8a93a2cd8c46bbf6d07d1a1b96e2ffb4e958951b275e2"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SC-TALI-TRACE-CHOICE",
+      "status": "Prototype",
+      "implementationPaths": [
+        {
+          "path": "src/comic-field.js",
+          "sha256": "7502cee6c6cbe89a72a4e17f3cb02091b31e234e77da653250d9bd688c15017a"
+        },
+        {
+          "path": "src/comic-field-ui.js",
+          "sha256": "e8ecf2143e59e2b380b5bd7d12743fdfbf42f4b11d027c82e5b351182d06454b"
+        },
+        {
+          "path": "src/comic-field-issues.js",
+          "sha256": "14a0d7ae8fd6f50141e41d75075a18e53660567192ae8083030263313cd093b4"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8f5a85fdca1679b302d78de7ddcfa907141277b42755fe80100f2b21a0ee2e9e"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-field-criteria.json",
+          "sha256": "67906e56a8c39f9e16f8d7ae9f9e6278d44ff2c18089e831209be90d0f437daa"
+        },
+        {
+          "path": "docs/qa/p0-comic-fields-browser.json",
+          "sha256": "4c7ba2fcbb0938358a62a7e6ca330faa5fdc08b41eb2bc20205c2154667cce9c"
+        },
+        {
+          "path": "docs/qa/p0-comic-fields-browser-closeout.json",
+          "sha256": "4e57eb7d56fbb394e6e58703a7b36447b55f5af52f75b3cd23e10532a9950299"
+        },
+        {
+          "path": "tests/comic-field.test.js",
+          "sha256": "cab5d8d3c24ffd622f21de3985a0fc4e0da83b0e871ebaea8de619fff1a6b0e7"
+        },
+        {
+          "path": "scripts/p0-comic-fields-browser.mjs",
+          "sha256": "1ef044554c7432d92bd8a93a2cd8c46bbf6d07d1a1b96e2ffb4e958951b275e2"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SC-TALI-CITADEL-REF",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/comic-issue-briefings.js",
+          "sha256": "4ad37fe41f1c01383feba9fa4c8bf38a5ad80b36a565db4e889c73a7961eaffa"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-homeworlds-objective.json",
+          "sha256": "51f5d3a21b4396d977e29e74ad6bcf55145345882c7d0c94fd15a8216058316d"
+        },
+        {
+          "path": "tests/comic-issue-briefings.test.js",
+          "sha256": "1812c68dad4c5a4baf697a10deb2c6224e9ff888a97bf69f9c9aedad794e8e55"
+        },
+        {
+          "path": "scripts/comic-issue-objective-browser.mjs",
+          "sha256": "b151bd5e3782369ee13db82e7568bc822bd9da3f0100b513c8e7c44abd152f3e"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SC-TALI-CITADEL-MAIN",
+      "status": "Prototype",
+      "implementationPaths": [
+        {
+          "path": "src/comic-field.js",
+          "sha256": "7502cee6c6cbe89a72a4e17f3cb02091b31e234e77da653250d9bd688c15017a"
+        },
+        {
+          "path": "src/comic-field-ui.js",
+          "sha256": "e8ecf2143e59e2b380b5bd7d12743fdfbf42f4b11d027c82e5b351182d06454b"
+        },
+        {
+          "path": "src/comic-field-issues.js",
+          "sha256": "14a0d7ae8fd6f50141e41d75075a18e53660567192ae8083030263313cd093b4"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8f5a85fdca1679b302d78de7ddcfa907141277b42755fe80100f2b21a0ee2e9e"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-field-criteria.json",
+          "sha256": "67906e56a8c39f9e16f8d7ae9f9e6278d44ff2c18089e831209be90d0f437daa"
+        },
+        {
+          "path": "docs/qa/p0-comic-fields-browser.json",
+          "sha256": "4c7ba2fcbb0938358a62a7e6ca330faa5fdc08b41eb2bc20205c2154667cce9c"
+        },
+        {
+          "path": "docs/qa/p0-comic-fields-browser-closeout.json",
+          "sha256": "4e57eb7d56fbb394e6e58703a7b36447b55f5af52f75b3cd23e10532a9950299"
+        },
+        {
+          "path": "tests/comic-field.test.js",
+          "sha256": "cab5d8d3c24ffd622f21de3985a0fc4e0da83b0e871ebaea8de619fff1a6b0e7"
+        },
+        {
+          "path": "scripts/p0-comic-fields-browser.mjs",
+          "sha256": "1ef044554c7432d92bd8a93a2cd8c46bbf6d07d1a1b96e2ffb4e958951b275e2"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SC-TALI-CITADEL-CHOICE",
+      "status": "Prototype",
+      "implementationPaths": [
+        {
+          "path": "src/comic-field.js",
+          "sha256": "7502cee6c6cbe89a72a4e17f3cb02091b31e234e77da653250d9bd688c15017a"
+        },
+        {
+          "path": "src/comic-field-ui.js",
+          "sha256": "e8ecf2143e59e2b380b5bd7d12743fdfbf42f4b11d027c82e5b351182d06454b"
+        },
+        {
+          "path": "src/comic-field-issues.js",
+          "sha256": "14a0d7ae8fd6f50141e41d75075a18e53660567192ae8083030263313cd093b4"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8f5a85fdca1679b302d78de7ddcfa907141277b42755fe80100f2b21a0ee2e9e"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-field-criteria.json",
+          "sha256": "67906e56a8c39f9e16f8d7ae9f9e6278d44ff2c18089e831209be90d0f437daa"
+        },
+        {
+          "path": "docs/qa/p0-comic-fields-browser.json",
+          "sha256": "4c7ba2fcbb0938358a62a7e6ca330faa5fdc08b41eb2bc20205c2154667cce9c"
+        },
+        {
+          "path": "docs/qa/p0-comic-fields-browser-closeout.json",
+          "sha256": "4e57eb7d56fbb394e6e58703a7b36447b55f5af52f75b3cd23e10532a9950299"
+        },
+        {
+          "path": "tests/comic-field.test.js",
+          "sha256": "cab5d8d3c24ffd622f21de3985a0fc4e0da83b0e871ebaea8de619fff1a6b0e7"
+        },
+        {
+          "path": "scripts/p0-comic-fields-browser.mjs",
+          "sha256": "1ef044554c7432d92bd8a93a2cd8c46bbf6d07d1a1b96e2ffb4e958951b275e2"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SC-GARRUS-PAST-REF",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/comic-issue-briefings.js",
+          "sha256": "4ad37fe41f1c01383feba9fa4c8bf38a5ad80b36a565db4e889c73a7961eaffa"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-homeworlds-objective.json",
+          "sha256": "51f5d3a21b4396d977e29e74ad6bcf55145345882c7d0c94fd15a8216058316d"
+        },
+        {
+          "path": "tests/comic-issue-briefings.test.js",
+          "sha256": "1812c68dad4c5a4baf697a10deb2c6224e9ff888a97bf69f9c9aedad794e8e55"
+        },
+        {
+          "path": "scripts/comic-issue-objective-browser.mjs",
+          "sha256": "b151bd5e3782369ee13db82e7568bc822bd9da3f0100b513c8e7c44abd152f3e"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SC-GARRUS-OMEGA-REF",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/comic-issue-briefings.js",
+          "sha256": "4ad37fe41f1c01383feba9fa4c8bf38a5ad80b36a565db4e889c73a7961eaffa"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-homeworlds-objective.json",
+          "sha256": "51f5d3a21b4396d977e29e74ad6bcf55145345882c7d0c94fd15a8216058316d"
+        },
+        {
+          "path": "tests/comic-issue-briefings.test.js",
+          "sha256": "1812c68dad4c5a4baf697a10deb2c6224e9ff888a97bf69f9c9aedad794e8e55"
+        },
+        {
+          "path": "scripts/comic-issue-objective-browser.mjs",
+          "sha256": "b151bd5e3782369ee13db82e7568bc822bd9da3f0100b513c8e7c44abd152f3e"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SC-LIARA-ARCHIVE-REF",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/comic-issue-briefings.js",
+          "sha256": "4ad37fe41f1c01383feba9fa4c8bf38a5ad80b36a565db4e889c73a7961eaffa"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-homeworlds-objective.json",
+          "sha256": "51f5d3a21b4396d977e29e74ad6bcf55145345882c7d0c94fd15a8216058316d"
+        },
+        {
+          "path": "tests/comic-issue-briefings.test.js",
+          "sha256": "1812c68dad4c5a4baf697a10deb2c6224e9ff888a97bf69f9c9aedad794e8e55"
+        },
+        {
+          "path": "scripts/comic-issue-objective-browser.mjs",
+          "sha256": "b151bd5e3782369ee13db82e7568bc822bd9da3f0100b513c8e7c44abd152f3e"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SC-LIARA-ARCHIVE-MAIN",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/comic-issue-briefings.js",
+          "sha256": "4ad37fe41f1c01383feba9fa4c8bf38a5ad80b36a565db4e889c73a7961eaffa"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-homeworlds-objective.json",
+          "sha256": "51f5d3a21b4396d977e29e74ad6bcf55145345882c7d0c94fd15a8216058316d"
+        },
+        {
+          "path": "tests/comic-issue-briefings.test.js",
+          "sha256": "1812c68dad4c5a4baf697a10deb2c6224e9ff888a97bf69f9c9aedad794e8e55"
+        },
+        {
+          "path": "scripts/comic-issue-objective-browser.mjs",
+          "sha256": "b151bd5e3782369ee13db82e7568bc822bd9da3f0100b513c8e7c44abd152f3e"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SC-LIARA-KAHJE-REF",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/comic-issue-briefings.js",
+          "sha256": "4ad37fe41f1c01383feba9fa4c8bf38a5ad80b36a565db4e889c73a7961eaffa"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comic-homeworlds-objective.json",
+          "sha256": "51f5d3a21b4396d977e29e74ad6bcf55145345882c7d0c94fd15a8216058316d"
+        },
+        {
+          "path": "tests/comic-issue-briefings.test.js",
+          "sha256": "1812c68dad4c5a4baf697a10deb2c6224e9ff888a97bf69f9c9aedad794e8e55"
+        },
+        {
+          "path": "scripts/comic-issue-objective-browser.mjs",
+          "sha256": "b151bd5e3782369ee13db82e7568bc822bd9da3f0100b513c8e7c44abd152f3e"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SYS-CANON",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "7c9d1ed1fc6eeebad2b31f8a3db9a6da1e238af91c13bf375a9e61ff9b785295"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SYS-GROUP",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-atb-roster.js",
+          "sha256": "a92ade79821f4bbfea28499db5ce3d9e72e1b54c18fc70e1f5ff675c0bcee854"
+        },
+        {
+          "path": "src/comic-atb.js",
+          "sha256": "3dbc18a17c8297584b00afbfcf8af4fe6089aa5da03a87911aebe750b13f8b40"
+        },
+        {
+          "path": "src/comic-atb-ui.js",
+          "sha256": "a622977d049e4126ba281833113392830672b4cd2d90480a740266f19b6b6a64"
+        },
+        {
+          "path": "src/comic-atb.css",
+          "sha256": "3f81391d0d7ca1280588b16e83cfbdd8807373c255349c6306feadba66c99ebb"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8f5a85fdca1679b302d78de7ddcfa907141277b42755fe80100f2b21a0ee2e9e"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "7c9d1ed1fc6eeebad2b31f8a3db9a6da1e238af91c13bf375a9e61ff9b785295"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/lot31/qa/coordination.json",
+          "sha256": "3fb15b3d2781a4a3e12dcd93124e8ae6953d406ac6c591e97e0fb30e3c4519df"
+        },
+        {
+          "path": "scripts/lot31-coordination-browser.mjs",
+          "sha256": "5a97db87721217c5cb371b70ffae6c1ef2085bf8b0ab8866acc09f124ee539dd"
+        },
+        {
+          "path": "tests/lot31-coordination.test.js",
+          "sha256": "fc47a7cb16db8fbba34adc0f222904defa6c4d99e4bc8817c8cdb9e9246257d5"
+        },
+        {
+          "path": "docs/qa/lot31-coordination.json",
+          "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SYS-ATB",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-atb-roster.js",
+          "sha256": "a92ade79821f4bbfea28499db5ce3d9e72e1b54c18fc70e1f5ff675c0bcee854"
+        },
+        {
+          "path": "src/comic-atb.js",
+          "sha256": "3dbc18a17c8297584b00afbfcf8af4fe6089aa5da03a87911aebe750b13f8b40"
+        },
+        {
+          "path": "src/comic-atb-ui.js",
+          "sha256": "a622977d049e4126ba281833113392830672b4cd2d90480a740266f19b6b6a64"
+        },
+        {
+          "path": "src/comic-atb.css",
+          "sha256": "3f81391d0d7ca1280588b16e83cfbdd8807373c255349c6306feadba66c99ebb"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "8f5a85fdca1679b302d78de7ddcfa907141277b42755fe80100f2b21a0ee2e9e"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "7c9d1ed1fc6eeebad2b31f8a3db9a6da1e238af91c13bf375a9e61ff9b785295"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/lot31/qa/coordination.json",
+          "sha256": "3fb15b3d2781a4a3e12dcd93124e8ae6953d406ac6c591e97e0fb30e3c4519df"
+        },
+        {
+          "path": "scripts/lot31-coordination-browser.mjs",
+          "sha256": "5a97db87721217c5cb371b70ffae6c1ef2085bf8b0ab8866acc09f124ee539dd"
+        },
+        {
+          "path": "tests/lot31-coordination.test.js",
+          "sha256": "fc47a7cb16db8fbba34adc0f222904defa6c4d99e4bc8817c8cdb9e9246257d5"
+        },
+        {
+          "path": "docs/qa/lot31-coordination.json",
+          "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+        }
+      ]
+    },
+    {
+      "id": "HOM-SYS-SAVE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "7c9d1ed1fc6eeebad2b31f8a3db9a6da1e238af91c13bf375a9e61ff9b785295"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        }
+      ]
+    },
+    {
+      "id": "HOM-CNT-PLACE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "7c9d1ed1fc6eeebad2b31f8a3db9a6da1e238af91c13bf375a9e61ff9b785295"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
         }
       ]
     }
   ],
   "renderOptions": {
     "ids": [
-      "ME2",
-      "ME3",
-      "MEA",
-      "INF",
-      "GAL",
-      "REV",
-      "ASC",
-      "RET",
-      "DEC",
-      "NEX",
-      "INI",
-      "ANN",
-      "RED",
-      "EVO",
-      "INV",
       "HOM",
-      "FOU",
-      "INC",
-      "INQ",
-      "DIS",
-      "PL"
+      "RED",
+      "INV",
+      "EVO"
     ],
     "renderSheets": null,
     "focusStatus": null,
-    "focusIds": [
-      "ME2-ENM-LOKI",
-      "ME2-ENM-FENRIS",
-      "ME2-ENM-YMIR",
-      "ME2-ENM-COLLECTOR-DRONE",
-      "ME2-ENM-HARBINGER",
-      "ME2-ENM-PRAETORIAN",
-      "ME3-ENM-ASSAULT",
-      "ME3-ENM-HUSK",
-      "ME3-ENM-MARAUDER",
-      "ME3-ENM-BRUTE",
-      "ME3-ENM-BANSHEE",
-      "ME3-ENM-KAI",
-      "MEA-ENM-CHOSEN",
-      "MEA-ENM-ASCENDANT",
-      "MEA-ENM-CARDINAL",
-      "MEA-ENM-DESTROYER",
-      "ME3-WPN-PARTICLE",
-      "ME3-WPN-LANCER",
-      "ME3-WPN-ARC",
-      "ME3-WPN-GRAAL",
-      "ME3-WPN-JAVELIN",
-      "MEA-WPN-EQUALIZER",
-      "MEA-WPN-SCATTERSHOT",
-      "MEA-WPN-VENOM",
-      "ME2-EQP-KESTREL",
-      "ME2-EQP-CERBERUS",
-      "ME2-EQP-COLLECTOR",
-      "ME2-EQP-TERMINUS",
-      "ME2-EQP-BLOOD-DRAGON",
-      "ME2-EQP-INFERNO",
-      "ME3-EQP-AJAX",
-      "ME3-EQP-INFERNO",
-      "ME3-EQP-BLOOD-DRAGON",
-      "ME3-EQP-COLLECTOR",
-      "ME3-EQP-TERMINUS",
-      "ME3-EQP-CERBERUS",
-      "MEA-EQP-REMNANT",
-      "MEA-EQP-SCAVENGER",
-      "MEA-EQP-DEEP-SPACE",
-      "ME3-EQP-ULTRALIGHT",
-      "ME2-SPR-CHR-MORDIN",
-      "ME2-SPR-CHR-TALI",
-      "ME2-SPR-CHR-LEGION",
-      "ME2-SPR-CHR-SAMARA",
-      "ME2-SPR-ENM-LOKI",
-      "ME2-SPR-ENM-YMIR",
-      "ME2-SPR-ENM-PRAETORIAN",
-      "ME3-SPR-ENM-KAI",
-      "ME3-SPR-ENM-BRUTE",
-      "ME3-SPR-ENM-BANSHEE"
-    ],
-    "noRender": false,
+    "focusIds": null,
+    "noRender": true,
     "planPreviews": false,
     "help": false
   },
   "previewPlan": [],
   "rendered": [],
   "renderedImages": [],
-  "xlsxSha256": "b3d6d400b351f4c3596330162c80525e1875195232bc5880aaa40d65bf8f7ae9",
-  "catalogSha256": "30b13344debf6debc6e66956ef69c0583d2b23214e7bd30d3abebee5cc74499e",
-  "builderSha256": "68b8ce73b155574a8a0619515dbac0ccf828dc929cc4b68e6169dd999538812c"
+  "xlsxSha256": "536f5511ac88c535d9cdad339f1102f765fa2cc2b9dccf4c94374f1c859bc800",
+  "catalogSha256": "3abcb505b5775caca9c3e33e16afc95fbff1ea0041b9a765acc68307a9c0fdb4",
+  "builderSha256": "8d8c13274f7011eb9024421611082b6072f47422cdcd4a6cbded187fb5b128df"
 }

@@ -1,7 +1,15 @@
+import { EDEN_QUAY, edenQuayPOIs, renderQuayJournal } from './eden-quay.js';
+import { STG_BRIEFING, CAMP_WREX, getCampBriefing, campWrexPOIs, campObjective, renderCampJournal } from './virmire-camp.js';
+import { openCampResult, openFieldInterview } from './field-interviews.js';
+import { applyFieldInterview } from './state.js';
 import { resolveDialogueNode, dialogueCheckpoint, renderDialogueBreak } from './dialogue-resume.js';
 import './dialogue-resume.css';
+import { laboratoryPOIs, laboratoryObjective, openLaboratory, renderConfrontationJournal, confrontationReady, confrontationWon } from './mission-confrontations.js';
 import { showEncounterDialogue, showBeneziaDebrief, applyEncounterDialogue } from './mission-dialogues.js';
 import './commando-consultation.css';
+import { beginDeparture, pendingDeparture } from './lot31-departures.js';
+import { openDeparture, renderDepartureJournal, renderDepartureScene } from './lot31-departures-ui.js';
+import './lot31-departures.css';
 import { renderShipDispatch, openShipDispatch } from './ship-dispatch-ui.js';
 import { isRepeatedConfirmation } from './activation-guard.js';
 import { getResolveCitadelInteraction, listResolveCitadelPOIs, getResolveCitadelEncounter, resolveCitadelReport } from './resolve-citadel.js';
@@ -136,7 +144,7 @@ function refreshOperations(){
   if(!state)return;
   const previousPOIs=world.getInteractivePOIs();
   syncStoryContext();
-  world.setOperationPOIs([...operationPOIs(state),...getMissionPOIs(state),...listAdvanceFerosPOIs(state),...edenFieldPOIs(state)]);
+  world.setOperationPOIs([...operationPOIs(state),...getMissionPOIs(state),...listAdvanceFerosPOIs(state),...laboratoryPOIs(state),...edenFieldPOIs(state),...edenQuayPOIs(state),...campWrexPOIs(state)]);
   const operation=listOperations(state).find(item=>item.id===state.trackedOperation);
   if(operation&&['completed','unavailable'].includes(operation.status)){state.trackedOperation=null;ui.tracked=null;}
   if(state.trackedOperation)ui.tracked=world.getInteractivePOIs().find(p=>p.operationId===state.trackedOperation)?.id||null;
@@ -215,11 +223,19 @@ function showResolveNoveria(id,step='intro',finish=null){
     resolveResult(model.speaker,result.response||'Votre dossier a été mis à jour.');
   }})),model.portrait||null,{conversationId:'resolve-noveria',topicId:id});
 }
+function showFieldInterview(id){
+  openFieldInterview(state,id,{speak,closeScreen,toast,refresh:refreshResolve,apply:(key,replyId)=>{
+    state.position=world.getPosition();
+    return applyFieldInterview(state,key,replyId);
+  }});
+}
 function showResolveVirmire(id){
-  const model=getResolveVirmireInteraction(state,id);if(!model.ok)return toast(model.reason,true);
+  const model=id===STG_BRIEFING?getCampBriefing(state):getResolveVirmireInteraction(state,id);if(!model.ok)return toast(model.reason,true);
   speak(model.speaker,model.text,model.choices.map(choice=>({...choice,replyId:choice.id,run:()=>{
     state.position=world.getPosition();const result=applyResolveVirmireInteraction(state,id,choice.id);if(!result.ok)return toast(result.reason,true);
-    refreshResolve();resolveResult(model.speaker,result.response||'Le rapport de terrain a été mis à jour.');
+    refreshResolve();
+    if(id===STG_BRIEFING)return openCampResult(state,result.response,{speak,closeScreen,open:showFieldInterview});
+    resolveResult(model.speaker,result.response||'Le rapport de terrain a été mis à jour.');
   }})),model.portrait||null,{conversationId:'resolve-virmire',topicId:id});
 }
 function showResolveOrigin(id){
@@ -247,8 +263,8 @@ function showHumanNomination(){
 }
 function renderResolveJournal(){
   const rows=[];const c=resolveCitadelReport(state);if(c?.known&&(c.hearing||c.nihlus||c.jokerReported))rows.push({id:'citadel',title:'Enquête sur Saren',text:`${c.evidence} ${c.fistStatus}`});
-  return renderResolveNoveriaJournal(state,{esc})+rows.map(row=>`<article class="journal-entry" data-resolve-id="${esc(row.id)}"><h3>${esc(row.title)}</h3><p>${esc(row.text)}</p></article>`).join('')
-    +renderResolveVirmireJournal(state);
+  return renderResolveNoveriaJournal(state,{esc})+renderConfrontationJournal(state)+rows.map(row=>`<article class="journal-entry" data-resolve-id="${esc(row.id)}"><h3>${esc(row.title)}</h3><p>${esc(row.text)}</p></article>`).join('')
+    +renderResolveVirmireJournal(state)+renderCampJournal(state)+renderQuayJournal(state)+renderDepartureJournal(state);
 }
 
 function activeSettings(){return running ? state.settings : launchSettings;}
@@ -789,7 +805,7 @@ function codexScreen(){
 function settingsScreen(){const s=activeSettings();return screen('Options','Affichage · audio · rythme',`<div class="setting-row"><label for="sound-setting">Ambiances et effets<small>Synthèse sonore originale</small></label><input id="sound-setting" type="checkbox" ${s.sound?'checked':''}></div><div class="setting-row"><label for="volume-setting">Volume général</label><input id="volume-setting" type="range" min="0" max="1" step=".05" value="${s.volume}"></div><div class="setting-row"><label for="motion-setting">Réduire animations et flashs</label><input id="motion-setting" type="checkbox" ${s.reducedMotion?'checked':''}></div><div class="setting-row"><label for="text-setting">Texte agrandi</label><input id="text-setting" type="checkbox" ${s.largeText?'checked':''}></div>${running?`<div class="setting-row"><label for="mode-setting">Jauges ATB<small>Le mode Attente suspend le temps lorsqu’un allié est prêt.</small></label><select id="mode-setting"><option value="wait" ${state.mode==='wait'?'selected':''}>Attente</option><option value="active" ${state.mode==='active'?'selected':''}>Actif</option></select></div><div class="setting-row"><label for="difficulty-setting">Difficulté<small>Appliquée aux prochains combats.</small></label><select id="difficulty-setting"><option value="story" ${state.difficulty==='story'?'selected':''}>Histoire</option><option value="normal" ${state.difficulty==='normal'?'selected':''}>Vétéran</option><option value="hard" ${state.difficulty==='hard'?'selected':''}>Difficile</option></select></div>`:''}${displayAccessibility.renderSettings()}<div class="setting-row"><label>Plein écran<small>F11 dans l’application PC</small></label><button class="secondary" data-do="fullscreen">Basculer</button></div>`);}
 function dialogueScreen(){
   const d=ui.dialogue;if(!d)return '';const frontierArt=frontierPortrait(d.portrait);
-  return `<div class="dialogue" role="dialog" aria-label="Dialogue" ${d.accessibilityPreview?'data-readability-preview="true"':''} ${d.missionId?`data-mission-id="${esc(d.missionId)}"`: ''} ${d.operationId?`data-operation-id="${esc(d.operationId)}" data-step-id="${esc(d.stepId)}"`: ''} ${d.assignmentContact?`data-assignment-contact="${esc(d.assignmentContact)}"`:''} ${d.assignmentId?`data-assignment-id="${esc(d.assignmentId)}"`:''} ${d.conversationId?`data-conversation-id="${esc(d.conversationId)}"`:''} ${d.topicId?`data-current-topic="${esc(d.topicId)}"`:''} ${d.replyId?`data-selected-reply="${esc(d.replyId)}"`:''}><div class="dialogue-portrait ${frontierArt?'frontier-portrait':d.portrait?'':'generic'}" style="${d.portrait&&!frontierArt?portraitStyle(d.portrait):''}">${frontierArt||(d.portrait?'':'◇')}</div><div class="dialogue-body"><div class="speaker">${esc(d.speaker)}</div><p class="dialogue-text">${esc(d.text)}</p>${d.rememberedReply?`<p class="dialogue-note">Votre réponse : ${esc(d.rememberedReply)}</p>`:''}<div class="dialogue-choices">${d.choices.map((choice,index)=>`<button class="choice ${choice.tone||''}" data-do="dialogue-choice" data-index="${index}" ${choice.disabled?'disabled':''} ${choice.missionChoice?`data-mission-choice="${esc(choice.missionChoice)}"`:''} ${choice.operationChoice?`data-operation-choice="${esc(choice.operationChoice)}"`:''} ${choice.operationContact?`data-horizon-operation="${esc(choice.operationContact)}"`:''} ${choice.topicId?`data-topic-id="${esc(choice.topicId)}"`:''} ${choice.replyId?`data-reply-id="${esc(choice.replyId)}"`:''} ${choice.conversationBack?'data-conversation-back':''} ${choice.conversationEnd?'data-conversation-end':''} ${choice.assignmentChoice?`data-assignment-choice="${esc(choice.assignmentChoice)}"`:''} ${choice.assignmentEnd?'data-assignment-end':''} ${choice.assignmentBack?'data-assignment-back':''}>${esc(choice.label)}${choice.hint||choice.reason||choice.consequence?`<small>${esc(choice.reason||choice.hint||choice.consequence)}</small>`:''}</button>`).join('')}</div>${state?.dialogueResume?`<div class="dialogue-checkpoint">
+  return renderDepartureScene(d)+`<div class="dialogue" role="dialog" aria-label="Dialogue" ${d.accessibilityPreview?'data-readability-preview="true"':''} ${d.missionId?`data-mission-id="${esc(d.missionId)}"`: ''} ${d.operationId?`data-operation-id="${esc(d.operationId)}" data-step-id="${esc(d.stepId)}"`: ''} ${d.assignmentContact?`data-assignment-contact="${esc(d.assignmentContact)}"`:''} ${d.assignmentId?`data-assignment-id="${esc(d.assignmentId)}"`:''} ${d.conversationId?`data-conversation-id="${esc(d.conversationId)}"`:''} ${d.topicId?`data-current-topic="${esc(d.topicId)}"`:''} ${d.replyId?`data-selected-reply="${esc(d.replyId)}"`:''}><div class="dialogue-portrait ${frontierArt?'frontier-portrait':d.portrait?'':'generic'}" style="${d.portrait&&!frontierArt?portraitStyle(d.portrait):''}">${frontierArt||(d.portrait?'':'◇')}</div><div class="dialogue-body"><div class="speaker">${esc(d.speaker)}</div><p class="dialogue-text">${esc(d.text)}</p>${d.rememberedReply?`<p class="dialogue-note">Votre réponse : ${esc(d.rememberedReply)}</p>`:''}<div class="dialogue-choices">${d.choices.map((choice,index)=>`<button class="choice ${choice.tone||''}" data-do="dialogue-choice" data-index="${index}" ${choice.disabled?'disabled':''} ${choice.missionChoice?`data-mission-choice="${esc(choice.missionChoice)}"`:''} ${choice.operationChoice?`data-operation-choice="${esc(choice.operationChoice)}"`:''} ${choice.operationContact?`data-horizon-operation="${esc(choice.operationContact)}"`:''} ${choice.topicId?`data-topic-id="${esc(choice.topicId)}"`:''} ${choice.replyId?`data-reply-id="${esc(choice.replyId)}"`:''} ${choice.conversationBack?'data-conversation-back':''} ${choice.conversationEnd?'data-conversation-end':''} ${choice.assignmentChoice?`data-assignment-choice="${esc(choice.assignmentChoice)}"`:''} ${choice.assignmentEnd?'data-assignment-end':''} ${choice.assignmentBack?'data-assignment-back':''}>${esc(choice.label)}${choice.hint||choice.reason||choice.consequence?`<small>${esc(choice.reason||choice.hint||choice.consequence)}</small>`:''}</button>`).join('')}</div>${state?.dialogueResume?`<div class="dialogue-checkpoint">
       <span role="status" class="${d.saveFailed?'unsaved':''}">${d.saveFailed?'Sauvegarde impossible. Exportez depuis la pause.':d.restored?'Échange repris':'Reprise automatique activée'}</span>
       <button class="secondary" data-do="dialogue-suspend">Suspendre l’échange</button>
     </div>`:''}</div></div>`;
@@ -938,6 +954,7 @@ function currentObjective(){
   if(getMissionExit(state))return 'Rejoindre le passage pour poursuivre.';
   const followed=listOperations(state).find(item=>item.id===state.trackedOperation);
   if(followed&&!['completed','unavailable'].includes(followed.status))return `${followed.name} · ${followed.blockedReason||followed.currentStep?.label||followed.description}`;
+  const labObjective=laboratoryObjective(state);if(labObjective)return labObjective;
   const campaignObjective=getTrackedCampaignObjective(state);if(campaignObjective)return campaignObjective.text;
   const noveriaObjective=resolveNoveriaObjective(state);if(noveriaObjective)return noveriaObjective;
   const ferosObjective=advanceFerosObjective(state);if(ferosObjective)return ferosObjective;
@@ -948,6 +965,7 @@ function currentObjective(){
   }
   if(state.completed.includes(state.zone))return 'Mission accomplie. Rejoignez le point d’extraction.';
   if(state.zone==='citadel'&&state.recruited.includes('tali'))return 'Présenter les preuves de Tali au Conseil.';
+  const camp=campObjective(state);if(camp)return camp;
   if(ashleySupportPending(state))return 'Porter assistance à la survivante.';
   if(state.zone==='eden-prime'&&state.campaignProgress?.prologue&&state.recruited.includes('ashley'))return edenBeaconTrail(state).text;
   return CHAPTERS[state.zone]?.objective||'';
@@ -968,10 +986,18 @@ function interactWithWorld(){
 function renderHUD(){if(!running||!state)return;const pad=document.documentElement.dataset.inputMethod==='gamepad';const chapter=CHAPTERS[state.zone];const location=currentSectorLabel(getLevelLayout(state.zone),world.getPosition()),sector=state.zone==='feros'?ferosProgressLabel(location,state.advanceFeros):location;const nearby=!ui.screen&&!battle?exploreInteraction():null;const mounted=world.isVehicleMounted();const exercise=mounted&&!ui.screen&&!battle&&!!world.getVehicleExerciseArena();const signature=[state.zone,state.name,state.classId,state.appearance,state.party.join(','),state.completed.join(','),state.cleared.join(','),state.flags.briefed,nearby?.id,missionHUDText(state),pad,controls?.labels?.signature,mounted,exercise,!!battle,battle?.waiting,battle?.log.slice(-3).join('|'),ui.tracked,sector,currentObjective(),Math.ceil(encounterRecovery?.remaining||0)].join('~');if(signature===hudStamp){if(!battle&&$('.minimap'))$('.minimap').innerHTML=minimapSVG();return;}hudStamp=signature;$('#hud').innerHTML=`<div class="hud-top${sector&&!battle?' has-sector':''}"><div class="location"><div class="eyebrow">${state.zone==='normandy'?'SSV · ALLIANCE':`MISSION ${chapter?.number||''}`}</div><h2>${esc(WORLD_ZONES[state.zone].label)}</h2><div class="sub">${esc(chapter?.subtitle||'Centre d’information et de combat')}</div>${sector&&!battle?`<div class="sector-name">${esc(sector)}</div>`:''}</div><nav class="hud-nav"><button class="icon-button" data-do="journal" ${battle?'disabled':''}><b>${pad?esc(controls.labels.journal):'J'}</b> Journal</button><button class="icon-button" data-do="squad" ${battle?'disabled':''}><b>${pad?'◈':'C'}</b> Commando</button><button class="icon-button" data-do="equipment" ${battle?'disabled':''}><b>${pad?'▣':'I'}</b> Équipement</button><button class="icon-button" data-do="map" ${battle?'disabled':''}><b>${pad?esc(controls.labels.map):'M'}</b> Carte</button><button class="icon-button" data-do="pause"><b>${pad?esc(controls.labels.pause):'Échap'}</b> Pause</button></nav></div>${!battle?`${renderEncounterRecovery(encounterRecovery)}<div class="mission-chip"><div class="eyebrow">${state.completed.includes(state.zone)?'Rapport transmis':'Objectif de mission'}</div><p>${esc(currentObjective())}</p><div class="steps">${zoneEncounters(state.zone).map(id=>`<i class="step ${state.cleared.includes(id)?'done':''}"></i>`).join('')}</div></div><div class="minimap">${minimapSVG()}</div>${exercise?'<button class="interaction vehicle-exercise-entry" data-do="vehicle-exercise"><kbd>ATB</kbd><span>Exercice embarqué</span></button>':''}<div class="explore-party">${state.party.map(id=>`<button class="mini-member" data-do="squad"><span>${esc(id==='shepard'?state.name:CREW[id].name)}</span><small>${id==='shepard'?CLASSES[state.classId].name:CREW[id].role}</small></button>`).join('')}</div>${nearby?`<button class="interaction" data-do="interact"><kbd>${pad?esc(controls.labels.confirm):'E'}</kbd><span>${esc(nearby.label)}</span></button>`:''}<div class="controls-hint">${pad?`${esc(controls.labels.stick)} · ${mounted?'CONDUIRE':'DÉPLACEMENT'}<br>${esc(controls.labels.confirm)} · ${mounted?'DESCENDRE':'INTERAGIR'} · ${esc(controls.labels.sprint)} · ${mounted?'ACCÉLÉRER':'COURIR'}<br>${esc(controls.labels.pause)} · PAUSE`:`${mounted?'M35 MAKO · ZQSD / WASD · CONDUIRE<br>E · DESCENDRE &nbsp; MAJ · ACCÉLÉRER':'ZQSD / WASD · DÉPLACEMENT<br>E · INTERAGIR &nbsp; MAJ · COURIR<br>CLIC · REJOINDRE UN POINT'}`}</div><div class="mobile-pad"><button class="up" data-key="ArrowUp">↑</button><button class="left" data-key="ArrowLeft">←</button><button class="down" data-key="ArrowDown">↓</button><button class="right" data-key="ArrowRight" aria-label="Aller à droite">→</button>${mounted?'<button class="boost" data-key="ShiftLeft" aria-label="Accélérer le Mako">ACC.</button>':''}</div>`:`<div class="combat-badge${battle.vehicleExercise?' vehicle-exercise-status':''}">${esc(battlePOI?.label||'Contact hostile')} · ${battle.waiting?'EN ATTENTE D’ORDRES':'JAUGES ACTIVES'}</div><div class="combat-log">${battle.log.slice(-3).map(l=>`<p>${esc(l)}</p>`).join('')}</div>`}`;}
 function minimapSVG(){const b=world.getBounds(),p=world.getPosition(),layout=getLevelLayout(state.zone),projection=layout?levelMapProjection(b,{left:12,top:12,width:126,height:126}):null;const x=projection?.x||(v=>12+(v-b.minX)/(b.maxX-b.minX)*126),z=projection?.z||(v=>12+(v-b.minZ)/(b.maxZ-b.minZ)*126);return `<svg viewBox="0 0 150 150" aria-label="Radar">${layout?renderLevelGround(layout,{left:12,top:12,width:126,height:126}):'<path d="M12 75H138M75 12V138" stroke="#81ddd418"/><rect x="12" y="12" width="126" height="126" fill="none" stroke="#81ddd433"/>'}${renderMapCollisions(b,world.getMapCollisions(),{left:12,top:12,width:126,height:126,stretch:!layout})}${world.getInteractivePOIs().filter(o=>!o.cleared).map(o=>`<circle cx="${x(o.x)}" cy="${z(o.z)}" r="${ui.tracked===o.id?4:2.6}" fill="${o.type==='encounter'?'#df8174':o.type==='objective'?'#dcbe8c':'#81ddd4'}"/>`).join('')}<circle cx="${x(p.x)}" cy="${z(p.z)}" r="3.5" fill="#fff"/><circle cx="${x(p.x)}" cy="${z(p.z)}" r="8" fill="none" stroke="#fff5"/></svg>`;}
 
+function showDeparture(){
+  const save=()=>{if(!autosave())toast('Échec de la sauvegarde du départ. Exportez la partie dès le retour en exploration.',true);};
+  return openDeparture(state,{speak,save,travel:loadZone,leave:closeScreen});
+}
 async function loadZone(zone,{resume=false}={}){
   if(ui.busy)return false;
   const access=state?canTravelCampaign(state,zone):{ok:false,reason:'Aucune partie active.'};
   if(!access.ok||!WORLD_ZONES[zone]){toast(access.reason||'Destination indisponible.',true);return false;}
+  if(!resume&&zone==='ilos'&&beginDeparture(state,'blockade')){
+    if(!autosave())toast('Échec de la sauvegarde du départ.',true);
+    showDeparture();return false;
+  }
   const departingState=state,fromZone=state.zone,position=resume?state.position:null;
   activeBanter=null;banterRemaining=0;ui.busy=true;ui.screen=null;$('#overlay').innerHTML='';
   $('#transition h2').textContent=WORLD_ZONES[zone].label;$('#transition').classList.add('active');syncMode();
@@ -994,7 +1020,8 @@ async function loadZone(zone,{resume=false}={}){
 
 function beginGame(){if(ui.busy)return;titleReturnAction=null;encounterRecovery=null;retreatCandidate=null;state=newGame({...ui.form,guidedPrologue:true});if(ui.form.initialEquipment){const draft=createCustomizationDraft(state);draft.equipment={...ui.form.initialEquipment};commitCustomization(state,draft);}ui.codex=null;ui.codexQuery='';ui.journalTab='missions';ui.tracked=null;state.settings={...launchSettings};running=true;battle=null;battlePOI=null;$('#battle-ui').innerHTML='';ui.screen=null;audio.unlock();applySettings();loadZone('normandy').then(()=>speak('Capitaine Anderson','Nous approchons d’Eden Prime. Rejoignez le briefing avant la descente. Préparez votre équipe, puis consultez la carte galactique.',[{label:'Je rejoins le briefing.',run:()=>closeScreen()}]));}
 function continueGame(s=loadFrom(localStorage)){if(ui.busy)return;if(!s){toast('Aucune sauvegarde valide.',true);return;}titleReturnAction=null;state=s;encounterRecovery=null;retreatCandidate=null;ui.codex=null;ui.codexQuery='';ui.journalTab='missions';ui.tracked=null;running=true;battle=null;battlePOI=null;$('#battle-ui').innerHTML='';ui.screen=null;world.setBattle(null);audio.unlock();applySettings();loadZone(state.zone,{resume:true}).then(loaded=>{
-  if(loaded&&state===s&&s.dialogueResume)restoreDialogue();
+  if(loaded&&state===s&&pendingDeparture(s))showDeparture();
+  else if(loaded&&state===s&&s.dialogueResume)restoreDialogue();
 });}
 
 function showEdenPrologueAction(id){
@@ -1012,8 +1039,10 @@ function showEdenPrologueAction(id){
     support?'kaidan':null,{conversationId:'eden-prologue',topicId:id});
 }
 function interactPOI(poi){if(!poi||!running||battle||ui.screen||ui.busy)return;audio.play('ui');const zone=state.zone;
+  if(poi.id===EDEN_QUAY||poi.id===CAMP_WREX)return showFieldInterview(poi.id);
   if([EDEN_SUPPORT,EDEN_CLUE].includes(poi.id))return showEdenPrologueAction(poi.id);
   if(poi.resolveCitadel)return showResolveCitadel(poi.resolveCitadel);
+  if(poi.laboratory)return openLaboratory(state,poi.id,{speak,closeScreen,refreshResolve,addLog,getPosition:()=>world.getPosition(),toast});
   if(poi.resolveNoveria)return showResolveNoveria(poi.id);
   if(poi.resolveVirmire)return showResolveVirmire(poi.id);
   if(poi.resolveOriginContactId)return showResolveOrigin(poi.resolveOriginContactId);
@@ -1107,7 +1136,7 @@ function advanceMissionClock(dt){
 function finishObjective(forcedChoice=null){const zone=state.zone;if(state.completed.includes(zone))return toast('Objectif déjà accompli. Le Normandy vous attend.');if(!objectiveReady(state,zone))return toast(zone==='citadel'?'Rencontrez Tali et recueillez ses preuves avant l’audience.':'Sécurisez les trois secteurs avant de poursuivre.',true);
   if(zone==='feros'){const ready=advanceFerosCompletionGate(state);if(!ready.ok)return speak('Rapport de Zhu’s Hope',ready.reason,[{label:'Poursuivre la mission.',run:()=>closeScreen()}]);}
   const mission=getMissionProgress(state,zone);if(mission&&!['complete','legacy-complete'].includes(mission.status))return showMissionInteraction(zone);
-  const finish=choice=>{if(!completeZone(state,zone,choice))return;world.setCommanderAppearance(state.appearance);syncStoryContext();refreshOperations();world.setParty(state.party);autosave();audio.play('win');if(state.ending)return showHumanNomination();const texts={
+  const finish=choice=>{if(!completeZone(state,zone,choice))return;world.setCommanderAppearance(state.appearance);syncStoryContext();refreshOperations();world.setParty(state.party);const extraction=zone==='virmire'&&beginDeparture(state,'extraction');autosave();audio.play('win');if(extraction)return showDeparture();if(state.ending)return showHumanNomination();const texts={
     'eden-prime':'La balise s’active au contact de Shepard. Des images fragmentées laissent entrevoir une menace ancienne. Le Normandy fait route vers la Citadelle.',
     citadel:'Les preuves sont entendues. Vous obtenez le statut de Spectre et le commandement de l’enquête. Therum, Feros et Noveria sont désormais accessibles.',
     therum:'Liara est libérée. Son expertise des Prothéens peut aider à interpréter la vision. Elle rejoint le Normandy.',
@@ -1179,6 +1208,7 @@ function startEncounter(poi){
     if(unfinished.length)return speak('Point de non-retour · ExoGeni','Affronter le Thorien ferme l’accès aux objectifs encore inachevés dans les tunnels et au terminal d’ExoGeni. Vous pouvez revenir les terminer avant de poursuivre.',[{label:'Vérifier les assignations.',run:()=>{ui.journalTab='assignments';openScreen('journal');}},{label:'Poursuivre vers le Thorien.',run:()=>{closeScreen();startEncounter({...poi,confirmed:true});}}]);
   }
   if(showEncounterDialogue(state,poi,{speak,closeScreen,autosave,startEncounter,addLog}))return;
+  if(!confrontationReady(state,poi.id))return toast('Terminez le dialogue avant cette confrontation.',true);
   battlePOI=poi;state.position=world.getPosition();autosave();
   const arena=world.getCombatArena();
   const plannedEnemies=citadel?citadel.enemies:operation?operation.enemies:enemiesFor(state.zone,encounterIndex(poi.id),state);
@@ -1220,6 +1250,7 @@ function finishBattle(){if(!battle||ui.screen)return;audio.play(battle.winner===
 function claimVictory(){
   if(!battle||battle.winner!=='party'||!battlePOI)return false;
   const poi=battlePOI,id=poi.id,previousMedigel=state.medigel;
+  if(!confrontationWon(state,id,battle))return false;
   state.medigel=battle.medigel;
   const won=poi.resolveCitadelEncounter?winResolveCitadelEncounter(state,id):poi.operationId?finishOperationBattle(state,poi.operationId,poi.stepId,true):winEncounter(state,id);
   if(won===false||won?.ok===false){state.medigel=previousMedigel;return false;}
@@ -1253,6 +1284,28 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
     case 'chronicles':openChronicles();break;
     case 'armax':openArmax();break;
     case 'chronicle-back':closeChronicles();break;
+    case 'comic-drills':{
+      const studio=universeUI.mediaId==='BLA'&&!universeUI.periodId;
+      const context=universeContext();
+      if(!inChronicles()||chronicleBattle&&!chronicleBattle.winner||!studio&&(!context||!chronicleSession))break;
+      import('./comic-atb-ui.js').then(({openComicDrills})=>{
+        if(!button.isConnected||!inChronicles()||chronicleBattle&&!chronicleBattle.winner)return;
+        openComicDrills({context,studio,trigger:button,currentId:universeUI.comicId,snapshots:chronicleSession?.comicDrills,
+          save:record=>{
+            if(!chronicleSession||studio||chronicleSession.context.mediaId!==context.mediaId||chronicleSession.context.periodId!==context.periodId)return false;
+            const comicDrills={...chronicleSession.comicDrills};
+            delete comicDrills[record.id];
+            comicDrills[record.id]=record;
+            const next={...chronicleSession,comicDrills};
+            const saved=universeModules.engine.saveChronicle(localStorage,next);
+            if(!saved.ok)return false;
+            chronicleSession=next;
+            return true;
+          }
+        });
+      }).catch(()=>{if(inChronicles())chronicleFeedback('Impossible d’ouvrir l’exercice de coordination.',true);});
+      break;
+    }
     case 'field-operation':
       if(inChronicles()&&(!chronicleBattle||chronicleBattle.winner)){
         import('./field-ui.js').then(({openField})=>{
@@ -1526,7 +1579,7 @@ $('#chronicle-import').addEventListener('change',async event=>{
     if(ui.screen!=='chronicles')return;
     expansionResult=null;universeUI.expansionId=null;universeUI.expansionEdition='standard';
     universeUI.mediaId=imported.context.mediaId;universeUI.periodId=imported.context.periodId;universeUI.scenarioId=imported.scenarioId||'';universeUI.query='';universeUI.recordId=null;universeUI.visibleCount=30;universeUI.readingId=null;universeUI.comicId=null;universeUI.comicFieldId=null;
-    const hasComicActivity=Object.keys(imported.comicProgress||{}).length||Object.keys(imported.comicFields||{}).length;
+    const hasComicActivity=Object.keys(imported.comicProgress||{}).length||Object.keys(imported.comicFields||{}).length||Object.keys(imported.comicDrills||{}).length;
     universeUI.tab=hasComicActivity?'reading':imported.scenarioId?'session':universeModules.engine.listChronicleReadings(imported.context).length?'reading':'references';
     acceptChronicle({ok:true,session:imported},'Chronique importée.');
   }catch{chronicleFeedback('Impossible de lire ce fichier de chronique.',true);}
@@ -1611,7 +1664,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 controls=createGamepadControls({
-  getMode:()=>document.hidden||!!document.querySelector('.field-window[open]')||focusSuspended||ui.busy||['armax','armax-loading'].includes(ui.screen)?'blocked':ui.screen?'menu':battle?'combat':running?'explore':'menu',
+  getMode:()=>document.hidden||!!document.querySelector('.field-window[open],.drill-window[open]')||focusSuspended||ui.busy||['armax','armax-loading'].includes(ui.screen)?'blocked':ui.screen?'menu':battle?'combat':running?'explore':'menu',
   getFocusRoot:()=>ui.screen?$('#overlay'):battle?$('#battle-ui'):$('#hud'),
   onMove:input=>{world.gamepadInput=input;},onInteract:()=>interactWithWorld(),
   onPause:()=>{if(ui.screen==='dialogue-break')return restoreDialogue();if(ui.screen==='dialogue'&&state?.dialogueResume)return suspendDialogue();if(inChronicles()&&chronicleBattle){chroniclePaused=!chroniclePaused;renderChronicleCombat(true);return;}if(!running)return;if(ui.screen==='pause')closeScreen();else if(!ui.screen)openScreen('pause');},
