@@ -13,11 +13,15 @@ La [bible intégrée](bible/BIBLE_ARMAX_INTEGREE.md) relie les **68 rubriques** 
 - [Campagnes et scènes](bible/CAMPAGNES_ET_SCENES.md) : six routes pilotes, 30 combats de route, 36 plans à produire ; campagne globale distincte en deux volumes et douze chapitres.
 - [Fiches A–J et liaisons](bible/FICHES_ET_LIAISONS.md), [sources et décisions](bible/SOURCES_ET_DECISIONS.md).
 
-**Portée de la bible : conception documentaire.** Les 36 briefs narratifs initiaux et les 32 nouveaux briefs du lot 18 restent des plans à produire ; leur écriture ne prouve aucune image ni aucun parcours jouable. Le suivi artistique courant est celui du lot 24 ci-dessous. Les anciens lots conservent leurs comptes historiques. Ce suivi de manquants ne contient pas tous les kits et récupérations précédents.
+**Portée de la bible : conception documentaire.** Les 36 briefs narratifs initiaux et les 32 nouveaux briefs du lot 18 restent des plans à produire ; leur écriture ne prouve aucune image ni aucun parcours jouable. Le suivi artistique courant est celui du lot 25 ci-dessous. Les anciens lots conservent leurs comptes historiques. Ce suivi de manquants ne contient pas tous les kits et récupérations précédents.
+
+## Lot 25 — Équipes, entraînement et séries de boss
+
+Le [bilan courant](lot25/README.md) présente les deux formats d’équipe, les dix assistances et provocations, les niveaux d’IA du duel libre, les douze exercices, le tournoi à taille variable, les deux séries de boss et les Archives. Le [complément du catalogue](lot25/production-catalog-delta.json) et le [classeur](lot25/Armax_Nacre_Lot25.xlsx) conservent les références du lot 24. Les [contrôles du prototype](lot25/qa/verification.json) et les [simulations d’équilibrage](lot25/qa/rush-balance.json) restent distincts des revues artistiques.
 
 ## Lot 24 — Duel local, arènes et défis de Nacre
 
-Le [bilan courant](lot24/README.md) explique comment jouer à deux, interrompre Halek et affronter Iven. Le [complément du catalogue](lot24/production-catalog-delta.json) et le [classeur](lot24/Armax_Nacre_Lot24.xlsx) documentent les 31 raccordements supplémentaires du prototype. Les 20 accessoires et 11 effets utilisent les images existantes. Les 45 visuels manquants du périmètre historique restent à produire.
+Le [bilan du lot 24](lot24/README.md) explique comment jouer à deux, interrompre Halek et affronter Iven. Le [complément du catalogue](lot24/production-catalog-delta.json) et le [classeur](lot24/Armax_Nacre_Lot24.xlsx) documentent les 31 raccordements supplémentaires du prototype. Les 20 accessoires et 11 effets utilisent les images existantes. Les 45 visuels manquants du périmètre historique restent à produire.
 
 ## Lot 23 — Répertoire Nacre
 

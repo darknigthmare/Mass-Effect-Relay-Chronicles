@@ -62,11 +62,17 @@ Les conversations sont des adaptations françaises condensées ; les profils et 
 
 ## Armax Relay Clash — mode annexe de combat
 
+### Relais, assistances et séries de boss de Nacre — lot 25
+
+Depuis le titre ou la pause, ouvrir **Armax · duel 2D**. En **Duel contre l’IA** ou **Duel local**, choisir **Format → Relais** pour jouer à deux combattants par équipe ou **Duel avec assistance** pour appeler un soutien. Avec 25 points de coordination, utiliser **R** pour J1, **0** pour J2 ou **L3** à la manette. Les trois niveaux d’IA concernent le duel libre.
+
+Le [lot 25](docs/armax/lot25/README.md) ajoute aussi les tournois à 4, 8 ou 16 places, les séries de 5 ou 20 boss, douze exercices d’entraînement et les Archives de Nacre. Le [classeur courant](docs/armax/lot25/Armax_Nacre_Lot25.xlsx) précise quelles rencontres permettent de travailler chaque exercice. Les sauvegardes du tournoi, de la série et de la route sont séparées.
+
 ### Duel local et défis de Nacre — lot 24
 
 Depuis le titre ou la pause, choisir **Armax · duel 2D → Mode → Duel local · J1 contre J2** pour jouer sur le même écran. On peut partager le clavier, associer une manette au joueur 2 ou brancher deux manettes. Chaque joueur a son guide de commandes et d’enchaînements. Les deux jeux de règles, les dix combattants et les vingt arènes sont disponibles.
 
-Le [lot 24](docs/armax/lot24/README.md) ajoute les contres de Halek Orr, les trois phases thermiques d’Iven Marr, les signaux sonores et la parallaxe des arènes. Le [classeur courant](docs/armax/lot24/Armax_Nacre_Lot24.xlsx) recense les 110 créations de Nacre utilisées par le prototype, dont 20 accessoires de décor et 20 effets. Les poses restent fixes. Il manque encore 45 visuels historiques et la fidélité artistique reste à vérifier.
+Le [lot 24](docs/armax/lot24/README.md) ajoute les contres de Halek Orr, les trois phases thermiques d’Iven Marr, les signaux sonores et la parallaxe des arènes. Le [classeur du lot 24](docs/armax/lot24/Armax_Nacre_Lot24.xlsx) recense les 110 créations de Nacre utilisées par le prototype, dont 20 accessoires de décor et 20 effets. Les poses restent fixes. Il manque encore 45 visuels historiques et la fidélité artistique reste à vérifier.
 
 ### Répertoire Nacre — lot 23
 
