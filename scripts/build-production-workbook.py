@@ -18,9 +18,9 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.hyperlink import Hyperlink
 
 ROOT = Path(__file__).resolve().parents[1]
-LOT = 33
-PREVIOUS_REGISTER = 31  # Lot 32 published the Armax catalogue, not a global workbook.
-BASE = 'b91f4b0'
+LOT = 34
+PREVIOUS_REGISTER = 33
+BASE = 'e6208ff'
 DATE = datetime(2026, 12, 15)
 MONTHS = ('janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
           'septembre', 'octobre', 'novembre', 'décembre')

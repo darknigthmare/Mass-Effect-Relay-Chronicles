@@ -1,3 +1,5 @@
+import { syncEncounterMotion, cueEncounterMotion, advanceEncounterMotion, applyEncounterPose } from './encounter-motion.js';
+import { createEncounterStage } from './encounter-stage.js';
 import { fitCommanderWalk, fitCrewCrop } from './world-sprite-scale.js';
 import { getTacticalPosition } from './tactical-positions.js';
 import * as THREE from 'three';
@@ -1694,6 +1696,14 @@ export class WorldView {
       } else this.battleArena = this.getCombatArena();
     }
     if (!battle && this.battle && this.effects?.length) this._clearEffects();
+    const entering = battle !== this.battle;
+    if (entering) {
+      this.encounterStage?.dispose();
+      this.encounterStage = battle?.encounterId
+        ? createEncounterStage(this.scene, this.battleArena, battle.encounterId, (x, z) => this._groundHeightAt(x, z))
+        : null;
+    }
+    if (entering && this.encounterStage) this.cameraSpan = undefined;
     this.battle = battle;
     if (!battle) { for (const actor of this.battleActors.values()) { this.characters.remove(actor.group); disposeObject(actor.group); this._releaseBattleActorTextures(actor); } this.battleActors.clear(); this.battleArena = null; return; }
     const entries = battle.actors || [...(battle.party || []).map(a => ({ ...a, team: 'party' })), ...(battle.enemies || []).map(a => ({ ...a, team: 'enemy' }))];
@@ -1725,6 +1735,8 @@ export class WorldView {
       actor.alive = state.hp > 0; actor.state = state; actor.lastHp = state.hp; actor.lastShield = state.shield;
       actor.body.material.opacity = actor.alive ? 1 : .32; actor.group.visible = this.mode === 'combat' && state.bossPhaseRetired !== true;
       actor.body.rotation.z = actor.alive ? 0 : -.9;
+      if (this.encounterStage && battle.staging) syncEncounterMotion(actor, index, entering);
+      else actor.motion = null;
     }
   }
 
@@ -1734,6 +1746,7 @@ export class WorldView {
     const type = String(event.type || event.kind || '').toLowerCase();
     const action = String(event.actionId || event.power || '').toLowerCase();
     const shot = BALLISTIC_ORDERS.has(action);
+    cueEncounterMotion(source, target, type, action, event.shieldDamage);
     if (source) {
       source.poseTime = .3;
       const posed = this._combatAnimationConfig(source);
@@ -1744,7 +1757,7 @@ export class WorldView {
       target.poseTime = .24;
       if (type === 'damage' && (!this._combatAnimationConfig(target) || target.alive)) { target.combatPose = 'hit'; target.combatPoseTime = .4; }
     }
-    if (this.visualAccessibility?.particles === false) return;
+    if (this.visualAccessibility?.particles === false || this.battle?.staging?.reducedMotion) return;
     if (shot && target && ['damage', 'blocked', 'resist'].includes(type)) {
       this._weaponImpact(target, event, type);
       return;
@@ -1771,7 +1784,11 @@ export class WorldView {
       }
       const biotic = /biotic|warp|lift|throw|singularity|stasis/.test(action), tech = /tech|overload|sabotage|hack/.test(action);
       const color = action === 'acid' ? 0xb6d16d : biotic ? 0xa9a2ff : tech ? 0x7ee5ed : 0xffcf96;
-      if (action === 'strike') { source.group.position.add(to.clone().sub(from).normalize().multiplyScalar(.8)); this._impact(to, 0xf3b391, 1.3); return; }
+      if (action === 'strike') {
+        if (!source.motion) source.group.position.add(to.clone().sub(from).normalize().multiplyScalar(.8));
+        this._impact(to, 0xf3b391, 1.3);
+        return;
+      }
       const line = new THREE.Mesh(new THREE.CylinderGeometry(biotic ? .13 : .045, biotic ? .13 : .045, from.distanceTo(to), 8), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: .9, depthWrite: false }));
       line.position.copy(from).add(to).multiplyScalar(.5); line.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize());
       this.particles.add(line); this.effects.push({ object: line, time: .18, max: .18, kind: 'beam' });
@@ -1839,6 +1856,17 @@ export class WorldView {
       this.particles.add(line); this.effects.push({ object: line, time: duration, max: duration, kind: 'weapon-trace' });
     }
     return true;
+  }
+
+  _landingRing(actor) {
+    const radius = actor.motion.family === 'walker' ? 1 : .53;
+    const ring = new THREE.Mesh(new THREE.RingGeometry(radius - .06, radius, 36),
+      new THREE.MeshBasicMaterial({ color: actor.enemy ? 0xffb381 : 0x79e6ee, transparent: true, opacity: .6, depthWrite: false }));
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.copy(actor.group.position);
+    ring.position.y += actor.shadow.position.y + .025;
+    this.particles.add(ring);
+    this.effects.push({ object: ring, time: .34, max: .34, kind: 'impact' });
   }
 
   _impact(position, color, size = 1) {
@@ -2083,11 +2111,17 @@ export class WorldView {
   }
 
   _fitCamera(dt, combat) {
-    const span = this.levelLayout?.camera.span || (this.zoneId === 'normandy' ? 24 : 29);
+    let span = this.levelLayout?.camera.span || (this.zoneId === 'normandy' ? 24 : 29);
+    const staging = combat && this.encounterStage && this.battle.staging;
+    if (staging) {
+      const opening = staging.phase === 'entry' && !staging.reducedMotion && !this.visualAccessibility?.reducedMotion;
+      const progress = opening ? THREE.MathUtils.smoothstep(staging.elapsed, 0, staging.duration) : 1;
+      span = THREE.MathUtils.lerp(25.5, 19.6, progress);
+    }
     const actors = combat ? this.battleActors.values() : this.actors;
     const aspect = this.width && this.height ? this.width / this.height : 16 / 9;
     this.cameraSpan = fitWorldCamera(this.camera, actors, {
-      aspect, baseSpan: span, previousSpan: this.cameraSpan, dt, combat,
+      aspect, baseSpan: span, previousSpan: this.cameraSpan, dt, combat, encounter: !!staging,
     });
   }
 
@@ -2139,9 +2173,13 @@ export class WorldView {
       this._moveReport -= dt; if (moving && this._moveReport <= 0) { this._moveReport = .12; this.onMove?.({ ...this.player, zone: this.zoneId }); }
     }
     this.therumRoute?.update(this, dt);
+    this.encounterStage?.update(this.mode === 'combat' ? this.battle?.staging : null, policy);
     const cameraPoint = this.mode === 'combat' ? this.battleArena || this.zone.arena : this.player;
     const desired = this._cameraFocus(cameraPoint, this.mode);
-    this.cameraTarget.lerp(desired, 1 - Math.exp(-dt * 3));
+    if (this.mode === 'combat' && this.encounterStage && this.battle.staging) {
+      desired.y = this._groundHeightAt(cameraPoint.x, cameraPoint.z) + 1.55;
+      this.cameraTarget.copy(desired);
+    } else this.cameraTarget.lerp(desired, 1 - Math.exp(-dt * 3));
     const facing = Math.atan2(this.cameraOffset.x, this.cameraOffset.z);
     this.actors.forEach((actor, index) => {
       actor.group.visible = this.mode !== 'combat' && !this.isVehicleMounted();
@@ -2185,15 +2223,27 @@ export class WorldView {
     for (const actor of this.battleActors.values()) {
       actor.body.rotation.y = facing; actor.poseTime = Math.max(0, actor.poseTime - dt);
       actor.shieldFlash = Math.max(0, (actor.shieldFlash || 0) - dt);
-      if (actor.basePosition) { actor.group.position.lerp(actor.basePosition, 1 - Math.exp(-dt * 8)); if (actor.poseTime > 0 && policy?.spriteShake !== false) actor.group.position.x += Math.sin(actor.poseTime * 45) * .035; }
+      const priorLanding = actor.motion?.landing;
+      const motion = actor.motion && advanceEncounterMotion(actor, this.battle.staging, policy, dt);
+      if (motion) {
+        // The atlas may still be loading; start from a clean pivot on every frame.
+        actor.body.position.x = actor.body.position.z = 0;
+      } else if (actor.basePosition) {
+        actor.group.position.lerp(actor.basePosition, 1 - Math.exp(-dt * 8));
+        if (actor.poseTime > 0 && policy?.spriteShake !== false) actor.group.position.x += Math.sin(actor.poseTime * 45) * .035;
+      }
       const statuses = actor.state?.statuses || {}, lifted = statuses.lift > 0 || statuses.singularity > 0, stasis = statuses.stasis > 0;
-      this._groundActor(actor, actor.alive && lifted ? .8 + (policy?.ambientPulse===false?0:Math.sin(this.time * 2) * .15) : 0);
+      const pulse = policy?.ambientPulse !== false && !this.battle?.staging?.reducedMotion;
+      const float = actor.alive && lifted ? .8 + (pulse ? Math.sin(this.time * 2) * .15 : 0) : 0;
+      this._groundActor(actor, float + (motion?.lift || 0));
+      if (motion?.landing >= .89 && !(priorLanding >= .89) && actor.group.visible && policy?.particles !== false) this._landingRing(actor);
       actor.statusShell.visible = actor.alive && (stasis || lifted || actor.shieldFlash > 0 && policy?.hitTint !== false || statuses.barrier > 0);
       actor.statusShell.material.color.set(stasis || lifted ? 0xa99ef0 : 0x83d0ed);
-      actor.statusShell.rotation.y += policy?.ambientPulse===false?0:dt * .4;
+      actor.statusShell.rotation.y += pulse ? dt * .4 : 0;
       actor.body.scale.y = actor.alive && actor.state?.cover ? .88 : 1;
-      actor.body.position.y = actor.height / 2 * actor.body.scale.y + .05 + (actor.alive ? policy?.ambientPulse===false?0:Math.sin(this.time * 2 + actor.group.position.z) * .025 : -.5);
-      actor.body.material.color.set(actor.poseTime > .15 && policy?.hitTint !== false ? 0xffd6b2 : 0xffffff);
+      actor.body.position.y = actor.height / 2 * actor.body.scale.y + .05
+        + (motion ? 0 : !actor.alive ? -.5 : pulse ? Math.sin(this.time * 2 + actor.group.position.z) * .025 : 0);
+      actor.body.material.color.set(actor.poseTime > .15 && policy?.hitTint !== false && !this.battle?.staging?.reducedMotion ? 0xffd6b2 : 0xffffff);
       if (actor.key === 'mako') this._applyMakoFrame(actor.body, 'right', actor.body.scale.y);
       const combatConfig = this._combatAnimationConfig(actor);
       if (combatConfig) {
@@ -2209,6 +2259,7 @@ export class WorldView {
       else if (HORIZON_ENEMY_IDS.includes(actor.key)) this._applyHorizonEnemyBody(actor);
       else if (['varren','alpha-varren'].includes(actor.key)) this._applyHorizonFaunaBody(actor);
       else if (GUARDED_COMBAT_ANIMATION_IDS.includes(actor.key) && actor.animationFrame) this._fallbackCombatFrame(actor);
+      if (motion) applyEncounterPose(actor, facing);
       this._applyCombatWeapon(actor);
     }
     for (const actor of [...this.actors, ...this.battleActors.values()]) this._applyCommanderCustomization(actor);
@@ -2257,6 +2308,7 @@ export class WorldView {
     this.resizeObserver?.disconnect(); window.removeEventListener('keydown', this._keydown); window.removeEventListener('keyup', this._keyup); window.removeEventListener('blur', this._blur);
     this.renderer.domElement.removeEventListener('pointerdown', this._pointerdown);
     this._clearCommanderTextures();
+    this.encounterStage?.dispose();
     disposeObject(this.scene);
     for (const texture of new Set([...(this._neutralBodyTexture ? [this._neutralBodyTexture] : []), ...this.spriteCache.values(), ...this.textureCache.values(), ...Object.values(this.atlases)])) texture.dispose();
     this.spriteCache.clear(); this.textureCache.clear(); this.atlases = {};

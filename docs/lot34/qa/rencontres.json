@@ -1,0 +1,7698 @@
+{
+  "passed": true,
+  "baseCommit": "e6208ffd6c5c42d5301edf3d5d7a5508d1c8109e",
+  "checkedAt": "2026-12-15T05:11:14.496Z",
+  "url": "http://127.0.0.1:4334/?qa",
+  "node": "v24.19.0",
+  "sourceHashes": {
+    "scripts/lot34-encounters-browser.mjs": "4c8a80783deef27be6f81c8d8a0591b468bcd77297edc53167100824070eb081",
+    "scripts/helpers/campaign-battle.mjs": "86e1b873a52cbcd2e16bedafabb70e8cab5be6c4271a97d8a8346051c958960c",
+    "tests/helpers/lot34-encounters.js": "00a73ff758b20f944748b0bf4a06db79eeca0a001b8f935c05a7ae1f07d8624d",
+    "src/main.js": "3d8102d04f3697e2f1c3dd34e482a4e811de2cd9d0bd1d2cfee9e46b860145f5",
+    "src/world.js": "10076460788266e064afb75693c7f7f6a9b1ea6190755ee237c867164d582609",
+    "src/world-camera.js": "bb7a33cf808144abacd20c9157e53855ed3fdaa7cfadd23e79841ad7914fcb91",
+    "src/encounter-direction.js": "86b490428e698a1285c4fd4a28afd0b7251921f12a6dd5ced1065549e52991ba",
+    "src/encounter-direction.css": "c7f12bd92a1913cabce445917d8245c3a044e92491ea8ea0b29cacec91c138a8",
+    "src/encounter-motion.js": "ec2664674226de80e66a6f33020da495f092d1f49427658bedd14b4126d05579",
+    "src/encounter-stage.js": "4ce2c0f51e523fa984cb5e317ba5b967b5b4906be1e59a704ca5f34e5b490ec7",
+    "src/combat.js": "254a765b4b104d84135af30e455306a7c3893f71410cb62409950988f0604d8e",
+    "src/boss-phases.js": "dab61d936e2de431e460841a9886f93d9e0f234b1d0fa3d485fb3a676d1b7fdf",
+    "src/game-data.js": "e09c18ded014758c5c5ca8f9e80e3ffb9d759c8fe256ec926d911022ef1a2611",
+    "src/state.js": "363251521eb4c4375ab0a57f7df56aecd9e19e76462843186a0a6ed1c0791775"
+  },
+  "scope": "Parties préparées avant chaque rencontre, importées dans Chromium. Mode actif, difficulté normale, commandes et temps de combat accélérés sur le serveur de développement. Les échantillons de rendu couvrent le déploiement, le premier ordre adverse et les deux issues.",
+  "checks": [
+    {
+      "id": "ENC-eden-prime-1",
+      "poi": "eden-prime:encounter-1",
+      "passed": true,
+      "composition": [
+        "geth",
+        "geth"
+      ],
+      "deployed": [
+        "geth-0",
+        "geth-1"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "geth-0",
+          "actionId": "shoot",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "geth-1",
+          "actionId": "burst",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "geth-0",
+          "actionId": "burst",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "geth-1",
+          "actionId": "shoot",
+          "targetId": "kaidan"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-eden-prime-1.jpg",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 129,97 s, reprise puis victoire en 15 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 45,
+        "seconds": 129.97
+      },
+      "win": {
+        "winner": "party",
+        "actions": 10,
+        "seconds": 15
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "jenkins",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "jenkins-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "geth-0",
+              "pose": "entry",
+              "family": "infantry",
+              "frame": "geth-combat-aim",
+              "offset": [
+                1.346,
+                0.371,
+                0.066,
+                0.054
+              ]
+            },
+            {
+              "id": "geth-1",
+              "pose": "entry",
+              "family": "infantry",
+              "frame": "geth-combat-aim",
+              "offset": [
+                1.68,
+                -0.463,
+                0,
+                0.049
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "shepard-combat-hit",
+              "offset": [
+                -0.189,
+                -0.072,
+                0,
+                0.057
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "jenkins",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "jenkins-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "geth-0",
+              "pose": "attack",
+              "family": "infantry",
+              "order": "shoot",
+              "frame": "geth-combat-aim",
+              "offset": [
+                0.187,
+                0,
+                0,
+                -0.049
+              ]
+            },
+            {
+              "id": "geth-1",
+              "pose": "attack",
+              "family": "infantry",
+              "order": "burst",
+              "frame": "geth-combat-aim",
+              "offset": [
+                0.344,
+                0.131,
+                0,
+                -0.097
+              ]
+            }
+          ],
+          "effects": 4
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "down",
+              "family": "crew",
+              "frame": "kaidan-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "jenkins",
+              "pose": "down",
+              "family": "crew",
+              "frame": "jenkins-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "geth-0",
+              "pose": "defeat",
+              "family": "infantry",
+              "frame": "geth-combat-aim",
+              "offset": [
+                -0.478,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "geth-1",
+              "pose": "defeat",
+              "family": "infantry",
+              "frame": "geth-combat-aim",
+              "offset": [
+                -0.408,
+                0,
+                0,
+                0.05
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "jenkins",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "jenkins-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "geth-0",
+              "pose": "down",
+              "family": "infantry",
+              "frame": "geth-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "geth-1",
+              "pose": "down",
+              "family": "infantry",
+              "frame": "geth-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-eden-prime-2",
+      "poi": "eden-prime:encounter-2",
+      "passed": true,
+      "composition": [
+        "husk",
+        "husk",
+        "geth"
+      ],
+      "deployed": [
+        "husk-0",
+        "husk-1",
+        "geth-2"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "husk-0",
+          "actionId": "advance",
+          "targetId": "husk-0"
+        },
+        {
+          "actorId": "husk-1",
+          "actionId": "advance",
+          "targetId": "husk-1"
+        },
+        {
+          "actorId": "geth-2",
+          "actionId": "shoot",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "husk-0",
+          "actionId": "cover",
+          "targetId": "husk-0"
+        },
+        {
+          "actorId": "geth-2",
+          "actionId": "burst",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "husk-1",
+          "actionId": "reposition",
+          "targetId": "husk-1"
+        },
+        {
+          "actorId": "husk-1",
+          "actionId": "strike",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "husk-0",
+          "actionId": "reposition",
+          "targetId": "husk-0"
+        },
+        {
+          "actorId": "husk-0",
+          "actionId": "strike",
+          "targetId": "ashley"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-eden-prime-2.jpg",
+      "observed": "3 adversaires au départ. Premier ordre ennemi · advance. Défaite en 118,92 s, reprise puis victoire en 20 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 78,
+        "seconds": 118.92
+      },
+      "win": {
+        "winner": "party",
+        "actions": 16,
+        "seconds": 20
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "husk-0",
+              "pose": "entry",
+              "family": "swarm",
+              "frame": "husk-combat-aim",
+              "offset": [
+                1.346,
+                0.371,
+                0.026,
+                0.054
+              ]
+            },
+            {
+              "id": "husk-1",
+              "pose": "entry",
+              "family": "swarm",
+              "frame": "husk-combat-aim",
+              "offset": [
+                1.68,
+                -0.463,
+                0.081,
+                0.049
+              ]
+            },
+            {
+              "id": "geth-2",
+              "pose": "entry",
+              "family": "infantry",
+              "frame": "geth-combat-aim",
+              "offset": [
+                1.963,
+                0.541,
+                0.074,
+                0.038
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "husk-0",
+              "pose": "attack",
+              "family": "swarm",
+              "order": "advance",
+              "frame": "husk-combat-power",
+              "offset": [
+                -0.382,
+                0,
+                0,
+                0.088
+              ]
+            },
+            {
+              "id": "husk-1",
+              "pose": "attack",
+              "family": "swarm",
+              "order": "advance",
+              "frame": "husk-combat-power",
+              "offset": [
+                -0.382,
+                0,
+                0,
+                0.088
+              ]
+            },
+            {
+              "id": "geth-2",
+              "pose": "idle",
+              "family": "infantry",
+              "frame": "geth-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "down",
+              "family": "crew",
+              "frame": "kaidan-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "down",
+              "family": "crew",
+              "frame": "ashley-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "husk-0",
+              "pose": "defeat",
+              "family": "swarm",
+              "frame": "husk-combat-aim",
+              "offset": [
+                -0.478,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "husk-1",
+              "pose": "defeat",
+              "family": "swarm",
+              "frame": "husk-combat-aim",
+              "offset": [
+                -0.408,
+                0,
+                0,
+                0.05
+              ]
+            },
+            {
+              "id": "geth-2",
+              "pose": "defeat",
+              "family": "infantry",
+              "frame": "geth-combat-aim",
+              "offset": [
+                -0.334,
+                0,
+                0,
+                0.064
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "husk-0",
+              "pose": "down",
+              "family": "swarm",
+              "frame": "husk-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "husk-1",
+              "pose": "down",
+              "family": "swarm",
+              "frame": "husk-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "geth-2",
+              "pose": "down",
+              "family": "infantry",
+              "frame": "geth-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-eden-prime-3",
+      "poi": "eden-prime:boss",
+      "passed": true,
+      "composition": [
+        "destroyer",
+        "sniper"
+      ],
+      "deployed": [
+        "destroyer-0",
+        "sniper-1"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "destroyer-0",
+          "actionId": "shoot",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "sniper-1",
+          "actionId": "shoot",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "destroyer-0",
+          "actionId": "overload",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "sniper-1",
+          "actionId": "sabotage",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "sniper-1",
+          "actionId": "burst",
+          "targetId": "ashley"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-eden-prime-3.jpg",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 132,27 s, reprise puis victoire en 15 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 36,
+        "seconds": 132.27
+      },
+      "win": {
+        "winner": "party",
+        "actions": 12,
+        "seconds": 15
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "destroyer-0",
+              "pose": "entry",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                1.077,
+                0.371,
+                0.066,
+                0.054
+              ]
+            },
+            {
+              "id": "sniper-1",
+              "pose": "entry",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                1.68,
+                -0.463,
+                0,
+                0.049
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "shepard-combat-hit",
+              "offset": [
+                -0.179,
+                -0.068,
+                0,
+                0.054
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "destroyer-0",
+              "pose": "attack",
+              "family": "heavy",
+              "order": "shoot",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                0.103,
+                0,
+                0,
+                -0.049
+              ]
+            },
+            {
+              "id": "sniper-1",
+              "pose": "attack",
+              "family": "infantry",
+              "order": "shoot",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                0.296,
+                0.113,
+                0,
+                -0.083
+              ]
+            }
+          ],
+          "effects": 5
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "down",
+              "family": "crew",
+              "frame": "kaidan-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "down",
+              "family": "crew",
+              "frame": "ashley-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "destroyer-0",
+              "pose": "defeat",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                -0.263,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "sniper-1",
+              "pose": "defeat",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                -0.408,
+                0,
+                0,
+                0.05
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "destroyer-0",
+              "pose": "down",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-down",
+              "offset": [
+                0.231,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "sniper-1",
+              "pose": "down",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-therum-1",
+      "poi": "therum:encounter-1",
+      "passed": true,
+      "composition": [
+        "recon-drone",
+        "rocket-geth"
+      ],
+      "deployed": [
+        "recon-drone-0",
+        "rocket-geth-1"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "recon-drone-0",
+          "actionId": "shoot",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "rocket-geth-1",
+          "actionId": "shoot",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "recon-drone-0",
+          "actionId": "burst",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "rocket-geth-1",
+          "actionId": "burst",
+          "targetId": "kaidan"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-therum-1.jpg",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 120,72 s, reprise puis victoire en 10 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 43,
+        "seconds": 120.72
+      },
+      "win": {
+        "winner": "party",
+        "actions": 8,
+        "seconds": 10
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "recon-drone-0",
+              "pose": "entry",
+              "family": "drone",
+              "frame": "recon-drone-body",
+              "offset": [
+                1.615,
+                0.807,
+                0.718,
+                0.167
+              ]
+            },
+            {
+              "id": "rocket-geth-1",
+              "pose": "entry",
+              "family": "infantry",
+              "frame": "rocket-geth-body",
+              "offset": [
+                1.68,
+                -0.463,
+                0,
+                0.049
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "shepard-combat-hit",
+              "offset": [
+                -0.203,
+                0,
+                0,
+                0.057
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "recon-drone-0",
+              "pose": "attack",
+              "family": "drone",
+              "order": "shoot",
+              "frame": "recon-drone-body",
+              "offset": [
+                0.187,
+                0.698,
+                0.164,
+                -0.049
+              ]
+            },
+            {
+              "id": "rocket-geth-1",
+              "pose": "idle",
+              "family": "infantry",
+              "frame": "rocket-geth-body",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 2
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "down",
+              "family": "crew",
+              "frame": "kaidan-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "down",
+              "family": "crew",
+              "frame": "ashley-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "recon-drone-0",
+              "pose": "defeat",
+              "family": "drone",
+              "frame": "recon-drone-body",
+              "offset": [
+                -0.478,
+                0.037,
+                -0.054,
+                0.029
+              ]
+            },
+            {
+              "id": "rocket-geth-1",
+              "pose": "defeat",
+              "family": "infantry",
+              "frame": "rocket-geth-body",
+              "offset": [
+                -0.408,
+                0,
+                0,
+                0.05
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "recon-drone-0",
+              "pose": "down",
+              "family": "drone",
+              "frame": "recon-drone-body",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "rocket-geth-1",
+              "pose": "down",
+              "family": "infantry",
+              "frame": "rocket-geth-body",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-therum-2",
+      "poi": "therum:encounter-2",
+      "passed": true,
+      "composition": [
+        "shock-geth",
+        "turret"
+      ],
+      "deployed": [
+        "shock-geth-0",
+        "turret-1"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "shock-geth-0",
+          "actionId": "shoot",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "turret-1",
+          "actionId": "burst",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "turret-1",
+          "actionId": "shoot",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "shock-geth-0",
+          "actionId": "burst",
+          "targetId": "ashley"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-therum-2.jpg",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 119,97 s, reprise puis victoire en 15 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 36,
+        "seconds": 119.97
+      },
+      "win": {
+        "winner": "party",
+        "actions": 12,
+        "seconds": 15
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "shock-geth-0",
+              "pose": "entry",
+              "family": "infantry",
+              "frame": "shock-geth-body",
+              "offset": [
+                1.346,
+                0.371,
+                0.066,
+                0.054
+              ]
+            },
+            {
+              "id": "turret-1",
+              "pose": "entry",
+              "family": "turret",
+              "frame": "turret-body",
+              "offset": [
+                0,
+                0,
+                0,
+                -0.044
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "shepard-combat-hit",
+              "offset": [
+                -0.203,
+                0,
+                0,
+                0.057
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "shock-geth-0",
+              "pose": "attack",
+              "family": "infantry",
+              "order": "shoot",
+              "frame": "shock-geth-body",
+              "offset": [
+                0.187,
+                0,
+                0,
+                -0.049
+              ]
+            },
+            {
+              "id": "turret-1",
+              "pose": "idle",
+              "family": "turret",
+              "frame": "turret-body",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 2
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "down",
+              "family": "crew",
+              "frame": "kaidan-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "down",
+              "family": "crew",
+              "frame": "ashley-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "shock-geth-0",
+              "pose": "defeat",
+              "family": "infantry",
+              "frame": "shock-geth-body",
+              "offset": [
+                -0.478,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "turret-1",
+              "pose": "defeat",
+              "family": "turret",
+              "frame": "turret-body",
+              "offset": [
+                0,
+                0,
+                0,
+                0.05
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "shock-geth-0",
+              "pose": "down",
+              "family": "infantry",
+              "frame": "shock-geth-body",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "turret-1",
+              "pose": "down",
+              "family": "turret",
+              "frame": "turret-body",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-therum-3",
+      "poi": "therum:boss",
+      "passed": true,
+      "composition": [
+        "battlemaster",
+        "geth",
+        "sniper"
+      ],
+      "deployed": [
+        "battlemaster-0",
+        "geth-1",
+        "sniper-2"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "geth-1",
+          "actionId": "burst",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "battlemaster-0",
+          "actionId": "burst",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "sniper-2",
+          "actionId": "sabotage",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "geth-1",
+          "actionId": "shoot",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "battlemaster-0",
+          "actionId": "shoot",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "sniper-2",
+          "actionId": "burst",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "sniper-2",
+          "actionId": "shoot",
+          "targetId": "ashley"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-therum-3.jpg",
+      "observed": "3 adversaires au départ. Premier ordre ennemi · burst. Défaite en 82,52 s, reprise puis victoire en 28,5 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 38,
+        "seconds": 82.52
+      },
+      "win": {
+        "winner": "party",
+        "actions": 23,
+        "seconds": 28.5
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "battlemaster-0",
+              "pose": "entry",
+              "family": "heavy",
+              "frame": "battlemaster-body",
+              "offset": [
+                1.077,
+                0.371,
+                0.066,
+                0.054
+              ]
+            },
+            {
+              "id": "geth-1",
+              "pose": "entry",
+              "family": "infantry",
+              "frame": "geth-combat-aim",
+              "offset": [
+                1.68,
+                -0.463,
+                0,
+                0.049
+              ]
+            },
+            {
+              "id": "sniper-2",
+              "pose": "entry",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                1.963,
+                0.541,
+                0.074,
+                0.038
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "shepard-combat-hit",
+              "offset": [
+                -0.189,
+                -0.072,
+                0,
+                0.057
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "battlemaster-0",
+              "pose": "idle",
+              "family": "heavy",
+              "frame": "battlemaster-body",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "geth-1",
+              "pose": "attack",
+              "family": "infantry",
+              "order": "burst",
+              "frame": "geth-combat-aim",
+              "offset": [
+                0.344,
+                0.131,
+                0,
+                -0.097
+              ]
+            },
+            {
+              "id": "sniper-2",
+              "pose": "idle",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 2
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "down",
+              "family": "crew",
+              "frame": "kaidan-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "down",
+              "family": "crew",
+              "frame": "ashley-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "battlemaster-0",
+              "pose": "defeat",
+              "family": "heavy",
+              "frame": "battlemaster-body",
+              "offset": [
+                -0.263,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "geth-1",
+              "pose": "defeat",
+              "family": "infantry",
+              "frame": "geth-combat-aim",
+              "offset": [
+                -0.408,
+                0,
+                0,
+                0.05
+              ]
+            },
+            {
+              "id": "sniper-2",
+              "pose": "defeat",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                -0.334,
+                0,
+                0,
+                0.064
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "battlemaster-0",
+              "pose": "down",
+              "family": "heavy",
+              "frame": "battlemaster-body",
+              "offset": [
+                0.231,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "geth-1",
+              "pose": "down",
+              "family": "infantry",
+              "frame": "geth-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "sniper-2",
+              "pose": "down",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-feros-1",
+      "poi": "feros:encounter-1",
+      "passed": true,
+      "composition": [
+        "armature",
+        "geth",
+        "sniper"
+      ],
+      "deployed": [
+        "armature-0",
+        "geth-1",
+        "sniper-2"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "geth-1",
+          "actionId": "shoot",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "sniper-2",
+          "actionId": "shoot",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "armature-0",
+          "actionId": "shoot",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "sniper-2",
+          "actionId": "sabotage",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "geth-1",
+          "actionId": "burst",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "armature-0",
+          "actionId": "burst",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "sniper-2",
+          "actionId": "burst",
+          "targetId": "kaidan"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-feros-1.jpg",
+      "observed": "3 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 114,02 s, reprise puis victoire en 20 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 50,
+        "seconds": 114.02
+      },
+      "win": {
+        "winner": "party",
+        "actions": 16,
+        "seconds": 20
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "armature-0",
+              "pose": "entry",
+              "family": "walker",
+              "frame": "armature-body",
+              "offset": [
+                0.891,
+                0.371,
+                0.066,
+                0.054
+              ]
+            },
+            {
+              "id": "geth-1",
+              "pose": "entry",
+              "family": "infantry",
+              "frame": "geth-combat-aim",
+              "offset": [
+                1.68,
+                -0.463,
+                0,
+                0.049
+              ]
+            },
+            {
+              "id": "sniper-2",
+              "pose": "entry",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                1.963,
+                0.541,
+                0.074,
+                0.038
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "shepard-combat-hit",
+              "offset": [
+                -0.189,
+                -0.072,
+                0,
+                0.057
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "armature-0",
+              "pose": "idle",
+              "family": "walker",
+              "frame": "armature-body",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "geth-1",
+              "pose": "attack",
+              "family": "infantry",
+              "order": "shoot",
+              "frame": "geth-combat-aim",
+              "offset": [
+                0.175,
+                0.067,
+                0,
+                -0.049
+              ]
+            },
+            {
+              "id": "sniper-2",
+              "pose": "idle",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 2
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "down",
+              "family": "crew",
+              "frame": "kaidan-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "down",
+              "family": "crew",
+              "frame": "ashley-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "armature-0",
+              "pose": "defeat",
+              "family": "walker",
+              "frame": "armature-body",
+              "offset": [
+                -0.115,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "geth-1",
+              "pose": "defeat",
+              "family": "infantry",
+              "frame": "geth-combat-aim",
+              "offset": [
+                -0.408,
+                0,
+                0,
+                0.05
+              ]
+            },
+            {
+              "id": "sniper-2",
+              "pose": "defeat",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                -0.334,
+                0,
+                0,
+                0.064
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "armature-0",
+              "pose": "down",
+              "family": "walker",
+              "frame": "armature-body",
+              "offset": [
+                0.101,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "geth-1",
+              "pose": "down",
+              "family": "infantry",
+              "frame": "geth-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "sniper-2",
+              "pose": "down",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-feros-2",
+      "poi": "feros:encounter-2",
+      "passed": true,
+      "composition": [
+        "creeper",
+        "creeper",
+        "asari"
+      ],
+      "deployed": [
+        "creeper-0",
+        "creeper-1",
+        "asari-2"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "creeper-0",
+          "actionId": "advance",
+          "targetId": "creeper-0"
+        },
+        {
+          "actorId": "creeper-1",
+          "actionId": "advance",
+          "targetId": "creeper-1"
+        },
+        {
+          "actorId": "asari-2",
+          "actionId": "shoot",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "creeper-0",
+          "actionId": "cover",
+          "targetId": "creeper-0"
+        },
+        {
+          "actorId": "asari-2",
+          "actionId": "throw",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "creeper-1",
+          "actionId": "reposition",
+          "targetId": "creeper-1"
+        },
+        {
+          "actorId": "asari-2",
+          "actionId": "burst",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "creeper-1",
+          "actionId": "strike",
+          "targetId": "kaidan"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-feros-2.jpg",
+      "observed": "3 adversaires au départ. Premier ordre ennemi · advance. Défaite en 116,17 s, reprise puis victoire en 25 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 68,
+        "seconds": 116.17
+      },
+      "win": {
+        "winner": "party",
+        "actions": 19,
+        "seconds": 25
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "creeper-0",
+              "pose": "entry",
+              "family": "swarm",
+              "frame": "creeper-combat-aim",
+              "offset": [
+                1.346,
+                0.371,
+                0.026,
+                0.054
+              ]
+            },
+            {
+              "id": "creeper-1",
+              "pose": "entry",
+              "family": "swarm",
+              "frame": "creeper-combat-aim",
+              "offset": [
+                1.68,
+                -0.463,
+                0.081,
+                0.049
+              ]
+            },
+            {
+              "id": "asari-2",
+              "pose": "entry",
+              "family": "adept",
+              "frame": "asari-combat-aim",
+              "offset": [
+                1.963,
+                0.541,
+                0.074,
+                0.038
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "shepard-combat-hit",
+              "offset": [
+                -0.161,
+                -0.123,
+                0,
+                0.057
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "creeper-0",
+              "pose": "attack",
+              "family": "swarm",
+              "order": "advance",
+              "frame": "creeper-combat-power",
+              "offset": [
+                -0.382,
+                0,
+                0,
+                0.088
+              ]
+            },
+            {
+              "id": "creeper-1",
+              "pose": "attack",
+              "family": "swarm",
+              "order": "advance",
+              "frame": "creeper-combat-power",
+              "offset": [
+                -0.382,
+                0,
+                0,
+                0.088
+              ]
+            },
+            {
+              "id": "asari-2",
+              "pose": "attack",
+              "family": "adept",
+              "order": "shoot",
+              "frame": "asari-combat-aim",
+              "offset": [
+                0.149,
+                0.114,
+                0,
+                -0.049
+              ]
+            }
+          ],
+          "effects": 2
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "down",
+              "family": "crew",
+              "frame": "kaidan-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "down",
+              "family": "crew",
+              "frame": "ashley-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "creeper-0",
+              "pose": "defeat",
+              "family": "swarm",
+              "frame": "creeper-combat-aim",
+              "offset": [
+                -0.478,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "creeper-1",
+              "pose": "defeat",
+              "family": "swarm",
+              "frame": "creeper-combat-aim",
+              "offset": [
+                -0.408,
+                0,
+                0,
+                0.05
+              ]
+            },
+            {
+              "id": "asari-2",
+              "pose": "defeat",
+              "family": "adept",
+              "frame": "asari-combat-aim",
+              "offset": [
+                -0.334,
+                0,
+                0,
+                0.064
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "creeper-0",
+              "pose": "down",
+              "family": "swarm",
+              "frame": "creeper-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "creeper-1",
+              "pose": "down",
+              "family": "swarm",
+              "frame": "creeper-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "asari-2",
+              "pose": "down",
+              "family": "adept",
+              "frame": "asari-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-feros-3",
+      "poi": "feros:boss",
+      "passed": true,
+      "composition": [
+        "thorian",
+        "creeper"
+      ],
+      "deployed": [
+        "thorian-0",
+        "creeper-1"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "creeper-1",
+          "actionId": "advance",
+          "targetId": "creeper-1"
+        },
+        {
+          "actorId": "creeper-1",
+          "actionId": "reposition",
+          "targetId": "creeper-1"
+        },
+        {
+          "actorId": "creeper-1",
+          "actionId": "strike",
+          "targetId": "ashley"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-feros-3.jpg",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · advance. Défaite en 287,87 s, reprise puis victoire en 79,5 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 57,
+        "seconds": 287.87,
+        "phases": 0
+      },
+      "win": {
+        "winner": "party",
+        "actions": 30,
+        "seconds": 79.5,
+        "phases": 6
+      },
+      "waves": [
+        [
+          "thorian-0",
+          "creeper-1"
+        ],
+        [
+          "thorian-1"
+        ],
+        [
+          "thorian-2",
+          "creeper-0"
+        ],
+        [
+          "thorian-3"
+        ],
+        [
+          "thorian-4",
+          "creeper-2"
+        ],
+        [
+          "thorian-5"
+        ]
+      ],
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "thorian-0",
+              "pose": "entry",
+              "family": "root",
+              "frame": "thorian-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                -0.049
+              ]
+            },
+            {
+              "id": "creeper-1",
+              "pose": "entry",
+              "family": "swarm",
+              "frame": "creeper-combat-aim",
+              "offset": [
+                1.68,
+                -0.463,
+                0.081,
+                0.049
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "thorian-0",
+              "pose": "idle",
+              "family": "root",
+              "frame": "thorian-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "creeper-1",
+              "pose": "attack",
+              "family": "swarm",
+              "order": "advance",
+              "frame": "creeper-combat-power",
+              "offset": [
+                -0.382,
+                0,
+                0,
+                0.088
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "down",
+              "family": "crew",
+              "frame": "kaidan-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "down",
+              "family": "crew",
+              "frame": "ashley-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "thorian-0",
+              "pose": "defeat",
+              "family": "root",
+              "frame": "thorian-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "creeper-1",
+              "pose": "defeat",
+              "family": "swarm",
+              "frame": "creeper-combat-aim",
+              "offset": [
+                -0.408,
+                0,
+                0,
+                0.05
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "thorian-5",
+              "pose": "down",
+              "family": "root",
+              "frame": "thorian-combat-down",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-noveria-1",
+      "poi": "noveria:encounter-1",
+      "passed": true,
+      "composition": [
+        "rocket-drone",
+        "destroyer"
+      ],
+      "deployed": [
+        "rocket-drone-0",
+        "destroyer-1"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "rocket-drone-0",
+          "actionId": "burst",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "destroyer-1",
+          "actionId": "shoot",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "rocket-drone-0",
+          "actionId": "shoot",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "destroyer-1",
+          "actionId": "burst",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "destroyer-1",
+          "actionId": "overload",
+          "targetId": "ashley"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-noveria-1.jpg",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · burst. Défaite en 129,62 s, reprise puis victoire en 15 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 40,
+        "seconds": 129.62
+      },
+      "win": {
+        "winner": "party",
+        "actions": 11,
+        "seconds": 15
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "rocket-drone-0",
+              "pose": "entry",
+              "family": "drone",
+              "frame": "rocket-drone-body",
+              "offset": [
+                1.615,
+                0.807,
+                0.718,
+                0.167
+              ]
+            },
+            {
+              "id": "destroyer-1",
+              "pose": "entry",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                1.344,
+                -0.463,
+                0,
+                0.049
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "shepard-combat-hit",
+              "offset": [
+                -0.203,
+                0,
+                0,
+                0.057
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "rocket-drone-0",
+              "pose": "attack",
+              "family": "drone",
+              "order": "burst",
+              "frame": "rocket-drone-body",
+              "offset": [
+                0.368,
+                0.698,
+                0.164,
+                -0.097
+              ]
+            },
+            {
+              "id": "destroyer-1",
+              "pose": "idle",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 2
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "down",
+              "family": "crew",
+              "frame": "kaidan-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "down",
+              "family": "crew",
+              "frame": "ashley-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "rocket-drone-0",
+              "pose": "defeat",
+              "family": "drone",
+              "frame": "rocket-drone-body",
+              "offset": [
+                -0.478,
+                0.037,
+                -0.054,
+                0.029
+              ]
+            },
+            {
+              "id": "destroyer-1",
+              "pose": "defeat",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                -0.225,
+                0,
+                0,
+                0.05
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "rocket-drone-0",
+              "pose": "down",
+              "family": "drone",
+              "frame": "rocket-drone-body",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "destroyer-1",
+              "pose": "down",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-down",
+              "offset": [
+                0.231,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-noveria-2",
+      "poi": "noveria:encounter-2",
+      "passed": true,
+      "composition": [
+        "rachni-worker",
+        "rachni",
+        "rachni"
+      ],
+      "deployed": [
+        "rachni-worker-0",
+        "rachni-1",
+        "rachni-2"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "rachni-worker-0",
+          "actionId": "advance",
+          "targetId": "rachni-worker-0"
+        },
+        {
+          "actorId": "rachni-1",
+          "actionId": "acid",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "rachni-2",
+          "actionId": "acid",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "rachni-worker-0",
+          "actionId": "cover",
+          "targetId": "rachni-worker-0"
+        },
+        {
+          "actorId": "rachni-worker-0",
+          "actionId": "reposition",
+          "targetId": "rachni-worker-0"
+        },
+        {
+          "actorId": "rachni-worker-0",
+          "actionId": "strike",
+          "targetId": "ashley"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-noveria-2.jpg",
+      "observed": "3 adversaires au départ. Premier ordre ennemi · advance. Défaite en 76,52 s, reprise puis victoire en 15 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 50,
+        "seconds": 76.52
+      },
+      "win": {
+        "winner": "party",
+        "actions": 14,
+        "seconds": 15
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "rachni-worker-0",
+              "pose": "entry",
+              "family": "swarm",
+              "frame": "rachni-worker-body",
+              "offset": [
+                1.346,
+                0.371,
+                0.026,
+                0.054
+              ]
+            },
+            {
+              "id": "rachni-1",
+              "pose": "entry",
+              "family": "swarm",
+              "frame": "rachni-combat-aim",
+              "offset": [
+                1.68,
+                -0.463,
+                0.081,
+                0.049
+              ]
+            },
+            {
+              "id": "rachni-2",
+              "pose": "entry",
+              "family": "swarm",
+              "frame": "rachni-combat-aim",
+              "offset": [
+                1.963,
+                0.541,
+                0.013,
+                0.038
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "rachni-worker-0",
+              "pose": "attack",
+              "family": "swarm",
+              "order": "advance",
+              "frame": "rachni-worker-body",
+              "offset": [
+                -0.382,
+                0,
+                0,
+                0.088
+              ]
+            },
+            {
+              "id": "rachni-1",
+              "pose": "idle",
+              "family": "swarm",
+              "frame": "rachni-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "rachni-2",
+              "pose": "idle",
+              "family": "swarm",
+              "frame": "rachni-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "down",
+              "family": "crew",
+              "frame": "kaidan-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "down",
+              "family": "crew",
+              "frame": "ashley-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "rachni-worker-0",
+              "pose": "defeat",
+              "family": "swarm",
+              "frame": "rachni-worker-body",
+              "offset": [
+                -0.478,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "rachni-1",
+              "pose": "defeat",
+              "family": "swarm",
+              "frame": "rachni-combat-aim",
+              "offset": [
+                -0.408,
+                0,
+                0,
+                0.05
+              ]
+            },
+            {
+              "id": "rachni-2",
+              "pose": "defeat",
+              "family": "swarm",
+              "frame": "rachni-combat-aim",
+              "offset": [
+                -0.334,
+                0,
+                0,
+                0.064
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "rachni-worker-0",
+              "pose": "down",
+              "family": "swarm",
+              "frame": "rachni-worker-body",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "rachni-1",
+              "pose": "down",
+              "family": "swarm",
+              "frame": "rachni-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "rachni-2",
+              "pose": "down",
+              "family": "swarm",
+              "frame": "rachni-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-noveria-3",
+      "poi": "noveria:boss",
+      "passed": true,
+      "composition": [
+        "benezia",
+        "asari"
+      ],
+      "deployed": [
+        "benezia-0",
+        "asari-1"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "asari-1",
+          "actionId": "throw",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "benezia-0",
+          "actionId": "throw",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "asari-1",
+          "actionId": "burst",
+          "targetId": "shepard"
+        },
+        {
+          "actorId": "benezia-0",
+          "actionId": "stasis",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "asari-1",
+          "actionId": "shoot",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "benezia-0",
+          "actionId": "burst",
+          "targetId": "shepard"
+        },
+        {
+          "actorId": "benezia-0",
+          "actionId": "shoot",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "asari-1",
+          "actionId": "reposition",
+          "targetId": "asari-1"
+        },
+        {
+          "actorId": "benezia-0",
+          "actionId": "reposition",
+          "targetId": "benezia-0"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-noveria-3.jpg",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · throw. Défaite en 94,47 s, reprise puis victoire en 56 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 36,
+        "seconds": 94.47,
+        "phases": 0
+      },
+      "win": {
+        "winner": "party",
+        "actions": 40,
+        "seconds": 56,
+        "phases": 3
+      },
+      "waves": [
+        [
+          "benezia-0",
+          "asari-1"
+        ],
+        [
+          "benezia-0",
+          "asari-0"
+        ],
+        [
+          "benezia-0",
+          "asari-2"
+        ],
+        [
+          "benezia-0"
+        ]
+      ],
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "benezia-0",
+              "pose": "entry",
+              "family": "adept",
+              "frame": "benezia-combat-aim",
+              "offset": [
+                1.346,
+                0.371,
+                0.066,
+                0.054
+              ]
+            },
+            {
+              "id": "asari-1",
+              "pose": "entry",
+              "family": "adept",
+              "frame": "asari-combat-aim",
+              "offset": [
+                1.68,
+                -0.463,
+                0,
+                0.049
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "ashley-combat-hit",
+              "offset": [
+                -0.152,
+                0.116,
+                0,
+                0.054
+              ]
+            },
+            {
+              "id": "benezia-0",
+              "pose": "attack",
+              "family": "adept",
+              "order": "throw",
+              "frame": "benezia-combat-power",
+              "offset": [
+                -0.094,
+                0.072,
+                0.058,
+                0.027
+              ]
+            },
+            {
+              "id": "asari-1",
+              "pose": "attack",
+              "family": "adept",
+              "order": "throw",
+              "frame": "asari-combat-power",
+              "offset": [
+                -0.357,
+                0.136,
+                0.186,
+                0.088
+              ]
+            }
+          ],
+          "effects": 8
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "down",
+              "family": "crew",
+              "frame": "kaidan-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "down",
+              "family": "crew",
+              "frame": "ashley-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "benezia-0",
+              "pose": "defeat",
+              "family": "adept",
+              "frame": "benezia-combat-aim",
+              "offset": [
+                -0.478,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "asari-1",
+              "pose": "defeat",
+              "family": "adept",
+              "frame": "asari-combat-aim",
+              "offset": [
+                -0.408,
+                0,
+                0,
+                0.05
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "benezia-0",
+              "pose": "down",
+              "family": "adept",
+              "frame": "benezia-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-virmire-1",
+      "poi": "virmire:encounter-1",
+      "passed": true,
+      "composition": [
+        "assault-drone",
+        "sniper",
+        "krogan"
+      ],
+      "deployed": [
+        "assault-drone-0",
+        "sniper-1",
+        "krogan-2"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "assault-drone-0",
+          "actionId": "burst",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "krogan-2",
+          "actionId": "shoot",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "sniper-1",
+          "actionId": "sabotage",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "assault-drone-0",
+          "actionId": "shoot",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "krogan-2",
+          "actionId": "burst",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "sniper-1",
+          "actionId": "shoot",
+          "targetId": "tali"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-virmire-1.jpg",
+      "observed": "3 adversaires au départ. Premier ordre ennemi · burst. Défaite en 107,92 s, reprise puis victoire en 25 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 50,
+        "seconds": 107.92
+      },
+      "win": {
+        "winner": "party",
+        "actions": 19,
+        "seconds": 25
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "assault-drone-0",
+              "pose": "entry",
+              "family": "drone",
+              "frame": "assault-drone-body",
+              "offset": [
+                1.615,
+                0.807,
+                0.718,
+                0.167
+              ]
+            },
+            {
+              "id": "sniper-1",
+              "pose": "entry",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                1.68,
+                -0.463,
+                0,
+                0.049
+              ]
+            },
+            {
+              "id": "krogan-2",
+              "pose": "entry",
+              "family": "heavy",
+              "frame": "krogan-combat-aim",
+              "offset": [
+                1.57,
+                0.541,
+                0.074,
+                0.038
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "shepard-combat-hit",
+              "offset": [
+                -0.203,
+                0,
+                0,
+                0.057
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "assault-drone-0",
+              "pose": "attack",
+              "family": "drone",
+              "order": "burst",
+              "frame": "assault-drone-body",
+              "offset": [
+                0.368,
+                0.698,
+                0.164,
+                -0.097
+              ]
+            },
+            {
+              "id": "sniper-1",
+              "pose": "idle",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "krogan-2",
+              "pose": "idle",
+              "family": "heavy",
+              "frame": "krogan-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 2
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "down",
+              "family": "crew",
+              "frame": "ashley-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "down",
+              "family": "crew",
+              "frame": "tali-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "assault-drone-0",
+              "pose": "defeat",
+              "family": "drone",
+              "frame": "assault-drone-body",
+              "offset": [
+                -0.478,
+                0.037,
+                -0.054,
+                0.029
+              ]
+            },
+            {
+              "id": "sniper-1",
+              "pose": "defeat",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                -0.408,
+                0,
+                0,
+                0.05
+              ]
+            },
+            {
+              "id": "krogan-2",
+              "pose": "defeat",
+              "family": "heavy",
+              "frame": "krogan-combat-aim",
+              "offset": [
+                -0.184,
+                0,
+                0,
+                0.064
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "assault-drone-0",
+              "pose": "down",
+              "family": "drone",
+              "frame": "assault-drone-body",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "sniper-1",
+              "pose": "down",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "krogan-2",
+              "pose": "down",
+              "family": "heavy",
+              "frame": "krogan-combat-down",
+              "offset": [
+                0.231,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-virmire-2",
+      "poi": "virmire:encounter-2",
+      "passed": true,
+      "composition": [
+        "colossus",
+        "krogan"
+      ],
+      "deployed": [
+        "colossus-0",
+        "krogan-1"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "krogan-1",
+          "actionId": "shoot",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "colossus-0",
+          "actionId": "burst",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "colossus-0",
+          "actionId": "shoot",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "krogan-1",
+          "actionId": "burst",
+          "targetId": "ashley"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-virmire-2.jpg",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 139,67 s, reprise puis victoire en 30 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 37,
+        "seconds": 139.67
+      },
+      "win": {
+        "winner": "party",
+        "actions": 21,
+        "seconds": 30
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "colossus-0",
+              "pose": "entry",
+              "family": "walker",
+              "frame": "colossus-body",
+              "offset": [
+                0.891,
+                0.371,
+                0.066,
+                0.054
+              ]
+            },
+            {
+              "id": "krogan-1",
+              "pose": "entry",
+              "family": "heavy",
+              "frame": "krogan-combat-aim",
+              "offset": [
+                1.344,
+                -0.463,
+                0,
+                0.049
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "shepard-combat-hit",
+              "offset": [
+                -0.189,
+                -0.072,
+                0,
+                0.057
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "colossus-0",
+              "pose": "idle",
+              "family": "walker",
+              "frame": "colossus-body",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "krogan-1",
+              "pose": "attack",
+              "family": "heavy",
+              "order": "shoot",
+              "frame": "krogan-combat-aim",
+              "offset": [
+                0.096,
+                0.037,
+                0,
+                -0.049
+              ]
+            }
+          ],
+          "effects": 2
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "down",
+              "family": "crew",
+              "frame": "ashley-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "down",
+              "family": "crew",
+              "frame": "tali-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "colossus-0",
+              "pose": "defeat",
+              "family": "walker",
+              "frame": "colossus-body",
+              "offset": [
+                -0.115,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "krogan-1",
+              "pose": "defeat",
+              "family": "heavy",
+              "frame": "krogan-combat-aim",
+              "offset": [
+                -0.225,
+                0,
+                0,
+                0.05
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "colossus-0",
+              "pose": "down",
+              "family": "walker",
+              "frame": "colossus-body",
+              "offset": [
+                0.101,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "krogan-1",
+              "pose": "down",
+              "family": "heavy",
+              "frame": "krogan-combat-down",
+              "offset": [
+                0.231,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-virmire-3",
+      "poi": "virmire:boss",
+      "passed": true,
+      "composition": [
+        "saren",
+        "geth"
+      ],
+      "deployed": [
+        "saren-0",
+        "geth-1"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "saren-0",
+          "actionId": "throw",
+          "targetId": "liara"
+        },
+        {
+          "actorId": "geth-1",
+          "actionId": "shoot",
+          "targetId": "liara"
+        },
+        {
+          "actorId": "saren-0",
+          "actionId": "overload",
+          "targetId": "liara"
+        },
+        {
+          "actorId": "saren-0",
+          "actionId": "shoot",
+          "targetId": "liara"
+        },
+        {
+          "actorId": "saren-0",
+          "actionId": "burst",
+          "targetId": "shepard"
+        },
+        {
+          "actorId": "geth-1",
+          "actionId": "burst",
+          "targetId": "tali"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-virmire-3.jpg",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · throw. Défaite en 94,02 s, reprise puis victoire en 42,5 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 35,
+        "seconds": 94.02
+      },
+      "win": {
+        "winner": "party",
+        "actions": 33,
+        "seconds": 42.5
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "liara",
+              "pose": "entry",
+              "family": "adept",
+              "frame": "liara-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "saren-0",
+              "pose": "entry",
+              "family": "adept",
+              "frame": "saren-combat-aim",
+              "offset": [
+                1.346,
+                0.371,
+                0.066,
+                0.054
+              ]
+            },
+            {
+              "id": "geth-1",
+              "pose": "entry",
+              "family": "infantry",
+              "frame": "geth-combat-aim",
+              "offset": [
+                1.68,
+                -0.463,
+                0,
+                0.049
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "tali-combat-hit",
+              "offset": [
+                -0.189,
+                0.072,
+                0,
+                0.057
+              ]
+            },
+            {
+              "id": "liara",
+              "pose": "idle",
+              "family": "adept",
+              "frame": "liara-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "saren-0",
+              "pose": "attack",
+              "family": "adept",
+              "order": "throw",
+              "frame": "saren-combat-power",
+              "offset": [
+                -0.357,
+                0.136,
+                0.186,
+                0.088
+              ]
+            },
+            {
+              "id": "geth-1",
+              "pose": "idle",
+              "family": "infantry",
+              "frame": "geth-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 4
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "down",
+              "family": "crew",
+              "frame": "tali-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "liara",
+              "pose": "down",
+              "family": "adept",
+              "frame": "liara-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "saren-0",
+              "pose": "defeat",
+              "family": "adept",
+              "frame": "saren-combat-aim",
+              "offset": [
+                -0.478,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "geth-1",
+              "pose": "defeat",
+              "family": "infantry",
+              "frame": "geth-combat-aim",
+              "offset": [
+                -0.408,
+                0,
+                0,
+                0.05
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "liara",
+              "pose": "victory",
+              "family": "adept",
+              "frame": "liara-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "saren-0",
+              "pose": "down",
+              "family": "adept",
+              "frame": "saren-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "geth-1",
+              "pose": "down",
+              "family": "infantry",
+              "frame": "geth-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-ilos-1",
+      "poi": "ilos:encounter-1",
+      "passed": true,
+      "composition": [
+        "stalker",
+        "destroyer"
+      ],
+      "deployed": [
+        "stalker-0",
+        "destroyer-1"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "stalker-0",
+          "actionId": "shoot",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "destroyer-1",
+          "actionId": "overload",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "stalker-0",
+          "actionId": "burst",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "destroyer-1",
+          "actionId": "shoot",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "destroyer-1",
+          "actionId": "burst",
+          "targetId": "tali"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-ilos-1.jpg",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 127,12 s, reprise puis victoire en 15 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 48,
+        "seconds": 127.12
+      },
+      "win": {
+        "winner": "party",
+        "actions": 12,
+        "seconds": 15
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "stalker-0",
+              "pose": "entry",
+              "family": "leaper",
+              "frame": "stalker-body",
+              "offset": [
+                1.346,
+                0.371,
+                0.894,
+                0.054
+              ]
+            },
+            {
+              "id": "destroyer-1",
+              "pose": "entry",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                1.344,
+                -0.463,
+                0,
+                0.049
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "shepard-combat-hit",
+              "offset": [
+                -0.203,
+                0,
+                0,
+                0.057
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "stalker-0",
+              "pose": "attack",
+              "family": "leaper",
+              "order": "shoot",
+              "frame": "stalker-body",
+              "offset": [
+                0.187,
+                -0.548,
+                0.607,
+                -0.049
+              ]
+            },
+            {
+              "id": "destroyer-1",
+              "pose": "idle",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 2
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "down",
+              "family": "crew",
+              "frame": "ashley-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "down",
+              "family": "crew",
+              "frame": "tali-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "stalker-0",
+              "pose": "defeat",
+              "family": "leaper",
+              "frame": "stalker-body",
+              "offset": [
+                -0.478,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "destroyer-1",
+              "pose": "defeat",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                -0.225,
+                0,
+                0,
+                0.05
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "stalker-0",
+              "pose": "down",
+              "family": "leaper",
+              "frame": "stalker-body",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "destroyer-1",
+              "pose": "down",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-down",
+              "offset": [
+                0.231,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-ilos-2",
+      "poi": "ilos:encounter-2",
+      "passed": true,
+      "composition": [
+        "sapper",
+        "sniper"
+      ],
+      "deployed": [
+        "sapper-0",
+        "sniper-1"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "sapper-0",
+          "actionId": "sabotage",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "sniper-1",
+          "actionId": "sabotage",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "sapper-0",
+          "actionId": "shoot",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "sniper-1",
+          "actionId": "burst",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "sniper-1",
+          "actionId": "shoot",
+          "targetId": "ashley"
+        },
+        {
+          "actorId": "sapper-0",
+          "actionId": "burst",
+          "targetId": "ashley"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-ilos-2.jpg",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · sabotage. Défaite en 286,62 s, reprise puis victoire en 15 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 81,
+        "seconds": 286.62
+      },
+      "win": {
+        "winner": "party",
+        "actions": 11,
+        "seconds": 15
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "sapper-0",
+              "pose": "entry",
+              "family": "leaper",
+              "frame": "sapper-body",
+              "offset": [
+                1.346,
+                0.371,
+                0.894,
+                0.054
+              ]
+            },
+            {
+              "id": "sniper-1",
+              "pose": "entry",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                1.68,
+                -0.463,
+                0,
+                0.049
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "sapper-0",
+              "pose": "attack",
+              "family": "leaper",
+              "order": "sabotage",
+              "frame": "sapper-body",
+              "offset": [
+                -0.382,
+                0,
+                0,
+                0.088
+              ]
+            },
+            {
+              "id": "sniper-1",
+              "pose": "idle",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 3
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "down",
+              "family": "crew",
+              "frame": "ashley-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "down",
+              "family": "crew",
+              "frame": "tali-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "sapper-0",
+              "pose": "defeat",
+              "family": "leaper",
+              "frame": "sapper-body",
+              "offset": [
+                -0.478,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "sniper-1",
+              "pose": "defeat",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                -0.408,
+                0,
+                0,
+                0.05
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "sapper-0",
+              "pose": "down",
+              "family": "leaper",
+              "frame": "sapper-body",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "sniper-1",
+              "pose": "down",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-ilos-3",
+      "poi": "ilos:boss",
+      "passed": true,
+      "composition": [
+        "destroyer",
+        "destroyer",
+        "sniper"
+      ],
+      "deployed": [
+        "destroyer-0",
+        "destroyer-1",
+        "sniper-2"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "destroyer-0",
+          "actionId": "shoot",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "destroyer-1",
+          "actionId": "shoot",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "sniper-2",
+          "actionId": "shoot",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "destroyer-0",
+          "actionId": "overload",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "sniper-2",
+          "actionId": "sabotage",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "sniper-2",
+          "actionId": "burst",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "destroyer-0",
+          "actionId": "burst",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "destroyer-1",
+          "actionId": "overload",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "destroyer-1",
+          "actionId": "burst",
+          "targetId": "tali"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-ilos-3.jpg",
+      "observed": "3 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 122,42 s, reprise puis victoire en 25 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 49,
+        "seconds": 122.42
+      },
+      "win": {
+        "winner": "party",
+        "actions": 19,
+        "seconds": 25
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "destroyer-0",
+              "pose": "entry",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                1.077,
+                0.371,
+                0.066,
+                0.054
+              ]
+            },
+            {
+              "id": "destroyer-1",
+              "pose": "entry",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                1.344,
+                -0.463,
+                0,
+                0.049
+              ]
+            },
+            {
+              "id": "sniper-2",
+              "pose": "entry",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                1.963,
+                0.541,
+                0.074,
+                0.038
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "shepard-combat-hit",
+              "offset": [
+                -0.152,
+                -0.116,
+                0,
+                0.054
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "destroyer-0",
+              "pose": "attack",
+              "family": "heavy",
+              "order": "shoot",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                0.103,
+                0,
+                0,
+                -0.049
+              ]
+            },
+            {
+              "id": "destroyer-1",
+              "pose": "attack",
+              "family": "heavy",
+              "order": "shoot",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                0.096,
+                0.037,
+                0,
+                -0.049
+              ]
+            },
+            {
+              "id": "sniper-2",
+              "pose": "attack",
+              "family": "infantry",
+              "order": "shoot",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                0.252,
+                0.192,
+                0,
+                -0.083
+              ]
+            }
+          ],
+          "effects": 7
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "down",
+              "family": "crew",
+              "frame": "ashley-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "down",
+              "family": "crew",
+              "frame": "tali-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "destroyer-0",
+              "pose": "defeat",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                -0.263,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "destroyer-1",
+              "pose": "defeat",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                -0.225,
+                0,
+                0,
+                0.05
+              ]
+            },
+            {
+              "id": "sniper-2",
+              "pose": "defeat",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                -0.334,
+                0,
+                0,
+                0.064
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "ashley",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "ashley-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "destroyer-0",
+              "pose": "down",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-down",
+              "offset": [
+                0.231,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "destroyer-1",
+              "pose": "down",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-down",
+              "offset": [
+                0.231,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "sniper-2",
+              "pose": "down",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-citadel-finale-1",
+      "poi": "citadel-finale:encounter-1",
+      "passed": true,
+      "composition": [
+        "geth",
+        "sniper",
+        "juggernaut"
+      ],
+      "deployed": [
+        "geth-0",
+        "sniper-1",
+        "juggernaut-2"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "geth-0",
+          "actionId": "shoot",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "sniper-1",
+          "actionId": "sabotage",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "juggernaut-2",
+          "actionId": "shoot",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "sniper-1",
+          "actionId": "shoot",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "juggernaut-2",
+          "actionId": "burst",
+          "targetId": "kaidan"
+        },
+        {
+          "actorId": "sniper-1",
+          "actionId": "burst",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "geth-0",
+          "actionId": "burst",
+          "targetId": "tali"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-citadel-finale-1.jpg",
+      "observed": "3 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 128,77 s, reprise puis victoire en 25 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 55,
+        "seconds": 128.77
+      },
+      "win": {
+        "winner": "party",
+        "actions": 19,
+        "seconds": 25
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "geth-0",
+              "pose": "entry",
+              "family": "infantry",
+              "frame": "geth-combat-aim",
+              "offset": [
+                1.346,
+                0.371,
+                0.066,
+                0.054
+              ]
+            },
+            {
+              "id": "sniper-1",
+              "pose": "entry",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                1.68,
+                -0.463,
+                0,
+                0.049
+              ]
+            },
+            {
+              "id": "juggernaut-2",
+              "pose": "entry",
+              "family": "heavy",
+              "frame": "juggernaut-body",
+              "offset": [
+                1.57,
+                0.541,
+                0.074,
+                0.038
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "shepard-combat-hit",
+              "offset": [
+                -0.203,
+                0,
+                0,
+                0.057
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "geth-0",
+              "pose": "attack",
+              "family": "infantry",
+              "order": "shoot",
+              "frame": "geth-combat-aim",
+              "offset": [
+                0.187,
+                0,
+                0,
+                -0.049
+              ]
+            },
+            {
+              "id": "sniper-1",
+              "pose": "idle",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "juggernaut-2",
+              "pose": "idle",
+              "family": "heavy",
+              "frame": "juggernaut-body",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 2
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "down",
+              "family": "crew",
+              "frame": "kaidan-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "down",
+              "family": "crew",
+              "frame": "tali-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "geth-0",
+              "pose": "defeat",
+              "family": "infantry",
+              "frame": "geth-combat-aim",
+              "offset": [
+                -0.478,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "sniper-1",
+              "pose": "defeat",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-aim",
+              "offset": [
+                -0.408,
+                0,
+                0,
+                0.05
+              ]
+            },
+            {
+              "id": "juggernaut-2",
+              "pose": "defeat",
+              "family": "heavy",
+              "frame": "juggernaut-body",
+              "offset": [
+                -0.184,
+                0,
+                0,
+                0.064
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "geth-0",
+              "pose": "down",
+              "family": "infantry",
+              "frame": "geth-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "sniper-1",
+              "pose": "down",
+              "family": "infantry",
+              "frame": "geth-sniper-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "juggernaut-2",
+              "pose": "down",
+              "family": "heavy",
+              "frame": "juggernaut-body",
+              "offset": [
+                0.231,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-citadel-finale-2",
+      "poi": "citadel-finale:encounter-2",
+      "passed": true,
+      "composition": [
+        "destroyer",
+        "asari"
+      ],
+      "deployed": [
+        "destroyer-0",
+        "asari-1"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "asari-1",
+          "actionId": "burst",
+          "targetId": "shepard"
+        },
+        {
+          "actorId": "destroyer-0",
+          "actionId": "shoot",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "asari-1",
+          "actionId": "throw",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "asari-1",
+          "actionId": "shoot",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "destroyer-0",
+          "actionId": "burst",
+          "targetId": "shepard"
+        },
+        {
+          "actorId": "destroyer-0",
+          "actionId": "overload",
+          "targetId": "tali"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-citadel-finale-2.jpg",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · burst. Défaite en 112,22 s, reprise puis victoire en 28 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 37,
+        "seconds": 112.22
+      },
+      "win": {
+        "winner": "party",
+        "actions": 22,
+        "seconds": 28
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "destroyer-0",
+              "pose": "entry",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                1.077,
+                0.371,
+                0.066,
+                0.054
+              ]
+            },
+            {
+              "id": "asari-1",
+              "pose": "entry",
+              "family": "adept",
+              "frame": "asari-combat-aim",
+              "offset": [
+                1.68,
+                -0.463,
+                0,
+                0.049
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "kaidan-combat-hit",
+              "offset": [
+                -0.203,
+                0,
+                0,
+                0.057
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "destroyer-0",
+              "pose": "idle",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "asari-1",
+              "pose": "attack",
+              "family": "adept",
+              "order": "burst",
+              "frame": "asari-combat-aim",
+              "offset": [
+                0.368,
+                0,
+                0,
+                -0.097
+              ]
+            }
+          ],
+          "effects": 2
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "down",
+              "family": "crew",
+              "frame": "kaidan-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "down",
+              "family": "crew",
+              "frame": "tali-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "destroyer-0",
+              "pose": "defeat",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-aim",
+              "offset": [
+                -0.263,
+                0,
+                0,
+                0.029
+              ]
+            },
+            {
+              "id": "asari-1",
+              "pose": "defeat",
+              "family": "adept",
+              "frame": "asari-combat-aim",
+              "offset": [
+                -0.408,
+                0,
+                0,
+                0.05
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "destroyer-0",
+              "pose": "down",
+              "family": "heavy",
+              "frame": "geth-destroyer-combat-down",
+              "offset": [
+                0.231,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "asari-1",
+              "pose": "down",
+              "family": "adept",
+              "frame": "asari-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "ENC-citadel-finale-3",
+      "poi": "citadel-finale:boss",
+      "passed": true,
+      "composition": [
+        "saren-final"
+      ],
+      "deployed": [
+        "saren-final-0"
+      ],
+      "enemyActions": [
+        {
+          "actorId": "saren-final-0",
+          "actionId": "overload",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "saren-final-0",
+          "actionId": "sabotage",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "saren-final-0",
+          "actionId": "burst",
+          "targetId": "tali"
+        },
+        {
+          "actorId": "saren-final-0",
+          "actionId": "shoot",
+          "targetId": "tali"
+        }
+      ],
+      "victory": true,
+      "defeat": true,
+      "exploration": true,
+      "staging": [
+        "entry",
+        "active",
+        "defeat",
+        "victory"
+      ],
+      "animations": true,
+      "capture": "docs/lot34/qa/arenes/ENC-citadel-finale-3.jpg",
+      "observed": "1 adversaire au départ. Premier ordre ennemi · overload. Défaite en 230,02 s, reprise puis victoire en 35 s et retour à l’exploration.",
+      "loss": {
+        "winner": "enemy",
+        "actions": 50,
+        "seconds": 230.02
+      },
+      "win": {
+        "winner": "party",
+        "actions": 28,
+        "seconds": 35
+      },
+      "rewards": {
+        "credits": 85,
+        "xp": 65
+      },
+      "samples": [
+        {
+          "phase": "entry",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                -1.036,
+                0.286,
+                0.094,
+                -0.055
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                -1.389,
+                -0.383,
+                0.054,
+                -0.054
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "entry",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                -1.719,
+                0.474,
+                0.003,
+                -0.048
+              ]
+            },
+            {
+              "id": "saren-final-0",
+              "pose": "entry",
+              "family": "leaper",
+              "frame": "saren-final-combat-aim",
+              "offset": [
+                1.346,
+                0.371,
+                0.894,
+                0.054
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "active",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "impact",
+              "family": "crew",
+              "frame": "shepard-combat-hit",
+              "offset": [
+                -0.203,
+                0,
+                0,
+                0.057
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "idle",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "saren-final-0",
+              "pose": "attack",
+              "family": "leaper",
+              "order": "overload",
+              "frame": "saren-final-combat-power",
+              "offset": [
+                -0.382,
+                0,
+                0,
+                0.088
+              ]
+            }
+          ],
+          "effects": 3
+        },
+        {
+          "phase": "defeat",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "down",
+              "family": "crew",
+              "frame": "shepard-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "down",
+              "family": "crew",
+              "frame": "kaidan-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "down",
+              "family": "crew",
+              "frame": "tali-combat-down",
+              "offset": [
+                -0.42,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "saren-final-0",
+              "pose": "defeat",
+              "family": "leaper",
+              "frame": "saren-final-combat-aim",
+              "offset": [
+                -0.478,
+                0,
+                0,
+                0.029
+              ]
+            }
+          ],
+          "effects": 0
+        },
+        {
+          "phase": "victory",
+          "actors": [
+            {
+              "id": "shepard",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "shepard-combat-aim",
+              "offset": [
+                0.478,
+                0,
+                0,
+                -0.029
+              ]
+            },
+            {
+              "id": "kaidan",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "kaidan-combat-aim",
+              "offset": [
+                0.408,
+                0,
+                0,
+                -0.05
+              ]
+            },
+            {
+              "id": "tali",
+              "pose": "victory",
+              "family": "crew",
+              "frame": "tali-combat-aim",
+              "offset": [
+                0.334,
+                0,
+                0,
+                -0.064
+              ]
+            },
+            {
+              "id": "saren-final-0",
+              "pose": "down",
+              "family": "leaper",
+              "frame": "saren-final-combat-down",
+              "offset": [
+                0.42,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "effects": 0
+        }
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "id": "ENC-eden-prime-1",
+      "phase": "entry",
+      "file": "docs/lot34/qa/arenes/ENC-eden-prime-1-entry.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "553e2880021b1cb0b28988ded047cba140c3ad18de34e25988e53ea2bf4e370a"
+    },
+    {
+      "id": "ENC-eden-prime-1",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-eden-prime-1.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "4e7faf11025291d2b230e9ccdfaae86c1211d70017fcadaade3bde3d7e0ee1b2"
+    },
+    {
+      "id": "ENC-eden-prime-1",
+      "phase": "defeat",
+      "file": "docs/lot34/qa/arenes/ENC-eden-prime-1-defeat.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "e66c49fb1f13420149fa0c712c998a7af21d4e5ec18c69aa6f6760375287c9b1"
+    },
+    {
+      "id": "ENC-eden-prime-1",
+      "phase": "victory",
+      "file": "docs/lot34/qa/arenes/ENC-eden-prime-1-victory.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "39044c0c3bcfb2966e4847137c8d45e5adb9c5ffc4f4e401e3fbcf6b6728bb7c"
+    },
+    {
+      "id": "ENC-eden-prime-2",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-eden-prime-2.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "a76803ecb976410f5000ef3875f843f6ea41b7ae792a918bcb7fbc6ee977f853"
+    },
+    {
+      "id": "ENC-eden-prime-3",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-eden-prime-3.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "3400c033333653e9697b2b5e2d7b6988c218ae79f120d23ac85a0ec072628353"
+    },
+    {
+      "id": "ENC-therum-1",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-therum-1.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "e07572b91a9c447e31a6a08f4af03916ab1f5e317dc1007ca10af6e30276a64a"
+    },
+    {
+      "id": "ENC-therum-2",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-therum-2.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "687c4f3123077b4236a9ffdd541441b6674744bd212f32e321cf2cf5c8e741b3"
+    },
+    {
+      "id": "ENC-therum-3",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-therum-3.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "48d4f55f2f3f09d69d5e0ad73239ea21c0e23eca1d95f9fc86ffcde5b8008cea"
+    },
+    {
+      "id": "ENC-feros-1",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-feros-1.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "6680c346f73025715e6a6852e1f317ffe69151a830052e11c2fc45695536f00e"
+    },
+    {
+      "id": "ENC-feros-2",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-feros-2.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "d3014afaa4880ac3759e1f341ca0aa9052b93dab99d51af4fe2ee133084ba094"
+    },
+    {
+      "id": "ENC-feros-3",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-feros-3.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "70fb1ef8459b3016cdc464099d3ad73eefbe21b4616340087cd0cf73e3e012e5"
+    },
+    {
+      "id": "ENC-noveria-1",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-noveria-1.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "f2c6253bb845a19880ffad29caa3c68ff0ad7b2135c3eeba00262efa48b849a0"
+    },
+    {
+      "id": "ENC-noveria-2",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-noveria-2.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "5acead2ddd0d2bfebfae70e4d0d1ce5cb1cf47b60de03c5390fecdb7a6d9164d"
+    },
+    {
+      "id": "ENC-noveria-3",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-noveria-3.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "fa2271de5e6284e38eaa2f2c195e38a67a749757b4724d124425f0b4f91bef9b"
+    },
+    {
+      "id": "ENC-virmire-1",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-virmire-1.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "9200803c15c3b90f191e14a89f2a3a798e28bf350c4cba2c1ccb47b6487adabd"
+    },
+    {
+      "id": "ENC-virmire-2",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-virmire-2.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "29626a04019f4e7b139d1f4a15a21b1c8860b3768bcb0e41d0b27c29dfc2b45b"
+    },
+    {
+      "id": "ENC-virmire-3",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-virmire-3.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "4f47333000f894714c7a50001d354302cbf90a1868aeb996265e6c8a49b63525"
+    },
+    {
+      "id": "ENC-ilos-1",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-ilos-1.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "f6374f499a5e9e9c9d73765bc98ea22c6533c4ce1e13db99200f1ef0d56911df"
+    },
+    {
+      "id": "ENC-ilos-2",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-ilos-2.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "5c36e50c06122ac2cf335a8d56e8a086fbb742444aabff01dea4cbb94c19e852"
+    },
+    {
+      "id": "ENC-ilos-3",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-ilos-3.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "cf6ea666ea3c7e388ba2283cc39382aba5cd19f4f3c6f9df33da9791f44cc0cc"
+    },
+    {
+      "id": "ENC-citadel-finale-1",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-citadel-finale-1.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "4ef443a43b9e068383557853b61f0a2238883048a8e1c5628f7ac4c3a6a2d9c2"
+    },
+    {
+      "id": "ENC-citadel-finale-2",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-citadel-finale-2.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "50a265bbd3b9d15ddc6834401fb31952371cf04dd06ac24690c826ee98f3009c"
+    },
+    {
+      "id": "ENC-citadel-finale-3",
+      "phase": "active",
+      "file": "docs/lot34/qa/arenes/ENC-citadel-finale-3.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "b75bb985db5ddb93a33b3ca280fc3fc2377734fad8591d624e60c2aea737dd40"
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "navigations": [
+    "http://127.0.0.1:4334/?qa"
+  ],
+  "browser": "154.0.8037.57",
+  "sheet": {
+    "file": "docs/lot34/qa/arenes/planche.jpg",
+    "width": 1344,
+    "height": 1974,
+    "sha256": "175725f6a86a9968b881acc31da9dae07fb5c16f5a3f9dde4f66d4837a29cfb9"
+  }
+}

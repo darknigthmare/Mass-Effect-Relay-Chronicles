@@ -22,7 +22,7 @@ test('le bilan du jeu et le suivi exporté comptent chaque identifiant source un
   const rows = books.flatMap((c) => c.book.entries.map((entry) => ({ ...entry, catalogWorkId: c.id })));
   const report = productionBreakdown(UNIVERSE_RECORDS, UNIVERSE_WORKS);
   assert.deepEqual(report, productionBreakdown(rows, UNIVERSE_WORKS));
-  const file = JSON.parse(await readFile(new URL('../docs/lot33/statistiques.json', import.meta.url), 'utf8'));
+  const file = JSON.parse(await readFile(new URL('../docs/lot34/statistiques.json', import.meta.url), 'utf8'));
   for (const key of Object.keys(report)) assert.deepEqual(file[key], report[key]);
   assert.deepEqual(file.digests, Object.fromEntries(books.map((c) => [c.path, c.sha256])));
   for (const key of ['byCatalogue', 'byCategory']) {
@@ -65,9 +65,13 @@ test('raccourcis et filtres permettent d’isoler les restes sans modifier le ta
   );
   assert.equal(view({ ...f, status: 'open' }).records.length, 0);
   assert.deepEqual(
-    view({ ...f, status: 'open', query: 'ENC-noveria-1' }).records.map((r) => r.id),
+    view({ ...f, query: 'ENC-noveria-1' }).records.map((r) => r.id),
     ['ENC-noveria-1'],
   );
+  const encounters = view({ ...f, query: 'ENC-' }).records.filter((r) => r.id.startsWith('ENC-'));
+  assert.equal(encounters.length, 21);
+  assert.equal(view({ ...f, query: '', status: 'open' }).records.length, 0);
+  assert.equal(view({ ...f, query: '' }).records.length, 63);
   const quests = UNIVERSE_RECORDS.filter((r) => r.catalogWorkId === 'ME1' && r.id.startsWith('QST-'));
   assert.equal(quests.length, 42);
   assert.ok(quests.every((r) => r.status === 'Validé'));
