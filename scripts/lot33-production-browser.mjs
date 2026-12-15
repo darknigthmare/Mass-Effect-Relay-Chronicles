@@ -50,7 +50,12 @@ const browser = await chromium.launch({
     '--disable-gpu-compositing',
   ],
 });
-const page = await browser.newPage({ viewport: { width: 1080, height: 660 } });
+const touch = process.argv.includes('--touch');
+const page = await browser.newPage(
+  touch
+    ? { hasTouch: true, reducedMotion: 'reduce', viewport: { width: 360, height: 800 } }
+    : { viewport: { width: 1080, height: 660 } },
+);
 page.setDefaultTimeout(60000);
 const report = {
   url,
@@ -98,7 +103,7 @@ async function fight() {
   await page.locator('#battle-ui:not(.hidden)').waitFor();
   assert.equal(await page.locator('.convoy-window,.siege-window').count(), 0);
 }
-try {
+async function desktopTrip() {
   for (const zone of ['noveria', 'ilos']) {
     await enter(zone);
     const start = await disk();
@@ -141,6 +146,59 @@ try {
   await press('[data-siege=finish]');
   await fight();
   report.checks.push({ zone, middle: second.expeditions[zone], saved, returnToBattle: true });
+}
+
+async function touchTrip() {
+  report.source = 'Écran et toucher émulés, animations réduites, clavier pour activer la rencontre, ordres au toucher.';
+  const zone = 'citadel-finale';
+  const dialog = page.locator('dialog.siege-window[open]');
+  const tap = (selector) => page.locator(selector).tap();
+  async function inspect(name) {
+    await dialog.waitFor();
+    assert.equal(await page.locator('[data-siege=motion]').textContent(), 'Animer la vue');
+    const bounds = await dialog.evaluate((d) => ({
+      width: d.clientWidth,
+      height: d.clientHeight,
+      contentHeight: d.scrollHeight,
+      overflow: d.scrollWidth - d.clientWidth,
+      orders: [...d.querySelectorAll('[data-siege-order]')].map((b) => {
+        const { top, bottom, left, right } = b.getBoundingClientRect();
+        return { top, bottom, left, right };
+      }),
+    }));
+    assert.equal(bounds.overflow, 0);
+    assert.equal(bounds.orders.length, 2);
+    if (bounds.width > bounds.height) {
+      assert.equal(bounds.height, bounds.contentHeight);
+      for (const rect of bounds.orders) {
+        assert.ok(rect.top >= 0 && rect.bottom <= bounds.height && rect.left >= 0 && rect.right <= bounds.width);
+      }
+    }
+    report.checks.push({ name, ...bounds });
+    await capture(name);
+  }
+  await enter(zone);
+  await inspect('siege-portrait');
+  await tap('[data-siege-order=relay]');
+  await tap('[data-siege=close]');
+  await dialog.waitFor({ state: 'hidden' });
+  assert.deepEqual((await disk()).expeditions[zone].orders, ['relay']);
+  await page.setViewportSize({ width: 740, height: 360 });
+  await page.keyboard.press('KeyE');
+  await inspect('siege-paysage');
+  await tap('[data-siege-order=spire]');
+  await page.setViewportSize({ width: 320, height: 568 });
+  await inspect('siege-compact');
+  await tap('[data-siege-order=cover]');
+  assert.deepEqual((await disk()).expeditions[zone].orders, ['relay', 'spire', 'cover']);
+  await tap('[data-siege=finish]');
+  await fight();
+  report.returnToBattle = true;
+}
+
+try {
+  if (touch) await touchTrip();
+  else await desktopTrip();
   assert.deepEqual(report.errors, []);
   report.passed = true;
 } catch (e) {
@@ -149,6 +207,9 @@ try {
   await capture('diagnostic');
   throw e;
 } finally {
-  await writeFile(join(out, 'production-browser.json'), JSON.stringify(report, null, 2) + '\n');
+  await writeFile(
+    join(out, touch ? 'production-touch.json' : 'production-browser.json'),
+    JSON.stringify(report, null, 2) + '\n',
+  );
   await browser.close();
 }
