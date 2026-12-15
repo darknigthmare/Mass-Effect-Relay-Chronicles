@@ -1816,7 +1816,7 @@
       }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "Aucune rumeur de scène coupée n’est intégrée à He Who Laughs Best.",
@@ -1833,10 +1833,24 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 33 · 71 fiches contrôlées. Les quatre essais utilisant HWB-S-OMNI2 sans preuve primaire du passage ont été refusés. Aucune attribution nouvelle.",
       "id": "HWB-CNT-NO-CUT",
       "category": "continuity",
-      "name": "Contenus non attestés"
+      "name": "Contenus non attestés",
+      "implementationPaths": [
+        "src/comic-integrity.js",
+        "src/continuity-data.js",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot33-continuite.test.js",
+        "docs/lot33/continuite.md",
+        "docs/qa/lot33-continuite.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot33-continuite.json",
+        "sha256": "0520de9ab0bf9c9b654f4c2ef9b70943390eb07853479759fa6b090b4698a343"
+      }
     }
   ],
   "coverage": [

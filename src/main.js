@@ -1,3 +1,5 @@
+import { recordExpedition } from './state.js';
+import { expeditionAt, expeditionFinished } from './expeditions.js';
 import { EDEN_QUAY, edenQuayPOIs, renderQuayJournal } from './eden-quay.js';
 import { STG_BRIEFING, CAMP_WREX, getCampBriefing, campWrexPOIs, campObjective, renderCampJournal } from './virmire-camp.js';
 import { openCampResult, openFieldInterview } from './field-interviews.js';
@@ -1193,6 +1195,42 @@ function vehicleExerciseResultScreen(){
     '<button class="primary" data-do="vehicle-exercise-exit">Reprendre la conduite</button>');
 }
 
+let expeditionActive=false;
+async function runExpedition(zone,poi){
+  if(expeditionActive||ui.busy||battle||ui.screen)return;
+  const game=state;
+  const snapshot=game.expeditions?.[zone];
+  let stored=true;
+  expeditionActive=true;
+  ui.busy=true;
+  clearActiveInput();
+  const leave=()=>{
+    if(!expeditionActive)return;
+    expeditionActive=false;ui.busy=false;
+    clearActiveInput();simulationClock.reset(performance.now());
+    syncMode();renderHUD();
+    if(!stored)toast('Progression en mémoire. Stockage indisponible, réessayez la sauvegarde depuis la pause.',true);
+  };
+  const onSave=data=>{
+    if(!expeditionActive||game!==state||!recordExpedition(game,zone,data))return false;
+    stored=autosave();
+    return stored || (zone==='citadel-finale'?'memory':false);
+  };
+  const onFinish=data=>{
+    if(!expeditionActive)return;
+    if(!expeditionFinished(zone,game.expeditions?.[zone]))onSave(data);
+    leave();
+    if(game===state&&expeditionFinished(zone,game.expeditions?.[zone]))startEncounter(poi);
+    else toast('Retour au dernier point de passage.',true);
+  };
+  try{
+    const open=zone==='citadel-finale'?(await import('./citadel-siege-ui.js')).openCitadelSiege:(await import('./convoy-ui.js')).openConvoy;
+    if(state!==game||!running||game.zone!==zone)return leave();
+    open({zone,snapshot,onSave,onFinish,onClose:leave,reducedMotion:game.settings.reducedMotion});
+  }catch(error){
+    console.error(error);leave();toast('Chargement de la séquence interrompu. Reprenez au point de mission.',true);
+  }
+}
 function startEncounter(poi){
   if(!poi||!running||battle||ui.screen||ui.busy)return;
   const recoveryAccess=encounterRecoveryAccess(encounterRecovery,poi.id);if(!recoveryAccess.ok)return toast(recoveryAccess.reason,true);
@@ -1203,6 +1241,8 @@ function startEncounter(poi){
   const operation=poi.operationId?getOperationEncounter(state,poi.operationId,poi.stepId):null;
   const allowed=citadel?citadel:poi.operationId?{ok:!!operation,reason:'Ce combat annexe doit être engagé depuis son dialogue.'}:canStartEncounter(state,poi.id);
   if(!allowed.ok)return toast(allowed.reason,true);
+  const expedition=expeditionAt(state,poi.id);
+  if(expedition)return runExpedition(expedition,poi);
   if(!poi.operationId&&poi.id==='feros:boss'&&!poi.confirmed){
     const unfinished=listOperations(state).filter(item=>(item.id==='feros-geth-tunnels'||item.id==='feros-data-recovery'&&item.stage<3)&&item.status==='active');
     if(unfinished.length)return speak('Point de non-retour · ExoGeni','Affronter le Thorien ferme l’accès aux objectifs encore inachevés dans les tunnels et au terminal d’ExoGeni. Vous pouvez revenir les terminer avant de poursuivre.',[{label:'Vérifier les assignations.',run:()=>{ui.journalTab='assignments';openScreen('journal');}},{label:'Poursuivre vers le Thorien.',run:()=>{closeScreen();startEncounter({...poi,confirmed:true});}}]);
@@ -1601,7 +1641,7 @@ $('#chronicle-continuity-import-file').addEventListener('change',async event=>{
 
 function exportCampaign(){if(!state||battle)return;const encoded=encodeCampaignExport(state);if(!encoded)return toast('Terminez la campagne pour exporter son bilan de fin.',true);const url=URL.createObjectURL(new Blob([encoded],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='Relay_Chronicles_Bilan_ME1.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function exportSave(){if(!state||battle)return;const blob=new Blob([encodeSave(state)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Relay_Chronicles_Sauvegarde.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-document.addEventListener('keydown',e=>{if(ui.screen==='armax')return;if(ui.screen==='customization'){
+document.addEventListener('keydown',e=>{if(expeditionActive||ui.screen==='armax')return;if(ui.screen==='customization'){
   if(e.code==='Escape'){e.preventDefault();closeCustomization();return;}
   if(e.code==='Tab'){const focusable=[...document.querySelectorAll('.customization-screen button:not(:disabled),.customization-screen select,.customization-screen input,.customization-screen summary')].filter(element=>element.getClientRects().length);const first=focusable[0],last=focusable.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}
   return;
@@ -1634,7 +1674,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){focusSuspe
 // without submitting the same 3D view on every display refresh.
 let lastBackdrop=-Infinity,backdropScreen=null;
 function frame(now){
-  if(ui.screen==='armax'){simulationClock.reset(now);lastFrame=now;requestAnimationFrame(frame);return;}
+  if(expeditionActive||ui.screen==='armax'){simulationClock.reset(now);lastFrame=now;requestAnimationFrame(frame);return;}
   controls?.update(now);
   const uiElapsed=Math.min(.25,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
   const foreground=!document.hidden&&!focusSuspended&&!ui.busy;

@@ -22,7 +22,7 @@ test('le bilan du jeu et le suivi exporté comptent chaque identifiant source un
   const rows = books.flatMap((c) => c.book.entries.map((entry) => ({ ...entry, catalogWorkId: c.id })));
   const report = productionBreakdown(UNIVERSE_RECORDS, UNIVERSE_WORKS);
   assert.deepEqual(report, productionBreakdown(rows, UNIVERSE_WORKS));
-  const file = JSON.parse(await readFile(new URL('../docs/lot31/statistiques.json', import.meta.url), 'utf8'));
+  const file = JSON.parse(await readFile(new URL('../docs/lot33/statistiques.json', import.meta.url), 'utf8'));
   for (const key of Object.keys(report)) assert.deepEqual(file[key], report[key]);
   assert.deepEqual(file.digests, Object.fromEntries(books.map((c) => [c.path, c.sha256])));
   for (const key of ['byCatalogue', 'byCategory']) {
@@ -57,13 +57,20 @@ test('raccourcis et filtres permettent d’isoler les restes sans modifier le ta
   }
   const f = {
     ...shortcut('production-work', 'ME1'),
-    ...{ category: 'main_quests', priority: 'P0', status: 'open', query: 'route-de-noveria' },
+    ...{ category: 'main_quests', priority: 'P0', status: 'Validé', query: 'route-de-noveria' },
   };
   assert.deepEqual(
     view(f).records.map((r) => r.id),
     ['QST-route-de-noveria'],
   );
-  assert.equal(view({ ...f, status: 'Validé' }).records.length, 0);
+  assert.equal(view({ ...f, status: 'open' }).records.length, 0);
+  assert.deepEqual(
+    view({ ...f, status: 'open', query: 'ENC-noveria-1' }).records.map((r) => r.id),
+    ['ENC-noveria-1'],
+  );
+  const quests = UNIVERSE_RECORDS.filter((r) => r.catalogWorkId === 'ME1' && r.id.startsWith('QST-'));
+  assert.equal(quests.length, 42);
+  assert.ok(quests.every((r) => r.status === 'Validé'));
   assert.equal(view({ ...f, category: 'powers' }).scope.total, 0);
   const html = renderProductionCatalogue({ ...f, category: 'powers' });
   assert.ok(!html.includes('NaN'));

@@ -117,11 +117,16 @@ try {
   }
   await on('#production-work').selectOption('ME1');
   await on('#production-category').selectOption('main_quests');
+  await on('#production-search').fill('ENC-noveria-1');
+  await count(1);
+  assert.equal(await on('[data-production-record]').getAttribute('data-production-record'), 'ENC-noveria-1');
   await on('#production-search').fill('route-de-noveria');
+  await count(0);
+  await on('#production-status').selectOption('Validé');
   await count(1);
   assert.equal(await on('[data-production-record]').getAttribute('data-production-record'), 'QST-route-de-noveria');
   const scope = await on('[data-production-selection]').textContent();
-  await on('#production-status').selectOption('Validé');
+  await on('#production-status').selectOption('open');
   await count(0);
   assert.equal(await on('[data-production-selection]').textContent(), scope);
   await button('production-reset').click();

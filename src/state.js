@@ -1,3 +1,4 @@
+import { normalizeExpeditions, checkpointChange, expeditionAt } from './expeditions.js';
 import { EDEN_QUAY, normalizeEdenQuay, fieldCampaign } from './eden-quay.js';
 import { STG_BRIEFING, getCampBriefing } from './virmire-camp.js';
 import { fieldInterview } from './field-interviews.js';
@@ -357,8 +358,23 @@ export function setSquad(state, ids) {
   return true;
 }
 
+export function recordExpedition(state, zone, snapshot) {
+  const current = decodeSave({ format: 'relay-chronicles', version: SAVE_VERSION, state });
+  if (!current || !safeTree(snapshot)) return false;
+  const next = checkpointChange(current, zone, snapshot);
+  if (!next) return false;
+  if (!next.changed) return true;
+  current.expeditions = { ...current.expeditions, [zone]: next.entry };
+  if (next.log) addLog(current, ...next.log);
+  if (!decodeSave({ format: 'relay-chronicles', version: SAVE_VERSION, state: current })) return false;
+  state.expeditions = current.expeditions;
+  if (next.log) state.logs = current.logs;
+  return true;
+}
+
 export function winEncounter(state, id) {
   if (!canStartEncounter(state, id).ok) return false;
+  if (state.expeditions?.[state.zone] && expeditionAt(state, id)) return false;
   if (id === 'noveria:boss' && state.laboratory && state.laboratory.security !== 'locked' && !confrontationReady(state, id)) return false;
   const legacyNoveria = id.startsWith('noveria:') && isResolveNoveriaUntouched(state);
   state.cleared.push(id);
@@ -680,6 +696,10 @@ export function decodeSave(raw) {
     if (OWN(input, 'departures') && input.departures === undefined) return null;
     state.departures = normalizeDepartures(input.departures, state);
     if (!state.departures) return null;
+    if (OWN(input, 'expeditions')) {
+      state.expeditions = normalizeExpeditions(input.expeditions, state, unlockedZones(state));
+      if (!state.expeditions) return null;
+    }
     return state;
   } catch {
     return null;

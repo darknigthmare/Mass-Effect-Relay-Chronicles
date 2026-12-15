@@ -18,14 +18,15 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.hyperlink import Hyperlink
 
 ROOT = Path(__file__).resolve().parents[1]
-LOT = 31
-BASE = '9654988'
-DATE = datetime(2026, 12, 14)
+LOT = 33
+PREVIOUS_REGISTER = 31  # Lot 32 published the Armax catalogue, not a global workbook.
+BASE = 'b91f4b0'
+DATE = datetime(2026, 12, 15)
 MONTHS = ('janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
           'septembre', 'octobre', 'novembre', 'décembre')
 DIRECTORY = ROOT / f'docs/lot{LOT}'
 OUT = DIRECTORY / 'Progression_Relay_Chronicles.xlsx'
-ARCHIVE = ROOT / f'docs/lot{LOT - 1}' / OUT.name
+ARCHIVE = ROOT / f'docs/lot{PREVIOUS_REGISTER}' / OUT.name
 DLC = 'DLC/LesDettesDeNacre'
 STATUSES = ['Défini', 'Prototype', 'Intégré', 'Validé']
 PRIORITIES = ['P0', 'P1', 'P2']
@@ -134,7 +135,7 @@ def changes(rows, categories):
         previous = {}
         for key, code, priority, status, category, title, acceptance, *_ in entries:
             if key in previous or status not in STATUSES or priority not in PRIORITIES:
-                raise ValueError(f'Fiche invalide dans le lot {LOT - 1} · {key}')
+                raise ValueError(f'Fiche invalide dans le lot {PREVIOUS_REGISTER} · {key}')
             previous[key] = (code, priority, status, category, title, acceptance)
     finally:
         archive.close()
@@ -152,11 +153,8 @@ def changes(rows, categories):
 
 
 def armax_entries():
-    entries = unique(read('docs/armax/lot22/production-catalog.json')['entries'])
-    for lot in range(23, 28):
-        delta = read(f'docs/armax/lot{lot}/production-catalog-delta.json')
-        for key, patch in delta.get('changes', {}).items():
-            entries[key].update(patch)
+    catalogue = read('docs/armax/lot32/production-catalog.json')
+    entries = unique(catalogue['entries'])
     world = read(f'{DLC}/nacre-world.json')
     originals = read(f'{DLC}/nacre_roster_design.json')['fighters']
     for family in ['stages', 'enemies', 'bosses', 'props', 'projectilesVfx']:
@@ -173,8 +171,11 @@ def armax_entries():
                   originalWithImage=sum(bool(entries[x['id']]['assetFiles']) for x in originals),
                   originalEntriesWiredInPrototypeCode=sum(
                       bool(entries[x['id']].get('prototypeImplementedInCode')) for x in originals))
-    if any(delta['currentCounts'][key] != n for key, n in counts.items()):
-        raise ValueError('Registre Armax incohérent avec le lot 27')
+    canonical = [row for row in items if not row['id'].startswith('nacre_')]
+    counts.update(canonicalTotal=len(canonical), canonicalWithImage=sum(bool(r['assetFiles']) for r in canonical))
+    expected = {**catalogue['inheritedRuntimeCounts'], **catalogue['currentCounts']}
+    if any(expected[key] != n for key, n in counts.items()):
+        raise ValueError('Registre Armax incohérent avec le lot 32')
     return items, counts, world
 
 
@@ -301,7 +302,7 @@ def overview(book, rows, meta, delta):
         for col, title in zip((1, 5), pair):
             band(idx, '  →   ' + title, style(book, MIST if idx % 2 else PAPER, TEAL, True), col, col + 3, 22, title)
     band(20, '  →   Évolutions', style(book, MINT, TEAL, True), 1, 2, 25, 'Évolutions')
-    band(20, f'  Fiches ajoutées, retirées ou ayant changé de statut ou de priorité depuis le lot {LOT - 1}   •   {len(delta)}',
+    band(20, f'  Fiches ajoutées, retirées ou ayant changé de statut ou de priorité depuis le lot {PREVIOUS_REGISTER}   •   {len(delta)}',
          style(book, MINT, TEAL, True), 3, 8, 25)
     band(21, '  →   Domaines', style(book, MINT, TEAL, True), 1, 2, 25, 'Domaines')
     band(21, '  Classement par catalogue et catégorie. Chaque domaine cité compte au moins une validation.',
@@ -398,7 +399,9 @@ def annexes(book, game, by_id):
                           'Exercice partiel autorisé dans au moins un contexte avec l’édition indiquée.'])
     originals = sum(row['id'].startswith('nacre_') for row in armax)
     summaries.extend([
-        ['Armax', 'Fiches illustrées', counts['withImage'], len(armax), 'Candidats historiques et créations de Nacre.'],
+        ['Armax', 'Fiches illustrées', counts['withImage'], len(armax), 'Catalogue réconcilié du lot 32 avec les créations de Nacre.'],
+        ['Armax', 'Archives de la saga illustrées', counts['canonicalWithImage'], counts['canonicalTotal'],
+         'Images candidates. Les combattants jouables de Nacre ont un registre séparé.'],
         ['Armax', 'Fidélité 1:1 validée', counts['certified1to1'], len(armax), 'Indicateur de validation du registre Armax.'],
         ['Nacre', 'Raccordements au prototype', counts['originalEntriesWiredInPrototypeCode'], originals,
          'Sous-ensemble des fiches Armax. Les images restent des candidates.'],
@@ -471,8 +474,8 @@ def main():
     registers(book, game, rows, sources, meta, delta)
     annexes(book, game, by_id)
     table(book, 'Évolutions',
-          ['Identifiant', 'Catalogue', f'Priorité lot {LOT - 1}', f'Priorité lot {LOT}',
-           f'Statut lot {LOT - 1}', f'Statut lot {LOT}', 'Catégorie', 'Intitulé', 'Critère d’acceptation'],
+          ['Identifiant', 'Catalogue', f'Priorité lot {PREVIOUS_REGISTER}', f'Priorité lot {LOT}',
+           f'Statut lot {PREVIOUS_REGISTER}', f'Statut lot {LOT}', 'Catégorie', 'Intitulé', 'Critère d’acceptation'],
           [31, 14, 13, 13, 16, 16, 22, 32, 66], delta, 2, tab=NAVY)
     breakdown(book, 'Domaines', ['Catalogue', 'Catégorie avec au moins une validation'], game['tracks'],
               lambda r: [r['workId'], game['categories'][r['category']]], compact=False)

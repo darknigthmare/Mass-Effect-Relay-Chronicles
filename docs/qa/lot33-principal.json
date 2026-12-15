@@ -1,0 +1,170 @@
+{
+  "baseCommit": "b91f4b044ee067667d3505f8e1efba38694a47e0",
+  "verifiedAt": "2026-12-15T04:35:42.165978+00:00",
+  "passed": true,
+  "scope": "Campagne ME1 du lot 33. Vérification de trois critères fonctionnels dans les parcours de jeu et les tests natifs. Le navigateur a parcouru les huit chapitres sur le serveur de développement avec des déplacements et une horloge accélérés. Les empreintes des sources décrivent le code retenu après ajustement des ombres et correction de l’avertissement lié à l’alpha. Les captures de campagne ont précédé ces deux retouches de rendu. Les rencontres ATB, les ressources graphiques et la fidélité visuelle gardent leurs propres critères.",
+  "native": {
+    "command": "node --test --test-reporter=tap --test-concurrency=1 tests/lot33-routes.test.js tests/lot33-siege.test.js tests/lot33-expeditions.test.js",
+    "version": "v24.19.0",
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "sourceHashes": {
+    "src/citadel-siege-ui.js": "f9290ba86d9cde87722de09dc4b30a06d7cf4e29a068cb74523f291e3b5c350e",
+    "src/citadel-siege.css": "14c214e1e4bf48bdba6dab51a89ba731d9cae7ea37110aa9d55b8258e7e9c62a",
+    "src/citadel-siege.js": "cac86b70320d44fd130b53b30cefa8bcca2d14d5dbce1f7eb97abe971ee11da9",
+    "src/convoy-route.js": "fc27e334fcec1adb5a6cbac2d44645172cc12f1fc884d539e7aec323ea52734e",
+    "src/convoy-scene.js": "1c4d7cb638bce6534d7986cbd9a010ad5da09e9eccb2bcb7677b9629b157b8ee",
+    "src/convoy-ui.js": "8afafb0b28682c38fdbe133b74c555d01d24f2c27bbae5e45be4c6a823b17564",
+    "src/convoy.css": "083242e3a55ae8802b017f60f9428e571634c52b3303f10e6bda96805241d1f7",
+    "src/expeditions.js": "79715df4371a9060014c3708f9239ee8784cea8f1a1cc79321498eea8329eec4",
+    "src/main.js": "caae695f944ff11efd40160a955ca9b52656204ea09712f968b9f72b16f4082c",
+    "src/state.js": "363251521eb4c4375ab0a57f7df56aecd9e19e76462843186a0a6ed1c0791775"
+  },
+  "checks": [
+    {
+      "id": "QST-route-de-noveria",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Traverser le blizzard et les défenses.",
+      "exactCriterion": "Limites de visibilité et dégâts Mako cohérents.",
+      "observed": "Sur Novéria, visibilité réduite de 96 à 22 m. Coque passée de 100 à 90 %. Reprise à la balise intermédiaire à 90 % et sortie à 312 m.",
+      "limits": "Trajet de campagne condensé. Les distances, la visibilité et les dégâts sont des réglages propres à cette adaptation. Les rencontres ATB gardent leur propre suivi.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/expeditions.js",
+        "src/convoy-route.js",
+        "src/convoy-scene.js",
+        "src/convoy-ui.js",
+        "src/convoy.css"
+      ],
+      "proofs": [
+        {
+          "path": "tests/lot33-routes.test.js",
+          "sha256": "c3bea2f3598dd92d5abe207ada4f13a17bd94172e25d75b29aadf0ba29253b10"
+        },
+        {
+          "path": "tests/lot33-expeditions.test.js",
+          "sha256": "4abcfe0b9bd1fee6f86a8e89d4b4c446c9e44c1249b40c61462592780367c82d"
+        },
+        {
+          "path": "scripts/campaign-browser.mjs",
+          "sha256": "4117b1866bdea9f1b60a903b34f345142d338896b5bdbd991bfb35c85b8407b5"
+        },
+        {
+          "path": "scripts/lot33-campaign-browser.mjs",
+          "sha256": "6bf5f872a97dd406e214cf2fdd00d068ac2bd41995137d5bea0503acaf13d9d3"
+        },
+        {
+          "path": "docs/lot33/qa/parcours-noveria.png",
+          "sha256": "cc3f9ee7a662ce85cb95ff9636b21748263b7bf60a5738ed7c4d85a2fe682536"
+        },
+        {
+          "path": "docs/lot33/qa/parcours-blizzard.png",
+          "sha256": "dd9a7f418df588765542c650f5f94372e40dc556beef6e575613f1529e81b109"
+        },
+        {
+          "path": "docs/lot33/qa/campagne.json",
+          "sha256": "77f6a9946ea60daeba366910324470c0ea7a78d303f5ae60d5cfe28eb026050d"
+        }
+      ],
+      "note": "Au départ du garage, le Mako traverse deux fronts de neige. Les impacts entament la coque. Le bouclier se recharge à l’abri avant le Pic 15."
+    },
+    {
+      "id": "QST-poursuite-sur-ilos",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rattraper Saren et atteindre Vigil.",
+      "exactCriterion": "Mako et embranchements du parcours corrects.",
+      "observed": "Sur Ilos, deux bifurcations franchies au clavier avec assistance. Voie droite puis gauche, arrivée à 336 m et reprise de la mission vers Vigil.",
+      "limits": "Les bifurcations sont des variantes locales. La rencontre de Vigil et la course au Conduit gardent leurs étapes distinctes.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/expeditions.js",
+        "src/convoy-route.js",
+        "src/convoy-scene.js",
+        "src/convoy-ui.js",
+        "src/convoy.css"
+      ],
+      "proofs": [
+        {
+          "path": "tests/lot33-routes.test.js",
+          "sha256": "c3bea2f3598dd92d5abe207ada4f13a17bd94172e25d75b29aadf0ba29253b10"
+        },
+        {
+          "path": "tests/lot33-expeditions.test.js",
+          "sha256": "4abcfe0b9bd1fee6f86a8e89d4b4c446c9e44c1249b40c61462592780367c82d"
+        },
+        {
+          "path": "scripts/campaign-browser.mjs",
+          "sha256": "4117b1866bdea9f1b60a903b34f345142d338896b5bdbd991bfb35c85b8407b5"
+        },
+        {
+          "path": "scripts/lot33-campaign-browser.mjs",
+          "sha256": "6bf5f872a97dd406e214cf2fdd00d068ac2bd41995137d5bea0503acaf13d9d3"
+        },
+        {
+          "path": "docs/lot33/qa/parcours-ilos.png",
+          "sha256": "8d3d430d563a1c7765608e499411f11ca870dd592dfff00acf1513a423573a56"
+        },
+        {
+          "path": "docs/lot33/qa/campagne.json",
+          "sha256": "77f6a9946ea60daeba366910324470c0ea7a78d303f5ae60d5cfe28eb026050d"
+        }
+      ],
+      "note": "Sur la piste de Saren, choisir deux voies en Mako, passer par l’atrium et rejoindre l’accès à Vigil. La sauvegarde conserve les voies empruntées."
+    },
+    {
+      "id": "QST-assaut-final-citadelle",
+      "fromStatus": "Défini",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rejoindre Saren dans la station attaquée.",
+      "exactCriterion": "Échelle de guerre montrée hors du combat individuel.",
+      "observed": "Le panorama du siège précède le combat individuel. L’escorte, l’anneau et le sauvetage modifient les compteurs. Évacuation finale affichée à 186, ordres persistants.",
+      "limits": "La mise en scène porte sur les forces en présence et les évacuations. Le bilan de ces ordres reste local. La confrontation et la décision sur le Conseil gardent leurs critères distincts.",
+      "implementationPaths": [
+        "src/main.js",
+        "src/state.js",
+        "src/expeditions.js",
+        "src/citadel-siege.js",
+        "src/citadel-siege-ui.js",
+        "src/citadel-siege.css"
+      ],
+      "proofs": [
+        {
+          "path": "tests/lot33-siege.test.js",
+          "sha256": "a31daf9edadbff40a229c3ac9da7d582aa98094015f69556407a9105748546cd"
+        },
+        {
+          "path": "tests/lot33-expeditions.test.js",
+          "sha256": "4abcfe0b9bd1fee6f86a8e89d4b4c446c9e44c1249b40c61462592780367c82d"
+        },
+        {
+          "path": "scripts/campaign-browser.mjs",
+          "sha256": "4117b1866bdea9f1b60a903b34f345142d338896b5bdbd991bfb35c85b8407b5"
+        },
+        {
+          "path": "scripts/lot33-campaign-browser.mjs",
+          "sha256": "6bf5f872a97dd406e214cf2fdd00d068ac2bd41995137d5bea0503acaf13d9d3"
+        },
+        {
+          "path": "docs/lot33/qa/parcours-citadelle.png",
+          "sha256": "a57140b61a10bf0cddf15723c719896816ec3018aa7f096168813b9277dd85c2"
+        },
+        {
+          "path": "docs/lot33/qa/campagne.json",
+          "sha256": "77f6a9946ea60daeba366910324470c0ea7a78d303f5ae60d5cfe28eb026050d"
+        }
+      ],
+      "note": "Avant les combats de la station, trois ordres coordonnent les navettes, le passage du commando et les secours jusqu’à l’accès à la tour."
+    }
+  ]
+}

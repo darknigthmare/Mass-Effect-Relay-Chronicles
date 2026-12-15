@@ -1,0 +1,382 @@
+dialog.siege-window {
+  --siege-cyan: #8ce9f4;
+  --siege-gold: #ffda96;
+  --siege-line: #86bdd33b;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: none;
+  color: #eff8ff;
+  background: #050e1b;
+  font:
+    16px/1.42 Inter,
+    'Segoe UI',
+    sans-serif;
+  overscroll-behavior: contain;
+}
+dialog.siege-window[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.siege-window::backdrop {
+  background: #030913;
+}
+.siege-window button {
+  color: inherit;
+  background: #0a1b2de6;
+  border: 1px solid #8eb9d558;
+  border-radius: 2px;
+  padding: 0.65em 1em;
+  min-height: 44px;
+  font: inherit;
+}
+.siege-window button:hover:not(:disabled) {
+  background-color: #102e41;
+  border-color: var(--siege-cyan);
+}
+.siege-window button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.siege-window header {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: max(14px, env(safe-area-inset-top)) max(3vw, env(safe-area-inset-right)) 14px
+    max(3vw, env(safe-area-inset-left));
+  background: linear-gradient(115deg, #0b2236, #06121f);
+  border-bottom: 1px solid var(--siege-line);
+}
+.siege-window .siege-emblem {
+  color: var(--siege-cyan);
+  width: 48px;
+  flex-shrink: 0;
+}
+.siege-window svg {
+  display: block;
+}
+.siege-window h1 {
+  font-size: clamp(1.3rem, 1.8vw, 2rem);
+  line-height: 1.1;
+  font-weight: 500;
+  margin: 0.15em 0 0;
+}
+.siege-window .siege-kicker,
+.siege-window dt,
+.siege-window .siege-log span {
+  font-size: 0.7em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  font-weight: 650;
+  letter-spacing: 0.15em;
+  color: var(--siege-cyan);
+}
+.siege-window header button {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 0.92em;
+}
+.siege-window kbd {
+  font-family: inherit;
+  font-size: 0.8em;
+  color: #adc6d7;
+  padding: 0.12em 0.35em;
+  border: 1px solid var(--siege-line);
+  margin-left: 0.48em;
+  border-radius: 3px;
+}
+.siege-window .siege-body {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) clamp(335px, 31vw, 510px);
+}
+.siege-window .siege-view {
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+}
+.siege-window canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.siege-window [data-siege='motion'] {
+  position: absolute;
+  top: 1em;
+  left: max(3vw, env(safe-area-inset-left));
+  padding: 0.5em 1em;
+  color: #e2f4ff;
+  font-size: 0.82em;
+  background: #06121fcc;
+}
+.siege-window .siege-status {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2.5em 3vw max(2.4em, env(safe-area-inset-bottom)) max(3vw, env(safe-area-inset-left));
+  background: linear-gradient(transparent, #051120e8 26%, #050e1b 75%);
+  pointer-events: none;
+}
+.siege-window .siege-log {
+  line-height: 1.5;
+  font-size: clamp(0.9em, 1.1vw, 1.22em);
+  text-shadow: 0 1px 6px #051220;
+}
+.siege-window .siege-log span {
+  color: var(--siege-gold);
+  display: block;
+  margin-bottom: 0.24em;
+}
+.siege-window dl {
+  display: flex;
+  justify-content: space-between;
+  margin: 1em 0 0;
+  padding: 1em 0 0;
+  gap: 0.3em;
+  border-top: 1px solid var(--siege-line);
+  font-variant-numeric: tabular-nums;
+}
+.siege-window dt {
+  color: #bcd3e5;
+  letter-spacing: 0.09em;
+}
+.siege-window dd {
+  margin: 0.16em 0 0;
+  line-height: 1;
+  font-size: clamp(1.45em, 2.4vw, 2.6em);
+}
+.siege-window dd b {
+  font-weight: 500;
+}
+.siege-window dd span {
+  font-size: 0.6em;
+  color: var(--siege-cyan);
+}
+.siege-window section {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  padding: clamp(21px, 2.4vw, 45px);
+  padding-bottom: max(1.55em, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  min-width: 0;
+  background: linear-gradient(158deg, #0c2337, #08131f 70%);
+  border-left: 1px solid var(--siege-line);
+  font-size: clamp(0.94em, 1.1vw, 1.15em);
+}
+.siege-window .siege-track {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 1.25em;
+}
+.siege-window .siege-track span {
+  flex: 1;
+  height: 3px;
+  background: #32465a;
+}
+.siege-window .siege-track .current {
+  background: var(--siege-gold);
+}
+.siege-window .siege-track .done {
+  background: var(--siege-cyan);
+}
+.siege-window h2 {
+  font-weight: 520;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.65em, 2.25vw, 2.2em);
+  margin: 0.2em 0 0.45em;
+  outline: none;
+}
+.siege-window p {
+  margin-bottom: 1.25em;
+  color: #c8deeb;
+  line-height: 1.5;
+}
+.siege-window .siege-action button {
+  display: block;
+  width: 100%;
+  margin: 0.85em 0 0;
+  padding: 1em;
+  text-align: left;
+  border-left: 3px solid var(--siege-cyan);
+}
+.siege-window .siege-action button + button {
+  border-left-color: var(--siege-gold);
+}
+.siege-window .siege-action button strong {
+  display: block;
+  margin-bottom: 0.25em;
+  font-size: 1.12em;
+  font-weight: 600;
+}
+.siege-window .siege-action button > span {
+  display: block;
+  color: #bdd4e5;
+  font-size: 0.925em;
+}
+.siege-window .siege-action button small {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25em;
+  padding-top: 0.64em;
+  margin-top: 0.7em;
+  border-top: 1px solid var(--siege-line);
+  color: var(--siege-cyan);
+  font-size: 0.82em;
+  font-weight: 600;
+}
+.siege-window .siege-action button small span {
+  color: var(--siege-gold);
+}
+.siege-window .siege-note {
+  color: #a7bfd1;
+  line-height: 1.5;
+  font-size: 0.82em;
+  margin-top: 1.2em;
+}
+.siege-window .siege-error:not(:empty) {
+  font-size: 0.92em;
+  color: #ffcd9d;
+  margin-top: 1.1em;
+}
+.siege-window ol {
+  padding: 0;
+  margin: 0 0 1.35em;
+  list-style: none;
+}
+.siege-window li {
+  padding: 0.68em 0;
+  border-bottom: 1px solid var(--siege-line);
+}
+.siege-window li strong {
+  display: block;
+  color: var(--siege-cyan);
+  font-size: 0.9em;
+}
+.siege-window .siege-action button.siege-finish {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #02101d;
+  background: var(--siege-cyan);
+  border: 1px solid var(--siege-cyan);
+  font-weight: 650;
+}
+.siege-window .siege-action button.siege-finish:hover {
+  background: #c4f5ff;
+}
+.siege-window button.siege-finish span {
+  color: inherit;
+  font-size: 1.4em;
+}
+@media (max-height: 720px), (max-width: 1000px) {
+  .siege-window header {
+    padding-block: 10px;
+    gap: 0.7em;
+  }
+  .siege-window .siege-emblem {
+    width: 36px;
+  }
+  .siege-window .siege-status {
+    font-size: 0.88em;
+    padding-block: 2.25em 1.35em;
+  }
+  .siege-window section {
+    font-size: 0.9em;
+    padding: 19px;
+  }
+  .siege-window .siege-action button {
+    padding: 0.72em;
+  }
+  .siege-window p {
+    margin-bottom: 0.9em;
+  }
+  .siege-window .siege-track {
+    margin-bottom: 0.85em;
+  }
+  .siege-window .siege-note {
+    margin-top: 0.8em;
+  }
+}
+@media (max-width: 760px), (max-height: 490px) {
+  dialog.siege-window[open] {
+    display: block;
+  }
+  .siege-window header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding-inline: 15px;
+  }
+  .siege-window .siege-body {
+    display: block;
+  }
+  .siege-window .siege-view {
+    height: clamp(280px, 81vw, 430px);
+  }
+  .siege-window [data-siege='motion'] {
+    top: 5px;
+    left: 14px;
+    padding-inline: 0.64em;
+    min-height: 36px;
+    font-size: 0.75em;
+  }
+  .siege-window .siege-status {
+    padding: 1.4em 15px 0.86em;
+  }
+  .siege-window .siege-log {
+    font-size: 0.91em;
+    line-height: 1.26;
+  }
+  .siege-window .siege-log span {
+    display: none;
+  }
+  .siege-window dl {
+    margin-top: 0.64em;
+    padding-top: 0.63em;
+  }
+  .siege-window dt {
+    font-size: 0.64em;
+  }
+  .siege-window section {
+    border: 0;
+    border-top: 1px solid var(--siege-line);
+    padding: 1em 15px;
+    overflow: visible;
+  }
+  .siege-window .siege-action button {
+    margin-top: 0.55em;
+    scroll-margin-block: 80px;
+  }
+  .siege-window h2 {
+    font-size: 1.45em;
+  }
+  .siege-window header .siege-emblem,
+  .siege-window kbd {
+    display: none;
+  }
+  .siege-window h1 {
+    font-size: 1.1em;
+  }
+  .siege-window header button {
+    font-size: 0.8em;
+    padding-inline: 0.64em;
+  }
+  .siege-window header .siege-kicker {
+    font-size: 0.57em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .siege-window button {
+    transition: none;
+  }
+}

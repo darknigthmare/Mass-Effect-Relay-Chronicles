@@ -1,8 +1,14 @@
+import { campaignExpeditions } from './lot33-campaign-browser.mjs';
+import { execFileSync } from 'node:child_process';
 import { fightCampaignBattle } from './helpers/campaign-battle.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 
+const baseCommit = execFileSync('git', ['rev-parse', 'HEAD'], {
+  encoding: 'utf8',
+  cwd: new URL('../', import.meta.url),
+}).trim();
 const baseURL = process.env.GAME_URL || 'http://127.0.0.1:4173';
 const out = new URL('../test-results/', import.meta.url);
 await mkdir(out, { recursive: true });
@@ -15,6 +21,7 @@ const browser = await chromium.launch({
 });
 const page = await browser.newPage({ viewport: { width: 800, height: 600 }, deviceScaleFactor: 1 });
 page.setDefaultTimeout(90000);
+const expeditions = campaignExpeditions({ page, out, idle });
 const errors = [],
   requests = [],
   encounters = [],
@@ -192,6 +199,7 @@ async function validateSave() {
 }
 async function battle(id) {
   await page.evaluate((p) => window.__RELAY_TEST__.startBattle(p), id);
+  await expeditions.beforeBattle(id);
   const reply = { 'virmire:encounter-1': 'truce', 'noveria:boss': 'influence', 'citadel-finale:boss': 'refused' }[id];
   if (reply && (await page.locator('[data-conversation-id^="mission-"]').count())) {
     await page.locator(`[data-reply-id="${reply}"]`).press('Enter');
@@ -315,6 +323,12 @@ try {
   assert.deepEqual(requests, []);
   const report = {
     passed: true,
+    baseCommit,
+    browser: browser.version(),
+    node: process.version,
+    url: page.url(),
+    checkedAt: new Date().toISOString(),
+    ...expeditions.verifyEnding(ending, restored),
     mode: 'Real UI progression with accelerated combat simulation; no stat or progression overrides',
     difficulty: 'normal',
     classId: 'soldier',

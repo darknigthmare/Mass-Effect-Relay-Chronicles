@@ -1,4 +1,5 @@
 import { checkLibraryClaims } from './library-integrity.mjs';
+import { comicClaimWorks, checkComicClaims } from '../src/comic-integrity.js';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -28,6 +29,7 @@ export async function buildUniverseRuntime(root = projectRoot) {
     digests.push([input.catalogPath, createHash('sha256').update(raw).digest('hex')]);
     if (!Array.isArray(data.entries) || !Array.isArray(data.sources)) throw new Error(`Invalid catalogue ${input.id}.`);
     if (input.id === 'LIB') checkLibraryClaims(data);
+    if (comicClaimWorks.includes(input.id)) checkComicClaims(input.id, data);
     const sourceIds = new Set(data.sources.map(source => source.id));
     for (const segment of media.periods) {
       for (const source of segment.sourceIds) if (!sourceIds.has(source)) throw new Error(`Unknown period source ${input.id}/${segment.id}/${source}.`);
