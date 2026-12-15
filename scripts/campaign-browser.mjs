@@ -149,8 +149,8 @@ async function prepare(zone, suffix) {
   if (zone === 'virmire') {
     if (suffix === 'encounter-1') {
       await visit('resolve:virmire:briefing', 'send-kaidan');
-      if (await available('[data-reply-id="contact-wrex"]')) await replies('contact-wrex', 'truce', 'leave');
-      else await replies('leave');
+      await replies('contact-wrex', 'ask', 'family', 'leave');
+      assert.equal(await page.evaluate(() => window.__RELAY_TEST__.getState().missionDialogues.wrex), 'family');
     }
     if (suffix === 'boss')
       for (const [key, pick] of [
