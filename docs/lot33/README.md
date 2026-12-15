@@ -20,7 +20,7 @@ Les points de passage et les décisions du siège sont enregistrés dans la camp
 
 ![Dernière rotation de la flotte](qa/parcours-citadelle.png)
 
-Le panorama du siège propose huit combinaisons d’ordres. Le choix du sort du Conseil reste disponible au terme des combats. Ces séquences n’ajoutent ni crédits ni gains d’expérience.
+Le panorama du siège propose huit combinaisons d’ordres. Sur un [petit écran en paysage](qa/siege-paysage.png), la carte et les ordres se partagent la largeur de l’écran. Le choix du sort du Conseil reste disponible au terme des combats. Ces séquences n’ajoutent ni crédits ni gains d’expérience.
 
 ## Avancement
 

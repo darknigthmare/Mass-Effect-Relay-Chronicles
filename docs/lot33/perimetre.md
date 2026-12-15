@@ -10,6 +10,7 @@ Le dernier bilan consolidé précédent est celui du [lot 31](../lot31/avancemen
 
 - Le contrôle de [campagne](campagne.md) suit une nouvelle partie jusqu’à la fin. Il emploie le serveur de développement pour accélérer les trajets à pied et les combats. Le choix des voies et les décisions de la Citadelle passent par les commandes du jeu.
 - Le [contrôle de production](../../scripts/lot33-production-browser.mjs) part de trois sauvegardes construites par les transactions du moteur. Il active les rencontres avec E, recharge la page après la première balise ou le deuxième ordre et sélectionne **Continuer**. Il relit ensuite la sauvegarde et vérifie que le premier combat s’ouvre. Le trajet public sur Ilos et les trois décisions du siège diffèrent du premier contrôle.
+- L’option `--touch` vérifie le siège en production avec le toucher émulé et les animations réduites. La rencontre est activée au clavier. Après le premier ordre et la suspension en [360 × 800](qa/siege-portrait.png), la reprise en [740 × 360](qa/siege-paysage.png) affiche les deux choix et leurs coûts à côté de la carte. Le dialogue qui occupait 866 pixels de hauteur tient dans les 360 pixels disponibles. En [320 × 568](qa/siege-compact.png), le panneau défile verticalement pour accéder à la dernière décision. Le scénario vérifie les trois ordres enregistrés et le passage au combat.
 - Le [contrôle des commandes](commandes.md) utilise une page isolée sur le serveur de développement. Le toucher, la manette et l’échec d’écriture sont simulés. Les essais sont effectués sous Chromium sur Linux.
 - Le Mako utilise la vue arrière de l’atlas du dépôt dans deux décors procéduraux 3D. Les distances, les bifurcations, les dégâts et le guidage ont été conçus pour ces parcours condensés. La Citadelle est une vue tactique animée sur canevas 2D avec projection en perspective. Les décisions orbitales ont des conséquences locales. Ces essais ne mesurent aucune fidélité visuelle intégrale.
 - La [règle de continuité](continuite.md) bloque les ajouts de contenu coupé sans attestation spécifique. Aucune nouvelle page d’édition physique n’a été examinée. Les [réserves de taille](../lot31/echelle.md) et [de costume](../lot30/visuels.md) restent ouvertes.
@@ -37,6 +38,7 @@ Pour tester le jeu compilé, utiliser un deuxième terminal avec Chromium et Pla
 ```sh
 export GAME_URL=http://127.0.0.1:4234/
 EXPEDITION_OUTPUT=test-results/lot33-release node scripts/lot33-production-browser.mjs
+EXPEDITION_OUTPUT=test-results/lot33-release node scripts/lot33-production-browser.mjs --touch
 PROGRESS_QA_DIR=test-results/lot33-release node scripts/lot28-progress-browser.mjs
 ```
 
