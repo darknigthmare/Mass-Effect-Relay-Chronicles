@@ -96,7 +96,9 @@ function trainingProfile(state, actorId, esc) {
 }
 function loadout(state, actor, helpers) {
   const esc = helpers.esc, slots = equipmentFor(state, actor.id), lost = state.lost.includes(actor.id);
-  const portrait = actor.id === 'shepard' && state.appearance === 'female'
+  const face = actor.id === 'shepard' && helpers.personalPortrait?.(state, 'loadout-face');
+  const portrait = face ? `<div class="eq-portrait" role="img" aria-label="Portrait de ${esc(state.name)}">${face}</div>`
+    : actor.id === 'shepard' && state.appearance === 'female'
     ? `<div class="eq-portrait" aria-label="Shepard, apparence féminine"><svg viewBox="183 42 156 290" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><image href="${import.meta.env?.BASE_URL || '/'}assets/shepard-female-walk-atlas.png" width="1254" height="1254"/></svg></div>`
     : `<div class="eq-portrait crew-art" style="${helpers.portraitStyle(actor.id)}"></div>`;
   return `<div class="eq-layout"><div class="eq-profile">${portrait}<div class="eyebrow">${esc(CREW[actor.id].role)}</div><h3>${esc(actor.name)}</h3><p class="eq-description">${lost ? 'Les effets de cet équipier restent dans votre inventaire. Retirez-les pour les attribuer à un autre membre.' : 'Préparez un rôle précis pour chaque membre du commando.'}</p><div class="eq-stats">${[['maxHp', 'Santé'], ['maxShield', 'Bouclier'], ['attack', 'Puissance'], ['defense', 'Défense']].map(([key, label]) => `<div><b>${actor[key]}</b><span>${label}</span></div>`).join('')}</div><div class="eq-technical"><span>Chaleur des tirs <b>× ${actor.weaponHeatMultiplier.toFixed(2)}</b></span><span>Refroidissement <b>+${actor.weaponCoolingBonus}/s</b></span><span>Résistance aux contrôles <b>${Math.round(actor.controlResistance * 100)} %</b></span><span>Puissance biotique <b>× ${actor.bioticMultiplier.toFixed(2)}</b></span><span>Puissance technologique <b>× ${actor.techMultiplier.toFixed(2)}</b></span></div>${trainingProfile(state, actor.id, esc)}</div><div class="eq-slots">${SLOTS.map(slot => {

@@ -116,6 +116,15 @@ function attack(m, order) {
 
 // Evaluate an absolute offset on every render, including a zero-dt redraw.
 // The displayed root can chase its anchor without feeding animation back into it.
+// Reuse the authored ground, braced and upright poses without rolling the
+// horizontal frame. Both battle revival and returning to the field use this clock.
+export const RECOVERY_DURATION = .55;
+export function commanderRecoveryPose(elapsed, policy, staging) {
+  if (policy?.reducedMotion || policy?.spriteShake === false || staging?.reducedMotion
+    || !Number.isFinite(elapsed) || elapsed < 0 || elapsed >= RECOVERY_DURATION) return null;
+  return elapsed < .11 ? 'down' : elapsed < .33 ? 'hit' : 'aim';
+}
+
 export function advanceEncounterMotion(actor, staging, policy, dt) {
   const m = actor.motion;
   const still = staging.reducedMotion || policy?.reducedMotion || policy?.spriteShake === false;
@@ -146,10 +155,10 @@ export function advanceEncounterMotion(actor, staging, policy, dt) {
   else if (staging.phase === 'entry') {
     enter(m, (progress - .08 * (m.slot % 3) - (actor.enemy ? .07 : 0)) / .76);
   } else if (m.arrival !== null) enter(m, m.arrival / .44);
-  else if (m.lifeTime < .55) {
+  else if (m.lifeTime < RECOVERY_DURATION) {
     m.pose = 'recover';
-    m.opacity = .4 + .6 * ease(m.lifeTime / .55);
-    m.lift = .24 * impulse(m.lifeTime / .55, .45);
+    m.opacity = .4 + .6 * ease(m.lifeTime / RECOVERY_DURATION);
+    m.lift = .24 * impulse(m.lifeTime / RECOVERY_DURATION, .45);
   } else {
     if (m.family === 'drone' && policy?.ambientPulse !== false) {
       const theta = m.time * 2.65 + m.slot;

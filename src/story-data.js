@@ -3,6 +3,7 @@
 import { FRONTIER_STORY_CONVERSATIONS } from './frontier-characters.js';
 import { HORIZON_STORY_CONVERSATIONS } from './horizon-characters.js';
 import { clanDebate, familyLetters, medicalFollowup, unitLoss } from './commando-topics.js';
+import { l2Watch, l2Followup } from './kaidan-l2.js';
 
 export const STORY_CONVERSATIONS = {
   ...FRONTIER_STORY_CONVERSATIONS,
@@ -35,6 +36,8 @@ export const STORY_CONVERSATIONS = {
     topics: [
       { id: 'implants', label: 'Vos implants biotiques L2', text: 'Mes implants sont des L2, une ancienne génération d’implants biotiques humains. Ils m’aident à contrôler mes capacités, mais ils ont des effets secondaires, dont des migraines. Ce n’est pas un équipement interchangeable avec n’importe quelle génération plus récente.', codex: ['biotic', 'human-l2'], catalogId: 'DIA-kaidan-implants' },
       { id: 'virmire-return', label: 'Le retour de Virmire', text: 'Nous devons continuer sans oublier ceux que nous avons perdus.', gate: 'after-virmire', catalogId: 'CHC-survivant-de-virmire' },
+      l2Watch,
+      l2Followup,
     ],
   },
   ashley: {

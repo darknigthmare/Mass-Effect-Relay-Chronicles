@@ -88,3 +88,43 @@ export const BOND_EXCHANGES = Object.freeze({
       'Enfin ! Je commençais à croire que j’étais le seul à avoir vécu avant de monter à bord.'),
   }),
 });
+
+// These short replies are recorded for each participant in their own file.
+// Who speaks first depends on which dossier Shepard opened.
+const DECLARATIONS = {
+  ashley: {
+    name: 'Ashley',
+    confide: 'Moi aussi, j’y pense. Chaque fois que vous passez à l’armurerie, je me surprends à chercher une raison de vous retenir. J’aimerais qu’on soit ensemble. Mais on doit en parler avec Liara.',
+    choose: 'J’espérais l’entendre. Prenez le temps de réfléchir à ce que vous voulez vraiment. La question du dîner tient toujours.',
+    yield: 'Ça fait un peu mal. Au moins, je sais à quoi m’en tenir. On reste amis, Shepard.',
+    neither: 'Entendu. Si vous voulez faire quelques tours de piste demain, vous savez où me trouver.',
+  },
+  kaidan: {
+    name: 'Kaidan',
+    confide: 'J’ai déjà refait cette conversation dix fois dans ma tête. J’aimerais qu’on essaie, vous et moi. Avant ça, il faut en parler avec Liara.',
+    choose: 'J’en suis heureux. On se retrouve autour d’un café pour décider ensemble de la suite ?',
+    yield: 'J’aurais aimé une autre réponse. Je vais prendre un peu de temps pour moi. Vous pouvez compter sur mon amitié.',
+    neither: 'D’accord. Ça me fera plaisir de continuer à discuter avec vous, en amis.',
+  },
+  liara: {
+    name: 'Liara',
+    confide: 'Je guette le bruit de vos pas dans le couloir du laboratoire. J’aimerais que notre amitié devienne autre chose. Pourrions-nous d’abord en parler tous les trois ?',
+    choose: 'J’en suis très heureuse. Quand vous voudrez, retrouvons-nous au laboratoire pour en parler en tête à tête.',
+    yield: 'J’avais imaginé un autre avenir. Je vous remercie de m’avoir parlé franchement. Notre amitié compte toujours pour moi.',
+    neither: 'Je comprends. J’espère que nous continuerons à nous retrouver au laboratoire après le service.',
+  },
+};
+
+export function getBondExchange(id, action, other) {
+  const direct = BOND_EXCHANGES[id][action];
+  if (direct) return direct;
+  const speaker = DECLARATIONS[id], rival = DECLARATIONS[other];
+  const response = speaker[action];
+  if (action === 'confide') return line('Avouer mes sentiments',
+    `J’ai proposé un rendez-vous à ${rival.name} et je lui dois une réponse. Mais j’ai aussi des sentiments pour vous, ${speaker.name}. Et vous ?`, response);
+  if (action === 'neither') return line('Rester amis tous les trois',
+    'Je tiens à notre amitié. Je voudrais que nous en restions là, tous les trois.', response);
+  const [chosen, friend] = action === 'choose' ? [speaker, rival] : [rival, speaker];
+  return line('Choisir ' + chosen.name,
+    `${friend.name}, je souhaite que nous restions amis. ${chosen.name}, si vous en avez toujours envie, j’aimerais qu’on se voie en tête à tête.`, response);
+}

@@ -1,6 +1,6 @@
 import { STORY_CONVERSATIONS } from './story-data.js';
 import { getResolveVirmireAwayCrew } from './resolve-virmire.js';
-import { BOND_EXCHANGES } from './companion-bond-data.js';
+import { BOND_EXCHANGES, getBondExchange } from './companion-bond-data.js';
 
 const ACTIONS = {
   '': [{ id: 'friendship', label: 'Consigner mon amitié', next: 'friendship' }],
@@ -81,8 +81,13 @@ export function changeCompanionNote(state, id, actionId) {
 const BOND_STAGES = {
   befriend: 'friends', 'stay-friends': 'platonic', invite: 'invited',
   accept: 'partners', decline: 'platonic', end: 'ended',
+  confide: 'interested', choose: 'invited', yield: 'platonic', neither: 'platonic',
 };
+// One decision, two histories. A choice keeps an invitation open. Only
+// the separate, optional 'accept' can ever start a relationship.
+const MIRROR = { choose: 'yield', yield: 'choose', neither: 'neither' };
 const BOND_LABELS = {
+  interested: 'Sentiments partagés',
   none: 'Faire connaissance', friends: 'Amitié partagée', invited: 'Invitation en attente',
   platonic: 'Amitié confirmée', partners: 'En couple', ended: 'Relation terminée',
 };
@@ -123,6 +128,7 @@ function validExchange(state, id, topic, chapters) {
   const gate = STORY_CONVERSATIONS[id].topics.find(item => item.id === topic).gate;
   if (!gate) return true;
   if (gate === 'garrus-advice') return ['procedure', 'results'].includes(state.story.choices['garrus:procedure']);
+  if (gate === 'after-eden') return chapters.includes('eden-prime');
   return gate.startsWith('after-') && chapters.includes(gate.slice(6));
 }
 
@@ -131,8 +137,8 @@ function romanceBlock(state, records, id, chapters, profile) {
   if (!chapters.includes('citadel') || !INVESTIGATIONS.some(zone => chapters.includes(zone)))
     return 'Une invitation sera possible après votre première enquête à la tête du Normandy.';
   for (const [other, record] of records) {
-    if (other !== id && aliveAt(state, other, chapters) && ['invited', 'partners'].includes(record.stage))
-      return record.stage === 'invited' ? 'Répondez d’abord à l’invitation en attente.'
+    if (other !== id && aliveAt(state, other, chapters) && ['invited', 'interested', 'partners'].includes(record.stage))
+      return record.stage !== 'partners' ? 'Une invitation attend encore votre réponse.'
         : 'Vous êtes déjà en couple. Un autre rendez-vous ne peut pas commencer en parallèle.';
   }
   return null;
@@ -143,13 +149,24 @@ function romanceBlock(state, records, id, chapters, profile) {
 function optionsAt(state, records, id, chapters, profile) {
   const record = records.get(id);
   if (!record) return { ids: ['befriend'] };
-  if (record.stage === 'invited') return { ids: ['accept', 'decline'] };
+  const pending = [...records].find(([other, entry]) => other !== id
+    && aliveAt(state, other, chapters) && ['invited', 'interested'].includes(entry.stage));
+  if (record.stage === 'invited' || record.stage === 'interested') {
+    if (pending) return { ids: Object.keys(MIRROR), other: pending[0] };
+    // A loss on Virmire can leave a single unanswered proposal.
+    return { ids: ['accept', 'decline'] };
+  }
   if (record.stage === 'partners') return { ids: ['end'] };
   if (record.stage !== 'friends') return { ids: [] };
   if (chapters.length <= record.since) return {
     ids: [], reason: chapters.includes('ilos') ? 'Aucune nouvelle étape à bord avant la fin de la campagne.'
       : 'Terminez une nouvelle mission, puis retrouvez cet équipier à bord.',
   };
+  // A second declaration is optional. The private notebook contributes
+  // nothing to it. Both paths must qualify under the same profile.
+  if (pending && pending[1].stage === 'invited' && pending[1].profile === profile && compatible(id, profile)) {
+    return { ids: ['confide', 'stay-friends'], other: pending[0] };
+  }
   const reason = romanceBlock(state, records, id, chapters, profile);
   return { ids: reason ? ['stay-friends'] : ['invite', 'stay-friends'], reason };
 }
@@ -170,20 +187,22 @@ function readBonds(raw, state) {
     if (typeof action !== 'string' || !own(BOND_STAGES, action)) return null;
     const keys = ['companion', 'action', 'after'];
     if (action === 'befriend') keys.push('topic');
-    if (action === 'invite') keys.push('profile');
+    if (action === 'invite' || action === 'confide') keys.push('profile');
+    if (action === 'confide' || own(MIRROR, action)) keys.push('other');
     if (!fields(event, keys)) return null;
     const { companion: id, after } = event;
     if (!campaignCrew(state, id) || !Number.isSafeInteger(after) || after < last || after > state.completed.length) return null;
     const chapters = state.completed.slice(0, after);
     if (chapters.includes('citadel-finale') || !aliveAt(state, id, chapters)) return null;
     if (action === 'befriend' && !validExchange(state, id, event.topic, chapters)) return null;
-    if (!optionsAt(state, records, id, chapters, event.profile).ids.includes(action)) return null;
+    const profile = own(event, 'profile') ? event.profile : undefined;
+    const options = optionsAt(state, records, id, chapters, profile);
+    if (!options.ids.includes(action) || (own(event, 'other') && options.other !== event.other)) return null;
     const previous = records.get(id);
-    records.set(id, {
-      stage: BOND_STAGES[action],
-      since: previous?.since ?? after,
-      profile: action === 'invite' ? event.profile : previous?.profile,
-    });
+    records.set(id, { stage: BOND_STAGES[action], since: previous?.since ?? after, profile: profile ?? previous?.profile });
+    if (own(MIRROR, action)) {
+      records.get(event.other).stage = BOND_STAGES[MIRROR[action]];
+    }
     data.events.push({ ...event });
     last = after;
   }
@@ -228,39 +247,58 @@ export function getCompanionBond(state, id, { editable = false } = {}) {
   const { data, records } = current;
   const record = records.get(id), stage = record?.stage ?? 'none';
   const status = availability(state, id);
-  const history = data.events.filter(event => event.companion === id).map(({ action }) => {
-    const { label, response } = BOND_EXCHANGES[id][action];
-    return { id: action, label, response };
-  });
+  const history = [];
+  for (const event of data.events) {
+    const mirrored = event.companion !== id;
+    if (mirrored && (!own(MIRROR, event.action) || event.other !== id)) continue;
+    const action = mirrored ? MIRROR[event.action] : event.action;
+    const { label, response } = getBondExchange(id, action, mirrored ? event.companion : event.other);
+    history.push({ id: action, label, response });
+  }
   const eligible = compatible(id, record?.profile ?? state.appearance);
-  let reason = unavailableReason(status, stage), ids = [];
+  let reason = unavailableReason(status, stage), ids = [], other;
   if (!reason && !hasHistory(state, id)) reason = 'Abordez d’abord un sujet avec cet équipier à bord du Normandy.';
   if (!reason) {
     const options = optionsAt(state, records, id, state.completed, state.appearance);
     reason = options.reason ?? null;
     ids = options.ids;
+    other = options.other;
+    if (ids.includes('accept') && data.events.some(event => event.action === 'confide'
+      && (event.companion === id ? has(state.lost, event.other) : event.other === id && has(state.lost, event.companion)))) {
+      reason = 'Après la perte sur Virmire, prenez le temps de décider. Vous pouvez encore répondre en tête à tête.';
+    }
+    if (other && availability(state, other) !== 'available') {
+      ids = ids.filter(action => action === 'stay-friends');
+      reason = 'L’autre membre du commando est en mission. Attendez son retour pour en parler.';
+    }
   }
   const actions = editable ? ids.map(action => {
-    const { label, prompt } = BOND_EXCHANGES[id][action];
-    return { id: action, label, prompt };
+    const { label, prompt } = getBondExchange(id, action, other);
+    const pair = action === 'confide' || own(MIRROR, action);
+    return pair ? { id: action, label, prompt, other } : { id: action, label, prompt };
   }) : [];
-  const label = status === 'lost' ? stage === 'partners' ? 'En deuil' : 'En mémoire' : BOND_LABELS[stage];
+  const conflict = ids.includes('choose');
+  const label = status === 'lost' ? stage === 'partners' ? 'En deuil' : 'En mémoire'
+    : conflict ? 'Deux déclarations · À vous de choisir' : BOND_LABELS[stage];
   return { stage, label, status, eligible, reason, history, actions };
 }
 
 export function changeCompanionBond(state, id, actionId) {
   const view = getCompanionBond(state, id, { editable: true });
-  if (!view?.actions.some(entry => entry.id === actionId))
+  const action = view?.actions.find(entry => entry.id === actionId);
+  if (!action)
     return fail(view?.reason || 'Ce choix ne correspond plus à votre relation.');
   const event = { companion: id, action: actionId, after: state.completed.length };
   if (actionId === 'befriend') event.topic = getCompanionExchanges(state, id)[0].id;
-  // The workshop can change appearance later. Only the invitation records
-  // the profile that qualified for its route, never a permanent avatar lock.
-  if (actionId === 'invite') event.profile = state.appearance;
+  // Record eligibility when the invitation or declaration is made.
+  // Later changes in the workshop cannot revoke an existing proposal.
+  if (actionId === 'invite' || actionId === 'confide') event.profile = state.appearance;
+  if (action.other) event.other = action.other;
   const next = currentBonds(state).data;
   next.events.push(event);
   const checked = normalizeCompanionBonds(next, state);
   if (!checked) return fail('La progression de cette relation est incohérente.');
   state.companionBonds = checked;
-  return { ok: true, stage: BOND_STAGES[actionId], response: BOND_EXCHANGES[id][actionId].response };
+  const response = getBondExchange(id, actionId, action.other).response;
+  return { ok: true, stage: BOND_STAGES[actionId], response };
 }

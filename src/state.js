@@ -1,3 +1,5 @@
+import { validShepardLog } from './shepard-log.js';
+import { validJenkinsService } from './jenkins-service.js';
 import { normalizeExpeditions, checkpointChange, expeditionAt } from './expeditions.js';
 import { EDEN_QUAY, normalizeEdenQuay, fieldCampaign } from './eden-quay.js';
 import { STG_BRIEFING, getCampBriefing } from './virmire-camp.js';
@@ -664,6 +666,15 @@ export function decodeSave(raw) {
     if (OWN(input, 'campaignProgress') && input.campaignProgress === undefined) return null;
     state.campaignProgress = normalizeCampaignProgress(OWN(input, 'campaignProgress') ? input.campaignProgress : undefined, state);
     if (!state.campaignProgress) return null;
+    if (state.campaignProgress.prologue && !state.flags.jenkinsLost && !state.party.includes('jenkins')) return null;
+    if (OWN(input, 'jenkinsService')) {
+      if (!validJenkinsService(input.jenkinsService, state)) return null;
+      state.jenkinsService = { ...input.jenkinsService };
+    }
+    if (OWN(input, 'shepardLog')) {
+      if (!validShepardLog(input.shepardLog, state)) return null;
+      state.shepardLog = { ...input.shepardLog };
+    }
     if (OWN(input, 'edenQuay')) {
       state.edenQuay = normalizeEdenQuay(input.edenQuay, state);
       if (!state.edenQuay) return null;

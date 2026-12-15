@@ -3,6 +3,7 @@
 import { CREW, CHAPTERS } from './game-data.js';
 import { ORIGINS, PSYCHOLOGICAL_PROFILES } from './commander.js';
 import { getResolveVirmireAwayCrew } from './resolve-virmire.js';
+import { ferosColonyReport } from './advance-feros.js';
 import { getCompanionExchanges, getCompanionNote } from './companion-relations.js';
 
 const has = (values, value) => Array.isArray(values) && values.includes(value);
@@ -52,7 +53,7 @@ export function getNarrativeConsequences(state) {
   if (has(state.lost, 'jenkins')) result.push({ id: 'jenkins', name: 'Eden Prime · Jenkins', text: 'Richard Jenkins a été tué lors du premier contact. Il ne fait plus partie des équipiers disponibles.', permanent: true });
   if (done(state, 'feros') && ['save', 'force'].includes(state.choices?.feros)) result.push({ id: 'feros', name: 'Féros · sort de la colonie',
     text: state.choices.feros === 'save' ? 'Votre rapport privilégie la protection des colons et les secours à Zhu’s Hope.' : 'Votre rapport privilégie la neutralisation de la menace, au prix de pertes dans la colonie.',
-    limit: 'Le rapport de cette campagne condensée ne fournit pas de décompte individuel des colons épargnés.' });
+    limit: ferosColonyReport(state).known ? null : 'Le rapport de cette campagne condensée ne fournit pas de décompte individuel des colons épargnés.' });
   if (done(state, 'noveria') && ['release', 'destroy'].includes(state.choices?.noveria)) result.push({ id: 'noveria', name: 'Novéria · reine rachni',
     text: state.choices.noveria === 'release' ? 'Vous avez libéré la reine rachni de Pic 15.' : 'Vous avez ordonné la destruction de la reine rachni à Pic 15.' });
   const virmire = getVirmireConsequence(state);

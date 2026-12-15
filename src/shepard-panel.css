@@ -1,0 +1,126 @@
+.commander-portrait > svg,
+.eq-portrait > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.personal-log {
+  display: grid;
+  grid-template-columns: minmax(130px, 220px) minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 20px;
+  padding: 18px 0 2px;
+  border-top: 1px solid var(--line);
+}
+.personal-scan {
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(#5ddcff08 0 1px, transparent 1px 8px),
+    radial-gradient(ellipse at 50% 88%, #12629170, #07142366 68%);
+  border-bottom: 2px solid #60cfea78;
+}
+.personal-scan canvas {
+  width: 100%;
+  max-width: 165px;
+}
+.personal-entries h3 {
+  font-size: 24px;
+  font-weight: 400;
+  margin-top: 5px;
+}
+.personal-entries p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 6px 0 10px;
+}
+.personal-entries button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-top: 5px;
+  color: #e6f6ff;
+  background: linear-gradient(100deg, #0d455f99, #10496a38);
+  border: 1px solid #5db1d34a;
+  border-left: 2px solid #71e7e3;
+  text-align: left;
+}
+.personal-entries button span {
+  color: #8cc7df;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.personal-entries strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.personal-entries small {
+  font-size: 12px;
+  color: #96efdf;
+}
+.personal-entries button:disabled {
+  opacity: 0.75;
+  border-left-color: transparent;
+  background: #10426930;
+}
+.personal-entries button:disabled small {
+  color: #bdd1e1;
+}
+.personal-entries button:is(:hover, :focus-visible):enabled {
+  background: #145d7d;
+  border-color: #90e9ff;
+}
+@media (max-width: 700px) {
+  .personal-log {
+    display: block;
+    position: relative;
+  }
+  .personal-scan {
+    position: absolute;
+    width: 70px;
+    right: 0;
+  }
+  .personal-entries :is(h3, p, .eyebrow) {
+    margin-right: 78px;
+  }
+  .personal-entries p {
+    min-height: 52px;
+  }
+  .personal-entries button {
+    gap: 6px;
+    padding-inline: 7px;
+  }
+}
+/* Leave the first entry visible alongside the full service record on desktop. */
+@media (min-width: 901px) {
+  .commander-dossier .commander-portrait {
+    height: 224px;
+    margin-bottom: 10px;
+  }
+  .commander-dossier .commander-record {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .commander-dossier .commander-record > div {
+    padding: 12px 0 0;
+  }
+  .commander-dossier .commander-record p {
+    line-height: 1.55;
+  }
+}
+@media (max-width: 700px) {
+  .commander-dossier .commander-record > div {
+    padding: 12px 0;
+  }
+  .commander-dossier .commander-record > div:last-child {
+    padding-bottom: 0;
+  }
+  .commander-dossier .commander-record dd p {
+    margin-bottom: 0;
+  }
+}

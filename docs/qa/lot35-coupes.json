@@ -1,0 +1,981 @@
+{
+  "baseCommit": "b596a85c75dbb6629991523ddfb743116dac66d5",
+  "date": "2026-12-15",
+  "scope": "Attribution, périmètre et consultation des propositions CUT. Statuts de production uniquement.",
+  "environment": {
+    "node": "24.19.0",
+    "playwright": "1.64.1",
+    "chromium": "154.0.8037.57",
+    "vite": "http://127.0.0.1:4335/"
+  },
+  "commands": [
+    "npm run build:universe",
+    "node --test tests/lot35-coupes.test.js tests/continuation-catalogue.test.js tests/continuity-data.test.js",
+    "CUT_QA_DIR=/tmp/g35/cut/test3 node scripts/lot35-coupes-browser.mjs"
+  ],
+  "nativeTestsPassed": 21,
+  "browserChecks": [
+    "Nouvelle partie, premier choix et sauvegarde ME1 avec le module des archives bloqué.",
+    "31 dossiers et 31 contrôles associés, classement, renvoi HTTPS, réserves et proposition exacte.",
+    "Version visible, recherche par auteur et nature, sélection clavier du contrôle lié.",
+    "Fiches sur ordinateur et mobile, sans débordement horizontal.",
+    "Crédits, 12 sources et 7 réserves, période désactivée, aucun combat et sauvegarde inchangée octet pour octet.",
+    "Reprise en jeu, quatre vues du journal et export sans dossier CUT."
+  ],
+  "documentaryReview": "Consultation des douze adresses du catalogue avec curl -L. Les empreintes portent sur le corps de réponse HTTP de cette consultation. Les cinq pièces retenues sont repérées dans le document de revue.",
+  "limits": [
+    "Captures du catalogue avant attribution des validations. Le parcours de campagne couvre le démarrage, la sauvegarde et la reprise.",
+    "Pages publiques et articles consultés uniquement. Aucun média extrait, prototype, fichier de jeu ou ouvrage interactif complet examiné.",
+    "Les cinq contrôles documentaires visent la portée précise des publications citées. Les 23 pistes à vérifier, le renvoi de 2017 et l’écart avec ME4 restent explicitement signalés.",
+    "Aucun nouveau contenu jouable ni reclassement de fait."
+  ],
+  "citations": [
+    {
+      "id": "CUT-ME1",
+      "title": "Mass Effect Cut Content",
+      "url": "https://masseffect.fandom.com/wiki/Mass_Effect_Cut_Content",
+      "effective": "https://masseffect.fandom.com/wiki/Mass_Effect_Cut_Content",
+      "status": 402,
+      "sha256": "35e642f0e1bd426b9d8b0ee0284aefe801873dc13c18819fbeeaf2bf47136664",
+      "result": "Accès refusé. La référence conservée est un index secondaire."
+    },
+    {
+      "id": "CUT-CALESTON",
+      "title": "Caleston (Cut)",
+      "url": "https://masseffect.fandom.com/wiki/Caleston_(Cut)",
+      "effective": "https://masseffect.fandom.com/wiki/Caleston_(Cut)",
+      "status": 402,
+      "sha256": "35e642f0e1bd426b9d8b0ee0284aefe801873dc13c18819fbeeaf2bf47136664",
+      "result": "Accès refusé. La référence conservée est un index secondaire."
+    },
+    {
+      "id": "CUT-ME2",
+      "title": "Mass Effect 2 Cut Content",
+      "url": "https://masseffect.fandom.com/wiki/Mass_Effect_2_Cut_Content",
+      "effective": "https://masseffect.fandom.com/wiki/Mass_Effect_2_Cut_Content",
+      "status": 402,
+      "sha256": "35e642f0e1bd426b9d8b0ee0284aefe801873dc13c18819fbeeaf2bf47136664",
+      "result": "Accès refusé. La référence conservée est un index secondaire."
+    },
+    {
+      "id": "CUT-LEGION",
+      "title": "Legion : Cut Content",
+      "url": "https://masseffect.fandom.com/wiki/Legion",
+      "effective": "https://masseffect.fandom.com/wiki/Legion",
+      "status": 402,
+      "sha256": "35e642f0e1bd426b9d8b0ee0284aefe801873dc13c18819fbeeaf2bf47136664",
+      "result": "Accès refusé. La référence conservée est un index secondaire."
+    },
+    {
+      "id": "CUT-FINAL",
+      "title": "The Final Hours of Mass Effect 3",
+      "url": "https://www.me3finalhours.com/",
+      "effective": "https://www.me3finalhours.com/",
+      "status": 200,
+      "sha256": "a25877a15223825529785feeb7293d0a7667e250ff3a5a43373b36cee99ff3d1",
+      "result": "Pièce web consultée."
+    },
+    {
+      "id": "CUT-ANDERSON",
+      "title": "The Final Hours, chapitre 10",
+      "url": "https://masseffect.fandom.com/wiki/The_Final_Hours_of_Mass_Effect_3/Chapter_10:_The_Darkest_Hours",
+      "effective": "https://masseffect.fandom.com/wiki/The_Final_Hours_of_Mass_Effect_3/Chapter_10:_The_Darkest_Hours",
+      "status": 402,
+      "sha256": "35e642f0e1bd426b9d8b0ee0284aefe801873dc13c18819fbeeaf2bf47136664",
+      "result": "Accès refusé. La référence conservée est un index secondaire."
+    },
+    {
+      "id": "CUT-DARK",
+      "title": "Entretien Karpyshyn rapporté par PC Gamer",
+      "url": "https://www.pcgamer.com/mass-effect-3-series-former-lead-writer-reveals-original-ending-ideas/",
+      "effective": "https://www.pcgamer.com/mass-effect-3-series-former-lead-writer-reveals-original-ending-ideas/",
+      "status": 200,
+      "sha256": "b2ea6fa59bd30d9bfa558d3ccaf8b01ddcb03c562f3524e020838e9f19424035",
+      "result": "Pièce web consultée."
+    },
+    {
+      "id": "CUT-PINNACLE",
+      "title": "Entretien Mac Walters sur Pinnacle Station",
+      "url": "https://www.gamespot.com/articles/why-mass-effects-pinnacle-station-isnt-in-the-legendary-edition/1100-6487087/",
+      "effective": "https://www.gamespot.com/articles/why-mass-effects-pinnacle-station-isnt-in-the-legendary-edition/1100-6487087/",
+      "status": 200,
+      "sha256": "9e223923c542f534109b21e4e9a5deaf7bf4c8ae9769adb6fa8e12d997173533",
+      "result": "Pièce web consultée."
+    },
+    {
+      "id": "CUT-ARK",
+      "title": "BioWare : Andromeda update",
+      "url": "https://blog.bioware.com/2017/08/19/mass-effect-andromeda/",
+      "effective": "https://www.ea.com/news/bioware-update",
+      "status": 200,
+      "sha256": "3be48faed1e55eaf64f2a20b69935a487d800f842f6b2e27ba8f01ed6938021d",
+      "result": "Redirection vers une autre actualité. La pièce de 2017 reste à retrouver."
+    },
+    {
+      "id": "CUT-JACK",
+      "title": "Témoignage Brian Kindregan sur Jack",
+      "url": "https://www.gamespot.com/articles/mass-effect-2s-jack-was-supposed-to-be-pansexual-until-fox-news-got-in-the-way/1100-6486662/",
+      "effective": "https://www.gamespot.com/articles/mass-effect-2s-jack-was-supposed-to-be-pansexual-until-fox-news-got-in-the-way/1100-6486662/",
+      "status": 200,
+      "sha256": "4b45565a4611e2d4c962dbf765f3cf2cbf0365273a62db9fcc1e16b298263792",
+      "result": "Pièce web consultée."
+    },
+    {
+      "id": "CUT-INDOC",
+      "title": "Témoignage Chris Hepler sur l’endoctrinement",
+      "url": "https://www.gamesradar.com/mass-effect-3s-indoctrination-fan-theory-is-incorrect-but-the-devs-love-it/",
+      "effective": "https://www.gamesradar.com/mass-effect-3s-indoctrination-fan-theory-is-incorrect-but-the-devs-love-it/",
+      "status": 200,
+      "sha256": "2ee0500d755aa876b2ffdf024f4f624430747f01f6ed901ed46a3af98d296f4b",
+      "result": "Réponse rapportée de Chris Hepler. Aucun audit exhaustif des branches de production."
+    },
+    {
+      "id": "CUT-STOP",
+      "title": "EA : arrêt du prochain Mass Effect",
+      "url": "https://www.ea.com/news/building-eas-next-chapter",
+      "effective": "https://www.ea.com/news/building-eas-next-chapter",
+      "status": 200,
+      "sha256": "42460c54916d36f48d63d9e98bc982cea7aa3428540cce4f208339b1304d5d96",
+      "result": "Page reçue. L’écart de classement entre les dossiers CUT et ME4 reste signalé, sans arbitrage dans ce lot."
+    }
+  ],
+  "sha256": {
+    "src/cut-archive.js": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710",
+    "src/continuation-catalogue.js": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176",
+    "src/cut-archive.css": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b",
+    "src/continuation-catalogue.css": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27",
+    "scripts/lot35-coupes-integrity.mjs": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4",
+    "scripts/build-universe-runtime.mjs": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8",
+    "tests/lot35-coupes.test.js": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d",
+    "scripts/lot35-coupes-browser.mjs": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a",
+    "docs/lot35/qa/coupes-browser.json": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c",
+    "docs/lot35/coupes.md": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50",
+    "docs/lot35/qa/coupes-misery.png": "1da1c946cd25f7a792383509fd8de67b9759d8588e9b5acade8a63f68a164244",
+    "docs/lot35/qa/coupes-chandana.png": "3f6c5acb74f60e8501ee431b7a28942877fbf6e48269feded1479db9b227b89a",
+    "docs/lot35/qa/coupes-pinnacle.png": "cd42d37365bf3dc8c89f48631ba12a3099b4829d4d89a68b2cb6dadc1e6089bb",
+    "scripts/lot35-coupes-review.mjs": "1601adf30b1fdbfafdc125a3345eab64e6f876bade490d63cf729701fb96ac30",
+    "src/continuity-data.js": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+  },
+  "checks": [
+    {
+      "id": "CUT-CASE-MISERY",
+      "nature": "À vérifier",
+      "exactDescription": "Hub coupé signalé.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME1",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Il manque un plan attribué à Misery. On ignore comment cet avant-poste aurait été organisé.",
+      "observation": "Misery · CUT-ME1 · Piste à vérifier. Il manque un plan attribué à Misery. On ignore comment cet avant-poste aurait été organisé. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md",
+        "docs/lot35/qa/coupes-misery.png"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-GLOBAL1",
+      "nature": "À vérifier",
+      "exactDescription": "Piste de mission inutilisée.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME1",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Aucun journal de mission contrôlé ne précise le sort des sujets biotiques.",
+      "observation": "Global Plot 1 · CUT-ME1 · Piste à vérifier. Aucun journal de mission contrôlé ne précise le sort des sujets biotiques. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-GLOBAL2",
+      "nature": "À vérifier",
+      "exactDescription": "Piste de mission inutilisée.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME1",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Le rôle du système automatisé reste à retrouver dans un document de mission.",
+      "observation": "Global Plot 2 · CUT-ME1 · Piste à vérifier. Le rôle du système automatisé reste à retrouver dans un document de mission. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-GLOBAL3",
+      "nature": "À vérifier",
+      "exactDescription": "Piste de conflit hanar/lystheni.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME1",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Les parties au conflit et les issues de la médiation restent à documenter.",
+      "observation": "Global Plot 3 · CUT-ME1 · Piste à vérifier. Les parties au conflit et les issues de la médiation restent à documenter. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-REFINERY",
+      "nature": "À vérifier",
+      "exactDescription": "Affectation coupée répertoriée.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-CALESTON",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Le nombre de réparations et leur ordre ne sont étayés par aucun plan contrôlé.",
+      "observation": "Caleston: Reactivate Production · CUT-CALESTON · Piste à vérifier. Le nombre de réparations et leur ordre ne sont étayés par aucun plan contrôlé. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-GANGS",
+      "nature": "À vérifier",
+      "exactDescription": "Mission coupée répertoriée.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-CALESTON",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Il manque un déroulé attribué à cette enquête. La composition des groupes reste incertaine.",
+      "observation": "Caleston: Last Man Standing · CUT-CALESTON · Piste à vérifier. Il manque un déroulé attribué à cette enquête. La composition des groupes reste incertaine. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-MARS",
+      "nature": "À vérifier",
+      "exactDescription": "Projet de DLC répertorié.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME1",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Cette piste de DLC pour ME1 est distincte de la mission de Mars publiée dans ME3. Son plan reste inconnu.",
+      "observation": "Projet DLC Mars · CUT-ME1 · Piste à vérifier. Cette piste de DLC pour ME1 est distincte de la mission de Mars publiée dans ME3. Son plan reste inconnu. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-BRAIN",
+      "nature": "À vérifier",
+      "exactDescription": "Projet de DLC répertorié.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME1",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "La place de Cerberus dans ce projet de DLC reste à établir sur une version datée.",
+      "observation": "Cerberus Brainchild · CUT-ME1 · Piste à vérifier. La place de Cerberus dans ce projet de DLC reste à établir sur une version datée. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-CORP",
+      "nature": "À vérifier",
+      "exactDescription": "Nom de travail de DLC répertorié.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME1",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Un nom de travail ne renseigne ni sur les sociétés en cause ni sur le déroulé de la mission.",
+      "observation": "Evil Corp · CUT-ME1 · Piste à vérifier. Un nom de travail ne renseigne ni sur les sociétés en cause ni sur le déroulé de la mission. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-X57",
+      "nature": "À vérifier",
+      "exactDescription": "Version antérieure à X57.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME1",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Il manque une version antérieure datée pour comparer ses objectifs avec ceux du DLC publié.",
+      "observation": "UNC: Bring Down the Sky · CUT-ME1 · Piste à vérifier. Il manque une version antérieure datée pour comparer ses objectifs avec ceux du DLC publié. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-INTERRUPT",
+      "nature": "À vérifier",
+      "exactDescription": "Mécanique ancienne signalée.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME1",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "On ne connaît ni les commandes ni la fenêtre de réponse de cet essai de dialogue.",
+      "observation": "Interruptions de ME1 · CUT-ME1 · Piste à vérifier. On ne connaît ni les commandes ni la fenêtre de réponse de cet essai de dialogue. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-ROUT",
+      "nature": "À vérifier",
+      "exactDescription": "Talent inutilisé répertorié.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME1",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Aucune définition de talent contrôlée ne confirme un effet sur le moral.",
+      "observation": "Rout · CUT-ME1 · Piste à vérifier. Aucune définition de talent contrôlée ne confirme un effet sur le moral. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-CAMO",
+      "nature": "À vérifier",
+      "exactDescription": "Talent inutilisé répertorié.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME1",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "La durée et les effets du camouflage restent à vérifier sur une version de ME1.",
+      "observation": "Camouflage de ME1 · CUT-ME1 · Piste à vérifier. La durée et les effets du camouflage restent à vérifier sur une version de ME1. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-LILITH",
+      "nature": "À vérifier",
+      "exactDescription": "Séquence envisagée signalée.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME2",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Aucune séquence contrôlée ne précise quelles actions civiles auraient été jouables à Horizon.",
+      "observation": "Lilith jouable à Horizon · CUT-ME2 · Piste à vérifier. Aucune séquence contrôlée ne précise quelles actions civiles auraient été jouables à Horizon. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-CHANDANA",
+      "nature": "À vérifier",
+      "exactDescription": "Affrontement coupé signalé.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME2",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Il manque un document de rencontre ou une séquence datée. Les phases du combat restent inconnues.",
+      "observation": "Dr Chandana comme boss · CUT-ME2 · Piste à vérifier. Il manque un document de rencontre ou une séquence datée. Les phases du combat restent inconnues. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md",
+        "docs/lot35/qa/coupes-chandana.png"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-KASUMI",
+      "nature": "À vérifier",
+      "exactDescription": "Variante de recrutement signalée.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME2",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Il manque un tracé daté du recrutement sur Illium. Le passage par les toits reste hypothétique.",
+      "observation": "Recrutement de Kasumi sur Illium · CUT-ME2 · Piste à vérifier. Il manque un tracé daté du recrutement sur Illium. Le passage par les toits reste hypothétique. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-ZAEED",
+      "nature": "À vérifier",
+      "exactDescription": "Variante de recrutement signalée.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME2",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Le lieu exact de la rencontre sur Korlus et le trajet d’extraction restent à documenter.",
+      "observation": "Recrutement de Zaeed sur Korlus · CUT-ME2 · Piste à vérifier. Le lieu exact de la rencontre sur Korlus et le trajet d’extraction restent à documenter. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-NIKET",
+      "nature": "À vérifier",
+      "exactDescription": "Issue inutilisée suggérée par données.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME2",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Il manque une branche de dialogue datée et ses conditions. Une réplique isolée ne prouverait pas une issue jouable.",
+      "observation": "Niket peut survivre · CUT-ME2 · Piste à vérifier. Il manque une branche de dialogue datée et ses conditions. Une réplique isolée ne prouverait pas une issue jouable. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-MORDINGRUNT",
+      "nature": "À vérifier",
+      "exactDescription": "Échange abandonné signalé.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME2",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Il manque une scène attribuable à une version précise. Les paroles et les conséquences restent inconnues.",
+      "observation": "Confrontation Mordin et Grunt · CUT-ME2 · Piste à vérifier. Il manque une scène attribuable à une version précise. Les paroles et les conséquences restent inconnues. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-MAKO",
+      "nature": "À vérifier",
+      "exactDescription": "Présence envisagée répertoriée.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ME2",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "La présence d’un véhicule dans un inventaire ne prouverait pas une phase de conduite jouable.",
+      "observation": "Mako dans ME2 · CUT-ME2 · Piste à vérifier. La présence d’un véhicule dans un inventaire ne prouverait pas une phase de conduite jouable. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-JACK",
+      "nature": "Concept abandonné",
+      "exactDescription": "Restriction tardive décrite par son scénariste.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-JACK",
+      "locator": "GameSpot · Ty Galiz-Rowe, 22 janvier 2021 · passage sur Brian Kindregan et la conception de la romance.",
+      "limit": "Le témoignage rapporté décrit une orientation envisagée. Il ne permet pas de restituer une branche complète.",
+      "observation": "Romance de Jack et Shepard féminin · CUT-JACK · Intention rapportée. Le témoignage rapporté décrit une orientation envisagée. Il ne permet pas de restituer une branche complète. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-QA-JACK",
+      "nature": "Extrapolation",
+      "exactDescription": "Tâche de contrôle de provenance.",
+      "exactCriterion": "Le registre contient référence précise, pièce contrôlée, conclusion et limites.",
+      "source": "CUT-JACK",
+      "locator": "GameSpot · Ty Galiz-Rowe, 22 janvier 2021 · passage sur Brian Kindregan et la conception de la romance.",
+      "limit": "Article de presse consulté. Entretien intégral, scripts et variantes de développement non examinés.",
+      "observation": "GameSpot · Ty Galiz-Rowe, 22 janvier 2021 · passage sur Brian Kindregan et la conception de la romance. Le témoignage rapporté décrit une évolution de la conception de la romance. Les scènes de la branche proposée seraient originales. Article de presse consulté. Entretien intégral, scripts et variantes de développement non examinés.",
+      "conclusion": "Le témoignage rapporté décrit une évolution de la conception de la romance. Les scènes de la branche proposée seraient originales.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-QA-DARK",
+      "nature": "Extrapolation",
+      "exactDescription": "Tâche de contrôle de provenance.",
+      "exactCriterion": "Le registre contient référence précise, pièce contrôlée, conclusion et limites.",
+      "source": "CUT-DARK",
+      "locator": "PC Gamer · Phil Savage, 20 juin 2013 · passage sur l’entretien de Drew Karpyshyn avec VGS.",
+      "limit": "Article de presse consulté. Entretien intégral et éventuelles versions de travail non examinés.",
+      "observation": "PC Gamer · Phil Savage, 20 juin 2013 · passage sur l’entretien de Drew Karpyshyn avec VGS. Le récit publié de l’entretien décrit une piste peu développée. Un scénario stellaire distinct serait une création du projet. Article de presse consulté. Entretien intégral et éventuelles versions de travail non examinés.",
+      "conclusion": "Le récit publié de l’entretien décrit une piste peu développée. Un scénario stellaire distinct serait une création du projet.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-QA-TIM",
+      "nature": "Extrapolation",
+      "exactDescription": "Tâche de contrôle de provenance.",
+      "exactCriterion": "Le registre contient référence précise, pièce contrôlée, conclusion et limites.",
+      "source": "CUT-FINAL",
+      "locator": "The Final Hours · notice publique de Geoff Keighley, quatrième élément de la liste des révélations.",
+      "limit": "Présentation web uniquement. Phases et règles non examinées. Date de révision absente de la notice.",
+      "observation": "The Final Hours · notice publique de Geoff Keighley, quatrième élément de la liste des révélations. La notice décrit un combat écarté. La simulation proposée reste extérieure au contenu publié. Présentation web uniquement. Phases et règles non examinées. Date de révision absente de la notice.",
+      "conclusion": "La notice décrit un combat écarté. La simulation proposée reste extérieure au contenu publié.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-TEAM",
+      "nature": "Concept abandonné",
+      "exactDescription": "Prototype FPS non terminé.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-FINAL",
+      "locator": "The Final Hours · notice publique de Geoff Keighley, deuxième élément de la liste des révélations.",
+      "limit": "La notice mentionne un prototype en vue subjective. Ses cartes et ses règles restent hors du périmètre vérifié.",
+      "observation": "Mass Effect Team Assault · CUT-FINAL · Prototype inachevé. La notice mentionne un prototype en vue subjective. Ses cartes et ses règles restent hors du périmètre vérifié. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-QA-TEAM",
+      "nature": "Extrapolation",
+      "exactDescription": "Tâche de contrôle de provenance.",
+      "exactCriterion": "Le registre contient référence précise, pièce contrôlée, conclusion et limites.",
+      "source": "CUT-FINAL",
+      "locator": "The Final Hours · notice publique de Geoff Keighley, deuxième élément de la liste des révélations.",
+      "limit": "Présentation web uniquement. Pas de prototype ni d’ouvrage interactif consulté. Date de révision absente de la notice.",
+      "observation": "The Final Hours · notice publique de Geoff Keighley, deuxième élément de la liste des révélations. La notice décrit un prototype en vue subjective inachevé. Le projet d’arène ne reproduit aucun mode vérifié. Présentation web uniquement. Pas de prototype ni d’ouvrage interactif consulté. Date de révision absente de la notice.",
+      "conclusion": "La notice décrit un prototype en vue subjective inachevé. Le projet d’arène ne reproduit aucun mode vérifié.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-ANDERSON",
+      "nature": "À vérifier",
+      "exactDescription": "Raccourcissement attribué à Mac Walters par une transcription secondaire à contrôler.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-ANDERSON",
+      "locator": "Source secondaire. La page était inaccessible lors du dernier contrôle.",
+      "limit": "Il manque la vidéo originale du chapitre 10. La transcription ne permet pas de dater les coupes au montage.",
+      "observation": "Scène finale d’Anderson raccourcie · CUT-ANDERSON · Piste à vérifier. Il manque la vidéo originale du chapitre 10. La transcription ne permet pas de dater les coupes au montage. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-PINNACLE",
+      "nature": "Établi",
+      "exactDescription": "DLC publié absent du remaster.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-PINNACLE",
+      "locator": "GameSpot · Steve Watts, 3 février 2021 · entretien avec Mac Walters, passage sur les données corrompues.",
+      "limit": "Le DLC est sorti dans l’édition d’origine. Son absence du remaster ne permet pas de le classer parmi les prototypes abandonnés.",
+      "observation": "Pinnacle Station dans Legendary Edition · CUT-PINNACLE · Différence entre éditions. Le DLC est sorti dans l’édition d’origine. Son absence du remaster ne permet pas de le classer parmi les prototypes abandonnés. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md",
+        "docs/lot35/qa/coupes-pinnacle.png"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-QA-PINNACLE",
+      "nature": "Extrapolation",
+      "exactDescription": "Tâche de contrôle de provenance.",
+      "exactCriterion": "Le registre contient référence précise, pièce contrôlée, conclusion et limites.",
+      "source": "CUT-PINNACLE",
+      "locator": "GameSpot · Steve Watts, 3 février 2021 · entretien avec Mac Walters, passage sur les données corrompues.",
+      "limit": "Aucun contrôle des fichiers originaux ou des règles de l’arène.",
+      "observation": "GameSpot · Steve Watts, 3 février 2021 · entretien avec Mac Walters, passage sur les données corrompues. L’entretien justifie la distinction entre le DLC publié et son omission du remaster. La liste d’épreuves envisagée reste une adaptation du projet. Aucun contrôle des fichiers originaux ou des règles de l’arène.",
+      "conclusion": "L’entretien justifie la distinction entre le DLC publié et son omission du remaster. La liste d’épreuves envisagée reste une adaptation du projet.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md",
+        "docs/lot35/qa/coupes-pinnacle.png"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CASE-ME4",
+      "nature": "Établi",
+      "exactDescription": "Arrêt annoncé le 21/10/2026.",
+      "exactCriterion": "La fiche cite une provenance et ne présente pas sa reconstruction comme un contenu final officiel.",
+      "source": "CUT-STOP",
+      "locator": "Le dossier ME4 conserve cette mention à vérifier, hors continuité.",
+      "limit": "La mention « Établi » appartient au catalogue historique. Le dossier ME4 laisse cette annonce à vérifier. Aucun scénario ni contenu inédit ne peut en être déduit.",
+      "observation": "Annulation du prochain projet · CUT-STOP · Classement contesté. La mention « Établi » appartient au catalogue historique. Le dossier ME4 laisse cette annonce à vérifier. Aucun scénario ni contenu inédit ne peut en être déduit. La proposition du projet est isolée comme non officielle.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/cut-archive.css",
+        "src/continuation-catalogue.css",
+        "scripts/lot35-coupes-integrity.mjs",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-QA-SCOPE",
+      "nature": "Extrapolation",
+      "exactDescription": "Contrôle de publication.",
+      "exactCriterion": "Aucune scène créée ne devient un fait officiel dans le journal ou les crédits.",
+      "observation": "Les crédits distinguent l’adaptation non officielle des douze références. Les quatre vues du journal de la nouvelle partie et son export ne contiennent aucun dossier CUT. La sauvegarde reste identique après consultation.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/continuity-data.js",
+        "scripts/lot35-coupes-integrity.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CNT-FLAGS",
+      "nature": "Extrapolation",
+      "exactDescription": "Contrat de continuité proposé.",
+      "exactCriterion": "Le jeu de base peut démarrer sans ce module.",
+      "observation": "Nouvelle campagne, première réponse et sauvegarde avec le chargement du module des archives bloqué. Aucune requête vers ce module. Reprise en jeu après consultation.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/continuity-data.js",
+        "scripts/lot35-coupes-integrity.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "CUT-CNT-SCOPE",
+      "nature": "Extrapolation",
+      "exactDescription": "Règle de continuité du catalogue.",
+      "exactCriterion": "Le joueur sait quelle version de l’histoire est sélectionnée.",
+      "observation": "Le catalogue précise la campagne de référence ME1, signale que toutes les variantes sont inactives et conserve le verrou de période dans les Chroniques.",
+      "implementationPaths": [
+        "src/cut-archive.js",
+        "src/continuation-catalogue.js",
+        "src/continuity-data.js",
+        "scripts/lot35-coupes-integrity.mjs"
+      ],
+      "evidence": [
+        "tests/lot35-coupes.test.js",
+        "scripts/lot35-coupes-browser.mjs",
+        "docs/lot35/qa/coupes-browser.json",
+        "docs/lot35/coupes.md"
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true
+}

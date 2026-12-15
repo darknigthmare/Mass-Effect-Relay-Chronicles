@@ -24,7 +24,9 @@ export function renderNarrativeSummary(state) {
 
 function shortcutLabel(bond) {
   if (bond.status === 'away') return 'En mission';
-  if (bond.actions.length && bond.stage === 'invited') return 'Réponse attendue';
+  if (bond.actions.some(action => action.id === 'choose')) return 'Décision à trois';
+  if (bond.actions.some(action => action.id === 'confide')) return 'Déclaration possible';
+  if (bond.actions.some(action => action.id === 'accept')) return 'Réponse attendue';
   if (bond.actions.some(action => action.id === 'invite')) return 'Invitation possible';
   if (bond.actions.some(action => action.id === 'befriend')) return 'Amitié à proposer';
   return bond.label;
@@ -58,8 +60,9 @@ function bondHistory({ history }) {
 function sharedBond(companion, bond, editable) {
   if (!bond) return '';
   const id = esc(companion.id);
+  const dispute = bond.actions.some(action => action.id === 'choose');
   const actions = bond.actions.map(action => `<button type="button" class="secondary" data-do="companion-bond"
-    data-id="${id}" data-bond-action="${esc(action.id)}" aria-describedby="bond-title-${id} bond-state-${id}" aria-haspopup="dialog">${esc(action.label)}</button>`);
+    data-id="${id}" data-bond-action="${esc(action.id)}"${action.other ? ` data-bond-other="${esc(action.other)}"` : ''} aria-describedby="bond-title-${id} bond-state-${id}" aria-haspopup="dialog">${esc(action.label)}</button>`);
   if (editable && bond.status === 'available' && !companion.exchanges.length) {
     actions.push(`<button type="button" class="secondary" data-do="companion-link" data-bond-target="talk" data-id="${id}" aria-haspopup="dialog">
       Parler à ${esc(companion.name)}</button>`);
@@ -69,6 +72,7 @@ function sharedBond(companion, bond, editable) {
     <h4 id="bond-state-${id}">${esc(bond.label)}</h4>
     ${bondHistory(bond)}
     ${bond.reason ? `<p class="bond-reason">${esc(bond.reason)}</p>` : ''}
+    ${dispute ? '<p class="bond-decision">Une seule invitation peut rester ouverte. Vous pourrez ensuite l’accepter ou la refuser en tête à tête.</p>' : ''}
     ${actions.length ? `<div class="bond-actions">${actions.join('')}</div>` : ''}
   </section>`;
 }
@@ -129,6 +133,9 @@ function focusCard(doc, id, choice) {
 function consequence(action) {
   if (action === 'stay-friends' || action === 'decline')
     return 'Votre lien restera amical jusqu’à la fin de la campagne.';
+  if (action === 'confide') return 'Vous devrez décider à trois avant de répondre à l’invitation.';
+  if (action === 'choose' || action === 'yield') return 'L’autre lien restera amical. Vous garderez le choix de former un couple.';
+  if (action === 'neither') return 'Ces deux liens resteront amicaux jusqu’à la fin de la campagne.';
   if (action === 'end') return 'Cette rupture sera définitive.';
   if (action === 'invite') return 'Vous pourrez encore accepter ou refuser de former un couple.';
 }
@@ -137,7 +144,8 @@ function consequence(action) {
 // accidental repeat cannot acknowledge it. Recheck eligibility on commit.
 export function handleCompanionBond(state, button, { speak, openScreen, autosave, toast }) {
   const { id, bondAction, bondTarget } = button.dataset;
-  const companion = getCompanionRelations(state).find(item => item.id === id);
+  const companions = getCompanionRelations(state);
+  const companion = companions.find(item => item.id === id);
   if (!companion) return;
   const doc = button.ownerDocument;
   const bond = getCompanionBond(state, id, { editable: true });
@@ -153,28 +161,46 @@ export function handleCompanionBond(state, button, { speak, openScreen, autosave
     return;
   }
   const action = bond.actions.find(item => item.id === bondAction);
-  if (!action) return toast('Cet échange est indisponible.', true);
+  if (!action || action.other !== button.dataset.bondOther) return toast('Cet échange est indisponible.', true);
   const context = { conversationId: id, topicId: 'bond-' + action.id };
-  let answered = false;
+  const other = action.other && companions.find(item => item.id === action.other);
+  const shared = other && action.id !== 'confide';
+  let answered = false, returnTo = id;
   function resume() {
     answered = true;
     openScreen('squad');
-    focusCard(doc, id, action.id);
+    focusCard(doc, returnTo, action.id);
   }
   function confirm() {
     if (answered) return;
     answered = true;
+    if (other && !getCompanionBond(state, id, { editable: true })?.actions.some(item =>
+      item.id === action.id && item.other === other.id)) {
+      resume();
+      return toast('Cette discussion n’est plus possible.', true);
+    }
     const result = changeCompanionBond(state, id, action.id);
     if (!result.ok) {
       resume();
       return toast(result.reason, true);
     }
     if (!autosave()) toast('Lien enregistré pour cette session. La sauvegarde locale a échoué.', true);
-    speak(companion.name, result.response, [
-      { label: 'Retour au commando.', conversationEnd: true, blockedExit: true, run: resume },
-    ], id, { ...context, replyId: action.id });
+    const back = { label: 'Retour au commando.', conversationEnd: true, blockedExit: true, run: resume };
+    if (action.id === 'yield') returnTo = other.id;
+    const recorded = state.companionBonds;
+    function hearOther() {
+      const reply = getCompanionBond(state, other.id);
+      if (recorded !== state.companionBonds || reply?.status !== 'available') return resume();
+      const last = reply.history.at(-1);
+      speak(other.name, last.response, [back], other.id, {
+        conversationId: other.id, topicId: 'bond-' + last.id, replyId: last.id,
+      });
+    }
+    const next = shared ? { label: 'Écouter ' + other.name, replyId: 'listen', run: hearOther } : back;
+    speak(companion.name, result.response, [next], id, { ...context, replyId: action.id });
   }
-  speak('Shepard · ' + companion.name, action.prompt, [
+  const speaker = shared ? companion.name + ' · ' + other.name : companion.name;
+  speak('Shepard · ' + speaker, action.prompt, [
     { label: 'Pas maintenant.', conversationBack: true, blockedExit: true, run: resume },
     { label: action.label, replyId: action.id, consequence: consequence(action.id), run: confirm },
   ], 'shepard', context);

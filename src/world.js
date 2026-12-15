@@ -1,4 +1,4 @@
-import { syncEncounterMotion, cueEncounterMotion, advanceEncounterMotion, applyEncounterPose } from './encounter-motion.js';
+import { commanderRecoveryPose, syncEncounterMotion, cueEncounterMotion, advanceEncounterMotion, applyEncounterPose } from './encounter-motion.js';
 import { createEncounterStage } from './encounter-stage.js';
 import { fitCommanderWalk, fitCrewCrop } from './world-sprite-scale.js';
 import { getTacticalPosition } from './tactical-positions.js';
@@ -1370,10 +1370,10 @@ export class WorldView {
     const material = actor.body.material, source = material.map.userData?.relayCustomizationSource || material.map;
     const customization = this.commanderCustomization || initialCustomization(this.commanderAppearance);
     material.userData.commanderCustomization = customization;
-    const inCombat = this.mode === 'combat';
+    const inCombat = this.mode === 'combat' || actor.recoveryTime !== undefined;
     if (!hasVisualCustomization(customization, this.commanderAppearance, inCombat)) { material.map = source; return; }
     if (typeof document === 'undefined' || !source.image?.width || !source.image?.height) return;
-    const direction = actor.state ? 'front' : actor.walkDirection || 'front';
+    const direction = actor.state || inCombat ? 'front' : actor.walkDirection || 'front';
     const rect = [
       Math.round(source.offset.x * source.image.width),
       Math.round((1 - source.offset.y - source.repeat.y) * source.image.height),
@@ -1488,6 +1488,28 @@ export class WorldView {
     const actor = { id, key, enemy, group, body, shadow, statusShell, height, alive: true, poseTime: 0, lastHp: null, lastShield: null };
     this._applyCommanderCustomization(actor);
     parent.add(group); return actor;
+  }
+
+  startCommanderRecovery() {
+    const actor = this.actors.find(actor => actor.id === 'shepard');
+    if (actor && !this.battle && !this.isVehicleMounted()) actor.recoveryTime = 0;
+  }
+
+  _recoverCommander(actor, dt, moving) {
+    if (actor.recoveryTime === undefined) return false;
+    const pose = commanderRecoveryPose(actor.recoveryTime, this.visualAccessibility);
+    if (pose && !moving && actor.group.visible && !this.battle) {
+      const frame = this._combatAnimationConfig(actor)?.frames?.[pose];
+      if (this._applyAnimationFrame(actor, `combat-${actor.key}`, frame)) {
+        actor.recoveryTime += dt;
+        return true;
+      }
+    }
+    actor.recoveryTime = undefined;
+    actor.animationFrame = null;
+    actor.body.position.x = actor.body.position.z = 0;
+    actor.body.scale.set(1, 1, 1);
+    return false;
   }
 
   setParty(party = []) {
@@ -2198,6 +2220,10 @@ export class WorldView {
       this._groundActor(actor);
       actor.body.rotation.y = facing; actor.body.position.y = actor.height / 2 + .05 + (actorMoving ? Math.abs(Math.sin(this.time * 10 - index)) * .065 : (policy?.ambientPulse===false?0:Math.sin(this.time * 1.8 + index) * .016));
       actor.body.rotation.z = actorMoving ? Math.sin(this.time * 10 - index) * .018 : 0;
+      if (this._recoverCommander(actor, dt, actorMoving)) {
+        updateCarriedWeapon(actor, null);
+        return;
+      }
       let walkingFrame = this._animateCharacter(actor, actorMoving, movementX, movementZ);
       if (!walkingFrame && actor.key === 'shepard' && this.atlases.walk && this.walkConfig) {
         walkingFrame = actorMoving || this.commanderWeapon !== undefined;
@@ -2249,8 +2275,10 @@ export class WorldView {
       if (combatConfig) {
         if (!actor.alive) { actor.combatPose = null; actor.combatPoseTime = 0; }
         else actor.combatPoseTime = Math.max(0, (actor.combatPoseTime || 0) - dt);
-        const pose = !actor.alive ? 'down' : actor.combatPoseTime > 0 ? actor.combatPose || 'aim' : 'aim';
-        if (!this._applyAnimationFrame(actor, `combat-${actor.key}`, combatConfig.frames?.[pose], { cover: actor.alive && actor.state?.cover })) {
+        const recovery = actor.id === 'shepard' && motion?.pose === 'recover'
+          ? commanderRecoveryPose(motion.lifeTime, policy, this.battle.staging) : null;
+        const pose = !actor.alive ? 'down' : actor.combatPoseTime > 0 ? actor.combatPose || 'aim' : recovery || 'aim';
+        if (!this._applyAnimationFrame(actor, `combat-${actor.key}`, combatConfig.frames?.[pose], { cover: actor.alive && !recovery && actor.state?.cover })) {
           // Keep a complete, correctly scaled actor while its atlas is loading,
           // or if a frame is unavailable; never retain the preceding pose's crop.
           this._fallbackCombatFrame(actor);

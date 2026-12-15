@@ -1,3 +1,8 @@
+import { personalPortrait, renderPersonalPanel, openPersonalLog } from './shepard-panel.js';
+import './shepard-panel.css';
+import { renderJenkinsService, openJenkinsService } from './jenkins-service.js';
+import { renderDecisionReport, missionLogText } from './decision-report.js';
+import './decision-report.css';
 import { recordExpedition } from './state.js';
 import { expeditionAt, expeditionFinished } from './expeditions.js';
 import { EDEN_QUAY, edenQuayPOIs, renderQuayJournal } from './eden-quay.js';
@@ -300,7 +305,7 @@ function dismissScreen(){
 }
 function applySettings(){const s=activeSettings();if(battle?.staging)battle.staging.reducedMotion=s.reducedMotion||matchMedia('(prefers-reduced-motion: reduce)').matches;audio.setEnabled(s.sound);audio.setVolume(s.volume);document.body.classList.toggle('reduced-motion',!!s.reducedMotion);document.body.classList.toggle('large-text',!!s.largeText);displayAccessibility?.applyCampaignSettings(s);}
 function autosave(notify=false){if(!state||battle||inChronicles())return false;state.position=world.getPosition();const ok=saveTo(localStorage,state);if(notify)toast(ok?'Progression sauvegardée.':'La sauvegarde locale a échoué. Exportez votre progression.',!ok);return ok;}
-function openScreen(name){simulationClock.reset(performance.now());ui.previous=ui.screen;ui.screen=name;audio.play('ui');syncMode();renderScreen();}
+function openScreen(name,previous=ui.screen){simulationClock.reset(performance.now());ui.previous=previous;ui.screen=name;audio.play('ui');syncMode();renderScreen();}
 function closeScreen(){simulationClock.reset(performance.now());if(ui.screen==='customization'){closeCustomization();return;}ui.screen=null;ui.dialogue=null;$('#overlay').innerHTML='';syncMode();renderHUD();}
 function customizationBase(){return ui.customCreation?ui.customizationBase:state;}
 function openCustomization(creation=false){
@@ -620,6 +625,7 @@ function renderScreen(){
   else $('#overlay').innerHTML=html;
   syncMode();
   if(ui.screen==='dialogue-break')$('[data-do="dialogue-resume"]')?.focus({preventScroll:true});
+  if(ui.screen==='dossier')paintCustomizationPreview($('#overlay'),state,{customCompare:true});
   if(ui.screen==='customization')paintCustomizationPreview($('#overlay'),customizationBase(),ui);
 }
 function commanderField(id,label,choices,value){
@@ -648,14 +654,15 @@ function newGameScreen(){
     </div>`, `<span class="small">${loadFrom(localStorage)?'Commencer remplacera la sauvegarde automatique.':'Déplacements : ZQSD / WASD / flèches · interaction : E'}</span><button class="primary" data-do="begin">Commencer l’aventure →</button>`, 'commander-creation');
 }
 function commanderScreen(){
+  const portrait=personalPortrait(state,'record-face');
   const appearance=COMMANDER_APPEARANCES[state.appearance],origin=ORIGINS[state.origin],profile=PSYCHOLOGICAL_PROFILES[state.psychologicalProfile];
   return screen('Dossier Shepard','Archives personnelles · Alliance',`
     <div class="commander-dossier">
-      <div><div class="crew-art commander-portrait" role="img" aria-label="Portrait de ${esc(state.name)}" style="${state.appearance==='female'?'background-image:none':portraitStyle('shepard')}">${commanderArt(state.appearance)}</div><span class="pill teal">${esc(appearance.name)}</span></div>
+      <div><div class="crew-art commander-portrait" role="img" aria-label="Portrait de ${esc(state.name)}" style="${portrait||state.appearance==='female'?'background-image:none':portraitStyle('shepard')}">${portrait||commanderArt(state.appearance)}</div><span class="pill teal">${esc(appearance.name)}</span></div>
       <div><div class="eyebrow">${commanderRank()}</div><h3 class="commander-name">${esc(state.name)}</h3><p class="brief-copy">${esc(CLASSES[state.classId].name)} · Niveau ${Math.floor(state.xp/300)+1}</p>
         <dl class="commander-record"><div><dt>Origine</dt><dd><strong>${esc(origin.name)}</strong><p>${esc(origin.description)}</p></dd></div><div><dt>Profil psychologique</dt><dd><strong>${esc(profile.name)}</strong><p>${esc(profile.description)}</p></dd></div></dl>
       </div>
-    </div>`, `<button class="secondary" data-do="customization" ${battle?'disabled':''}>Personnaliser Shepard</button><button class="secondary" data-do="dossier-back">${ui.previous==='squad'?'Retour au commando':'Retour à la pause'}</button>`);
+    </div>${renderPersonalPanel(state,!!battle)}`, `<button class="secondary" data-do="customization" ${battle?'disabled':''}>Personnaliser Shepard</button><button class="secondary" data-do="dossier-back">${ui.previous==='squad'?'Retour au commando':'Retour à la pause'}</button>`);
 }
 const manualDate = value => new Intl.DateTimeFormat('fr-FR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Europe/Paris',timeZoneName:'short'}).format(new Date(value));
 const manualDefaultName = () => `${WORLD_ZONES[state.zone].label} · ${manualDate(new Date())}`;
@@ -745,6 +752,7 @@ function crewUnavailableReason(id){
   return '';
 }
 function squadScreen(){
+  const landing=!state.flags.jenkinsLost&&state.party.includes('jenkins');
   const editable=state.zone==='normandy'&&!battle;
   const cards=Object.values(CREW).filter(c=>!['shepard','jenkins'].includes(c.id)).map(c=>{
     const reason=crewUnavailableReason(c.id),selected=ui.selectedCrew.includes(c.id)&&!reason;
@@ -756,13 +764,13 @@ function squadScreen(){
   }).join('');
   const canConfirm=editable&&ui.selectedCrew.length===2&&ui.selectedCrew.every(id=>!crewUnavailableReason(id));
   return screen('Votre commando','Deux équipiers · une mission',
-    `<p class="brief-copy">${editable?'Choisissez deux compagnons pour votre prochaine sortie.':'Votre groupe est engagé sur le terrain. La composition se prépare au Normandy.'}</p>${renderShipDispatch(state)}${renderBondShortcuts(state,{editable})}<div class="crew-grid">${cards}</div>${editable?renderShipExchanges(state,esc):''}${renderCompanionRelations(state,{editable,portraitStyle})}`,
-    `<div class="squad-footer"><span class="small">${ui.selectedCrew.filter(id=>!crewUnavailableReason(id)).length}/2 équipiers sélectionnés</span><button class="secondary" data-do="dossier">Dossier Shepard</button><button class="secondary" data-do="talents" ${battle?'disabled':''}>Talents</button></div><button class="primary" data-do="crew-confirm" ${canConfirm?'':'disabled'}>Confirmer le commando</button>`);
+    `<p class="brief-copy">${landing?'Kaidan et Jenkins vous accompagnent pour le débarquement.':editable?'Choisissez deux compagnons pour votre prochaine sortie.':'Votre groupe est engagé sur le terrain. La composition se prépare au Normandy.'}</p>${renderJenkinsService(state,portraitStyle)}${renderShipDispatch(state)}${renderBondShortcuts(state,{editable})}<div class="crew-grid">${cards}</div>${editable?renderShipExchanges(state,esc):''}${renderCompanionRelations(state,{editable,portraitStyle})}`,
+    `<div class="squad-footer"><span class="small">${landing?'Kaidan et Jenkins · Groupe de débarquement':ui.selectedCrew.filter(id=>!crewUnavailableReason(id)).length+'/2 équipiers sélectionnés'}</span><button class="secondary" data-do="dossier">Dossier Shepard</button><button class="secondary" data-do="talents" ${battle?'disabled':''}>Talents</button></div><button class="primary" data-do="crew-confirm" ${canConfirm?'':'disabled'}>Confirmer le commando</button>`);
 }
 function equipmentScreen(){
   const id=ui.equipmentActor;
   if(id!=='shepard'&&(!state.recruited.includes(id)||state.lost.includes(id)&&!Object.values(equipmentFor(state,id)||{}).some(Boolean)))ui.equipmentActor='shepard';
-  return screen('Équipement du commando',`${state.credits} crédits · ${state.medigel} médi-gels`,renderLoadoutScreen(state,ui,{esc,portraitStyle,baseActorFor,actorFor,upgradePrice}),`<div class="custom-entry"><div><strong>Atelier de Shepard</strong><p>Personnage, revêtement d’armure et configuration des armes.</p></div><button class="secondary" data-do="customization">Personnaliser Shepard</button></div>`);
+  return screen('Équipement du commando',`${state.credits} crédits · ${state.medigel} médi-gels`,renderLoadoutScreen(state,ui,{esc,portraitStyle,personalPortrait,baseActorFor,actorFor,upgradePrice}),`<div class="custom-entry"><div><strong>Atelier de Shepard</strong><p>Personnage, revêtement d’armure et configuration des armes.</p></div><button class="secondary" data-do="customization">Personnaliser Shepard</button></div>`);
 }
 function campaignJournal(){
   return unlockedZones(state).filter(id=>CHAPTERS[id]).map(id=>{
@@ -783,7 +791,7 @@ function journalScreen(){
   let body='';
   if(ui.journalTab==='assignments')body=assignmentJournal()+renderOperationsJournal(state,ui,{esc});
   else if(ui.journalTab==='progress')body=renderJournalProgress(state);
-  else if(ui.journalTab==='reports')body=`<div class="journal-reports">${state.logs.slice(0,12).map(log=>`<article class="journal-entry"><h3>${esc(log.title)}</h3><p>${esc(log.text)}</p></article>`).join('')}${renderNarrativeSummary(state)}</div>`;
+  else if(ui.journalTab==='reports')body=`${renderDecisionReport(state)}<div class="journal-reports">${state.logs.slice(0,12).map(log=>`<article class="journal-entry"><h3>${esc(log.title)}</h3><p>${esc(missionLogText(log.text))}</p></article>`).join('')}${renderNarrativeSummary(state)}</div>`;
   else body=`${renderCampaignMilestones(state,{esc})}${renderResolveJournal()}${renderAdvanceFerosJournal(state,{esc})}<div class="journal-missions"><div class="section-label">Campagne</div>${campaignJournal()}</div>`;
   return screen('Journal de mission','Missions · assignations · rapports · progression',`<nav class="tabs" aria-label="Sections du journal">${tabs.map(([id,label])=>`<button class="tab ${ui.journalTab===id?'active':''}" data-do="journal-tab" data-id="${id}" aria-pressed="${ui.journalTab===id}">${label}</button>`).join('')}</nav><div class="journal-section" data-journal-section="${ui.journalTab}">${body}</div>`,`<span class="small">Conciliation ${state.paragon} · Pragmatisme ${state.renegade}</span><span class="small">Niveau ${Math.floor(state.xp/300)+1} · ${state.xp} EXP</span>`);
 }
@@ -808,7 +816,7 @@ function codexScreen(){
 }
 function settingsScreen(){const s=activeSettings();return screen('Options','Affichage · audio · rythme',`<div class="setting-row"><label for="sound-setting">Ambiances et effets<small>Synthèse sonore originale</small></label><input id="sound-setting" type="checkbox" ${s.sound?'checked':''}></div><div class="setting-row"><label for="volume-setting">Volume général</label><input id="volume-setting" type="range" min="0" max="1" step=".05" value="${s.volume}"></div><div class="setting-row"><label for="motion-setting">Réduire animations et flashs</label><input id="motion-setting" type="checkbox" ${s.reducedMotion?'checked':''}></div><div class="setting-row"><label for="text-setting">Texte agrandi</label><input id="text-setting" type="checkbox" ${s.largeText?'checked':''}></div>${running?`<div class="setting-row"><label for="mode-setting">Jauges ATB<small>Le mode Attente suspend le temps lorsqu’un allié est prêt.</small></label><select id="mode-setting"><option value="wait" ${state.mode==='wait'?'selected':''}>Attente</option><option value="active" ${state.mode==='active'?'selected':''}>Actif</option></select></div><div class="setting-row"><label for="difficulty-setting">Difficulté<small>Appliquée aux prochains combats.</small></label><select id="difficulty-setting"><option value="story" ${state.difficulty==='story'?'selected':''}>Histoire</option><option value="normal" ${state.difficulty==='normal'?'selected':''}>Vétéran</option><option value="hard" ${state.difficulty==='hard'?'selected':''}>Difficile</option></select></div>`:''}${displayAccessibility.renderSettings()}<div class="setting-row"><label>Plein écran<small>F11 dans l’application PC</small></label><button class="secondary" data-do="fullscreen">Basculer</button></div>`);}
 function dialogueScreen(){
-  const d=ui.dialogue;if(!d)return '';const frontierArt=frontierPortrait(d.portrait);
+  const d=ui.dialogue;if(!d)return '';const frontierArt=d.portrait==='shepard'?personalPortrait(state,'dialogue-face')||commanderArt(state.appearance):frontierPortrait(d.portrait);
   return renderDepartureScene(d)+`<div class="dialogue" role="dialog" aria-label="Dialogue" ${d.accessibilityPreview?'data-readability-preview="true"':''} ${d.missionId?`data-mission-id="${esc(d.missionId)}"`: ''} ${d.operationId?`data-operation-id="${esc(d.operationId)}" data-step-id="${esc(d.stepId)}"`: ''} ${d.assignmentContact?`data-assignment-contact="${esc(d.assignmentContact)}"`:''} ${d.assignmentId?`data-assignment-id="${esc(d.assignmentId)}"`:''} ${d.conversationId?`data-conversation-id="${esc(d.conversationId)}"`:''} ${d.topicId?`data-current-topic="${esc(d.topicId)}"`:''} ${d.replyId?`data-selected-reply="${esc(d.replyId)}"`:''}><div class="dialogue-portrait ${frontierArt?'frontier-portrait':d.portrait?'':'generic'}" style="${d.portrait&&!frontierArt?portraitStyle(d.portrait):''}">${frontierArt||(d.portrait?'':'◇')}</div><div class="dialogue-body"><div class="speaker">${esc(d.speaker)}</div><p class="dialogue-text">${esc(d.text)}</p>${d.rememberedReply?`<p class="dialogue-note">Votre réponse : ${esc(d.rememberedReply)}</p>`:''}<div class="dialogue-choices">${d.choices.map((choice,index)=>`<button class="choice ${choice.tone||''}" data-do="dialogue-choice" data-index="${index}" ${choice.disabled?'disabled':''} ${choice.missionChoice?`data-mission-choice="${esc(choice.missionChoice)}"`:''} ${choice.operationChoice?`data-operation-choice="${esc(choice.operationChoice)}"`:''} ${choice.operationContact?`data-horizon-operation="${esc(choice.operationContact)}"`:''} ${choice.topicId?`data-topic-id="${esc(choice.topicId)}"`:''} ${choice.replyId?`data-reply-id="${esc(choice.replyId)}"`:''} ${choice.conversationBack?'data-conversation-back':''} ${choice.conversationEnd?'data-conversation-end':''} ${choice.assignmentChoice?`data-assignment-choice="${esc(choice.assignmentChoice)}"`:''} ${choice.assignmentEnd?'data-assignment-end':''} ${choice.assignmentBack?'data-assignment-back':''}>${esc(choice.label)}${choice.hint||choice.reason||choice.consequence?`<small>${esc(choice.reason||choice.hint||choice.consequence)}</small>`:''}</button>`).join('')}</div>${state?.dialogueResume?`<div class="dialogue-checkpoint">
       <span role="status" class="${d.saveFailed?'unsaved':''}">${d.saveFailed?'Sauvegarde impossible. Exportez depuis la pause.':d.restored?'Échange repris':'Reprise automatique activée'}</span>
       <button class="secondary" data-do="dialogue-suspend">Suspendre l’échange</button>
@@ -820,7 +828,7 @@ function victoryScreen(){
   return screen('Secteur sécurisé',CHAPTERS[state.zone]?.name||'Rapport de combat',`<p class="brief-copy">${esc(battlePOI.label)}. ${operation?'Cette étape est sécurisée. Les récompenses de l’assignation seront accordées lors de son compte rendu.':'Le commando peut poursuivre sa progression.'}</p><div class="ending-grid">${operation?'':`<div class="ending-stat"><strong>+65</strong><span>EXPÉRIENCE</span></div><div class="ending-stat"><strong>+85</strong><span>CRÉDITS</span></div>`}<div class="ending-stat"><strong>${result.defeatedEnemies}</strong><span>ADVERSAIRES NEUTRALISÉS</span></div><div class="ending-stat"><strong>${result.actionCount}</strong><span>ACTIONS EXÉCUTÉES</span></div></div>${renderEncounterDebrief(battle)}`,`<span class="small">Le secteur restera sécurisé.</span><button class="primary" data-do="claim-victory">Poursuivre →</button>`,'pause-screen');
 }
 function choiceLabel(zone,value){const labels={'save':'Colonie protégée','force':'Colonie sacrifiée','release':'Reine rachni libérée','destroy':'Reine rachni détruite','save-kaidan':'Kaidan sauvé','save-ashley':'Ashley sauvée','save-council':'Conseil secouru','focus-sovereign':'Flotte concentrée sur Sovereign'};return labels[value]||value;}
-function endingScreen(){const epilogue=getPoliticalEpilogue(state);return screen('Le prochain cycle vous appartient','Fin de cette chronique',`<span class="eyebrow">${commanderRank()} ${esc(state.name)}</span><h3 style="font-size:35px;font-weight:350;margin:15px 0 22px">La menace a un nom.</h3><p class="brief-copy">Saren est arrêté. La Citadelle survit à l’assaut. Votre commando a porté la vérité au-delà des relais, et les décisions prises pendant l’enquête ont marqué la galaxie.</p><div class="ending-grid"><div class="ending-stat"><strong>${state.completed.length}</strong><span>ÉTAPES ACCOMPLIES</span></div><div class="ending-stat"><strong>${state.cleared.length}</strong><span>RENCONTRES REMPORTÉES</span></div></div>${renderNarrativeSummary(state)}${epilogue?`<section data-resolve-epilogue><h3>Après la bataille</h3><p>${esc(epilogue.councilText)}</p><p>${esc(epilogue.representativeText)}</p></section>`:''}<p class="small" style="margin-top:20px">Votre sauvegarde conserve les choix de cette campagne condensée. Le registre de production documente les scènes et contenus restant à développer pour une adaptation intégrale.</p>`,`${!state.resolveEndgame?.humanRepresentative?'<button class="primary" data-do="human-nomination">Recommander le représentant humain</button>':''}<button class="secondary" data-do="export-campaign">Exporter le bilan de fin</button><button class="secondary" data-do="export">Exporter la sauvegarde de reprise</button><button class="primary" data-do="return-normandy">Retrouver le Normandy →</button>`);}
+function endingScreen(){const epilogue=getPoliticalEpilogue(state);return screen('Le prochain cycle vous appartient','Fin de cette chronique',`<span class="eyebrow">${commanderRank()} ${esc(state.name)}</span><h3 style="font-size:35px;font-weight:350;margin:15px 0 22px">La menace a un nom.</h3><p class="brief-copy">Saren est arrêté. La Citadelle survit à l’assaut. Votre commando a porté la vérité au-delà des relais, et les décisions prises pendant l’enquête ont marqué la galaxie.</p><div class="ending-grid"><div class="ending-stat"><strong>${state.completed.length}</strong><span>ÉTAPES ACCOMPLIES</span></div><div class="ending-stat"><strong>${state.cleared.length}</strong><span>RENCONTRES REMPORTÉES</span></div></div>${renderDecisionReport(state)}${renderNarrativeSummary(state)}${epilogue?`<section data-resolve-epilogue><h3>Après la bataille</h3><p>${esc(epilogue.councilText)}</p><p>${esc(epilogue.representativeText)}</p></section>`:''}<p class="small" style="margin-top:20px">Votre sauvegarde conserve les choix de cette campagne condensée. Le registre de production documente les scènes et contenus restant à développer pour une adaptation intégrale.</p>`,`${!state.resolveEndgame?.humanRepresentative?'<button class="primary" data-do="human-nomination">Recommander le représentant humain</button>':''}<button class="secondary" data-do="export-campaign">Exporter le bilan de fin</button><button class="secondary" data-do="export">Exporter la sauvegarde de reprise</button><button class="primary" data-do="return-normandy">Retrouver le Normandy →</button>`);}
 
 function speak(speaker,text,choices=[{label:'Poursuivre',run:closeScreen}],portrait=null,context={}){
   portrait ||= /Anderson/.test(speaker)?'anderson':/Joker/.test(speaker)?'joker':/Chakwas/.test(speaker)?'chakwas':null;
@@ -1339,7 +1347,10 @@ function claimVictory(){
   state.medigel=battle.medigel;
   const won=poi.resolveCitadelEncounter?winResolveCitadelEncounter(state,id):poi.operationId?finishOperationBattle(state,poi.operationId,poi.stepId,true):winEncounter(state,id);
   if(won===false||won?.ok===false){state.medigel=previousMedigel;return false;}
-  battle=null;battlePOI=null;world.setBattle(null);world.setCommanderAppearance(state.appearance);syncStoryContext();world.setParty(state.party);world.setCleared(state.cleared);refreshOperations();$('#battle-ui').innerHTML='';closeScreen();audio.setZone(state.zone);autosave();
+  const recovering=!battle.staging?.reducedMotion&&battle.actors.some(actor=>actor.id==='shepard'&&actor.hp<=0);
+  battle=null;battlePOI=null;world.setBattle(null);world.setCommanderAppearance(state.appearance);syncStoryContext();world.setParty(state.party);
+  if(recovering)world.startCommanderRecovery();
+  world.setCleared(state.cleared);refreshOperations();$('#battle-ui').innerHTML='';closeScreen();audio.setZone(state.zone);autosave();
   if(showBeneziaDebrief(state,id,{speak,closeScreen}))return true;
   if(poi.resolveCitadelEncounter&&won.nextId){showResolveCitadel(won.nextId);return true;}
   if(id==='eden-prime:encounter-1'){
@@ -1451,6 +1462,12 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
     case 'manual-cancel':ui.manualConfirmation=null;ui.manualFeedback=null;renderScreen();break;
     case 'manual-back':ui.manualConfirmation=null;if(ui.manualReturn==='title')returnToTitle();else openScreen(ui.manualReturn);break;
     case 'dossier':if(running)openScreen('dossier');break;
+    case 'personal-record':{
+      if(ui.screen!=='dossier'||battle||ui.busy)break;
+      const previous=ui.previous;
+      openPersonalLog(state,Number(id),{speak,autosave,addLog,back:()=>{ui.dialogue=null;openScreen('dossier',previous);}});
+      break;
+    }
     case 'dossier-back':openScreen(ui.previous==='squad'?'squad':'pause');break;
     case 'journal':if(!battle)openScreen('journal');break;
     case 'journal-tab':if(['missions','assignments','reports','progress'].includes(id)){ui.journalTab=id;renderScreen();$('[data-do="journal-tab"][aria-pressed="true"]')?.focus({preventScroll:true});}break;
@@ -1526,6 +1543,7 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
       showConversationTopic(id,next.topicId,true);
       break;
     }
+    case 'jenkins-service':if(ui.screen==='squad'&&!battle&&!ui.busy)openJenkinsService(state,{speak,openScreen,autosave,addLog});break;
     case 'ship-dispatch':
       if(ui.screen==='squad'&&!battle&&!ui.busy)openShipDispatch(state,{speak,autosave,back:()=>{ui.dialogue=null;openScreen('squad');}});
       break;

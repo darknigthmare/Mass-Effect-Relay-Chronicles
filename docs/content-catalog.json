@@ -769,7 +769,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Prototype",
+      "status": "Validé",
       "assetStatus": "Prototype",
       "reference": "Index secondaire ; capture du jeu requise avant validation",
       "sourceId": "SQUAD-INDEX",
@@ -781,19 +781,42 @@
       "plannedPath": "content/characters/CHR-shepard.json",
       "assetPath": "src/game-data.js",
       "gameKey": "CREW.shepard",
-      "notes": "Dossier masculin/féminin, origines et profil conservés. Deux cycles de marche de 16 images chacun, quatre directions. Shepard femme possède quatre poses de combat. Créateur facial, réactions complètes aux antécédents, huit directions et fidélité artistique finale restent à produire. Profil d’équipement dans src/character-data.js, compatibilités et formations explicites dans src/loadout.js ; pouvoirs et arbres de talents complets non reproduits. Aucun nouveau costume d’équipement.",
+      "notes": "Dossier masculin/féminin, origines et profil conservés. Deux cycles de marche de 16 images chacun, quatre directions. Shepard femme possède quatre poses de combat. Créateur facial, réactions complètes aux antécédents, huit directions et fidélité artistique finale restent à produire. Profil d’équipement dans src/character-data.js, compatibilités et formations explicites dans src/loadout.js ; pouvoirs et arbres de talents complets non reproduits. Aucun nouveau costume d’équipement.\nLot 35 · Portrait partagé et journal personnel à trois périodes, avec reprise après sauvegarde.",
       "deliveryVersion": "0.2.0",
       "implementationPaths": [
         "src/commander.js",
         "src/state.js",
         "src/world.js",
-        "public/assets/shepard-female-animation.json"
+        "public/assets/shepard-female-animation.json",
+        "src/shepard-panel.js",
+        "src/shepard-panel.css",
+        "src/shepard-log.js",
+        "src/main.js",
+        "src/loadout-ui.js",
+        "src/customization-ui.js",
+        "src/customization-render.js"
       ],
       "evidence": [
         "tests/commander.test.js",
         "tests/commander-world.test.js",
-        "docs/research/shepard-female-art.md"
-      ]
+        "docs/research/shepard-female-art.md",
+        "docs/lot35/qa/shepard.json",
+        "tests/lot35-shepard.test.js",
+        "scripts/lot35-shepard-browser.mjs",
+        "tests/helpers/lot34-encounters.js",
+        "tests/helpers/campaign-links.js",
+        "scripts/helpers/campaign-battle.mjs",
+        "docs/lot35/qa/shepard-female-dossier.jpg",
+        "docs/lot35/qa/shepard-female-mobile.jpg",
+        "docs/lot35/qa/shepard-female-entree.jpg",
+        "docs/lot35/qa/shepard-male-dossier.jpg",
+        "docs/lot35/qa/shepard-male-entree.jpg",
+        "docs/qa/lot35-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot35-principal.json",
+        "sha256": "c568fa701dacf2e40c2d35c64a749f635a4fef930fd770baafc3a20650ce9525"
+      }
     },
     {
       "id": "CHR-ashley-williams",
@@ -823,7 +846,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Prototype",
+      "status": "Validé",
       "assetStatus": "Prototype",
       "reference": "Index secondaire ; capture du jeu requise avant validation",
       "sourceId": "SQUAD-INDEX",
@@ -835,7 +858,34 @@
       "plannedPath": "content/characters/CHR-kaidan-alenko.json",
       "assetPath": "src/game-data.js",
       "gameKey": "CREW.kaidan",
-      "notes": "Personnage présent dans le prototype. Sprite statique en atlas et mouvements du moteur ; animation complète et fidélité visuelle finale à produire. Profil d’équipement dans src/character-data.js, compatibilités et formations explicites dans src/loadout.js ; pouvoirs et arbres de talents complets non reproduits. Aucun nouveau costume d’équipement."
+      "notes": "Personnage présent dans le prototype. Sprite statique en atlas et mouvements du moteur ; animation complète et fidélité visuelle finale à produire. Profil d’équipement dans src/character-data.js, compatibilités et formations explicites dans src/loadout.js ; pouvoirs et arbres de talents complets non reproduits. Aucun nouveau costume d’équipement.\nLot 35 · Les migraines liées aux L2 donnent lieu à deux décisions mémorisées. Kaidan distingue les capacités biotiques de la Surcharge ou revient sur sa formation.",
+      "implementationPaths": [
+        "src/continuation-banter.js",
+        "src/kaidan-l2.js",
+        "src/story-data.js",
+        "src/story.js",
+        "src/character-data.js",
+        "src/game-data.js",
+        "src/combat.js"
+      ],
+      "evidence": [
+        "docs/lot35/qa/kaidan.json",
+        "tests/lot35-kaidan.test.js",
+        "scripts/lot35-kaidan-browser.mjs",
+        "tests/helpers/dialogue-resume.js",
+        "tests/helpers/ship-dispatch.js",
+        "tests/helpers/lot34-encounters.js",
+        "tests/helpers/campaign-links.js",
+        "docs/lot35/qa/kaidan-quart.png",
+        "docs/lot35/qa/kaidan-private.png",
+        "docs/lot35/qa/kaidan-relay.png",
+        "docs/lot35/qa/kaidan-sentinelle.png",
+        "docs/qa/lot35-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot35-principal.json",
+        "sha256": "c568fa701dacf2e40c2d35c64a749f635a4fef930fd770baafc3a20650ce9525"
+      }
     },
     {
       "id": "CHR-garrus-vakarian",
@@ -928,7 +978,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Prototype",
+      "status": "Validé",
       "assetStatus": "Prototype",
       "reference": "Index secondaire ; capture du jeu requise avant validation",
       "sourceId": "SQUAD-INDEX",
@@ -940,21 +990,45 @@
       "plannedPath": "content/characters/CHR-jenkins.json",
       "assetPath": "src/game-data.js",
       "gameKey": "CREW.jenkins",
-      "notes": "Quatre dessins fixes de combat ME1 ; aucun pouvoir ni nouveau costume. Le KO reste distinct de sa perte scénaristique persistante. Terrain, portrait, statistiques et restrictions conservés ; animations complètes et fidélité 1:1 non validées.",
+      "notes": "Quatre dessins fixes de combat ME1 ; aucun pouvoir ni nouveau costume. Le KO reste distinct de sa perte scénaristique persistante. Terrain, portrait, statistiques et restrictions conservés ; animations complètes et fidélité 1:1 non validées.\nLot 35 · Liaison facultative avant le premier contact, puis dossier de Shepard et transmission archivée.",
       "implementationPaths": [
         "src/world.js",
         "src/game-data.js",
         "src/companion-animation-data.js",
         "public/assets/companion-jenkins-animation.json",
-        "public/assets/companion-jenkins-combat.png"
+        "public/assets/companion-jenkins-combat.png",
+        "src/jenkins-service.js",
+        "src/main.js",
+        "src/state.js",
+        "src/eden-prologue.js",
+        "src/frontier-characters.js"
       ],
       "evidence": [
         "docs/research/me1-prologue-enemies-jenkins.md",
         "docs/qa/me1-prologue-enemies-jenkins-art.json",
         "tests/me1-prologue-enemies.test.js",
         "docs/qa/me1-prologue-enemies-report.json",
-        "docs/qa/me1-prologue-enemies-workbook-visual-report.json"
-      ]
+        "docs/qa/me1-prologue-enemies-workbook-visual-report.json",
+        "docs/lot35/qa/jenkins.json",
+        "tests/lot35-jenkins.test.js",
+        "scripts/lot35-jenkins-browser.mjs",
+        "tests/helpers/campaign-links.js",
+        "scripts/helpers/campaign-battle.mjs",
+        "docs/lot35/qa/jenkins-liaison.jpg",
+        "docs/lot35/qa/jenkins-visee.jpg",
+        "docs/lot35/qa/jenkins-action.jpg",
+        "docs/lot35/qa/jenkins-apres-action.jpg",
+        "docs/lot35/qa/jenkins-impact.jpg",
+        "docs/lot35/qa/jenkins-apres-impact.jpg",
+        "docs/lot35/qa/jenkins-ko.jpg",
+        "docs/lot35/qa/jenkins-reprise.jpg",
+        "docs/lot35/qa/jenkins-memoire.jpg",
+        "docs/qa/lot35-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot35-principal.json",
+        "sha256": "c568fa701dacf2e40c2d35c64a749f635a4fef930fd770baafc3a20650ce9525"
+      }
     },
     {
       "id": "NPC-david-anderson",
@@ -16784,7 +16858,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Prototype",
+      "status": "Validé",
       "assetStatus": "Prototype",
       "reference": "Décisions du fan game ; aucune prétention de canon officiel",
       "sourceId": "PROJECT",
@@ -16798,7 +16872,7 @@
       "plannedPath": "assets/sprites/characters/shepard/battle.png",
       "assetPath": "public/assets/shepard-male-combat-atlas.png",
       "gameKey": "shepard",
-      "notes": "Quatre poses clés en 3/4 fixe. Fusil illustré générique, transitions et variantes par arme à produire. Référence : docs/research/shepard-male-combat-art.md. QA : docs/qa/shepard-combat-poses-report.json.",
+      "notes": "Quatre poses clés en 3/4 fixe. Fusil illustré générique, transitions et variantes par arme à produire. Référence : docs/research/shepard-male-combat-art.md. QA : docs/qa/shepard-combat-poses-report.json.\nLot 35 · Relève animée de 0,55 s avec appui intermédiaire et retour à la posture active.",
       "deliveryVersion": "0.2.0",
       "implementationPaths": [
         "src/world.js",
@@ -16807,14 +16881,32 @@
         "public/assets/shepard-male-combat-atlas.png",
         "public/assets/shepard-male-animation.json",
         "src/customization-render.js",
-        "scripts/check-shepard-combat-art.mjs"
+        "scripts/check-shepard-combat-art.mjs",
+        "src/encounter-motion.js",
+        "src/main.js"
       ],
       "evidence": [
         "docs/research/shepard-female-art.md",
         "docs/research/shepard-male-combat-art.md",
         "docs/qa/shepard-combat-art-report.json",
-        "docs/qa/shepard-combat-poses-report.json"
-      ]
+        "docs/qa/shepard-combat-poses-report.json",
+        "docs/lot35/qa/shepard.json",
+        "tests/lot35-shepard.test.js",
+        "scripts/lot35-shepard-browser.mjs",
+        "tests/helpers/lot34-encounters.js",
+        "tests/helpers/campaign-links.js",
+        "scripts/helpers/campaign-battle.mjs",
+        "docs/lot35/qa/shepard-female-dossier.jpg",
+        "docs/lot35/qa/shepard-female-mobile.jpg",
+        "docs/lot35/qa/shepard-female-entree.jpg",
+        "docs/lot35/qa/shepard-male-dossier.jpg",
+        "docs/lot35/qa/shepard-male-entree.jpg",
+        "docs/qa/lot35-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot35-principal.json",
+        "sha256": "c568fa701dacf2e40c2d35c64a749f635a4fef930fd770baafc3a20650ce9525"
+      }
     },
     {
       "id": "SPR-shepard-portrait",
@@ -17352,7 +17444,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Adaptation",
-      "status": "Prototype",
+      "status": "Validé",
       "assetStatus": "Prototype",
       "reference": "Décisions du fan game ; aucune prétention de canon officiel",
       "sourceId": "PROJECT",
@@ -17366,21 +17458,44 @@
       "plannedPath": "assets/sprites/characters/jenkins/battle.png",
       "assetPath": "public/assets/companion-jenkins-combat.png",
       "gameKey": "companion:jenkins",
-      "notes": "Pose action pour Couverture ; aucun pouvoir ajouté. Mort narrative, terrain et portraits conservés. Cycles et modèle 1:1 à produire.",
+      "notes": "Pose action pour Couverture ; aucun pouvoir ajouté. Mort narrative, terrain et portraits conservés. Cycles et modèle 1:1 à produire.\nLot 35 · Quatre poses existantes contrôlées dans Chromium avec le HUD de campagne et l’ordre « Contournement » en jeu.",
       "implementationPaths": [
         "src/world.js",
         "src/game-data.js",
         "src/companion-animation-data.js",
         "public/assets/companion-jenkins-animation.json",
-        "public/assets/companion-jenkins-combat.png"
+        "public/assets/companion-jenkins-combat.png",
+        "src/weapon-presentation.js",
+        "src/combat.js",
+        "src/encounter-motion.js",
+        "src/encounter-direction.js"
       ],
       "evidence": [
         "docs/research/me1-prologue-enemies-jenkins.md",
         "docs/qa/me1-prologue-enemies-jenkins-art.json",
         "tests/me1-prologue-enemies.test.js",
         "docs/qa/me1-prologue-enemies-report.json",
-        "docs/qa/me1-prologue-enemies-workbook-visual-report.json"
-      ]
+        "docs/qa/me1-prologue-enemies-workbook-visual-report.json",
+        "docs/lot35/qa/jenkins.json",
+        "tests/lot35-jenkins.test.js",
+        "scripts/lot35-jenkins-browser.mjs",
+        "tests/helpers/campaign-links.js",
+        "scripts/helpers/campaign-battle.mjs",
+        "docs/lot35/qa/jenkins-liaison.jpg",
+        "docs/lot35/qa/jenkins-visee.jpg",
+        "docs/lot35/qa/jenkins-action.jpg",
+        "docs/lot35/qa/jenkins-apres-action.jpg",
+        "docs/lot35/qa/jenkins-impact.jpg",
+        "docs/lot35/qa/jenkins-apres-impact.jpg",
+        "docs/lot35/qa/jenkins-ko.jpg",
+        "docs/lot35/qa/jenkins-reprise.jpg",
+        "docs/lot35/qa/jenkins-memoire.jpg",
+        "docs/qa/lot35-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot35-principal.json",
+        "sha256": "c568fa701dacf2e40c2d35c64a749f635a4fef930fd770baafc3a20650ce9525"
+      }
     },
     {
       "id": "SPR-jenkins-portrait",
@@ -28397,7 +28512,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Prototype",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Drapeaux de narration à relever ; adaptation du stockage, sans nouvelles issues imposées.",
       "sourceId": "PRIMA-VIRMIRE",
@@ -28409,12 +28524,15 @@
       "plannedPath": "content/choices/CHC-affaire-jeong.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": "Lot Advance : Persuasion, intimidation et riposte lorsque Jeong dégaine produisent trois issues distinctes, enregistrées sans récompense répétée. La confrontation est jouée publiquement ; les trois branches et imports sont contrôlés nativement. Les talents originaux Charme 12/Intimidation 10 ne sont pas présents : seuils adaptés de vingt points conciliants/pragmatiques, fiche maintenue Prototype.",
+      "notes": "Lot Advance : Persuasion, intimidation et riposte lorsque Jeong dégaine produisent trois issues distinctes, enregistrées sans récompense répétée. La confrontation est jouée publiquement ; les trois branches et imports sont contrôlés nativement. Les talents originaux Charme 12/Intimidation 10 ne sont pas présents : seuils adaptés de vingt points conciliants/pragmatiques, fiche maintenue Prototype.\nLot 35 · Le bilan associe le dialogue de Jeong, le soutien promis par ExoGeni et les pertes de Zhu’s Hope.",
       "implementationPaths": [
         "src/advance-feros.js",
         "src/main.js",
         "src/advance-feros-ui.js",
-        "src/state.js"
+        "src/state.js",
+        "src/decision-report.js",
+        "src/decision-report.css",
+        "src/completion-persistence-campaign.js"
       ],
       "evidence": [
         "docs/research/advance-feros.md",
@@ -28422,8 +28540,26 @@
         "tests/advance-feros-operations.test.js",
         "docs/qa/advance-integration-final-03-report.json",
         "docs/qa/advance-feros-public-dev-02-report.json",
-        "docs/qa/advance-feros-public-dev-02-visual-review.json"
-      ]
+        "docs/qa/advance-feros-public-dev-02-visual-review.json",
+        "docs/lot35/qa/decisions.json",
+        "tests/lot35-decisions.test.js",
+        "scripts/lot35-decisions-browser.mjs",
+        "tests/helpers/lot35-decisions.js",
+        "docs/lot35/qa/decisions-jeong.png",
+        "docs/lot35/qa/decisions-ashley-aa-tower.png",
+        "docs/lot35/qa/decisions-bilan-anderson.png",
+        "docs/lot35/qa/decisions-ashley-bomb-site.png",
+        "docs/lot35/qa/decisions-bilan-mobile.png",
+        "docs/lot35/qa/decisions-lorik.png",
+        "docs/lot35/qa/decisions-kaidan-bomb-site.png",
+        "docs/lot35/qa/decisions-kaidan-aa-tower.png",
+        "docs/lot35/qa/decisions-bilan-udina.png",
+        "docs/qa/lot35-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot35-principal.json",
+        "sha256": "c568fa701dacf2e40c2d35c64a749f635a4fef930fd770baafc3a20650ce9525"
+      }
     },
     {
       "id": "CHC-corruption-noveria",
@@ -28468,7 +28604,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Prototype",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Drapeaux de narration à relever ; adaptation du stockage, sans nouvelles issues imposées.",
       "sourceId": "PRIMA-VIRMIRE",
@@ -28480,22 +28616,43 @@
       "plannedPath": "content/choices/CHC-temoignage-de-lorik.json",
       "assetPath": "src/resolve-noveria.js",
       "gameKey": "resolveNoveria.lorikTestimony",
-      "notes": "Lot Resolve : Prototype partiel : persuasion, intimidation, choix de ne pas insister, rapport Gianna, arrestation et trahison sont persistants. La campagne utilise ouvertement 20 points conciliants/pragmatiques ; les rangs de Charme/Intimidation originaux restent absents et ne sont pas certifiés équivalents. Adaptation française condensée en sprites/3D/ATB. Aucun statut d’asset, dialogue original intégral ou géographie originale 1:1 n’est certifié.",
+      "notes": "Lot Resolve : Prototype partiel : persuasion, intimidation, choix de ne pas insister, rapport Gianna, arrestation et trahison sont persistants. La campagne utilise ouvertement 20 points conciliants/pragmatiques ; les rangs de Charme/Intimidation originaux restent absents et ne sont pas certifiés équivalents. Adaptation française condensée en sprites/3D/ATB. Aucun statut d’asset, dialogue original intégral ou géographie originale 1:1 n’est certifié.\nLot 35 · Le rapport relie la décision de Lorik aux destins de Gianna et d’Anoleis et à l’origine du laissez-passer.",
       "implementationPaths": [
         "src/resolve-noveria.js",
         "src/resolve-noveria-ui.js",
         "src/main.js",
         "src/state.js",
         "src/world.js",
-        "src/story.js"
+        "src/story.js",
+        "src/decision-report.js",
+        "src/decision-report.css",
+        "src/completion-persistence-campaign.js"
       ],
       "evidence": [
         "docs/research/resolve-noveria.md",
         "tests/resolve-noveria.test.js",
         "docs/qa/resolve-integration-final-03-report.json",
         "docs/qa/resolve-noveria-dev-02-report.json",
-        "docs/qa/resolve-noveria-dev-02-visual-review.json"
-      ]
+        "docs/qa/resolve-noveria-dev-02-visual-review.json",
+        "docs/lot35/qa/decisions.json",
+        "tests/lot35-decisions.test.js",
+        "scripts/lot35-decisions-browser.mjs",
+        "tests/helpers/lot35-decisions.js",
+        "docs/lot35/qa/decisions-jeong.png",
+        "docs/lot35/qa/decisions-ashley-aa-tower.png",
+        "docs/lot35/qa/decisions-bilan-anderson.png",
+        "docs/lot35/qa/decisions-ashley-bomb-site.png",
+        "docs/lot35/qa/decisions-bilan-mobile.png",
+        "docs/lot35/qa/decisions-lorik.png",
+        "docs/lot35/qa/decisions-kaidan-bomb-site.png",
+        "docs/lot35/qa/decisions-kaidan-aa-tower.png",
+        "docs/lot35/qa/decisions-bilan-udina.png",
+        "docs/qa/lot35-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot35-principal.json",
+        "sha256": "c568fa701dacf2e40c2d35c64a749f635a4fef930fd770baafc3a20650ce9525"
+      }
     },
     {
       "id": "CHC-sort-de-la-reine-rachni",
@@ -28557,7 +28714,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Prototype",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Drapeaux de narration à relever ; adaptation du stockage, sans nouvelles issues imposées.",
       "sourceId": "PRIMA-VIRMIRE",
@@ -28569,7 +28726,7 @@
       "plannedPath": "content/choices/CHC-affectation-virmire.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": "Lot Resolve : Les rôles sont attribués et affectent réellement la présence dans le groupe. Les noms tour/bombe et extractionSite sont inversés correctement selon le volontaire. Les deux sites physiques et parcours originaux distincts ne sont pas implémentés ; les libellés et le rapport ne suffisent pas à fermer ce critère. Progression partielle seulement ; complete:false. Contrôles natifs/DEV et six images liés, sans fermeture du critère ni promotion d’asset. productionPending:true.",
+      "notes": "Lot Resolve : Les rôles sont attribués et affectent réellement la présence dans le groupe. Les noms tour/bombe et extractionSite sont inversés correctement selon le volontaire. Les deux sites physiques et parcours originaux distincts ne sont pas implémentés ; les libellés et le rapport ne suffisent pas à fermer ce critère. Progression partielle seulement ; complete:false. Contrôles natifs/DEV et six images liés, sans fermeture du critère ni promotion d’asset. productionPending:true.\nLot 35 · Les deux postes portent les équipiers affectés. Chaque extraction sur place cible uniquement son titulaire.",
       "implementationPaths": [
         "src/resolve-virmire.js",
         "src/state.js",
@@ -28577,7 +28734,9 @@
         "src/story.js",
         "src/world.js",
         "src/completion-persistence-campaign.js",
-        "src/advance-continuity.js"
+        "src/advance-continuity.js",
+        "src/decision-report.js",
+        "src/decision-report.css"
       ],
       "evidence": [
         "docs/qa/resolve-integration-final-03-report.json",
@@ -28586,8 +28745,26 @@
         "docs/research/resolve-virmire-sources.json",
         "scripts/resolve-virmire-public-02.mjs",
         "docs/qa/resolve-virmire-dev-02-report.json",
-        "docs/qa/resolve-virmire-dev-02-visual-review.json"
-      ]
+        "docs/qa/resolve-virmire-dev-02-visual-review.json",
+        "docs/lot35/qa/decisions.json",
+        "tests/lot35-decisions.test.js",
+        "scripts/lot35-decisions-browser.mjs",
+        "tests/helpers/lot35-decisions.js",
+        "docs/lot35/qa/decisions-jeong.png",
+        "docs/lot35/qa/decisions-ashley-aa-tower.png",
+        "docs/lot35/qa/decisions-bilan-anderson.png",
+        "docs/lot35/qa/decisions-ashley-bomb-site.png",
+        "docs/lot35/qa/decisions-bilan-mobile.png",
+        "docs/lot35/qa/decisions-lorik.png",
+        "docs/lot35/qa/decisions-kaidan-bomb-site.png",
+        "docs/lot35/qa/decisions-kaidan-aa-tower.png",
+        "docs/lot35/qa/decisions-bilan-udina.png",
+        "docs/qa/lot35-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot35-principal.json",
+        "sha256": "c568fa701dacf2e40c2d35c64a749f635a4fef930fd770baafc3a20650ce9525"
+      }
     },
     {
       "id": "CHC-soutien-a-kirrahe",
@@ -28674,7 +28851,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Prototype",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Drapeaux de narration à relever ; adaptation du stockage, sans nouvelles issues imposées.",
       "sourceId": "PRIMA-VIRMIRE",
@@ -28686,7 +28863,7 @@
       "plannedPath": "content/choices/CHC-survivant-de-virmire.json",
       "assetPath": "src/completion-narrative.js",
       "gameKey": "narrative:CHC-survivant-de-virmire",
-      "notes": "Lot narration depuis 0d76912 : Le groupe, les dialogues du survivant, la disparition du défunt et le bilan visible sont mis à jour pour les deux choix. Précontrôle natif frais : 52/52 ; validations publiques DEV/production et revue d’images encore attendues. La clause romance n’est pas implémentée. Le bilan des décès est explicite, sans scène romantique fictive.\n\nLot narration depuis 0d76912 : Le groupe, les dialogues du survivant, la disparition du défunt et le bilan visible sont mis à jour pour les deux choix. Gate natif gelé 1 060/1 060 et DEV02 six groupes, 22 captures réellement ouvertes, 33 exports et 19 imports déclarés. Critère encore partiel : La clause romance n’est pas implémentée. Le bilan des décès est explicite, sans scène romantique fictive. La fidélité des lignes originales et la représentation artistique intégrale ne sont pas certifiées par les tests fonctionnels. Production compilée encore attendue ; cette proposition complète les clauses fonctionnelles après natifs/DEV/revue, sans prétendre à un gate PROD.",
+      "notes": "Lot narration depuis 0d76912 : Le groupe, les dialogues du survivant, la disparition du défunt et le bilan visible sont mis à jour pour les deux choix. Précontrôle natif frais : 52/52 ; validations publiques DEV/production et revue d’images encore attendues. La clause romance n’est pas implémentée. Le bilan des décès est explicite, sans scène romantique fictive.\n\nLot narration depuis 0d76912 : Le groupe, les dialogues du survivant, la disparition du défunt et le bilan visible sont mis à jour pour les deux choix. Gate natif gelé 1 060/1 060 et DEV02 six groupes, 22 captures réellement ouvertes, 33 exports et 19 imports déclarés. Critère encore partiel : La clause romance n’est pas implémentée. Le bilan des décès est explicite, sans scène romantique fictive. La fidélité des lignes originales et la représentation artistique intégrale ne sont pas certifiées par les tests fonctionnels. Production compilée encore attendue ; cette proposition complète les clauses fonctionnelles après natifs/DEV/revue, sans prétendre à un gate PROD.\nLot 35 · Le bilan lie affectation, personne évacuée, perte et relation confirmée.",
       "evidence": [
         "docs/qa/completion-integration-final-06-report.json",
         "docs/qa/completion-narrative-dev-final-02-report.json",
@@ -28696,8 +28873,47 @@
         "tests/story.test.js",
         "tests/recruitment.test.js",
         "tests/operations.test.js",
-        "docs/research/completion-narrative.md"
-      ]
+        "docs/research/completion-narrative.md",
+        "docs/lot35/qa/decisions.json",
+        "tests/lot35-decisions.test.js",
+        "scripts/lot35-decisions-browser.mjs",
+        "tests/helpers/lot35-decisions.js",
+        "docs/lot35/qa/decisions-jeong.png",
+        "docs/lot35/qa/decisions-ashley-aa-tower.png",
+        "docs/lot35/qa/decisions-bilan-anderson.png",
+        "docs/lot35/qa/decisions-ashley-bomb-site.png",
+        "docs/lot35/qa/decisions-bilan-mobile.png",
+        "docs/lot35/qa/decisions-lorik.png",
+        "docs/lot35/qa/decisions-kaidan-bomb-site.png",
+        "docs/lot35/qa/decisions-kaidan-aa-tower.png",
+        "docs/lot35/qa/decisions-bilan-udina.png",
+        "docs/lot35/qa/liens.json",
+        "tests/lot35-liens.test.js",
+        "scripts/lot35-liens-browser.mjs",
+        "docs/lot35/qa/liens-declarations.png",
+        "docs/lot35/qa/liens-ashley.png",
+        "docs/lot35/qa/liens-kaidan.png",
+        "docs/lot35/qa/liens-liara.png",
+        "docs/qa/lot35-principal.json"
+      ],
+      "implementationPaths": [
+        "src/decision-report.js",
+        "src/decision-report.css",
+        "src/completion-persistence-campaign.js",
+        "src/main.js",
+        "src/resolve-virmire.js",
+        "src/state.js",
+        "src/companion-relations.js",
+        "src/completion-narrative.js",
+        "src/story.js",
+        "src/companion-bond-data.js",
+        "src/completion-narrative-ui.js",
+        "src/completion-relations.css"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot35-principal.json",
+        "sha256": "c568fa701dacf2e40c2d35c64a749f635a4fef930fd770baafc3a20650ce9525"
+      }
     },
     {
       "id": "CHC-romance-ashley",
@@ -28706,7 +28922,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Drapeaux de narration à relever ; adaptation du stockage, sans nouvelles issues imposées.",
       "sourceId": "PRIMA-VIRMIRE",
@@ -28718,7 +28934,27 @@
       "plannedPath": "content/choices/CHC-romance-ashley.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 35 · Invitation d’Ashley, décision à trois et deuil vérifiés après import.",
+      "implementationPaths": [
+        "src/companion-relations.js",
+        "src/companion-bond-data.js",
+        "src/completion-narrative-ui.js",
+        "src/completion-relations.css"
+      ],
+      "evidence": [
+        "docs/lot35/qa/liens.json",
+        "tests/lot35-liens.test.js",
+        "scripts/lot35-liens-browser.mjs",
+        "docs/lot35/qa/liens-declarations.png",
+        "docs/lot35/qa/liens-ashley.png",
+        "docs/lot35/qa/liens-kaidan.png",
+        "docs/lot35/qa/liens-liara.png",
+        "docs/qa/lot35-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot35-principal.json",
+        "sha256": "c568fa701dacf2e40c2d35c64a749f635a4fef930fd770baafc3a20650ce9525"
+      }
     },
     {
       "id": "CHC-romance-kaidan",
@@ -28727,7 +28963,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Drapeaux de narration à relever ; adaptation du stockage, sans nouvelles issues imposées.",
       "sourceId": "PRIMA-VIRMIRE",
@@ -28739,7 +28975,27 @@
       "plannedPath": "content/choices/CHC-romance-kaidan.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 35 · Parcours de Kaidan, choix exclusif, consentement et rupture vérifiés au toucher.",
+      "implementationPaths": [
+        "src/companion-relations.js",
+        "src/companion-bond-data.js",
+        "src/completion-narrative-ui.js",
+        "src/completion-relations.css"
+      ],
+      "evidence": [
+        "docs/lot35/qa/liens.json",
+        "tests/lot35-liens.test.js",
+        "scripts/lot35-liens-browser.mjs",
+        "docs/lot35/qa/liens-declarations.png",
+        "docs/lot35/qa/liens-ashley.png",
+        "docs/lot35/qa/liens-kaidan.png",
+        "docs/lot35/qa/liens-liara.png",
+        "docs/qa/lot35-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot35-principal.json",
+        "sha256": "c568fa701dacf2e40c2d35c64a749f635a4fef930fd770baafc3a20650ce9525"
+      }
     },
     {
       "id": "CHC-romance-liara",
@@ -28748,7 +29004,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Drapeaux de narration à relever ; adaptation du stockage, sans nouvelles issues imposées.",
       "sourceId": "PRIMA-VIRMIRE",
@@ -28760,7 +29016,27 @@
       "plannedPath": "content/choices/CHC-romance-liara.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 35 · Recrutement, progression et décision avec chacun des deux profils vérifiés.",
+      "implementationPaths": [
+        "src/companion-relations.js",
+        "src/companion-bond-data.js",
+        "src/completion-narrative-ui.js",
+        "src/completion-relations.css"
+      ],
+      "evidence": [
+        "docs/lot35/qa/liens.json",
+        "tests/lot35-liens.test.js",
+        "scripts/lot35-liens-browser.mjs",
+        "docs/lot35/qa/liens-declarations.png",
+        "docs/lot35/qa/liens-ashley.png",
+        "docs/lot35/qa/liens-kaidan.png",
+        "docs/lot35/qa/liens-liara.png",
+        "docs/qa/lot35-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot35-principal.json",
+        "sha256": "c568fa701dacf2e40c2d35c64a749f635a4fef930fd770baafc3a20650ce9525"
+      }
     },
     {
       "id": "CHC-conflit-amoureux",
@@ -28769,7 +29045,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Drapeaux de narration à relever ; adaptation du stockage, sans nouvelles issues imposées.",
       "sourceId": "PRIMA-VIRMIRE",
@@ -28781,7 +29057,27 @@
       "plannedPath": "content/choices/CHC-conflit-amoureux.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 35 · Arbitrage partagé, mémorisé et distinct du consentement final.",
+      "implementationPaths": [
+        "src/companion-relations.js",
+        "src/companion-bond-data.js",
+        "src/completion-narrative-ui.js",
+        "src/completion-relations.css"
+      ],
+      "evidence": [
+        "docs/lot35/qa/liens.json",
+        "tests/lot35-liens.test.js",
+        "scripts/lot35-liens-browser.mjs",
+        "docs/lot35/qa/liens-declarations.png",
+        "docs/lot35/qa/liens-ashley.png",
+        "docs/lot35/qa/liens-kaidan.png",
+        "docs/lot35/qa/liens-liara.png",
+        "docs/qa/lot35-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot35-principal.json",
+        "sha256": "c568fa701dacf2e40c2d35c64a749f635a4fef930fd770baafc3a20650ce9525"
+      }
     },
     {
       "id": "CHC-anderson-et-le-depart",
@@ -28852,7 +29148,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Drapeaux de narration à relever ; adaptation du stockage, sans nouvelles issues imposées.",
       "sourceId": "PRIMA-VIRMIRE",
@@ -28864,7 +29160,35 @@
       "plannedPath": "content/choices/CHC-sort-du-conseil.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 35 · Le bilan identifie les membres du Conseil encore en fonction juste après la bataille.",
+      "implementationPaths": [
+        "src/decision-report.js",
+        "src/decision-report.css",
+        "src/completion-persistence-campaign.js",
+        "src/main.js",
+        "src/resolve-endgame.js",
+        "src/state.js"
+      ],
+      "evidence": [
+        "docs/lot35/qa/decisions.json",
+        "tests/lot35-decisions.test.js",
+        "scripts/lot35-decisions-browser.mjs",
+        "tests/helpers/lot35-decisions.js",
+        "docs/lot35/qa/decisions-jeong.png",
+        "docs/lot35/qa/decisions-ashley-aa-tower.png",
+        "docs/lot35/qa/decisions-bilan-anderson.png",
+        "docs/lot35/qa/decisions-ashley-bomb-site.png",
+        "docs/lot35/qa/decisions-bilan-mobile.png",
+        "docs/lot35/qa/decisions-lorik.png",
+        "docs/lot35/qa/decisions-kaidan-bomb-site.png",
+        "docs/lot35/qa/decisions-kaidan-aa-tower.png",
+        "docs/lot35/qa/decisions-bilan-udina.png",
+        "docs/qa/lot35-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot35-principal.json",
+        "sha256": "c568fa701dacf2e40c2d35c64a749f635a4fef930fd770baafc3a20650ce9525"
+      }
     },
     {
       "id": "CHC-representation-humaine",
@@ -28873,7 +29197,7 @@
       "episode": "ME1",
       "scope": "Production ME1",
       "canonLevel": "Référence à vérifier",
-      "status": "Défini",
+      "status": "Validé",
       "assetStatus": "À produire",
       "reference": "Drapeaux de narration à relever ; adaptation du stockage, sans nouvelles issues imposées.",
       "sourceId": "PRIMA-VIRMIRE",
@@ -28885,7 +29209,35 @@
       "plannedPath": "content/choices/CHC-representation-humaine.json",
       "assetPath": null,
       "gameKey": null,
-      "notes": ""
+      "notes": "Lot 35 · La recommandation humaine reste distincte de la décision militaire.",
+      "implementationPaths": [
+        "src/decision-report.js",
+        "src/decision-report.css",
+        "src/completion-persistence-campaign.js",
+        "src/main.js",
+        "src/resolve-endgame.js",
+        "src/state.js"
+      ],
+      "evidence": [
+        "docs/lot35/qa/decisions.json",
+        "tests/lot35-decisions.test.js",
+        "scripts/lot35-decisions-browser.mjs",
+        "tests/helpers/lot35-decisions.js",
+        "docs/lot35/qa/decisions-jeong.png",
+        "docs/lot35/qa/decisions-ashley-aa-tower.png",
+        "docs/lot35/qa/decisions-bilan-anderson.png",
+        "docs/lot35/qa/decisions-ashley-bomb-site.png",
+        "docs/lot35/qa/decisions-bilan-mobile.png",
+        "docs/lot35/qa/decisions-lorik.png",
+        "docs/lot35/qa/decisions-kaidan-bomb-site.png",
+        "docs/lot35/qa/decisions-kaidan-aa-tower.png",
+        "docs/lot35/qa/decisions-bilan-udina.png",
+        "docs/qa/lot35-principal.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot35-principal.json",
+        "sha256": "c568fa701dacf2e40c2d35c64a749f635a4fef930fd770baafc3a20650ce9525"
+      }
     },
     {
       "id": "CHC-otages-x57",

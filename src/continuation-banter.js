@@ -1,18 +1,15 @@
 import { takeLiftBulletin } from './ship-dispatch.js';
 import { CREW } from './game-data.js';
-import { STORY_CONVERSATIONS } from './story-data.js';
-import { migrateStoryState } from './story.js';
+import { migrateStoryState, BANTER_CAMPAIGN_LIMIT, STORY_HISTORY_LIMIT } from './story.js';
 import { EXPLORATION_BANTERS, isExplorationBanterKey, explorationBanterPossible } from './continuation-banter-data.js';
 
 export const BANTER_FIRST_DELAY = 8;
 export const BANTER_COOLDOWN = 24;
-// story.heard has a deliberate 64-entry defensive bound. Reserve every regular
-// topic, including topics not yet heard, instead of truncating narrative data.
-export const BANTER_CAMPAIGN_LIMIT = Math.max(0, 64 - Object.values(STORY_CONVERSATIONS).reduce((total, conversation) => total + conversation.topics.length, 0));
+export { BANTER_CAMPAIGN_LIMIT };
 
 export function availableExplorationBanter(state) {
   const story = migrateStoryState(state?.story, state);
-  if (!story || story.heard.filter(isExplorationBanterKey).length >= BANTER_CAMPAIGN_LIMIT || story.heard.length >= 64) return null;
+  if (!story || story.heard.filter(isExplorationBanterKey).length >= BANTER_CAMPAIGN_LIMIT || story.heard.length >= STORY_HISTORY_LIMIT) return null;
   const entry = EXPLORATION_BANTERS.find(candidate => !story.heard.includes(candidate.id) && explorationBanterPossible(state, story, candidate));
   if (!entry) return null;
   const lines = entry.lines.map(line => ({ ...line, speaker: CREW[line.speakerId].name }));
