@@ -1,0 +1,81 @@
+.armax-archive {
+  background: radial-gradient(ellipse at 18% 55%, #14344b, transparent 56%), #06111b;
+}
+.armax-archive .armax-header {
+  max-width: 1280px;
+  margin-inline: auto;
+  align-items: center;
+}
+.armax-archive .armax-header > div { min-width: 0; overflow-wrap: anywhere; }
+.armax-archive .armax-header button { flex: none; }
+.armax-archive-body { max-width: 1150px; margin: clamp(16px, 3.5vh, 50px) auto; }
+.armax-archive-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px;
+}
+.armax-archive-picker label { color: #bad1df; font-size: 13px; min-width: 0; }
+.armax-archive-picker select {
+  width: 100%;
+  display: block;
+  margin-top: 6px;
+  min-height: 46px;
+  border-radius: 4px;
+  background: #0c2130;
+  border: 1px solid #38566a;
+  color: #f0f6fa;
+  font-size: 16px;
+  padding: 8px;
+  text-overflow: ellipsis;
+}
+.armax-archive-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(315px, 1fr);
+  gap: clamp(22px, 4vw, 62px);
+  margin: 24px 0;
+  align-items: center;
+}
+.armax-archive-visual {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  height: clamp(280px, 100dvh - 300px, 720px);
+  margin: 0;
+  border: 1px solid #39586d;
+  background: radial-gradient(ellipse at 50% 42%, #28475a, #081723 78%);
+}
+.armax-archive-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#7eabc014 1px, transparent 1px), linear-gradient(90deg, #7eabc014 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center;
+}
+.armax-archive-visual img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+}
+.armax-archive[data-collection="stages"] img { padding: 0; }
+.armax-archive-sheet article { overflow-wrap: anywhere; }
+.armax-archive-sheet h2 { font-size: clamp(24px, 3vw, 42px); line-height: 1.15; margin: 14px 0; font-weight: 600; }
+.armax-archive-sheet strong { font-size: 16px; color: #9edaf0; }
+.armax-archive-sheet p { color: #c4d9e5; line-height: 1.6; font-size: 16px; margin: 14px 0; }
+.armax-archive-sheet .armax-kicker { color: #efbf81; text-transform: uppercase; font-size: 12px; margin-top: 0; }
+.armax-archive-sheet nav { display: flex; gap: 8px; margin-top: 24px; }
+.armax-archive-sheet nav .secondary { flex: 1; padding: 10px 6px; font-size: 14px; }
+@media (max-width: 760px) {
+  .armax-archive-picker { gap: 10px; grid-template-columns: 1fr; }
+  .armax-archive-picker select { min-height: 44px; }
+  .armax-archive-sheet { grid-template-columns: minmax(0, 1fr); gap: 15px; margin: 14px 0; }
+  .armax-archive-visual { height: clamp(170px, 35dvh, 350px); }
+  .armax-archive-sheet h2 { margin: 6px 0; }
+  .armax-archive-sheet p { font-size: 14px; margin: 8px 0; }
+  .armax-archive-sheet nav { margin-top: 14px; }
+  .armax-archive-sheet nav .secondary { font-size: 12px; }
+}

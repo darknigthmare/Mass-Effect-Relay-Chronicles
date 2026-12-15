@@ -1,0 +1,86 @@
+.journal-section[data-journal-section="progress"] { max-width: none; }
+.jp {
+  font-size: calc(14px * var(--completion-text-scale, 1));
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.jp h3, .jp h4, .jp ul, .jp p, .jp dl, .jp dd { margin: 0; padding: 0; }
+.jp h3 { font-size: 1.15em; font-weight: 500; }
+.jp h4 { font-size: 1em; font-weight: 600; color: var(--ink); }
+.jp ul { list-style: none; }
+.jp p, .jp-stop, .jp dt { color: var(--muted); }
+.jp p { margin-top: .3em; text-wrap: pretty; }
+.jp header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  padding: 12px 16px;
+  background: linear-gradient(112deg, #143544, #091522);
+  border-left: 3px solid var(--teal);
+}
+.jp header b {
+  display: grid;
+  place-items: center;
+  width: 5.1em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--teal);
+  background: radial-gradient(closest-side, #0b1f2d 84%, transparent 86%),
+    conic-gradient(var(--teal) var(--jp-complete), #345262 0);
+}
+.jp header div:first-of-type { flex: 1 1 16em; }
+.jp header h3 span { white-space: nowrap; color: var(--teal); }
+.jp .jp-duration { color: var(--muted); display: flex; flex-wrap: wrap; gap: .1em .6em; }
+.jp-duration strong { font-weight: 500; color: var(--ink); white-space: nowrap; }
+.jp-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24em), 1fr)); gap: 18px 36px; margin-top: 16px; }
+.jp-columns section { min-width: 0; }
+.jp-columns h3 { color: var(--gold); }
+.jp-meter { margin: 9px 0; }
+.jp-meter > div, .jp dl div, .jp-task { display: flex; align-items: center; justify-content: space-between; gap: .4em .8em; flex-wrap: wrap; }
+.jp-meter strong { white-space: nowrap; font-weight: 500; }
+.jp-meter progress { display: block; appearance: none; width: 100%; height: 5px; margin-top: 5px; border: 0; background: #305060; }
+.jp-meter progress::-webkit-progress-bar { background: #305060; }
+.jp-meter progress::-webkit-progress-value { background: var(--teal); }
+.jp-meter progress::-moz-progress-bar { background: var(--teal); }
+.jp-task, .jp-stop { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.jp-task div { flex: 1 1 13em; }
+.jp-objective, .jp-here { padding: 8px 14px; border: 0; border-left: 2px solid var(--teal); background: #05131f99; }
+.jp-here .jp-task:last-child { border: 0; padding-bottom: 0; }
+.jp ul { margin-top: .5em; }
+.jp dl { padding-top: 4px; }
+.jp dl div { margin-block: .3em; }
+.jp .jp-warning, .jp [data-status="unavailable"] p { color: var(--gold); }
+.jp .jp-link {
+  min-height: 44px;
+  padding: .55em .95em;
+  border: 1px solid var(--line);
+  background: #0a1b2a;
+  color: var(--teal);
+  font-size: .94em;
+}
+.jp .jp-link[aria-pressed="true"] { color: var(--gold); border-color: currentColor; }
+.jp details { border-bottom: 1px solid var(--line); }
+.jp .jp-history ul { margin: .2em 0 .7em; color: var(--muted); }
+.jp summary { min-height: 44px; padding: .75em 0; color: var(--teal); cursor: pointer; }
+.jp :is(summary, button):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .tabs:has([data-do="journal-tab"]) { display: grid; grid-template-columns: 1fr 1fr; }
+  .tabs [data-do="journal-tab"] { min-height: 44px; padding-inline: 4px; }
+  .jp header { padding: 12px; gap: 10px; }
+  .jp header b { width: 4.3em; }
+  .jp header div:first-of-type { flex-basis: 9em; }
+  .jp header p { font-size: .95em; }
+  .jp-columns { margin-top: 16px; }
+}
+@media (max-width: 370px) {
+  .large-text .tabs:has([data-do="journal-tab"]) { grid-template-columns: 1fr; }
+}
+/* Keep the whole journal scrollable on a short screen. Otherwise a large
+   heading and the morality footer can consume the entire text viewport. */
+@media (max-height: 540px), (max-width: 600px) and (max-height: 750px) {
+  body.completion-accessibility .screen:has([data-journal-section]) { display: block; overflow-y: auto; }
+  body.completion-accessibility .screen:has([data-journal-section]) .screen-body { overflow: visible; }
+  .screen:has([data-journal-section]) .screen-head .eyebrow { display: none; }
+}

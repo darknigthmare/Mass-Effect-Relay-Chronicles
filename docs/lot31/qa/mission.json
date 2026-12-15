@@ -1,0 +1,86 @@
+{
+  "baseCommit": "9654988",
+  "passed": true,
+  "errors": [],
+  "checks": [
+    {
+      "id": "QST-investigation-des-laboratoires",
+      "passed": true,
+      "observed": "Accès à Bénézia bloqué avant enquête. Escorte, quarantaine confirmée dans le journal puis reprise au personnel, lecture des transferts et déplacement au refuge. Le point disparaît et le bilan enregistré reflète le choix.",
+      "checkpoint": {
+        "version": 1,
+        "security": "escort",
+        "testimony": null,
+        "quarantine": "held"
+      },
+      "completed": {
+        "version": 1,
+        "security": "escort",
+        "testimony": "records",
+        "quarantine": "relocated"
+      }
+    },
+    {
+      "id": "QST-confrontation-benezia",
+      "passed": true,
+      "observed": "L’entretien se ferme avant le combat. Les phases de renforts et la phase directe sont franchies avant la victoire. Bénézia révèle le relais Mu après la fermeture du combat. La précision supplémentaire et le journal sont accessibles sans décider du sort de la reine."
+    },
+    {
+      "id": "QST-derniere-confrontation",
+      "passed": true,
+      "observed": "Deux victoires ATB après persuasion et refus. Boucliers initiaux de 90 et 180 sur 180. Le bilan et les ordres à la flotte restent distincts de chaque victoire."
+    }
+  ],
+  "battles": [
+    {
+      "id": "noveria:boss",
+      "choice": "records",
+      "opening": {
+        "dialogue": false,
+        "shield": 170,
+        "maxShield": 170,
+        "phase": 0,
+        "earlyClaim": false
+      },
+      "winner": "party",
+      "actions": 33,
+      "finalPhase": 3
+    },
+    {
+      "id": "citadel-finale:boss",
+      "choice": "appeal",
+      "opening": {
+        "dialogue": false,
+        "shield": 90,
+        "maxShield": 180,
+        "phase": null,
+        "earlyClaim": false
+      },
+      "winner": "party",
+      "actions": 22,
+      "finalPhase": null
+    },
+    {
+      "id": "citadel-finale:boss",
+      "choice": "refused",
+      "opening": {
+        "dialogue": false,
+        "shield": 180,
+        "maxShield": 180,
+        "phase": null,
+        "earlyClaim": false
+      },
+      "winner": "party",
+      "actions": 24,
+      "finalPhase": null
+    }
+  ],
+  "browser": "154.0.8037.57",
+  "viewport": {
+    "width": 800,
+    "height": 600
+  },
+  "generatedAt": "2026-12-14T08:28:20.229Z",
+  "command": "GAME_URL=http://127.0.0.1:4331/ PLAYWRIGHT_EXECUTABLE_PATH=/usr/bin/chromium node scripts/lot31-mission-browser.mjs",
+  "scope": "Vite dev avec QA. Import de jalons préparés par les transactions du jeu. Interactions de la carte et ouverture des rencontres par QA, réponses et validation des victoires par les boutons du jeu, simulation ATB par commandes du moteur. Les trajets à pied et la production ne sont pas couverts."
+}

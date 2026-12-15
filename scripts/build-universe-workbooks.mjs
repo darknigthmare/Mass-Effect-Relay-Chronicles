@@ -100,7 +100,19 @@ for(const b of books){
  if(b.sources.length){guide.getRange(`A${r}:F${r+b.sources.length-1}`).values=b.sources.map(s=>[s.id,s.title,s.kind,s.url,s.scope,s.note]);guide.getRange(`A${r}:F${r+b.sources.length-1}`).format.wrapText=true;b.sources.forEach((s,i)=>guide.getRange(`A${r+i}:F${r+i}`).format.rowHeight=Math.max(42,Math.max(lines(s.title,67),lines(s.scope,48),lines(s.note,65),lines(s.url,90))*14+12));r+=b.sources.length+3;}
  const coverageStart=r;guide.getRange(`A${r}:C${r}`).values=[['Domaine','Couverture actuelle','Travail restant']];header(guide,`A${r}:C${r}`);r++;guide.getRange(`A${r}:C${r+b.coverage.length-1}`).values=b.coverage.map(v=>[v.area,v.covered,v.remaining]);guide.getRange(`A${r}:C${r+b.coverage.length-1}`).format.wrapText=true;b.coverage.forEach((v,i)=>guide.getRange(`A${r+i}:C${r+i}`).format.rowHeight=Math.max(42,Math.max(lines(v.covered,67),lines(v.remaining,47))*14+12));guide.freezePanes.freezeRows(6);
  // Exercise the same dependency chain used after a user changes a status.
- const sample=stats.find(s=>s.records.length),sampleSheet=sheets.get(sample.c.id),sampleRow=10+stats.indexOf(sample);const before=Number(dashboard.getRange(`F${sampleRow}`).values[0][0]),prior=sampleSheet.getRange('C7').values[0][0];sampleSheet.getRange('C7').values=[['Validé']];const after=Number(dashboard.getRange(`F${sampleRow}`).values[0][0]);if(after!==before+1)throw new Error(`Recalculation failed ${b.id}`);sampleSheet.getRange('C7').values=[[prior]];wb.recalculate();
+ // The first row can already be validated. Toggle in the opposite direction
+ // in that case and verify that restoring the cell also restores the count.
+ const sample = stats.find(s => s.records.length);
+ const statusCell = sheets.get(sample.c.id).getRange('C7');
+ const counter = dashboard.getRange(`F${10 + stats.indexOf(sample)}`);
+ const before = Number(counter.values[0][0]), prior = statusCell.values[0][0];
+ const delta = prior === 'Validé' ? -1 : 1;
+ statusCell.values = [[delta < 0 ? 'Défini' : 'Validé']];
+ const after = Number(counter.values[0][0]);
+ statusCell.values = [[prior]];
+ wb.recalculate();
+ if (after !== before + delta || Number(counter.values[0][0]) !== before)
+   throw new Error(`Recalculation failed ${b.id}`);
  const total=Number(dashboard.getRange('B37').values[0][0]);if(total!==b.entries.length)throw new Error(`Total mismatch ${b.id}: ${total}`);
  const scan=await wb.inspect({kind:'match',searchTerm:'#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!|#NULL!|#SPILL!|#CALC!',options:{useRegex:true,maxResults:50},maxChars:2000});
  const inspected=await wb.inspect({kind:'table',range:'Dashboard!A37:M37',include:'values,formulas',tableMaxRows:1,tableMaxCols:13,maxChars:2500});

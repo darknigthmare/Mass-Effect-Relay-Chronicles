@@ -1,0 +1,114 @@
+{
+  "baseCommit": "06a3dc20732506213d69cbdc59f27cd68739392b",
+  "verifiedAt": "2026-12-14T03:04:10.267213+00:00",
+  "passed": true,
+  "scope": "Critères fonctionnels du catalogue principal. Statuts artistiques, dépendances et réserves historiques conservés.",
+  "native": {
+    "command": "node --test --test-concurrency=1 tests/companion-bonds.test.js tests/lot29-relations-ui.test.js tests/campaign-links.test.js tests/therum-route.test.js",
+    "version": "v24.19.0",
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0
+  },
+  "checks": [
+    {
+      "id": "SYS-relations",
+      "passed": true,
+      "exactDescription": "Étapes d’amitié et de romance.",
+      "exactCriterion": "Concordance avec la disponibilité et la survie.",
+      "observed": "Les tests natifs couvrent les six amitiés et les trois parcours de couple selon le profil. Le parcours public de Kaidan confirme l’amitié, la réponse à une invitation, la reprise, la suspension en mission et le deuil sans nouvelle interaction.",
+      "limits": "Les choix de relation sont joués avec Shepard femme et Kaidan dans Chromium sur une version compilée. Les missions intermédiaires et les issues de Virmire sont préparées à partir des exports. Aucun transfert de romance entre opus ni reproduction des scènes originales.",
+      "implementationPaths": [
+        "src/companion-bond-data.js",
+        "src/companion-relations.js",
+        "src/completion-narrative-ui.js",
+        "src/completion-relations.css",
+        "src/state.js",
+        "src/main.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/companion-bonds.test.js",
+          "sha256": "16ff80aa3a9a4d34fc398d7d4b832b158dad125683e21cf6981d57c5e4e8adbe"
+        },
+        {
+          "path": "tests/lot29-relations-ui.test.js",
+          "sha256": "464aa735597a5fe45814568ac0b8621ba720a59a6c08fba027db26f42742d6f8"
+        },
+        {
+          "path": "scripts/lot29-relations-browser.mjs",
+          "sha256": "47415687758b4a979a7fc5a937ec8e07eabad47e02507d48d117ba9295cdceb2"
+        },
+        {
+          "path": "docs/lot29/qa/relations.json",
+          "sha256": "aaab282c96ada7cf7c73b79f449805838e47f69958a25c15cc9e8fee14b0a868"
+        }
+      ],
+      "note": "Six amitiés et trois romances jouables selon le profil, la disponibilité et la survie. Virmire distingue absence, retour et décès. Réponses séparées des notes privées. Scènes et textes adaptés."
+    },
+    {
+      "id": "QA-sortie-bidirectionnelle",
+      "passed": true,
+      "exactDescription": "Traverser chaque liaison dans les deux sens.",
+      "exactCriterion": "Entrée correcte, aucune boucle instantanée.",
+      "observed": "Chaque sens prévu est contrôlé. Dix-neuf arrivées concordent avec les repères attendus, sans retour automatique. Le contrôle inverse du Conduit établit l’absence de portail de retour et le refus sans mutation sur la sauvegarde d’arrivée.",
+      "limits": "Campagne ME1 sous Vite en développement, huit liaisons avec le Normandy et un passage de service réversibles. Le Conduit est à sens unique. Les départs sont préparés. Les retraites, chemins continus, Chroniques et liaisons futures sont hors périmètre.",
+      "implementationPaths": [
+        "src/advance-feros.js",
+        "src/advance-travel-access.js",
+        "src/world.js",
+        "src/main.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/campaign-links.test.js",
+          "sha256": "c8c924082c2d8ae2f6069ee070243b9f1c6058164650cb5895e3b3ce1e49600a"
+        },
+        {
+          "path": "tests/helpers/campaign-links.js",
+          "sha256": "fb4c5d21c6267de76611cd3374f1a0149874b7441165b9e8bedf78e321a1e293"
+        },
+        {
+          "path": "tests/campaign-links-browser.mjs",
+          "sha256": "09e764409522c1f13cd8def78fa9c19902b6fa0702f75f8b0943d76a084caac0"
+        },
+        {
+          "path": "docs/lot29/qa/liaisons.json",
+          "sha256": "c96c319047e5d1aab5d93053a0e18a0779bcf9562483d412dc07b36ed38ce8e1"
+        }
+      ],
+      "note": "19 sens jouables sur 10 liaisons, sens inverse du Conduit interdit et contrôlé, pas de dixième aller-retour. Arrivées stables sur les huit paires du Normandy et le passage de Féros."
+    },
+    {
+      "id": "QST-atterrissage-therum",
+      "passed": true,
+      "exactDescription": "Rechercher Liara à travers le site volcanique.",
+      "exactCriterion": "Mako, portes et transition à pied liés.",
+      "observed": "Une partie importée au stationnement de Thérum parcourt les trois portes en campagne. Le radar mesure les arrêts, les passages à pied et les franchissements en Mako après victoire. L’export final confirme les trois rencontres, la fin du chapitre et le recrutement unique de Liara.",
+      "limits": "Difficulté Histoire et mode Attente sur la route principale, dans Chromium sur une version compilée. Les deux chapitres antérieurs sont préparés. Le contrôle ne certifie ni les dimensions du site ni la réalisation intégrale de la mine et des cinématiques.",
+      "implementationPaths": [
+        "src/therum-route.js",
+        "src/therum-road-scene.js",
+        "src/frontier-vehicles.js",
+        "src/world.js",
+        "src/state.js",
+        "src/main.js"
+      ],
+      "proofs": [
+        {
+          "path": "tests/therum-route.test.js",
+          "sha256": "7d5385a82a4b0c09f9ef86d83773a79ec5399430cc8cfbefe74c0efebcb69ff8"
+        },
+        {
+          "path": "scripts/lot29-therum-browser.mjs",
+          "sha256": "fb24a5d65ffab08b2b7e1ff751be0eb66fcebfa500aa3de0a72bbd5320142c2e"
+        },
+        {
+          "path": "docs/lot29/qa/therum.json",
+          "sha256": "853a85d5c06fa314b7abf701c688ac275962d942461f6bac52007fd32f83514e"
+        }
+      ],
+      "note": "Le Mako s’arrête aux trois portes. Le groupe gagne les combats à pied puis reprend le véhicule et franchit chaque porte. Liara est libérée et recrutée au retour. Géographie condensée."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "errors": [],
+  "checks": [
+    {
+      "id": "CHC-reponse-aux-survivants-eden-prime",
+      "passed": true,
+      "observed": "Les trois tons du secours restent proposés. Après le rapport, le témoin protégé révèle la mort de Nihlus et le nom entendu.",
+      "tone": "report",
+      "greeting": "Williams m’a prévenue. Vous voulez les faits. J’ai quelqu’un ici qui a vu les deux Turiens."
+    },
+    {
+      "id": "QST-quais-d-eden-prime",
+      "passed": true,
+      "observed": "Déposition privée reprise au quai, second récit de la régulatrice, recoupement de Kaidan et rapport au journal. La preuve de Tali reste à acquérir.",
+      "witness": "J’étais sous le quai. Nihlus a reconnu l’autre Turien. Il l’a appelé Saren. Ils se sont parlé comme des collègues. J’ai entendu un coup. Quand j’ai regardé, Nihlus était mort.",
+      "dispatcher": "J’ai vu un seul Turien monter à bord. Le train est parti vers la plateforme juste après le dernier signal de Nihlus. Son nom, je ne peux pas vous le confirmer.",
+      "review": {
+        "witness": "private",
+        "dispatch": true,
+        "review": "kaidan"
+      }
+    },
+    {
+      "id": "QST-briefing-de-virmire",
+      "passed": true,
+      "observed": "Kirrahe présente les deux formations. Ashley rejoint le STG. Wrex, en réserve, répond par liaison après une interruption. La pression reste verrouillée et la confiance acquise à bord règle le conflit sans valider le combat.",
+      "formation": [
+        "shepard",
+        "kaidan",
+        "tali"
+      ],
+      "options": {
+        "ask": true,
+        "trust": true,
+        "appeal": true,
+        "pressure": false,
+        "truce": true,
+        "leave": true
+      },
+      "answer": "Vous écoutiez, à bord. Saren a déjà choisi leur vie pour eux. Je ne lui livrerai pas les clans. On continue ensemble.",
+      "record": "trust"
+    }
+  ],
+  "base": "9654988221ea3ad84741be609d9a521a209fed38",
+  "url": "http://127.0.0.1:4331/?qa=1",
+  "viewport": {
+    "width": 800,
+    "height": 600
+  },
+  "at": "2026-12-14T08:29:31.668Z",
+  "imports": [
+    {
+      "zone": "eden-prime",
+      "sha256": "2654b94d3ab17079618fb85a2be7a8284a66a331d04ada9917ac6377558431aa"
+    },
+    {
+      "zone": "eden-prime",
+      "sha256": "36106205118643f22fc3ec094760d423587fb9c30328d4318d7b8c635ead1911"
+    },
+    {
+      "zone": "virmire",
+      "sha256": "c7278392ffd8148c980fa034490c914a2e4ab019269346bdfaa905029f70124f"
+    }
+  ],
+  "markers": [
+    {
+      "id": "eden-prime:support",
+      "zone": "eden-prime",
+      "x": -12.2,
+      "z": 12,
+      "distance": 1.8000000000000007
+    },
+    {
+      "id": "eden-prime:rail-quay",
+      "zone": "eden-prime",
+      "x": 25,
+      "z": -42,
+      "distance": 0
+    },
+    {
+      "id": "eden-prime:rail-quay",
+      "zone": "eden-prime",
+      "x": 25,
+      "z": -42,
+      "distance": 0
+    },
+    {
+      "id": "resolve:virmire:briefing",
+      "zone": "virmire",
+      "x": 23,
+      "z": 33,
+      "distance": 0
+    },
+    {
+      "id": "virmire:camp-wrex",
+      "zone": "virmire",
+      "x": 23,
+      "z": 33,
+      "distance": 0
+    }
+  ],
+  "captures": [
+    {
+      "file": "commando-quai.png",
+      "sha256": "4547436ef21153109f62c59f11e05196a0ae7faf8e0cc2c3d3b6bb903a0be755"
+    },
+    {
+      "file": "commando-camp.png",
+      "sha256": "2f5fa846a683860c6f0ea585269a3eb0e185fe76aff516fb5f11eba750441c7f"
+    }
+  ],
+  "scope": "Vite de développement avec horloge Playwright suspendue entre les chargements. Import des étapes intermédiaires préparées par les transactions natives. Touche E et boutons du jeu. Lecture des marqueurs via le mode QA et des sauvegardes automatiques via le décodeur du jeu.",
+  "browser": "154.0.8037.57"
+}

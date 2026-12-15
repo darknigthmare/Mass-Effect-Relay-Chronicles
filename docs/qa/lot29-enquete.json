@@ -1,0 +1,40 @@
+{
+  "baseCommit": "06a3dc20732506213d69cbdc59f27cd68739392b",
+  "scope": "Contrôle des critères individuels pour les adaptations originales de Relay Chronicles. Aucune consultation de volume relié, aucune certification de fidélité visuelle.",
+  "command": "node --test --test-reporter=tap tests/comic-inquiry.test.js",
+  "passed": true,
+  "native": [
+    "the original inquiry is scoped to INQ and remains separate from the two archival dossiers",
+    "both interviews preserve every observation across recovery, optional notes, replay and a skipped closing exchange",
+    "an impossible office position, premature closure, added claim or foreign field cannot be imported"
+  ],
+  "sha256": {
+    "docs/lot29/qa/enquete.json": "df79f927996979fc40a5831ca4b778e6922c5260314aeda9d27c450864c0a554",
+    "scripts/lot29-enquete-browser.mjs": "b358ad2d980593a0bbcc70b54b3835beed09fa4764d07213991c84fd54e2aee7",
+    "src/comic-field-inquiry.js": "cea2657f3de5d876561e345573781b5803695fea9215d580b4f9604fb1451829",
+    "src/comic-field-ui.js": "d95e20bd35d283cdcc761d1343ecec93589d35af83a66698b415f372e235c9f3",
+    "src/comic-field.css": "c42d680637af532909f0f206257ab4d3ab3e7dc02ffc1981491374cedbb95c94",
+    "src/comic-field.js": "7502cee6c6cbe89a72a4e17f3cb02091b31e234e77da653250d9bd688c15017a",
+    "tests/comic-inquiry.test.js": "79cadbae68ff1fd0209bf94a55179e829b5488692b513f38047f76454fe3bc74"
+  },
+  "checks": [
+    {
+      "id": "INQ-SC-OFFICE-MAIN",
+      "passed": true,
+      "exactDescription": "Observer le lieu puis gérer une confrontation courte.",
+      "exactCriterion": "L'objectif « Lieu d’enquête et confrontation » atteint son raccord annoncé après chaque méthode; sauvegarde, rechargement et saut de scène n'en changent ni le groupe ni les informations acquises.",
+      "observation": "Bureau des constats. Les deux voies, avec ou sans note facultative et avec ou sans saut du dénouement, conservent l’équipe, les observations acquises et le classement du dossier. Exercice original du projet.",
+      "implementationPaths": [
+        "src/comic-field-inquiry.js",
+        "src/comic-field.js",
+        "src/comic-field-ui.js",
+        "src/comic-field.css"
+      ],
+      "evidence": [
+        "tests/comic-inquiry.test.js",
+        "docs/lot29/qa/enquete.json",
+        "scripts/lot29-enquete-browser.mjs"
+      ]
+    }
+  ]
+}

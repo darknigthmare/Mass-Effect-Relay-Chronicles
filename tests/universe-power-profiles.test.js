@@ -57,6 +57,7 @@ test('all ten new actions are exposed by explicitly prepared companion kits', ()
 test('loyalty powers remain unavailable before the prepared post-loyalty workshop', () => {
   const ctx = context('ME2');
   for (const [actorId, actionId] of [['ME2-CHR-MIRANDA', 'slam'], ['ME2-CHR-JACOB', 'barrier'],
+    ['ME2-CHR-MORDIN', 'neuralShock'], ['ME2-CHR-LEGION', 'gethShieldBoost'],
     ['ME2-CHR-GRUNT', 'fortification'], ['ME2-CHR-TALI', 'energyDrain'], ['ME2-CHR-SAMARA', 'reave'], ['ME2-CHR-MORINTH', 'dominate']]) {
     const conservative = universeActorFor(actorId, ctx);
     assert.equal(conservative.powers.includes(actionId), false);
@@ -101,7 +102,7 @@ test('Shepard’s six ME2 classes enforce primary-manual weapon families without
     assert.match(build.attributionReference.reference, /22–24/);
     assert.ok(actor.powerProvenance.every(power => power.mediaId === 'ME2'));
   }
-  assert.deepEqual(native(actorId, 'soldier').powers, ['concussiveShot', 'ammoDisruptor', 'ammoIncendiary', 'ammoCryo']);
+  assert.deepEqual(native(actorId, 'soldier').powers, ['adrenalineRush', 'concussiveShot', 'ammoDisruptor', 'ammoIncendiary', 'ammoCryo']);
   assert.ok(native(actorId, 'engineer').powers.includes('cryoBlast'));
   assert.ok(native(actorId, 'adept').powers.includes('singularity'));
   assert.equal(native(actorId, 'infiltrator').powers.includes('overload'), false);
@@ -124,7 +125,7 @@ test('ME3 class preparations retain free weapon carrying and keep unsupported cl
 test('Ryder preparations contain at most three attested skills and never claim passive profile bonuses', () => {
   const actorId = 'MEA-CHR-RYDER', ctx = context('MEA');
   const builds = listUniverseBuilds(actorId, ctx, workshop('MEA'));
-  assert.deepEqual(builds.map(build => build.id), ['default', 'combat', 'biotic', 'tech']);
+  assert.deepEqual(builds.map(build => build.id), ['default', 'combat', 'biotic', 'tech', 'trial-singularity']);
   for (const build of builds) {
     assert.ok(build.powers.length <= 3); assert.deepEqual(combatStats(native(actorId, build.id)), combatStats(native(actorId)));
     if (build.id !== 'default') assert.match(build.description, /Aucun bonus de profil passif/);

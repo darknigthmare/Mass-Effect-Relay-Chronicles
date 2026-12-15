@@ -15,13 +15,13 @@ const act = (battle, actionId, targetId = 'enemy', actorId = battle.actors[0].id
 const ready = battle => { battle.actors[0].atb = 100; };
 const approx = (left, right) => assert.ok(Math.abs(left - right) < 1e-8, `${left} != ${right}`);
 
-test('seven sourced bindings are exposed only by their exact class, work and main period', () => {
-  assert.equal(CHRONICLE_SIGNATURE_BINDINGS.length, 7);
+test('nine sourced Shepard bindings are exposed only by their exact class, work and main period', () => {
+  assert.equal(CHRONICLE_SIGNATURE_BINDINGS.length, 9);
   for (const binding of CHRONICLE_SIGNATURE_BINDINGS) {
     const actor = native(binding.mediaId, binding.buildId);
     assert.equal(getUniversePowerMapping(binding.catalogId).actionId, binding.actionId);
     assert.equal(signatureActionAllowed(actor, binding.actionId), true);
-    for (const patch of [{ mediaId: 'ME1' }, { chronicleSignaturePeriod: 'me3-prologue' }, { buildId: 'soldier' },
+    for (const patch of [{ mediaId: 'ME1' }, { chronicleSignaturePeriod: 'me3-prologue' }, { buildId: binding.buildId === 'soldier' ? 'engineer' : 'soldier' },
       { catalogId: `${binding.mediaId}-CHR-LIARA` }, { powerCatalogIds: [] }, { powers: [] }]) assert.equal(signatureActionAllowed({ ...actor, ...patch }, binding.actionId), false);
   }
   assert.equal(signatureActionAllowed(native('ME2', 'vanguard'), 'nova'), false);
@@ -110,7 +110,7 @@ test('Nova converts the actual shield once and Charge can supply its next cost',
 });
 
 test('signature preparation/export/reload preserves only its own session and no live effects', () => {
-  for (const mediaId of ['ME2', 'ME3']) for (const buildId of ['vanguard', 'infiltrator', 'sentinel']) {
+  for (const mediaId of ['ME2', 'ME3']) for (const buildId of ['soldier', 'vanguard', 'infiltrator', 'sentinel']) {
     const initial = createChronicle(context(mediaId), `${mediaId.toLowerCase()}-equipment-workshop`), prepared = setChronicleBuild(initial, `${mediaId}-CHR-SHEPARD`, buildId);
     assert.equal(prepared.ok, true); const decoded = decodeChronicle(encodeChronicle(prepared.session)); assert.deepEqual(decoded, prepared.session);
     const first = startChronicleBattle(decoded), second = startChronicleBattle(decoded); assert.equal(first.ok, true); assert.equal(second.ok, true);
@@ -122,6 +122,6 @@ test('signature preparation/export/reload preserves only its own session and no 
   assert.equal(signatureTargetable(forged), true); assert.equal(signatureDamageMultiplier(forged, null, 'shoot'), 1); assert.equal(signatureIncomingDamageMultiplier(forged), 1);
   assert.deepEqual(chronicleSignatureStatus(forged), [], 'forged status labels cannot suggest an untrained signature is active');
   const cloaked = { ...native('ME3', 'infiltrator'), statuses: { tacticalCloak: 2.2 } };
-  assert.deepEqual(chronicleSignatureStatus(cloaked), ['Camouflage : 3 s']);
+  assert.deepEqual(chronicleSignatureStatus(cloaked), ['Camouflage : 3 s · ATB +25 %']);
   assert.deepEqual(chronicleSignatureStatus({ ...cloaked, statuses: {} }), []);
 });

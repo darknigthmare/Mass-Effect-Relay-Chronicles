@@ -1,16 +1,17 @@
 {
   "id": "CUT",
   "title": "Mass Effect : contenus coupés et concepts abandonnés",
+  "generatedAt": "2026-12-15T06:02:55.788Z",
   "records": 124,
   "sheets": 28,
   "sourceCount": 12,
   "formulaScan": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}",
   "statusMutation": {
-    "before": 0,
+    "before": 2,
     "after": 1,
-    "restored": "Défini"
+    "restored": "Validé"
   },
-  "dashboard": "{\"kind\":\"table\",\"sheet\":\"Dashboard\",\"address\":\"A37:M37\",\"rows\":1,\"cols\":13,\"values\":[[\"TOTAL\",124,124,0,0,0,3,25,91,0,4,1,37]]}",
+  "dashboard": "{\"kind\":\"table\",\"sheet\":\"Dashboard\",\"address\":\"A37:M37\",\"rows\":1,\"cols\":13,\"values\":[[\"TOTAL\",124,85,0,0,39,3,25,91,0,4,1,37]]}",
   "counts": {
     "characters": 4,
     "npcs": 2,
@@ -39,34 +40,1881 @@
     "qa": 36,
     "continuity": 6
   },
-  "rendered": [
-    "Dashboard",
-    "Personnages",
-    "PNJ",
-    "Especes_factions",
-    "Mondes",
-    "Zones",
-    "Liaisons",
-    "Decors",
-    "Props",
-    "Ennemis_boss",
-    "Missions",
-    "Secondaires_DLC",
-    "Choix_relations",
-    "Dialogues",
-    "Cinematiques",
-    "Armes",
-    "Armures_equipement",
-    "Pouvoirs",
-    "Movesets_allies",
-    "Movesets_ennemis",
-    "Animations",
-    "Sprites",
-    "VFX",
-    "Audio",
-    "UI_systemes",
-    "QA",
-    "Continuite",
-    "Guide"
-  ]
+  "statusCounts": {
+    "Défini": 85,
+    "Prototype": 0,
+    "Intégré": 0,
+    "Validé": 39
+  },
+  "implementationProofs": [
+    {
+      "id": "CUT-CASE-CALESTON",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-next-chronicle-continuity-report.json",
+          "sha256": "f1d0de8e39e1da00ba9eae9e6d2b50d5d23339b7d488cd94b24ddc244e090c20"
+        },
+        {
+          "path": "scripts/p0-chronicle-continuity-browser.mjs",
+          "sha256": "b1be44fe4f82e227a80e541b701a6e313f6053a0bae7997a6ae0a9b89f23bf2a"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-MISERY",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-misery.png",
+          "sha256": "1da1c946cd25f7a792383509fd8de67b9759d8588e9b5acade8a63f68a164244"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-GLOBAL1",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-GLOBAL2",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-GLOBAL3",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-REFINERY",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-GANGS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-MARS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-BRAIN",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-CORP",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-X57",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-INTERRUPT",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-ROUT",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-CAMO",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-LILITH",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-CHANDANA",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-chandana.png",
+          "sha256": "3f6c5acb74f60e8501ee431b7a28942877fbf6e48269feded1479db9b227b89a"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-KASUMI",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-ZAEED",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-NIKET",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-LEGION",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-next-chronicle-continuity-report.json",
+          "sha256": "f1d0de8e39e1da00ba9eae9e6d2b50d5d23339b7d488cd94b24ddc244e090c20"
+        },
+        {
+          "path": "scripts/p0-chronicle-continuity-browser.mjs",
+          "sha256": "b1be44fe4f82e227a80e541b701a6e313f6053a0bae7997a6ae0a9b89f23bf2a"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-MORDINGRUNT",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-MAKO",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-JACK",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-QA-JACK",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-DARK",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-next-chronicle-continuity-report.json",
+          "sha256": "f1d0de8e39e1da00ba9eae9e6d2b50d5d23339b7d488cd94b24ddc244e090c20"
+        },
+        {
+          "path": "scripts/p0-chronicle-continuity-browser.mjs",
+          "sha256": "b1be44fe4f82e227a80e541b701a6e313f6053a0bae7997a6ae0a9b89f23bf2a"
+        }
+      ]
+    },
+    {
+      "id": "CUT-QA-DARK",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-TIM",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-next-chronicle-continuity-report.json",
+          "sha256": "f1d0de8e39e1da00ba9eae9e6d2b50d5d23339b7d488cd94b24ddc244e090c20"
+        },
+        {
+          "path": "scripts/p0-chronicle-continuity-browser.mjs",
+          "sha256": "b1be44fe4f82e227a80e541b701a6e313f6053a0bae7997a6ae0a9b89f23bf2a"
+        }
+      ]
+    },
+    {
+      "id": "CUT-QA-TIM",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-TEAM",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-QA-TEAM",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-ANDERSON",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-PINNACLE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-pinnacle.png",
+          "sha256": "cd42d37365bf3dc8c89f48631ba12a3099b4829d4d89a68b2cb6dadc1e6089bb"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-QA-PINNACLE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-pinnacle.png",
+          "sha256": "cd42d37365bf3dc8c89f48631ba12a3099b4829d4d89a68b2cb6dadc1e6089bb"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-ARK",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-next-chronicle-continuity-report.json",
+          "sha256": "f1d0de8e39e1da00ba9eae9e6d2b50d5d23339b7d488cd94b24ddc244e090c20"
+        },
+        {
+          "path": "scripts/p0-chronicle-continuity-browser.mjs",
+          "sha256": "b1be44fe4f82e227a80e541b701a6e313f6053a0bae7997a6ae0a9b89f23bf2a"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-INDOC",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-next-chronicle-continuity-report.json",
+          "sha256": "f1d0de8e39e1da00ba9eae9e6d2b50d5d23339b7d488cd94b24ddc244e090c20"
+        },
+        {
+          "path": "scripts/p0-chronicle-continuity-browser.mjs",
+          "sha256": "b1be44fe4f82e227a80e541b701a6e313f6053a0bae7997a6ae0a9b89f23bf2a"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CASE-ME4",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/cut-archive.css",
+          "sha256": "d5203bbab56e31564d4cb325c55b739e8ede4be3c801b6cf4831dded4468038b"
+        },
+        {
+          "path": "src/continuation-catalogue.css",
+          "sha256": "b2fc7add04fb54961f6d09198dc4116471938193136b9e63a0c5d3990e8edb27"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "c68ebbb43d81327f8df5f3afee24769db9bbd69df3d966b566dbc3d516ada5a8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-QA-SCOPE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CNT-FLAGS",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    },
+    {
+      "id": "CUT-CNT-SCOPE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/cut-archive.js",
+          "sha256": "2296cd9bbd434618cf4f46ff0b393d2661c0912e55a02cad750c7766c00e1710"
+        },
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "aef0c7e7cd15d3fb4912d0d22f931ed95e49f0c6abe65ab6a3a499b495cca176"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        },
+        {
+          "path": "scripts/lot35-coupes-integrity.mjs",
+          "sha256": "0c4e219c3559cb6c0a20aca1a0002e35e98b6247c1f10d3d1c5715255a85ffa4"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot35-coupes.test.js",
+          "sha256": "4f54af78c71d4251cf27a62634e0d691675398f2719f69a722be380d4d68b37d"
+        },
+        {
+          "path": "scripts/lot35-coupes-browser.mjs",
+          "sha256": "c973eb380910ea4afb628fe75d37d0e8c0d475639ed14e477446d6fbfd6b3b1a"
+        },
+        {
+          "path": "docs/lot35/qa/coupes-browser.json",
+          "sha256": "06fcb2f9e9ebaef4b8afc46bad128841db95bfe17bb194b6d3560704e9ddc29c"
+        },
+        {
+          "path": "docs/lot35/coupes.md",
+          "sha256": "3860964adfdb05b912447284ff7fdc10b85d1b712f411d4dd6336e7f56a17b50"
+        },
+        {
+          "path": "docs/qa/lot35-coupes.json",
+          "sha256": "fe4b1202334dc4960b68660960dd0d9396b14c597b5cc046d36909b9574dfc50"
+        }
+      ]
+    }
+  ],
+  "renderOptions": {
+    "ids": [
+      "CUT"
+    ],
+    "renderSheets": null,
+    "focusStatus": null,
+    "focusIds": null,
+    "noRender": true,
+    "planPreviews": false,
+    "help": false
+  },
+  "previewPlan": [],
+  "rendered": [],
+  "renderedImages": [],
+  "xlsxSha256": "8f62a081e2561461a5238687979dfd64b237219c820e6062b18adc2a4643f7dc",
+  "catalogSha256": "9647137df3442a1509581c8b84fb68a232e3b73e50ac1636838a23c85b81e6e8",
+  "builderSha256": "8d8c13274f7011eb9024421611082b6072f47422cdcd4a6cbded187fb5b128df"
 }

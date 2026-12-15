@@ -1,0 +1,1115 @@
+{
+  "schemaVersion": 1,
+  "revisionLot": "lot27",
+  "updatedOn": "2026-12-14",
+  "baseCommit": "545e2640cc6dea3dcb2d9a55baf576a386e9ac6d",
+  "parentCatalog": "docs/armax/lot26/production-catalog-delta.json",
+  "parentCatalogSha256": "2894c89e9551eb15caff8dc16a0d2b050a3a2e0dc1f14eb514336db6106bc312",
+  "scope": "Interface et guides de Nacre. Les fiches, les illustrations et leurs statuts artistiques sont conservés.",
+  "globalFidelityCertified": false,
+  "currentCounts": {
+    "total": 326,
+    "withImage": 281,
+    "withoutImage": 45,
+    "originalWithImage": 110,
+    "originalEntriesWiredInPrototypeCode": 110,
+    "newlyWiredInPrototypeCode": 0,
+    "newIllustrations": 0,
+    "certified1to1": 0,
+    "repertoireMoves": 160,
+    "localOutcomes": 20,
+    "assists": 10,
+    "taunts": 10,
+    "practiceLessons": 16,
+    "practiceDummies": 8,
+    "archiveItems": 110,
+    "soloLessons": 13,
+    "teamLessons": 3,
+    "orderedTeams": 90,
+    "bonusChallenges": 4,
+    "classicGuideCombos": 29,
+    "repertoireGuideCombos": 30,
+    "guideCombos": 59
+  },
+  "features": {
+    "hud": "src/armax-hud.js",
+    "framing": "src/armax-framing.js",
+    "combat-feedback": "src/armax-combat-feedback.js",
+    "pause": "src/armax-pause.js",
+    "display": "src/armax-display.js",
+    "touch": "src/armax-touch.css",
+    "guide": "src/armax-guide.js",
+    "gamepad": "src/armax-gamepad.js",
+    "practice-ui": "src/armax-practice-ui.js",
+    "replay-ui": "src/armax-replay-ui.js"
+  },
+  "interface": {
+    "hud": {
+      "title": "Affichage du duel",
+      "description": "Portraits, vie, protection et manches en haut. En bas, la jauge indique le nombre de supers disponibles et la ressource du personnage."
+    },
+    "framing": {
+      "title": "Cadrage",
+      "description": "La caméra suit les combattants, les renforts et les zones annoncées. Le mode de réduction des mouvements privilégie une vue large. Les zones de contact restent inchangées."
+    },
+    "combat-feedback": {
+      "title": "Signaux de combat",
+      "description": "Chaque côté affiche les contacts confirmés. Le compteur indique les coups liés et les dégâts cumulés. La pause, les défis et les présentations suspendent ces signaux."
+    },
+    "pause": {
+      "title": "Pause",
+      "description": "Le menu indique les manches gagnées, les PV, la protection et la réserve. Il donne accès aux guides, à la sélection et à la sortie. En série, quitter coûte une tentative."
+    },
+    "display": {
+      "title": "Plein écran",
+      "description": "L’arène occupe la fenêtre. Le menu Pause permet de passer en plein écran si le navigateur le propose et de basculer les commandes tactiles."
+    },
+    "touch": {
+      "title": "Écran tactile",
+      "description": "Les boutons apparaissent automatiquement sur écran tactile. Utilisez la croix pour vous déplacer, sauter ou garder et les touches opposées pour attaquer."
+    },
+    "guide": {
+      "title": "Guide des coups",
+      "description": "Choisissez une catégorie et une technique pour lire les pas de préparation, d’activité et de récupération. Les commandes correspondent au joueur choisi."
+    },
+    "gamepad": {
+      "title": "Manette en duel local",
+      "description": "Une manette seule commande J2. Avec deux manettes au départ, la première commande J1 et la seconde J2."
+    },
+    "practice-ui": {
+      "title": "Laboratoire",
+      "description": "Ouvrez les exercices, réglez les ressources ou analysez une frappe. L’objectif reste accessible dans l’arène. Le journal et les zones de contact facilitent la reprise."
+    },
+    "replay-ui": {
+      "title": "Relecture",
+      "description": "Le lecteur du dernier duel libre terminé se réduit à la demande. Les repères indiquent les manches. Le bilan compare l’état final enregistré à celui de la relecture."
+    }
+  },
+  "signals": {
+    "combo": {
+      "label": "Coups",
+      "description": "Au moins deux impacts liés sur la cible. Les dégâts incluent les points de protection retirés."
+    },
+    "block": {
+      "label": "Garde",
+      "description": "Le défenseur vient de bloquer une attaque. Le signal reste visible pendant le blocage."
+    },
+    "absorb": {
+      "label": "Absorption",
+      "description": "Une technique absorbe un impact et poursuit son mouvement."
+    },
+    "parry": {
+      "label": "Parade",
+      "description": "La parade de projectile a rencontré le tir."
+    },
+    "counter": {
+      "label": "Contre",
+      "description": "Une technique de contre a intercepté une frappe."
+    },
+    "throw": {
+      "label": "Prise",
+      "description": "La saisie aboutit. Le signal indique les dégâts réellement infligés."
+    },
+    "escape": {
+      "label": "Prise contrée",
+      "description": "Le défenseur se dégage dans la fenêtre de déprojection."
+    },
+    "release": {
+      "label": "Déprojection",
+      "description": "Les deux combattants se dégagent simultanément."
+    }
+  },
+  "controls": [
+    {
+      "screen": "Duel",
+      "action": "Pause et reprise",
+      "keyboardOrButton": "Échap",
+      "gamepad": "Start",
+      "note": "Les actions proposées dépendent du mode."
+    },
+    {
+      "screen": "Guide",
+      "action": "Catégorie",
+      "keyboardOrButton": "Gauche / droite",
+      "gamepad": "LB / RB",
+      "note": "Équipe et Labo apparaissent selon le contexte."
+    },
+    {
+      "screen": "Guide",
+      "action": "Détail d’un coup",
+      "keyboardOrButton": "Haut / bas puis Entrée",
+      "gamepad": "Haut / bas puis A",
+      "note": "Dépliez la ligne pour consulter les trois phases."
+    },
+    {
+      "screen": "Guide",
+      "action": "Retour",
+      "keyboardOrButton": "Échap",
+      "gamepad": "B",
+      "note": "Le duel reste en pause si le guide a été ouvert depuis la pause."
+    },
+    {
+      "screen": "Laboratoire",
+      "action": "Ouvrir le panneau",
+      "keyboardOrButton": "F2",
+      "gamepad": "View + LB",
+      "note": "En entraînement, le bouton Labo ouvre aussi le panneau."
+    },
+    {
+      "screen": "Laboratoire",
+      "action": "Au contact",
+      "keyboardOrButton": "Bouton Au contact",
+      "gamepad": "View + X",
+      "note": "Replace les combattants à portée de prise."
+    },
+    {
+      "screen": "Laboratoire",
+      "action": "Jauge max",
+      "keyboardOrButton": "Bouton Jauge max",
+      "gamepad": "View + Y",
+      "note": "Prépare la super du personnage contrôlé."
+    },
+    {
+      "screen": "Laboratoire",
+      "action": "Enregistrer",
+      "keyboardOrButton": "Bouton Enregistrer",
+      "gamepad": "View + A",
+      "note": "En mode libre, dirigez la cible pendant cinq secondes au maximum."
+    },
+    {
+      "screen": "Laboratoire",
+      "action": "Boucle",
+      "keyboardOrButton": "Bouton Boucle",
+      "gamepad": "View + B",
+      "note": "Répète les commandes de la cible et vous rend votre personnage."
+    },
+    {
+      "screen": "Laboratoire",
+      "action": "Arrêter",
+      "keyboardOrButton": "Bouton Arrêter",
+      "gamepad": "View + RB",
+      "note": "Rétablit le comportement choisi pour la cible."
+    },
+    {
+      "screen": "Relecture",
+      "action": "Lecture et pause",
+      "keyboardOrButton": "Bouton du lecteur",
+      "gamepad": "Start",
+      "note": "Seuls les duels locaux ou libres contre l’IA sont enregistrés."
+    },
+    {
+      "screen": "Relecture",
+      "action": "Changer de manche",
+      "keyboardOrButton": "Boutons du lecteur",
+      "gamepad": "LB / RB",
+      "note": "Revient à la manche précédente ou passe à la suivante."
+    },
+    {
+      "screen": "Relecture",
+      "action": "Avancer d’un pas",
+      "keyboardOrButton": "Bouton du lecteur",
+      "gamepad": "X",
+      "note": "Avance d’un pas et suspend la lecture."
+    },
+    {
+      "screen": "Relecture",
+      "action": "Réduire ou déployer",
+      "keyboardOrButton": "H",
+      "gamepad": "Sélection puis A",
+      "note": "La barre réduite laisse davantage de place à l’arène."
+    }
+  ],
+  "replay": {
+    "maxSteps": 54000,
+    "hz": 60,
+    "modes": [
+      "cpu",
+      "local"
+    ],
+    "persistent": false
+  },
+  "comboConditions": "Les deux joueurs ont le même profil. Restez au contact de la cible immobile sans garde et enchaînez à chaque impact. Les dégâts incluent la protection.",
+  "combos": [
+    {
+      "fighter": "nacre_mara_vey",
+      "name": "Mara Vey",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M"
+      ],
+      "cost": 0,
+      "damage": 127,
+      "j1": "J → K",
+      "j2": "1 → 2",
+      "pad": "X → Y"
+    },
+    {
+      "fighter": "nacre_mara_vey",
+      "name": "Mara Vey",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M",
+        "S"
+      ],
+      "cost": 0,
+      "damage": 198,
+      "j1": "J → K → U",
+      "j2": "1 → 2 → 4",
+      "pad": "X → Y → A"
+    },
+    {
+      "fighter": "nacre_mara_vey",
+      "name": "Mara Vey",
+      "rules": "classic",
+      "sequence": [
+        "H",
+        "S",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 370,
+      "j1": "L → U → I",
+      "j2": "3 → 4 → 8",
+      "pad": "B → A → LT"
+    },
+    {
+      "fighter": "nacre_tavin_rhex",
+      "name": "Tavin Rhex",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M"
+      ],
+      "cost": 0,
+      "damage": 127,
+      "j1": "J → K",
+      "j2": "1 → 2",
+      "pad": "X → Y"
+    },
+    {
+      "fighter": "nacre_tavin_rhex",
+      "name": "Tavin Rhex",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M",
+        "S"
+      ],
+      "cost": 0,
+      "damage": 198,
+      "j1": "J → K → U",
+      "j2": "1 → 2 → 4",
+      "pad": "X → Y → A"
+    },
+    {
+      "fighter": "nacre_tavin_rhex",
+      "name": "Tavin Rhex",
+      "rules": "classic",
+      "sequence": [
+        "H",
+        "S",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 370,
+      "j1": "L → U → I",
+      "j2": "3 → 4 → 8",
+      "pad": "B → A → LT"
+    },
+    {
+      "fighter": "nacre_ilyra_senn",
+      "name": "Ilyra Senn",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M"
+      ],
+      "cost": 0,
+      "damage": 127,
+      "j1": "J → K",
+      "j2": "1 → 2",
+      "pad": "X → Y"
+    },
+    {
+      "fighter": "nacre_ilyra_senn",
+      "name": "Ilyra Senn",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M",
+        "S"
+      ],
+      "cost": 0,
+      "damage": 198,
+      "j1": "J → K → U",
+      "j2": "1 → 2 → 4",
+      "pad": "X → Y → A"
+    },
+    {
+      "fighter": "nacre_ilyra_senn",
+      "name": "Ilyra Senn",
+      "rules": "classic",
+      "sequence": [
+        "H",
+        "S",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 370,
+      "j1": "L → U → I",
+      "j2": "3 → 4 → 8",
+      "pad": "B → A → LT"
+    },
+    {
+      "fighter": "nacre_keela_vess",
+      "name": "Keela’Vess nar Tasera",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M"
+      ],
+      "cost": 0,
+      "damage": 127,
+      "j1": "J → K",
+      "j2": "1 → 2",
+      "pad": "X → Y"
+    },
+    {
+      "fighter": "nacre_keela_vess",
+      "name": "Keela’Vess nar Tasera",
+      "rules": "classic",
+      "sequence": [
+        "H",
+        "S"
+      ],
+      "cost": 0,
+      "damage": 214,
+      "j1": "L → U",
+      "j2": "3 → 4",
+      "pad": "B → A"
+    },
+    {
+      "fighter": "nacre_keela_vess",
+      "name": "Keela’Vess nar Tasera",
+      "rules": "classic",
+      "sequence": [
+        "H",
+        "S",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 366,
+      "j1": "L → U → I",
+      "j2": "3 → 4 → 8",
+      "pad": "B → A → LT"
+    },
+    {
+      "fighter": "nacre_ghoran_brakk",
+      "name": "Ghoran Brakk",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M"
+      ],
+      "cost": 0,
+      "damage": 127,
+      "j1": "J → K",
+      "j2": "1 → 2",
+      "pad": "X → Y"
+    },
+    {
+      "fighter": "nacre_ghoran_brakk",
+      "name": "Ghoran Brakk",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M",
+        "S"
+      ],
+      "cost": 0,
+      "damage": 208,
+      "j1": "J → K → U",
+      "j2": "1 → 2 → 4",
+      "pad": "X → Y → A"
+    },
+    {
+      "fighter": "nacre_ghoran_brakk",
+      "name": "Ghoran Brakk",
+      "rules": "classic",
+      "sequence": [
+        "H",
+        "S",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 382,
+      "j1": "L → U → I",
+      "j2": "3 → 4 → 8",
+      "pad": "B → A → LT"
+    },
+    {
+      "fighter": "nacre_neral_vesh",
+      "name": "Neral Vesh",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M"
+      ],
+      "cost": 0,
+      "damage": 127,
+      "j1": "J → K",
+      "j2": "1 → 2",
+      "pad": "X → Y"
+    },
+    {
+      "fighter": "nacre_neral_vesh",
+      "name": "Neral Vesh",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M",
+        "S"
+      ],
+      "cost": 0,
+      "damage": 208,
+      "j1": "J → K → U",
+      "j2": "1 → 2 → 4",
+      "pad": "X → Y → A"
+    },
+    {
+      "fighter": "nacre_neral_vesh",
+      "name": "Neral Vesh",
+      "rules": "classic",
+      "sequence": [
+        "H",
+        "S",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 382,
+      "j1": "L → U → I",
+      "j2": "3 → 4 → 8",
+      "pad": "B → A → LT"
+    },
+    {
+      "fighter": "nacre_selek_dhan",
+      "name": "Selek Dhan",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M"
+      ],
+      "cost": 0,
+      "damage": 127,
+      "j1": "J → K",
+      "j2": "1 → 2",
+      "pad": "X → Y"
+    },
+    {
+      "fighter": "nacre_selek_dhan",
+      "name": "Selek Dhan",
+      "rules": "classic",
+      "sequence": [
+        "H",
+        "S"
+      ],
+      "cost": 0,
+      "damage": 214,
+      "j1": "L → U",
+      "j2": "3 → 4",
+      "pad": "B → A"
+    },
+    {
+      "fighter": "nacre_selek_dhan",
+      "name": "Selek Dhan",
+      "rules": "classic",
+      "sequence": [
+        "H",
+        "S",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 366,
+      "j1": "L → U → I",
+      "j2": "3 → 4 → 8",
+      "pad": "B → A → LT"
+    },
+    {
+      "fighter": "nacre_varek_hesk",
+      "name": "Varek Hesk",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M"
+      ],
+      "cost": 0,
+      "damage": 127,
+      "j1": "J → K",
+      "j2": "1 → 2",
+      "pad": "X → Y"
+    },
+    {
+      "fighter": "nacre_varek_hesk",
+      "name": "Varek Hesk",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M",
+        "S"
+      ],
+      "cost": 0,
+      "damage": 198,
+      "j1": "J → K → U",
+      "j2": "1 → 2 → 4",
+      "pad": "X → Y → A"
+    },
+    {
+      "fighter": "nacre_varek_hesk",
+      "name": "Varek Hesk",
+      "rules": "classic",
+      "sequence": [
+        "H",
+        "S",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 370,
+      "j1": "L → U → I",
+      "j2": "3 → 4 → 8",
+      "pad": "B → A → LT"
+    },
+    {
+      "fighter": "nacre_dalo_ruun",
+      "name": "Dalo Ruun",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M"
+      ],
+      "cost": 0,
+      "damage": 127,
+      "j1": "J → K",
+      "j2": "1 → 2",
+      "pad": "X → Y"
+    },
+    {
+      "fighter": "nacre_dalo_ruun",
+      "name": "Dalo Ruun",
+      "rules": "classic",
+      "sequence": [
+        "2L",
+        "M"
+      ],
+      "cost": 0,
+      "damage": 127,
+      "j1": "↓ + J → K",
+      "j2": "↓ + 1 → 2",
+      "pad": "↓ + X → Y"
+    },
+    {
+      "fighter": "nacre_nyra_korr",
+      "name": "Nyra Korr",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M"
+      ],
+      "cost": 0,
+      "damage": 127,
+      "j1": "J → K",
+      "j2": "1 → 2",
+      "pad": "X → Y"
+    },
+    {
+      "fighter": "nacre_nyra_korr",
+      "name": "Nyra Korr",
+      "rules": "classic",
+      "sequence": [
+        "L",
+        "M",
+        "S"
+      ],
+      "cost": 0,
+      "damage": 198,
+      "j1": "J → K → U",
+      "j2": "1 → 2 → 4",
+      "pad": "X → Y → A"
+    },
+    {
+      "fighter": "nacre_nyra_korr",
+      "name": "Nyra Korr",
+      "rules": "classic",
+      "sequence": [
+        "H",
+        "S",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 370,
+      "j1": "L → U → I",
+      "j2": "3 → 4 → 8",
+      "pad": "B → A → LT"
+    },
+    {
+      "fighter": "nacre_mara_vey",
+      "name": "Mara Vey",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H"
+      ],
+      "cost": 0,
+      "damage": 166,
+      "j1": "J → K → L",
+      "j2": "1 → 2 → 3",
+      "pad": "X → Y → B"
+    },
+    {
+      "fighter": "nacre_mara_vey",
+      "name": "Mara Vey",
+      "rules": "repertoire",
+      "sequence": [
+        "H",
+        "S2"
+      ],
+      "cost": 0,
+      "damage": 184,
+      "j1": "L → P",
+      "j2": "3 → 5",
+      "pad": "B → RT + X"
+    },
+    {
+      "fighter": "nacre_mara_vey",
+      "name": "Mara Vey",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H",
+        "S",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 325,
+      "j1": "J → K → L → U → I",
+      "j2": "1 → 2 → 3 → 4 → 8",
+      "pad": "X → Y → B → A → LT"
+    },
+    {
+      "fighter": "nacre_tavin_rhex",
+      "name": "Tavin Rhex",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H"
+      ],
+      "cost": 0,
+      "damage": 166,
+      "j1": "J → K → L",
+      "j2": "1 → 2 → 3",
+      "pad": "X → Y → B"
+    },
+    {
+      "fighter": "nacre_tavin_rhex",
+      "name": "Tavin Rhex",
+      "rules": "repertoire",
+      "sequence": [
+        "H",
+        "S"
+      ],
+      "cost": 0,
+      "damage": 184,
+      "j1": "L → U",
+      "j2": "3 → 4",
+      "pad": "B → A"
+    },
+    {
+      "fighter": "nacre_tavin_rhex",
+      "name": "Tavin Rhex",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H",
+        "S",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 314,
+      "j1": "J → K → L → U → I",
+      "j2": "1 → 2 → 3 → 4 → 8",
+      "pad": "X → Y → B → A → LT"
+    },
+    {
+      "fighter": "nacre_ilyra_senn",
+      "name": "Ilyra Senn",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H"
+      ],
+      "cost": 0,
+      "damage": 166,
+      "j1": "J → K → L",
+      "j2": "1 → 2 → 3",
+      "pad": "X → Y → B"
+    },
+    {
+      "fighter": "nacre_ilyra_senn",
+      "name": "Ilyra Senn",
+      "rules": "repertoire",
+      "sequence": [
+        "H",
+        "S"
+      ],
+      "cost": 0,
+      "damage": 192,
+      "j1": "L → U",
+      "j2": "3 → 4",
+      "pad": "B → A"
+    },
+    {
+      "fighter": "nacre_ilyra_senn",
+      "name": "Ilyra Senn",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H",
+        "S",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 324,
+      "j1": "J → K → L → U → I",
+      "j2": "1 → 2 → 3 → 4 → 8",
+      "pad": "X → Y → B → A → LT"
+    },
+    {
+      "fighter": "nacre_keela_vess",
+      "name": "Keela’Vess nar Tasera",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H"
+      ],
+      "cost": 0,
+      "damage": 166,
+      "j1": "J → K → L",
+      "j2": "1 → 2 → 3",
+      "pad": "X → Y → B"
+    },
+    {
+      "fighter": "nacre_keela_vess",
+      "name": "Keela’Vess nar Tasera",
+      "rules": "repertoire",
+      "sequence": [
+        "H",
+        "S3"
+      ],
+      "cost": 0,
+      "damage": 176,
+      "j1": "L → G",
+      "j2": "3 → 6",
+      "pad": "B → RT + Y"
+    },
+    {
+      "fighter": "nacre_keela_vess",
+      "name": "Keela’Vess nar Tasera",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H",
+        "S3",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 311,
+      "j1": "J → K → L → G → I",
+      "j2": "1 → 2 → 3 → 6 → 8",
+      "pad": "X → Y → B → RT + Y → LT"
+    },
+    {
+      "fighter": "nacre_ghoran_brakk",
+      "name": "Ghoran Brakk",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H"
+      ],
+      "cost": 0,
+      "damage": 190,
+      "j1": "J → K → L",
+      "j2": "1 → 2 → 3",
+      "pad": "X → Y → B"
+    },
+    {
+      "fighter": "nacre_ghoran_brakk",
+      "name": "Ghoran Brakk",
+      "rules": "repertoire",
+      "sequence": [
+        "H",
+        "S"
+      ],
+      "cost": 0,
+      "damage": 226,
+      "j1": "L → U",
+      "j2": "3 → 4",
+      "pad": "B → A"
+    },
+    {
+      "fighter": "nacre_ghoran_brakk",
+      "name": "Ghoran Brakk",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H",
+        "S4"
+      ],
+      "cost": 0,
+      "damage": 252,
+      "j1": "J → K → L → H",
+      "j2": "1 → 2 → 3 → 7",
+      "pad": "X → Y → B → RT + B"
+    },
+    {
+      "fighter": "nacre_neral_vesh",
+      "name": "Neral Vesh",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H"
+      ],
+      "cost": 0,
+      "damage": 166,
+      "j1": "J → K → L",
+      "j2": "1 → 2 → 3",
+      "pad": "X → Y → B"
+    },
+    {
+      "fighter": "nacre_neral_vesh",
+      "name": "Neral Vesh",
+      "rules": "repertoire",
+      "sequence": [
+        "H",
+        "S"
+      ],
+      "cost": 0,
+      "damage": 192,
+      "j1": "L → U",
+      "j2": "3 → 4",
+      "pad": "B → A"
+    },
+    {
+      "fighter": "nacre_neral_vesh",
+      "name": "Neral Vesh",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H",
+        "S",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 322,
+      "j1": "J → K → L → U → I",
+      "j2": "1 → 2 → 3 → 4 → 8",
+      "pad": "X → Y → B → A → LT"
+    },
+    {
+      "fighter": "nacre_selek_dhan",
+      "name": "Selek Dhan",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H"
+      ],
+      "cost": 0,
+      "damage": 166,
+      "j1": "J → K → L",
+      "j2": "1 → 2 → 3",
+      "pad": "X → Y → B"
+    },
+    {
+      "fighter": "nacre_selek_dhan",
+      "name": "Selek Dhan",
+      "rules": "repertoire",
+      "sequence": [
+        "H",
+        "S2"
+      ],
+      "cost": 0,
+      "damage": 160,
+      "j1": "L → P",
+      "j2": "3 → 5",
+      "pad": "B → RT + X"
+    },
+    {
+      "fighter": "nacre_selek_dhan",
+      "name": "Selek Dhan",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H",
+        "S2",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 301,
+      "j1": "J → K → L → P → I",
+      "j2": "1 → 2 → 3 → 5 → 8",
+      "pad": "X → Y → B → RT + X → LT"
+    },
+    {
+      "fighter": "nacre_varek_hesk",
+      "name": "Varek Hesk",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H"
+      ],
+      "cost": 0,
+      "damage": 190,
+      "j1": "J → K → L",
+      "j2": "1 → 2 → 3",
+      "pad": "X → Y → B"
+    },
+    {
+      "fighter": "nacre_varek_hesk",
+      "name": "Varek Hesk",
+      "rules": "repertoire",
+      "sequence": [
+        "H",
+        "S"
+      ],
+      "cost": 0,
+      "damage": 222,
+      "j1": "L → U",
+      "j2": "3 → 4",
+      "pad": "B → A"
+    },
+    {
+      "fighter": "nacre_varek_hesk",
+      "name": "Varek Hesk",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H",
+        "S",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 366,
+      "j1": "J → K → L → U → I",
+      "j2": "1 → 2 → 3 → 4 → 8",
+      "pad": "X → Y → B → A → LT"
+    },
+    {
+      "fighter": "nacre_dalo_ruun",
+      "name": "Dalo Ruun",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H"
+      ],
+      "cost": 0,
+      "damage": 153,
+      "j1": "J → K → L",
+      "j2": "1 → 2 → 3",
+      "pad": "X → Y → B"
+    },
+    {
+      "fighter": "nacre_dalo_ruun",
+      "name": "Dalo Ruun",
+      "rules": "repertoire",
+      "sequence": [
+        "H",
+        "S4"
+      ],
+      "cost": 0,
+      "damage": 163,
+      "j1": "L → H",
+      "j2": "3 → 7",
+      "pad": "B → RT + B"
+    },
+    {
+      "fighter": "nacre_dalo_ruun",
+      "name": "Dalo Ruun",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H",
+        "S4",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 282,
+      "j1": "J → K → L → H → I",
+      "j2": "1 → 2 → 3 → 7 → 8",
+      "pad": "X → Y → B → RT + B → LT"
+    },
+    {
+      "fighter": "nacre_nyra_korr",
+      "name": "Nyra Korr",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H"
+      ],
+      "cost": 0,
+      "damage": 166,
+      "j1": "J → K → L",
+      "j2": "1 → 2 → 3",
+      "pad": "X → Y → B"
+    },
+    {
+      "fighter": "nacre_nyra_korr",
+      "name": "Nyra Korr",
+      "rules": "repertoire",
+      "sequence": [
+        "H",
+        "S"
+      ],
+      "cost": 0,
+      "damage": 208,
+      "j1": "L → U",
+      "j2": "3 → 4",
+      "pad": "B → A"
+    },
+    {
+      "fighter": "nacre_nyra_korr",
+      "name": "Nyra Korr",
+      "rules": "repertoire",
+      "sequence": [
+        "L",
+        "M",
+        "H",
+        "S",
+        "super"
+      ],
+      "cost": 100,
+      "damage": 334,
+      "j1": "J → K → L → U → I",
+      "j2": "1 → 2 → 3 → 4 → 8",
+      "pad": "X → Y → B → A → LT"
+    }
+  ]
+}

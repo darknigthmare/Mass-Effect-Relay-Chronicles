@@ -1,4 +1,7 @@
 import { CODEX, CHAPTERS, CLASSES } from './game-data.js';
+import { unitLossText } from './commando-topics.js';
+import { profileTopicPossible, profileReaction } from './profile-reactions.js';
+import { kaidanTopicPossible, l2FollowupText } from './kaidan-l2.js';
 import { STORY_CONVERSATIONS, STORY_CODEX } from './story-data.js';
 import { getFrontierNPC, frontierNPCVisible } from './frontier-characters.js';
 import { getHorizonNPC, horizonNPCVisible } from './horizon-characters.js';
@@ -15,6 +18,10 @@ const BASE_CODEX = new Set(['relay', 'heat', 'normandy', 'atb']);
 const ALL_CODEX = [...CODEX, ...STORY_CODEX, ...RESOLVE_VIGIL_CODEX];
 const CODEX_IDS = new Set(ALL_CODEX.map(entry => entry.id));
 const TOPICS = new Map(Object.entries(STORY_CONVERSATIONS).flatMap(([conversationId, conversation]) => conversation.topics.map(topic => [`${conversationId}:${topic.id}`, { conversationId, conversation, topic }])));
+// Growing the conversations must not shrink the ten exploration exchanges
+// already available in older saves. Keep room for every stable topic ID.
+export const BANTER_CAMPAIGN_LIMIT = 10;
+export const STORY_HISTORY_LIMIT = TOPICS.size + BANTER_CAMPAIGN_LIMIT;
 const BIOTIC_POWERS = new Set(['throw', 'lift', 'warp', 'singularity', 'barrier', 'stasis']);
 const completed = (state, zone) => Array.isArray(state?.completed) && state.completed.includes(zone);
 const recruited = (state, id) => Array.isArray(state?.recruited) && state.recruited.includes(id);
@@ -55,6 +62,8 @@ function gatePossible(state, story, gate, historical = false) {
 
 function topicPossible(state, story, conversation, topic, historical = false) {
   if (conversation.companion && !recruited(state, conversation.companion)) return false;
+  if (conversation === STORY_CONVERSATIONS.chakwas && !profileTopicPossible(story, topic.id)) return false;
+  if (conversation.companion === 'kaidan' && !kaidanTopicPossible(story, topic.id)) return false;
   return gatePossible(state, story, conversation.gate, historical) && gatePossible(state, story, topic.gate, historical);
 }
 
@@ -100,7 +109,7 @@ function safeTree(value, seen = new WeakSet(), depth = 0) {
   seen.add(value);
   const descriptors = Object.getOwnPropertyDescriptors(value);
   if (Object.keys(descriptors).length > 128) return false;
-  if (Array.isArray(value) && (value.length > 64 || Object.keys(value).length !== value.length
+  if (Array.isArray(value) && (value.length > STORY_HISTORY_LIMIT || Object.keys(value).length !== value.length
     || !Object.keys(value).every((key, index) => key === String(index)))) return false;
   for (const [key, descriptor] of Object.entries(descriptors)) {
     if (['__proto__', 'prototype', 'constructor'].includes(key) || !OWN(descriptor, 'value')) return false;
@@ -172,11 +181,13 @@ export function getConversation(state, id) {
   if (!topics.length) return null;
   return { id, speaker: conversation.speaker, portrait: conversation.portrait, topics: topics.map(topic => {
     const result = topicCopy(topic);
+    if (id === 'kaidan' && topic.id === 'l2-followup') result.text = l2FollowupText(story);
+    if (id === 'ashley' && topic.id === 'service') result.text = unitLossText(state.campaignProgress?.prologue);
     if (id === 'garrus' && topic.id === 'followup') result.text = story.choices['garrus:procedure'] === 'procedure'
       ? 'Vous m’avez conseillé de respecter les procédures pour protéger les innocents. C’est le conseil que je garde en tête.'
       : 'Vous m’avez conseillé de privilégier les résultats lorsque les procédures bloquent une enquête. C’est la position que vous m’avez donnée.';
     result.text = narrativeTopicText(state, id, topic.id, result.text);
-    return result;
+    return profileReaction(state, story, id, result);
   }) };
 }
 
@@ -186,7 +197,10 @@ export function readTopic(state, conversationId, topicId) {
   if (!topic) return no('Ce sujet n’est pas disponible.');
   const story = migrateStoryState(state.story, state);
   const key = `${conversationId}:${topicId}`;
-  if (!story.heard.includes(key)) story.heard.push(key);
+  if (!story.heard.includes(key)) {
+    if (story.heard.length >= STORY_HISTORY_LIMIT) return no('L’historique des échanges est complet.');
+    story.heard.push(key);
+  }
   for (const id of TOPICS.get(key).topic.codex || []) if (!story.codex.includes(id)) story.codex.push(id);
   state.story = story;
   return { ok: true, topic };

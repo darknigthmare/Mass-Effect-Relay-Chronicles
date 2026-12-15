@@ -96,6 +96,19 @@ const model = (id, speaker, text, choices, catalogIds) => ({ ok: true, id, speak
   portrait: speaker === 'Capitaine Kirrahe' ? 'kirrahe' : null });
 const name = id => id === 'ashley' ? 'Ashley' : 'Kaidan';
 const defender = p => p.stgVolunteer === 'ashley' ? 'kaidan' : 'ashley';
+// The emergency channel is still usable from the old checkpoint. Each on-site
+// order can target only the person actually deployed there.
+const rescueSites = freeze({
+  'aa-tower': { label: 'Tour antiaérienne', x: 11, z: -74 },
+  'bomb-site': { ...RESOLVE_VIRMIRE_POIS.bomb, label: 'Site de la bombe' },
+});
+
+function rescueContact(p, key) {
+  const site = rescueSites[key];
+  const crew = key === 'aa-tower' ? p.stgVolunteer : defender(p);
+  return { ...site, label: `${name(crew)} · ${site.label}`, bodyKey: crew, portrait: crew,
+    actorPosition: { x: site.x, z: site.z - 1.6 } };
+}
 
 /** Detached public dialogue model, shared by world markers and transactions. */
 export function getResolveVirmireInteraction(state, id) {
@@ -126,6 +139,17 @@ export function getResolveVirmireInteraction(state, id) {
   if (key === 'bomb' && p.sovereign && !p.bombArmed) return model(id, 'Canal du commando · site de la bombe',
     `Le Normandy a déposé la bombe après la neutralisation des défenses antiaériennes. ${name(p.stgVolunteer)} est avec le STG à la tour antiaérienne ; ${name(defender(p))} reste pour armer la bombe. Un transport geth déploie des renforts. ${name(defender(p))} arme la charge avant d’être débordé. Il reste une seule extraction possible.`,
     [choice('acknowledge', 'Recevoir l’alerte et préparer le choix d’extraction.')], ['CHC-affectation-virmire', 'QST-choix-de-virmire']);
+  if (own(rescueSites, key) && p.bombArmed && p.rescue === null) {
+    const { bodyKey, label } = rescueContact(p, key);
+    const other = key === 'aa-tower' ? defender(p) : p.stgVolunteer;
+    const call = key === 'aa-tower'
+      ? 'Le STG tient encore la tour. La charge est déjà armée. Rejoignez l’autre équipe tant que vous le pouvez.'
+      : 'La charge est armée. Je peux tenir ici. Allez chercher l’équipe de la tour.';
+    return { ...model(id, label, `${call} Si le Normandy vient ici, ${name(other)} restera sur Virmire. L’ordre est définitif.`,
+      [choice(`save-${bodyKey}`, `Appeler le Normandy ici pour évacuer ${name(bodyKey)}.`),
+        choice('defer', `Attendre et rejoindre ${name(other)}.`, { blockedExit: true })],
+      ['CHC-affectation-virmire', 'CHC-survivant-de-virmire', 'QST-choix-de-virmire']), portrait: bodyKey };
+  }
   if (key === 'rescue' && p.bombArmed && p.rescue === null) return model(id, 'Joker · canal d’urgence',
     `${name(p.stgVolunteer)} tient la tour antiaérienne avec le STG. ${name(defender(p))} défend la bombe armée. Vous pouvez rejoindre une seule position avant l’explosion ; la personne laissée derrière ne reviendra pas. Le choix est définitif. Saren vous attend avant le départ.`,
     ['ashley', 'kaidan'].map(id => choice(`save-${id}`, `Rejoindre ${name(id)} · ${p.stgVolunteer === id ? 'tour antiaérienne' : 'site de la bombe'}.`)),
@@ -139,25 +163,31 @@ export function transitionResolveVirmire(state, id, choiceId) {
   if (!current.ok) return current;
   const selected = current.choices.find(entry => entry.id === choiceId);
   if (!selected || selected.disabled) return no(selected?.reason || 'Cette réponse n’est pas disponible.');
-  const key = keyFor(id), anchor = RESOLVE_VIRMIRE_POIS[key];
+  const key = keyFor(id), anchor = RESOLVE_VIRMIRE_POIS[key] ?? rescueSites[key];
   if (!anchor || !Number.isFinite(state.position?.x) || !Number.isFinite(state.position?.z)
     || Math.hypot(state.position.x - anchor.x, state.position.z - anchor.z) > 7) return no('Approchez ce point avant d’intervenir.');
   const p = progressFor(state); let response;
+  if (choiceId === 'defer') return { ok: true, response: 'Joker attend toujours votre ordre. Les deux positions restent accessibles.' };
   if (key === 'briefing') { p.briefed = true; p.stgVolunteer = choiceId === 'send-ashley' ? 'ashley' : 'kaidan'; response = `${name(p.stgVolunteer)} dirige l’équipe du STG. Les trois objectifs de soutien restent à accomplir séparément. L’autre équipier sera responsable de la bombe quand elle sera déposée.`; }
   else if (SUPPORT.includes(key)) { p.support[key] = true; response = { communications: 'Communications geth perturbées.', satellite: 'Liaison satellite détruite.', flyers: 'Drones de ravitaillement neutralisés.' }[key] + ' Ce soutien au STG est enregistré séparément.'; }
   else if (key === 'alarms') { p.alarms = choiceId === 'disable' ? 'disabled' : 'diverted'; response = p.alarms === 'disabled' ? 'Alarmes désactivées pour faciliter la progression du STG.' : 'L’alerte attire les défenseurs vers le STG.'; }
   else if (key === 'rana') { p.rana = choiceId === 'release' ? 'released' : 'killed'; response = p.rana === 'released' ? 'Rana est autorisée à quitter la base. L’accès au laboratoire reste ouvert.' : 'Rana est exécutée. L’accès au laboratoire reste ouvert.'; }
   else if (key === 'beacon') { p.beacon = true; response = 'La seconde vision est enregistrée. Une projection se manifeste à l’étage : rejoignez le point de transmission.'; }
   else if (key === 'sovereign') { p.sovereign = true; response = 'Sovereign est identifié comme un Moissonneur. Le dossier du Codex est maintenant disponible ; le Conduit reste inexpliqué.'; }
-  else if (key === 'bomb') { p.bombArmed = true; response = `${name(defender(p))} confirme que la bombe est armée. Choisissez la position d’extraction sur le canal d’urgence.`; }
-  else if (key === 'rescue') { p.rescue = choiceId; const survivor = choiceId.slice(5); response = `Ordre confirmé : rejoindre ${name(survivor)} ${p.stgVolunteer === survivor ? 'à la tour antiaérienne' : 'au site de la bombe'}. ${name(survivor === 'ashley' ? 'kaidan' : 'ashley')} restera sur Virmire. Arrêtez Saren avant l’extraction.`; }
+  else if (key === 'bomb') { p.bombArmed = true; response = `${name(defender(p))} défend la bombe ici. ${name(p.stgVolunteer)} tient la tour à l’est. Rejoignez l’un des deux postes ou donnez votre ordre sur le canal d’urgence.`; }
+  else if (key === 'rescue' || own(rescueSites, key)) { p.rescue = choiceId; const survivor = choiceId.slice(5); response = `Ordre confirmé : rejoindre ${name(survivor)} ${p.stgVolunteer === survivor ? 'à la tour antiaérienne' : 'au site de la bombe'}. ${name(survivor === 'ashley' ? 'kaidan' : 'ashley')} restera sur Virmire. Arrêtez Saren avant l’extraction.`; }
   const progress = normalizeResolveVirmireState(p, state);
   return progress ? { ok: true, progress, response, log: { title: `Virmire · ${current.speaker}`, text: response },
     catalogIds: [...current.catalogIds] } : no('La transition créerait une progression incohérente.');
 }
 
 export function listResolveVirmirePOIs(state) {
-  return Object.entries(RESOLVE_VIRMIRE_POIS).map(([key, point]) => ({ id: poiId(key), ...point }))
+  const p = progressFor(state);
+  const points = Object.entries(RESOLVE_VIRMIRE_POIS);
+  if (p?.bombArmed && !p.rescue) {
+    for (const key of Object.keys(rescueSites)) points.push([key, rescueContact(p, key)]);
+  }
+  return points.map(([key, point]) => ({ id: poiId(key), ...point }))
     .filter(point => getResolveVirmireInteraction(state, point.id).ok)
     .map(point => ({ ...point, zone: 'virmire', type: 'dialogue', resolveVirmire: true, cleared: false }));
 }

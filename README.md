@@ -4,9 +4,49 @@ Un RPG de fan en français : **personnages en sprites 2D, décors 3D, groupe de 
 
 **Version 0.3.0 : atelier de personnalisation du personnage, de l’armure et des armes.** La campagne ME1 condensée, ses 15 assignations, l’inventaire à neuf emplacements, les animations de Shepard et les Chroniques indépendantes restent présents. Ce dépôt contient le jeu, ses assets, son catalogue de production et son classeur Excel. La reconstitution intégrale de Mass Effect avec fidélité 1:1 reste un objectif de production ; les cartes, dialogues et rencontres actuels sont des adaptations explicitement suivies dans le catalogue.
 
-## Vérification des P0
+## Les décisions de Shepard · lot 36
 
-Le dernier lot BD ajoute neuf interventions et valide 4 P0 et 3 P1. Quinze fiches passent au stade Prototype. Il reste 537 P0 ouverts dans les 28 catalogues, dont 165 dans les classeurs BD. [Détail du lot et vérifications](docs/P0.md)
+À bord du Normandy après la Citadelle, ouvrez **C** pour [chercher deux signaux avec Tali](docs/lot36/tali.md) ou [rendre son armure familiale à Wrex](docs/lot36/wrex.md). Dans **Pause → Talents**, développez le Charme ou l’Intimidation pour intervenir à Virmire et [tenter de convaincre Saren](docs/lot36/saren.md).
+
+Depuis **G → Astéroïde X57**, [arrêtez les trois propulseurs](docs/lot36/asteroide.md) et donnez vos ordres à la navette. Quatre dénouements sont possibles. **J → Rapports** conserve le résultat. Dans l’atelier, **Détail du visage** agrandit la texture utilisée en jeu.
+
+Le [lot 36](docs/lot36/README.md) porte les choix du principal à **34/34** et ses missions secondaires et DLC à **5/108**. Les 28 catalogues atteignent **605/6 711 critères validés (9,0 %)**. Les statuts graphiques sont inchangés.
+
+[Avancement](docs/lot36/avancement.md) · [Classeur filtrable](docs/lot36/Progression_Relay_Chronicles.xlsx) · [Vérifications](docs/lot36/qa/verification.json)
+
+## Le commando et les conséquences de vos choix · lot 35
+
+Sur Virmire, vous pouvez rejoindre le volontaire à la tour antiaérienne ou retrouver l’autre équipier près de la bombe avant de confirmer l’évacuation. **J → Rapports** montre les conséquences de la mission, les résultats des enquêtes et les décisions politiques.
+
+Dans **Commando**, contactez Jenkins avant la première patrouille, prenez des nouvelles de Kaidan après son quart ou répondez à deux déclarations. Le **Dossier Shepard** reprend votre portrait et permet de garder trois souvenirs personnels de la campagne.
+
+Le [bilan du lot](docs/lot35/README.md) compte **210 priorités P0 validées sur 231 dans le principal**. Les 28 catalogues atteignent **595/6 711 (8,9 %)**. Sur les 48 nouvelles validations, quinze concernent les personnages, les poses de combat et les choix. Les 33 autres portent sur la [documentation des contenus coupés](docs/lot35/coupes.md).
+
+[Parcours de jeu](docs/lot35/README.md) · [Avancement](docs/lot35/avancement.md) · [Classeur filtrable](docs/lot35/Progression_Relay_Chronicles.xlsx) · [Résultats et preuves](docs/lot35/qa/verification.json)
+
+## Les 21 rencontres de campagne · lot 34
+
+Le bandeau de combat affiche le nom du contact, le temps écoulé et le dernier événement. Le cadrage garde le commando et les adversaires au-dessus des commandes. Le déploiement et la fin de la rencontre peuvent être interrompus avec **Échap** ou passés avec **Espace**. Le bilan détaille les ordres donnés et les points de vie de chaque équipier.
+
+Les **63 fiches de la catégorie Quêtes principales** sont validées, dont les 42 quêtes du lot précédent et les 21 rencontres ATB. Les contrôles du lot 34 couvrent les deux issues de chaque confrontation dans cette campagne condensée. Au total, **59 domaines sur 725** sont entièrement validés et **547 critères sur 6 711 (8,2 %)** sont remplis.
+
+[Guide du combat](docs/lot34/README.md) · [Les 21 scènes](docs/lot34/qa/arenes/planche.jpg) · [Avancement](docs/lot34/avancement.md) · [Classeur de suivi](docs/lot34/Progression_Relay_Chronicles.xlsx) · [Rapport des tests](docs/lot34/qa/verification.json)
+
+Le [lot 33](docs/lot33/README.md) ajoute la conduite en Mako sur Novéria et Ilos ainsi que les trois décisions orbitales à la Citadelle. Les balises et les ordres déjà donnés sont conservés à la reprise.
+
+## Archives canoniques et sprites · lot 32
+
+**Armax → Archives canoniques** ouvre les **216 fiches de la saga**, avec recherche, filtres par opus/catégorie/disponibilité, vues alternatives, références et téléchargement du PNG sélectionné. Les **onze nouveaux sprites individuels** couvrent quatre Geths, Henry Lawson, Blood Dragon féminine, Reckoner Knight féminine, les deux Adhis, le M-920 Cain ME2 et le P.A.W.
+
+Le catalogue réconcilié compte **292 fiches illustrées sur 326**, dont **182 sur 216 canoniques** et **110 originaux Nacre**. Il reste **34 illustrations manquantes**. Les images sont des candidats : éditions, parties extrapolées et réserves sont précisées par fiche. Leur consultation ne constitue pas un nouveau profil de combat jouable.
+
+[Détail et vérifications du lot 32](docs/armax/lot32/README.md) · [Classeur de suivi](docs/armax/lot32/Armax_Canonical_Lot32.xlsx) · [Manifeste des sprites et références](docs/armax/lot32/asset-manifest.json) · [Manques restants](docs/armax/lot32/REMAINING.md)
+
+[Lot 31 · Entretiens du commando, enquête à Novéria et exercices de coordination](docs/lot31/README.md)
+
+## Historique de la vérification des P0
+
+Le précédent lot BD ajoute neuf interventions et valide 4 P0 et 3 P1. Quinze fiches passent au stade Prototype. À cette étape, il restait 537 P0 ouverts dans les 28 catalogues, dont 165 dans les classeurs BD. [Détail du lot et vérifications](docs/P0.md)
 
 ## Enquête, affectations et épilogue — lot précédent
 
@@ -62,7 +102,41 @@ Les conversations sont des adaptations françaises condensées ; les profils et 
 
 ## Armax Relay Clash — mode annexe de combat
 
-### Continuation courante — lot 21
+### Combat en plein écran et guide des coups — lot 27
+
+Ouvrez **Armax · duel 2D** depuis le titre ou la pause du RPG. Dès le début du combat, l’arène remplit la fenêtre. Les portraits, la vie et la protection encadrent le chronomètre. Chaque côté conserve sa jauge de super en bas de l’image. Les compteurs de coups et les réactions apparaissent à l’impact.
+
+**Échap**, **Start** ou le bouton sous le chrono ouvrent **Pause**. Le **Guide des coups** détaille les techniques et les combos du combattant actif. En local, choisissez **Guide de J1** ou **Guide de J2**. Activez **Plein écran** pour masquer les barres du navigateur s’il le permet. En entraînement, ouvrez le **Labo** avec **F2**. En relecture, **H** replie le lecteur.
+
+Le [guide illustré](docs/armax/lot27/README.md) explique les commandes et les indicateurs. Le [classeur courant](docs/armax/lot27/Armax_Nacre_Lot27.xlsx) inclut les 59 exemples d’enchaînements proposés par le jeu.
+
+### Défis, jeu en équipe et relecture — lot 26
+
+Dans **Armax · duel 2D → Défis bonus**, essayez les gardes annoncées, les cibles mobiles, l’évacuation du quai ou la couverture croisée. Pour apprendre les commandes, choisissez **Entraînement → Format → Hybride**, puis **Labo → Exercices** dans l’arène. Avec le même partenaire, **E** appelle un soutien et **R** passe le relais. Au contact, **Y** lance la super duo à partir de 200 points de coordination.
+
+Après un duel libre contre l’IA ou un autre joueur, choisissez **Revoir le duel** pour examiner une manche au ralenti ou avancer pas à pas. Le dernier duel terminé reste disponible jusqu’à la sortie d’Armax, dans la limite de quinze minutes de jeu enregistrées.
+
+Le [guide du lot 26](docs/armax/lot26/README.md) détaille les commandes des deux joueurs, le drone de Keela et les ripostes des boss. Le [classeur du lot 26](docs/armax/lot26/Armax_Nacre_Lot26.xlsx) recense les quatre défis, les treize exercices solo et les trois exercices d’équipe.
+
+### Relais, assistances et séries de boss de Nacre — lot 25
+
+Depuis le titre ou la pause, ouvrir **Armax · duel 2D**. En **Duel contre l’IA** ou **Duel local**, choisir **Format → Relais** pour jouer à deux combattants par équipe ou **Duel avec assistance** pour appeler un soutien. Avec 25 points de coordination, utiliser **R** pour J1, **0** pour J2 ou **L3** à la manette. Les trois niveaux d’IA concernent le duel libre.
+
+Le [lot 25](docs/armax/lot25/README.md) ajoute aussi les tournois à 4, 8 ou 16 places, les séries de 5 ou 20 boss, douze exercices d’entraînement et les Archives de Nacre. Le [classeur du lot 25](docs/armax/lot25/Armax_Nacre_Lot25.xlsx) précise quelles rencontres permettent de travailler chaque exercice. Les sauvegardes du tournoi, de la série et de la route sont séparées.
+
+### Duel local et défis de Nacre — lot 24
+
+Depuis le titre ou la pause, choisir **Armax · duel 2D → Mode → Duel local · J1 contre J2** pour jouer sur le même écran. On peut partager le clavier, associer une manette au joueur 2 ou brancher deux manettes. Chaque joueur a son guide de commandes et d’enchaînements. Les deux jeux de règles, les dix combattants et les vingt arènes sont disponibles.
+
+Le [lot 24](docs/armax/lot24/README.md) ajoute les contres de Halek Orr, les trois phases thermiques d’Iven Marr, les signaux sonores et la parallaxe des arènes. Le [classeur du lot 24](docs/armax/lot24/Armax_Nacre_Lot24.xlsx) recense les 110 créations de Nacre utilisées par le prototype, dont 20 accessoires de décor et 20 effets. Les poses restent fixes. Il manque encore 45 visuels historiques et la fidélité artistique reste à vérifier.
+
+### Répertoire Nacre — lot 23
+
+Depuis le titre ou la pause, ouvrir **Armax · duel 2D → Règles → Répertoire Nacre**. Les dix combattants de l’extension originale ont chacun seize actions, dont quatre spéciaux et une super. Le [lot 23](docs/armax/lot23/README.md) ajoute le tournoi à huit, l’enregistrement de la cible en entraînement, la manette standard, le défi de Halek Orr et les choix de conclusion des dix routes. Les règles classiques restent disponibles.
+
+Le [classeur du lot 23](docs/armax/lot23/Armax_Nacre_Lot23.xlsx) recense 281 images candidates sur 326 fiches, dont les 110 créations de Nacre. Les 45 visuels manquants concernent le périmètre historique. Les poses restent fixes et la fidélité intégrale reste à vérifier. Le [lot 22](docs/armax/lot22/README.md) documente la première intégration jouable.
+
+### Historique — lot 21
 
 Le [lot21](docs/armax/lot21/README.md) actualise les sprites fixes et la bible. **216 fiches : 171 avec image candidate et 45 sans**. Le lot21 conserve 196 identités et en ajoute 20. Il livre **10 PNG : 7 récupérés et 3 générés**, pour 2 anciennes fiches complétées et 8 nouvelles identités illustrées. Dans le périmètre hérité, les manquants passent de 35 à 33. La fidélité 1:1 et l’intégration moteur restent non certifiées. La [bible complémentaire](docs/armax/lot21/BIBLE_COMPLEMENTS_LOT21.md) distingue personnages narratifs, ennemis, armes, accessoires et pistes de réemploi. Le [lot20](docs/armax/lot20/README.md) reste historique.
 
@@ -189,7 +263,7 @@ L’aperçu propose **Terrain / Visée / Pouvoir / Impact / Hors combat** pour l
 
 ![Atelier de personnalisation : création du personnage et aperçu du sprite](docs/screenshots/customization-creation.png)
 
-Le portrait détaillé est un dessin 2D de conception. Le mannequin réutilise le vrai sprite dans quatre directions ; les couleurs, motifs, finitions et réglages du casque sont transmis au rendu du terrain. Les formes de visage et de coiffure restent visibles sur le portrait de l’atelier. Les silhouettes exactes de chaque armure et de chaque arme restent à produire. Les ensembles complets et modules suivent l’organisation ME1 ; les revêtements et la retouche pendant la campagne sont des extensions de cette adaptation. Voir [le périmètre de personnalisation](docs/CUSTOMIZATION.md) et [les références par opus](docs/research/customization-sources.md).
+Le portrait détaillé est un dessin 2D de conception. Le mannequin reprend les sprites du terrain et du combat. Les réglages du visage agissent sur les couleurs, la ligne des cheveux et les ombres dans la silhouette existante. Les [40 poses de contrôle](docs/lot36/apparence.md) montrent également les limites de ces retouches. Les silhouettes exactes de chaque armure et de chaque arme restent à produire. Les ensembles complets et modules suivent l’organisation ME1 ; les revêtements et la retouche pendant la campagne sont des extensions de cette adaptation. Voir [le périmètre de personnalisation](docs/CUSTOMIZATION.md) et [les références par opus](docs/research/customization-sources.md).
 
 ## Poses des six compagnons et armes Legendary
 
@@ -263,7 +337,7 @@ Depuis le titre ou la pause, **Chroniques** ouvre un registre de **28 œuvres et
 
 Les nouveaux bancs utilisent **16 profils d’adversaires, dont trois boss**, avec actions génériques et mécaniques manquantes affichées. Ils ne reproduisent pas les rencontres ni les phases des boss d’origine. Quatorze protections supplémentaires sont réservées aux ateliers Legendary Edition de ME2/ME3 ou Deluxe d’Andromeda ; une quinzième propose une protection Reliquats agrégée. Le module de matériaux ultralégers réduit de 10 % les délais de pouvoirs dans ce réglage ATB, uniquement avec une mitraillette ME3 conventionnelle à clips compatible.
 
-Shepard dispose de six préparations de classe dans ME2 et de six dans ME3 ; Ryder de trois préparations de compétences, en plus des dotations par défaut. Les **71 fiches de pouvoirs exposées correspondent à 34 commandes ATB**, auxquelles s’ajoutent la désactivation du mode de munitions et la détonation manuelle du technoblindage ME3. Le système conserve quatre fiches de soutien à trois actions — drone de combat, tourelle de garde et drone de défense — et dix fiches de munitions ME2/ME3 à six modes exclusifs. Les soutiens ont leurs propres PV, une durée et un propriétaire ; ils peuvent être détruits et ne comptent pas comme équipiers pour la victoire. Les modes appris s’appliquent aux seuls tirs conventionnels à clips, sans remplir le chargeur ni renforcer les pouvoirs. Les consommables de munitions Andromeda et Warp Ammo ME3 restent fermés. Les paramètres sont adaptés à l’ATB ; talents, rangs et acquisitions d’origine restent partiels.
+Shepard dispose de six préparations de classe dans ME2 et de six dans ME3 ; Ryder de trois préparations de compétences, en plus des dotations par défaut. Les **76 fiches de pouvoirs reliées à 38 commandes ATB** incluent **73 fiches accessibles** dans les préparations actuelles. La désactivation du mode de munitions, la détonation du technoblindage et la purge de la matrice sont des commandes secondaires. Le système conserve quatre fiches de soutien à trois actions — drone de combat, tourelle de garde et drone de défense — et dix fiches de munitions ME2/ME3 à six modes exclusifs. Les soutiens ont leurs propres PV, une durée et un propriétaire ; ils peuvent être détruits et ne comptent pas comme équipiers pour la victoire. Les modes appris s’appliquent aux seuls tirs conventionnels à clips, sans remplir le chargeur ni renforcer les pouvoirs. Les consommables de munitions Andromeda et Warp Ammo ME3 restent fermés. Les paramètres sont adaptés à l’ATB ; talents, rangs et acquisitions d’origine restent partiels.
 
 Les grenades à fragmentation et collantes disposent d’une réserve d’essai limitée, distincte des munitions de l’arme ; le soutien des boucliers de Cora restaure les alliés conscients. Les deux ports de modules restent limités aux familles et armes compatibles. Sur main `7ef342a`, le complément arsenal passait **537 tests Node sur 537**, la compilation de 52 modules, **six contrôles navigateur avec six victoires**, puis six contrôles de régression couvrant les 25 essais. Les **17 contrôles de production HTTP** chargent les quinze PNG et vérifient les sept bundles servis. Les 52 promotions Prototype sont appliquées ; le [rapport arsenal](docs/qa/arsenal-report.json) relie les résultats à leurs sources. Le [rapport historique soutiens, munitions et portraits](docs/qa/chronicle-support-report.json) conserve ses 473 tests, cinq contrôles navigateur et douze contrôles de production ; il ne constitue pas une preuve du complément actuel.
 
@@ -289,7 +363,9 @@ Quatre nouveaux atlas fournissent **24 illustrations fixes et partielles** : qua
 - [Registre des assets et limites artistiques](docs/ASSETS.md).
 - [État de livraison et vérifications](docs/IMPLEMENTATION_STATUS.md).
 
-Le registre courant compte **6 711 fiches et 454 sources** : **1 385 fiches et 44 sources dans le principal**, puis 5 326 fiches et 410 sources dans les catalogues supplémentaires. Après Advance, le principal compte **882 Défini, 352 Prototype, zéro Intégré et 151 Validé** ; le registre complet compte **5 917 Défini  643 Prototype  zéro Intégré et 151 Validé**. Le lot met à jour 36 fiches, dont 21 critères fonctionnels fermés ; les 130 fiches Validé antérieures sont conservées. Les [68 panneaux Excel relus](docs/qa/advance-tracking-workbook-visual-final-01-review.json) et l’[audit courant](docs/qa/advance-tracking-current-final-01-audit.json) suivent **6 560 critères ouverts : 664 P0  5 782 P1 et 114 P2**. Les 27 catalogues supplémentaires, les 31 autres classeurs et les 79 fichiers publics, dont les 46 PNG, sont préservés. Les preuves des lots précédents gardent leur portée historique.
+Le [bilan consolidé](docs/lot29/avancement.md) compte **6 711 fiches et 454 références**. Le principal réunit 1 385 fiches et 44 références, les 27 compléments 5 326 fiches et 410 références. La commande `npm run progress -- --check` contrôle les rapports et la correspondance avec le jeu.
+
+**Repère historique du lot Advance.** Après Advance, le principal compte **882 Défini, 352 Prototype, zéro Intégré et 151 Validé** ; le registre complet compte **5 917 Défini  643 Prototype  zéro Intégré et 151 Validé**. Le lot met à jour 36 fiches, dont 21 critères fonctionnels fermés ; les 130 fiches Validé antérieures sont conservées. Les [68 panneaux Excel relus](docs/qa/advance-tracking-workbook-visual-final-01-review.json) et l’[audit du lot](docs/qa/advance-tracking-current-final-01-audit.json) suivent **6 560 critères ouverts : 664 P0  5 782 P1 et 114 P2**. Les 27 catalogues supplémentaires, les 31 autres classeurs et les 79 fichiers publics, dont les 46 PNG, sont préservés. Les preuves des lots précédents gardent leur portée historique.
 
 **Une fiche de production ne signifie pas un élément terminé.** Le classeur sépare le statut du contenu, le statut de l’asset et le niveau de vérification canonique. Les liens vers des fichiers constituent des preuves localisables ; les noms d’assets futurs restent dans une colonne distincte. Une modification directe dans Excel n’est pas automatiquement réimportée dans le JSON.
 

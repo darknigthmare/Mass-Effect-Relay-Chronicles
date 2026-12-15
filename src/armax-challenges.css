@@ -1,0 +1,123 @@
+.armax-trial-bar {
+  width: min(100%, 1180px);
+  display: grid;
+  gap: 7px;
+  color: #d9edf7;
+  background: linear-gradient(110deg, #122940 0, #0b1c2a 68%);
+  border-left: 2px solid #efb875;
+  padding: 10px 16px;
+  font-variant-numeric: tabular-nums;
+}
+.armax-trial-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.armax-trial-info strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 550;
+  margin-top: 4px;
+}
+.armax-trial-count {
+  white-space: nowrap;
+  color: #a2c8db;
+}
+.armax-trial-count b {
+  color: #f1c685;
+  font-size: 26px;
+}
+.armax-trial-outcomes {
+  display: flex;
+  gap: 5px;
+}
+.armax-trial-outcomes i {
+  height: 7px;
+  flex: 1;
+  background: #254762;
+  position: relative;
+}
+.armax-trial-outcomes [data-state='active'] {
+  background: #f0bf7d;
+}
+.armax-trial-outcomes [data-state='hit'] {
+  background: #7bd3b5;
+}
+.armax-trial-outcomes [data-state='miss'] {
+  background: repeating-linear-gradient(-50deg, #ea9584 0 3px, #853e38 3px 6px);
+}
+.armax-trial-bar progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 3px;
+  accent-color: #81b6dd;
+  border: 0;
+  background: #132335;
+}
+.armax-trial-bar progress::-webkit-progress-bar {
+  background: #132335;
+}
+.armax-trial-bar progress::-webkit-progress-value {
+  background: #81b6dd;
+}
+.armax-arena-wrap [data-beacon] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.armax-match[data-challenge] {
+  gap: 8px;
+}
+.armax-match[data-challenge] [data-wins],
+.armax-match[data-challenge] > .armax-help {
+  display: none;
+}
+.armax-match:is([data-challenge='guard'], [data-challenge='escape']) .armax-touch {
+  justify-content: center;
+}
+.armax-match:is([data-challenge='guard'], [data-challenge='escape']) .armax-attacks,
+.armax-match:is([data-challenge='guard'], [data-challenge='escape']) :is(.armax-meter, [data-resource]),
+.armax-match[data-challenge='guard'] :is([data-armax='jump'], [data-armax-hold='left'], [data-armax-hold='right']),
+.armax-match[data-challenge='escape'] :is([data-armax-hold='down'], [data-armax-hold='guard']) {
+  display: none;
+}
+.armax-match:is([data-challenge='guard'], [data-challenge='escape']) .armax-dpad button {
+  min-width: 72px;
+}
+.armax-match:is([data-challenge='guard'], [data-challenge='escape']) .armax-dpad {
+  justify-content: center;
+}
+@media (max-width: 760px) {
+  .armax-trial-bar {
+    padding: 7px 9px;
+    gap: 5px;
+  }
+  .armax-trial-info strong {
+    font-size: 12px;
+  }
+  .armax-trial-count b {
+    font-size: 20px;
+  }
+  .armax-trial-info .armax-kicker {
+    font-size: 10px;
+  }
+  .armax-trial-outcomes i {
+    height: 5px;
+  }
+}
+.armax-match[data-challenge='relay']
+  .armax-attacks
+  :is(
+    [data-armax='duo'],
+    [data-armax='taunt'],
+    [data-armax-attack]:not([data-armax-attack='L'], [data-armax-attack='M'], [data-armax-attack='H'])
+  ) {
+  display: none;
+}
+.armax-match[data-challenge='relay'] .armax-attacks button:disabled {
+  opacity: 0.4;
+}

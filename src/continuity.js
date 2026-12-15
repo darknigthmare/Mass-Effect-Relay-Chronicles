@@ -8,7 +8,7 @@ export const CAMPAIGN_CONTEXT = Object.freeze({ mediaId: 'ME1', periodId: 'me1',
 const OWN = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
 const FORBIDDEN = new Set(['__proto__', 'prototype', 'constructor']);
 const SESSION_KEYS = ['version', 'context', 'scenarioId', 'discovered', 'notes', 'party', 'loadouts', 'cleared'];
-const COMIC_SESSION_KEYS = ['comicProgress', 'comicFields'];
+const COMIC_SESSION_KEYS = ['comicProgress', 'comicFields', 'comicDrills'];
 const OPTIONAL_SESSION_KEYS = ['builds', 'readingProgress', 'ammoModes', ...COMIC_SESSION_KEYS];
 const EQUIPMENT_SLOTS = ['weapon', 'armor', 'weaponMod', 'weaponMod2'];
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,159}$/;

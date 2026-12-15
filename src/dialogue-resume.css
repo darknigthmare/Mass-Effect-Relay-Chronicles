@@ -1,0 +1,61 @@
+.dialogue .dialogue-checkpoint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid rgba(145, 214, 225, 0.22);
+  margin-top: 12px;
+  padding-top: 10px;
+  color: #a8c6d7;
+  font-size: 14px;
+}
+.dialogue-checkpoint button.secondary {
+  min-height: 42px;
+  font-size: 13px;
+  padding: 8px 14px;
+  max-width: 100%;
+  white-space: normal;
+}
+.dialogue-checkpoint [role='status'] {
+  flex: 1 1 180px;
+}
+.dialogue-checkpoint .unsaved {
+  color: #ffda95;
+}
+.dialogue-break {
+  max-width: 760px;
+  border-left: 3px solid #69e2d7;
+  padding: clamp(14px, 3vw, 30px);
+  background: linear-gradient(130deg, #11334a, #081e30);
+}
+.dialogue-break h3 {
+  font-size: clamp(20px, 3vw, 28px);
+  margin: 0 0 10px;
+}
+.dialogue-break .break-subject {
+  font-size: 18px;
+  color: #9ff4e9;
+}
+.dialogue-break p {
+  margin: 18px 0;
+  line-height: 1.55;
+}
+.dialogue-break .button-row {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dialogue-break button {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+}
+@media (max-width: 620px) {
+  .dialogue-break .button-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dialogue-checkpoint button {
+    width: 100%;
+  }
+}

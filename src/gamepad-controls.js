@@ -1,10 +1,14 @@
 // Standard Gamepad API + DOM focus navigation. Device input never edits campaign
 // state or synthesizes world keyboard events: it invokes the public UI controls.
+import {
+  DEFAULT_GAMEPAD_PROFILE, createGamepadProfileStore, gamepadHelp, gamepadLabels, normalizeGamepadProfile,
+} from './gamepad-profile.js';
+import { createGamepadSettings } from './gamepad-settings.js';
+
 const DIRECTIONS = ['up', 'down', 'left', 'right'];
 const MODES = new Set(['menu', 'combat', 'explore', 'blocked']);
 const FOCUSABLE = 'button,a[href],input:not([type="hidden"]),select,textarea,summary,[tabindex]';
-const BUTTONS = { confirm: 0, back: 1, quick: 2, journal: 3, previous: 4, next: 5, map: 8, pause: 9 };
-const BACK_SELECTORS = ['[data-conversation-back]', '[data-conversation-end]', '[data-assignment-back]', '[data-assignment-end]',
+const BACK_SELECTORS = ['[data-do="dialogue-suspend"]', '[data-do="dialogue-resume"]', '[data-conversation-back]', '[data-conversation-end]', '[data-assignment-back]', '[data-assignment-end]',
   '[data-operation-choice="cancel"]', '[data-mission-choice="leave"]', '[data-mission-choice="cancel"]',
   '[data-do="manual-cancel"]', '[data-do="custom-cancel"]', '[data-do="coord-cancel"]',
   '[data-do="manual-back"]', '[data-do="dossier-back"]', '[data-do="chronicle-back"]', '[data-do="resume"]', '[data-do="close"]'];
@@ -15,7 +19,7 @@ const noMovement = () => ({ right: 0, forward: 0, sprint: false });
 
 export const GAMEPAD_HELP = Object.freeze({
   title: 'Manette et clavier',
-  text: 'Manette standard : stick gauche pour marcher ; maintenir la gâchette droite pour courir. A / Croix confirme ou interagit ; B / Rond revient ; Start ouvre la pause. Menus : croix directionnelle ou stick pour le focus, gauche/droite pour régler une liste ou un curseur. En combat : choisir un équipier, un ordre puis une cible ; LB / RB change d’équipier. Le bouton X / Carré déclenche le tir rapide. Le stick droit fait défiler le texte. Un champ de texte ouvre le clavier à l’écran avec A / Croix.',
+  text: gamepadHelp(gamepadLabels(DEFAULT_GAMEPAD_PROFILE)),
   keyboard: 'Menus au clavier : Tab / Maj+Tab ou flèches, Entrée pour confirmer, Échap pour revenir. Les champs gardent leurs touches de saisie habituelles.',
   limitation: 'Les dialogues système d’import et d’export de fichiers dépendent du navigateur ou du système. Les modèles de manette sans correspondance standard ne sont pas pris en charge automatiquement.',
 });
@@ -30,9 +34,13 @@ export function gamepadVector(x, y, deadZone = .2) {
 }
 
 /** Pure poller, independently testable without a browser or an attached device. */
-export function createGamepadSampler() {
+export function createGamepadSampler(options) {
+  const profile = normalizeGamepadProfile(options) ?? DEFAULT_GAMEPAD_PROFILE;
+  const BUTTONS = profile.bindings, deadZone = profile.deadZone / 100;
+  const moveAxis = profile.swapSticks ? 2 : 0, readAxis = profile.swapSticks ? 1 : 3;
+  let sprinting = false;
   let identity = null, mode = null, armed = false, previous = new Set(), heldDirection = null, nextRepeat = 0;
-  const reset = () => { identity = null; mode = null; armed = false; previous = new Set(); heldDirection = null; nextRepeat = 0; };
+  const reset = () => { identity = null; mode = null; armed = false; previous = new Set(); heldDirection = null; nextRepeat = 0; sprinting = false; };
   function sample(pads, now = 0, nextMode = 'menu') {
     now = Math.max(0, number(now)); nextMode = MODES.has(nextMode) ? nextMode : 'blocked';
     const candidates = Array.from(pads || []).filter(pad => pad && pad.connected !== false && pad.mapping === 'standard');
@@ -40,17 +48,17 @@ export function createGamepadSampler() {
     const empty = { connected: false, ready: false, movement: noMovement(), actions: [], scroll: 0 };
     if (!pad) { reset(); return empty; }
     const key = `${pad.index}:${pad.id}`, buttons = new Set(Array.from(pad.buttons || []).flatMap((button, index) => down(button) ? [index] : []));
-    const x = clamp(number(pad.axes?.[0]), -1, 1), y = clamp(number(pad.axes?.[1]), -1, 1);
-    const scrollAxis = clamp(number(pad.axes?.[3]), -1, 1);
+    const x = clamp(number(pad.axes?.[moveAxis]), -1, 1), y = clamp(number(pad.axes?.[moveAxis + 1]), -1, 1);
+    const scrollAxis = clamp(number(pad.axes?.[readAxis]), -1, 1);
     if (key !== identity || nextMode !== mode) {
-      identity = key; mode = nextMode; armed = false; heldDirection = null; nextRepeat = 0;
+      identity = key; mode = nextMode; armed = false; heldDirection = null; nextRepeat = 0; sprinting = false;
     }
     const result = { ...empty, connected: true, index: pad.index, id: String(pad.id || '').slice(0, 200), mapping: 'standard' };
     if (!armed) {
       // A held button or stick cannot carry an order into a new screen, a
       // reconnected device or a resumed window. Require an actual neutral poll.
       previous = buttons;
-      if (!buttons.size && Math.abs(x) <= .2 && Math.abs(y) <= .2 && Math.abs(scrollAxis) <= .2) armed = true;
+      if (!buttons.size && Math.abs(x) <= deadZone && Math.abs(y) <= deadZone && Math.abs(scrollAxis) <= deadZone) armed = true;
       result.ready = armed; return result;
     }
     result.ready = true;
@@ -66,18 +74,21 @@ export function createGamepadSampler() {
     else if (mode === 'explore' && pressed(BUTTONS.journal)) result.actions.push({ type: 'shortcut', name: 'journal' });
     else if (mode === 'explore' && pressed(BUTTONS.map)) result.actions.push({ type: 'shortcut', name: 'map' });
     if (mode === 'explore') {
-      const vector = gamepadVector(x, y);
+      const vector = gamepadVector(x, y, deadZone);
       const right = buttons.has(15) ? 1 : buttons.has(14) ? -1 : vector.x;
-      const forward = buttons.has(12) ? 1 : buttons.has(13) ? -1 : -vector.y;
+      const forward = buttons.has(12) ? 1 : buttons.has(13) ? -1 : -vector.y || 0;
       const length = Math.hypot(right, forward), scale = length > 1 ? 1 / length : 1;
-      result.movement = { right: right * scale, forward: forward * scale, sprint: buttons.has(7) };
+      if (profile.sprintMode === 'hold') sprinting = buttons.has(BUTTONS.sprint);
+      else if (pressed(BUTTONS.sprint)) sprinting = !sprinting;
+      result.movement = { right: right * scale, forward: forward * scale, sprint: sprinting };
       return result;
     }
-    result.scroll = Math.abs(scrollAxis) > .25 ? gamepadVector(0, scrollAxis, .25).y : 0;
+    result.scroll = gamepadVector(0, scrollAxis, Math.max(.25, deadZone)).y;
     let direction = buttons.has(12) ? 'up' : buttons.has(13) ? 'down' : buttons.has(14) ? 'left' : buttons.has(15) ? 'right' : null;
     if (!direction) {
       const heldAxis = heldDirection === 'left' || heldDirection === 'right' ? x : y;
-      const sameSign = heldDirection === 'left' || heldDirection === 'up' ? heldAxis < -.28 : heldAxis > .28;
+      const release = Math.max(.28, deadZone);
+      const sameSign = heldDirection === 'left' || heldDirection === 'up' ? heldAxis < -release : heldAxis > release;
       if (heldDirection && sameSign) direction = heldDirection;
       else if (Math.max(Math.abs(x), Math.abs(y)) >= .55) direction = Math.abs(x) > Math.abs(y) ? x < 0 ? 'left' : 'right' : y < 0 ? 'up' : 'down';
     }
@@ -162,12 +173,15 @@ function emitInput(element, type) {
 /** All callbacks are optional. Call update(performance.now()) once per frame. */
 export function createGamepadControls({ getMode = () => 'menu', getFocusRoot = () => null, onMove, onInteract, onBack, onPause,
   onSquad, onQuickAction, onShortcut, onConnectionChange, getGamepads = () => globalThis.navigator?.getGamepads?.() || [],
-  document: doc = globalThis.document, window: win = globalThis.window } = {}) {
-  const sampler = createGamepadSampler();
+  storage, document: doc = globalThis.document, window: win = globalThis.window } = {}) {
+  if (storage === undefined) try { storage = win?.localStorage; } catch { storage = null; }
+  const store = createGamepadProfileStore(storage);
+  let profile = store.profile, sampler = createGamepadSampler(profile), labels = gamepadLabels(profile);
+  const settings = createGamepadSettings({ doc, store, createSampler: createGamepadSampler, isDown: down, focus, reset });
   let disposed = false, method = null, focused = true, lastNow = null, focusMark = null, keyboard = null, connected = null;
   let lastMovement = noMovement(), lastRoot = null;
-  const mode = () => keyboard ? 'menu' : getMode();
-  const root = () => keyboard?.panel || getFocusRoot();
+  const mode = () => keyboard || settings.panel ? 'menu' : getMode();
+  const root = () => settings.panel || keyboard?.panel || getFocusRoot();
   function setMethod(value) { method = value; if (doc?.documentElement) doc.documentElement.dataset.inputMethod = value; }
   function movement(value) {
     if (value.right !== lastMovement.right || value.forward !== lastMovement.forward || value.sprint !== lastMovement.sprint) {
@@ -215,7 +229,13 @@ export function createGamepadControls({ getMode = () => 'menu', getFocusRoot = (
   function navigate(direction) {
     const current = ensureFocus(); if (!current) return;
     if (['left', 'right'].includes(direction) && adjust(current, direction === 'left' ? -1 : 1)) { ensureFocus(); return; }
-    focus(gamepadFocusNeighbor(gamepadFocusables(root()), current, direction));
+    const elements = gamepadFocusables(root());
+    // Left/right adjust each field. Up/down must also reach the second
+    // column when every control in the first one is a select.
+    if (settings.panel && ['up', 'down'].includes(direction)) {
+      const index = elements.indexOf(current) + (direction === 'up' ? -1 : 1);
+      focus(elements[(index + elements.length) % elements.length]);
+    } else focus(gamepadFocusNeighbor(elements, current, direction));
   }
   function closeKeyboard(commit = false) {
     if (!keyboard) return; const { panel, source, draft } = keyboard; keyboard = null; panel.remove();
@@ -233,7 +253,7 @@ export function createGamepadControls({ getMode = () => 'menu', getFocusRoot = (
     if (!doc?.createElement || source.readOnly || source.disabled || keyboard) return;
     const panel = doc.createElement('section'); panel.className = 'gamepad-keyboard'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Clavier à l’écran');
     const draft = String(source.value || ''); keyboard = { panel, source, draft, uppercase: false };
-    panel.innerHTML = '<div class="gamepad-keyboard-card"><h2>Clavier à l’écran</h2><p class="gamepad-keyboard-value" aria-live="polite"></p><div class="gamepad-keyboard-grid"></div><div class="gamepad-keyboard-footer"><button data-pad-key="case">Majuscule</button><button data-pad-key="space">Espace</button><button data-pad-key="delete">Effacer</button><button data-pad-key="cancel">Annuler</button><button data-pad-key="done">Valider</button></div><p class="small">Croix / stick : choisir · A / Croix : saisir · B / Rond : annuler</p></div>';
+    panel.innerHTML = `<div class="gamepad-keyboard-card"><h2>Clavier à l’écran</h2><p class="gamepad-keyboard-value" aria-live="polite"></p><div class="gamepad-keyboard-grid"></div><div class="gamepad-keyboard-footer"><button data-pad-key="case">Majuscule</button><button data-pad-key="space">Espace</button><button data-pad-key="delete">Effacer</button><button data-pad-key="cancel">Annuler</button><button data-pad-key="done">Valider</button></div><p class="small">Croix / stick pour choisir · ${labels.confirm} pour saisir · ${labels.back} pour annuler</p></div>`;
     const numeric = source.type === 'number';
     for (const character of (numeric ? '1234567890-' : 'abcdefghijklmnopqrstuvwxyz0123456789éèêàâçôùûïë-\'').split('')) {
       const button = doc.createElement('button'); button.type = 'button'; button.dataset.padLetter = character; button.textContent = character;
@@ -263,6 +283,7 @@ export function createGamepadControls({ getMode = () => 'menu', getFocusRoot = (
     if (isGamepadFocusable(element)) element.click?.();
   }
   function back() {
+    if (settings.panel) return settings.back();
     if (keyboard) { closeKeyboard(false); return; }
     const owner = root();
     // Cancel the top transaction/step before a generic header close. Document
@@ -273,19 +294,19 @@ export function createGamepadControls({ getMode = () => 'menu', getFocusRoot = (
   let hintNode = null;
   function syncHint() {
     const currentMode = mode(), owner = root();
-    if (!focused || keyboard || !owner || !['menu', 'combat'].includes(currentMode) || !['gamepad', 'keyboard'].includes(method)) {
+    if (!focused || keyboard || settings.panel || !owner || !['menu', 'combat'].includes(currentMode) || !['gamepad', 'keyboard'].includes(method)) {
       hintNode?.remove(); hintNode = null; return;
     }
     if (!doc?.createElement) return;
     const active = doc.activeElement, input = ['INPUT', 'TEXTAREA', 'SELECT'].includes(active?.tagName), hasBack = !!getGamepadBackControl(owner);
-    const padBack = hasBack ? ' · B / Rond : retour' : '', keyBack = hasBack ? ' · Échap : retour' : '';
+    const padBack = hasBack ? ` · ${labels.back} pour revenir` : '', keyBack = hasBack ? ' · Échap : retour' : '';
     let message;
     if (method === 'gamepad') {
-      message = active?.tagName === 'SELECT' ? `Manette · Gauche / droite : changer le choix · A / Croix : suivant${padBack}`
-        : input && ['range', 'number'].includes(active.type) ? `Manette · Gauche / droite : régler${padBack}`
-          : input && !['checkbox', 'radio'].includes(active.type) ? `Manette · A / Croix : clavier à l’écran${padBack}`
-            : currentMode === 'combat' ? 'Manette · A / Croix : choisir · LB / RB : équipier · Start : pause'
-              : `Manette · A / Croix : confirmer${padBack} · Croix directionnelle : choisir · Stick droit : lire`;
+      message = active?.tagName === 'SELECT' ? `Manette · Gauche / droite pour changer · ${labels.confirm} pour passer au choix suivant${padBack}`
+        : input && ['range', 'number'].includes(active.type) ? `Manette · Gauche / droite pour régler${padBack}`
+          : input && !['checkbox', 'radio'].includes(active.type) ? `Manette · ${labels.confirm} pour le clavier à l’écran${padBack}`
+            : currentMode === 'combat' ? `Manette · ${labels.confirm} pour choisir · ${labels.previous} et ${labels.next} pour changer d’équipier · ${labels.pause} pour la pause`
+              : `Manette · ${labels.confirm} pour confirmer${padBack} · Croix directionnelle pour choisir · ${labels.scroll} pour lire`;
     } else {
       message = input ? active.tagName === 'SELECT' || ['range', 'number'].includes(active.type)
         ? 'Clavier · Flèches : régler · Tab : champ suivant'
@@ -304,18 +325,26 @@ export function createGamepadControls({ getMode = () => 'menu', getFocusRoot = (
   function dispatch(action) {
     if (action.type === 'navigate') navigate(action.direction);
     else if (action.type === 'confirm') confirm(); else if (action.type === 'back') back();
-    else if (action.type === 'interact') onInteract?.(); else if (action.type === 'pause') { if (keyboard) closeKeyboard(false); else onPause?.(); }
+    else if (action.type === 'interact') onInteract?.(); else if (action.type === 'pause') { if (settings.panel || keyboard) back(); else onPause?.(); }
     else if (action.type === 'squad') onSquad?.(action.delta); else if (action.type === 'quick') onQuickAction?.();
     else if (action.type === 'shortcut') onShortcut?.(action.name);
   }
-  function reset() { sampler.reset(); movement(noMovement()); lastNow = null; }
+  function reset() {
+    if (profile !== store.profile) {
+      profile = store.profile;
+      sampler = createGamepadSampler(profile);
+      labels = gamepadLabels(profile);
+    } else sampler.reset();
+    movement(noMovement());
+    lastNow = null;
+  }
   function handleKeyDown(event) {
     if (disposed || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return false;
     setMethod('keyboard');
     if (!['menu', 'combat'].includes(mode())) return false;
     if (mode() === 'combat' && event.code === 'Space') return false; // Preserve the campaign's existing quick-fire shortcut.
     const target = event.target, editing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName) || target?.isContentEditable;
-    if (editing && event.code !== 'Tab') return false;
+    if (editing && event.code !== 'Tab' && !(settings.panel && event.code === 'Escape')) return false;
     let handled = false;
     if (DIRECTIONS.includes(event.key?.toLowerCase().replace('arrow', ''))) { setMethod('keyboard'); navigate(event.key.toLowerCase().replace('arrow', '')); handled = true; }
     else if (['Enter', 'Space', 'NumpadEnter'].includes(event.code)) { if (event.repeat) handled = true; else { setMethod('keyboard'); confirm(); handled = true; } }
@@ -344,7 +373,7 @@ export function createGamepadControls({ getMode = () => 'menu', getFocusRoot = (
     if (handled) { event.preventDefault(); event.stopImmediatePropagation?.(); }
     return handled;
   }
-  const blur = () => { focused = false; closeKeyboard(false); reset(); };
+  const blur = () => { focused = false; closeKeyboard(false); settings.endTrial(); reset(); };
   const resume = () => { focused = !doc?.hidden; reset(); };
   const visibility = () => { if (doc?.hidden) blur(); else resume(); };
   const pointer = () => { setMethod('pointer'); };
@@ -355,6 +384,7 @@ export function createGamepadControls({ getMode = () => 'menu', getFocusRoot = (
     now = Math.max(0, number(now)); const delta = lastNow === null ? 0 : (now - lastNow) / 1000;
     const elapsed = delta >= 0 && delta <= 2 ? delta : 0; lastNow = now;
     let pads = []; if (focused && !doc?.hidden) try { pads = getGamepads(); } catch { /* Permissions/browser: remain keyboard-accessible. */ }
+    if (settings.testing) return settings.testInput(pads, now);
     const input = sampler.sample(pads, now, mode());
     if (input.connected !== connected) { connected = input.connected; onConnectionChange?.({ connected, id: input.id || null, standardMapping: connected }); }
     movement(input.movement);
@@ -369,9 +399,11 @@ export function createGamepadControls({ getMode = () => 'menu', getFocusRoot = (
     }
   }
   function dispose() {
-    if (disposed) return; closeKeyboard(false); reset(); hintNode?.remove(); hintNode = null; disposed = true;
+    if (disposed) return; settings.dispose(); closeKeyboard(false); reset(); hintNode?.remove(); hintNode = null; disposed = true;
     doc?.removeEventListener?.('keydown', handleKeyDown, true); doc?.removeEventListener?.('visibilitychange', visibility);
     doc?.removeEventListener?.('pointerdown', pointer, true); win?.removeEventListener?.('blur', blur); win?.removeEventListener?.('focus', resume);
   }
-  return { update, reset, dispose, handleKeyDown, focus: ensureFocus, getSnapshot: () => ({ method, connected: connected === true, focused, editing: !!keyboard, movement: { ...lastMovement } }) };
+  return { update, reset, dispose, handleKeyDown, focus: ensureFocus,
+    get labels() { return labels; }, get help() { return gamepadHelp(labels); },
+    getSnapshot: () => ({ method, connected: connected === true, focused, editing: !!keyboard, movement: { ...lastMovement } }) };
 }

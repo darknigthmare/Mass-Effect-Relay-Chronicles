@@ -460,7 +460,7 @@
       "name": "Omega — secteur du raid — paysage sonore"
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "À vérifier",
       "priority": "P1",
       "description": "Aria enquête personnellement sur une perturbation avec ses gardes. ",
@@ -477,10 +477,26 @@
         "INC-S-WIKI"
       ],
       "reference": "Mass Effect: Incursion, récit court",
-      "notes": "Ne remplace pas la lecture du numéro.",
+      "notes": "Ne remplace pas la lecture du numéro. Lot 31 · Incursion · intervention d’Aria sur Oméga · La notice situe Aria face aux Récolteurs. Le relevé secondaire signale ses gardes. Le motif du premier contrôle reste à vérifier. Repère consultable sous « À vérifier ». Aucun exemplaire relié contrôlé.",
       "id": "INC-SC-CHECK-REF",
       "category": "lore",
-      "name": "Examiner la perturbation"
+      "name": "Examiner la perturbation",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/reperes.json",
+        "docs/lot31/qa/sources-reperes.json",
+        "scripts/lot31-reperes-browser.mjs",
+        "tests/lot31-reperes.test.js",
+        "docs/qa/lot31-reperes.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-reperes.json",
+        "sha256": "d7a0c7cd45b0148b8f829138531107b8a6d45ad5e666149f1db7f2a4c2bd96b7"
+      }
     },
     {
       "status": "Prototype",
@@ -698,7 +714,7 @@
       "name": "Examiner la perturbation — contrôle du parcours"
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "À vérifier",
       "priority": "P1",
       "description": "Le wiki décrit une transaction entre Blue Suns et Collectors impliquant des humains. ",
@@ -715,10 +731,26 @@
         "INC-S-WIKI"
       ],
       "reference": "Mass Effect: Incursion, récit court",
-      "notes": "Ne remplace pas la lecture du numéro.",
+      "notes": "Ne remplace pas la lecture du numéro. Lot 31 · Incursion · intervention auprès des captifs humains · Le dossier francophone évoque les captifs et les Récolteurs. Seul le relevé du wiki attribue la transaction aux Soleils bleus. Repère consultable sous « À vérifier ». Aucun exemplaire relié contrôlé.",
       "id": "INC-SC-RAID-REF",
       "category": "lore",
-      "name": "Interrompre la transaction"
+      "name": "Interrompre la transaction",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/reperes.json",
+        "docs/lot31/qa/sources-reperes.json",
+        "scripts/lot31-reperes-browser.mjs",
+        "tests/lot31-reperes.test.js",
+        "docs/qa/lot31-reperes.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-reperes.json",
+        "sha256": "d7a0c7cd45b0148b8f829138531107b8a6d45ad5e666149f1db7f2a4c2bd96b7"
+      }
     },
     {
       "status": "Défini",
@@ -908,7 +940,7 @@
       "name": "Interrompre la transaction — contrôle du parcours"
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "À vérifier",
       "priority": "P1",
       "description": "Aria reçoit après le raid des données de population humaine. ",
@@ -925,10 +957,26 @@
         "INC-S-WIKI"
       ],
       "reference": "Mass Effect: Incursion, récit court",
-      "notes": "Ne remplace pas la lecture du numéro.",
+      "notes": "Ne remplace pas la lecture du numéro. Lot 31 · Incursion · données sur les populations humaines · L’éditeur situe l’attaque. Le document de population provient du relevé secondaire. Le moment et les conditions de sa remise restent à vérifier. Repère consultable sous « À vérifier ». Aucun exemplaire relié contrôlé.",
       "id": "INC-SC-REPORT-REF",
       "category": "lore",
-      "name": "Comprendre la cible humaine"
+      "name": "Comprendre la cible humaine",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/reperes.json",
+        "docs/lot31/qa/sources-reperes.json",
+        "scripts/lot31-reperes-browser.mjs",
+        "tests/lot31-reperes.test.js",
+        "docs/qa/lot31-reperes.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-reperes.json",
+        "sha256": "d7a0c7cd45b0148b8f829138531107b8a6d45ad5e666149f1db7f2a4c2bd96b7"
+      }
     },
     {
       "status": "Défini",
@@ -1427,7 +1475,7 @@
       }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "Aria avec un soutien de garde local proposé; aucun Shepard jouable ni recrutement de Feron.",
@@ -1444,13 +1492,33 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 31 · Incursion · Journal des quais · Aria et Garde locale · 6 ordres identiques après rechargement. Exercice isolé dans la chronique de la période, sans modifier la lecture.",
       "id": "INC-SYS-GROUP",
       "category": "systems",
-      "name": "Groupe propre au chapitre"
+      "name": "Groupe propre au chapitre",
+      "implementationPaths": [
+        "src/comic-atb-roster.js",
+        "src/comic-atb.js",
+        "src/comic-atb-ui.js",
+        "src/comic-atb.css",
+        "src/universe-ui.js",
+        "src/main.js",
+        "src/continuity.js",
+        "src/chronicles.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/coordination.json",
+        "scripts/lot31-coordination-browser.mjs",
+        "tests/lot31-coordination.test.js",
+        "docs/qa/lot31-coordination.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-coordination.json",
+        "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+      }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "Trois rôles ennemis au maximum à l’écran : tireur, unité Collector et menace lourde; rencontre courte privilégiant lecture du terrain et protection du groupe.",
@@ -1467,10 +1535,30 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 31 · Pause à 0,3 s / 1,5 s à ×0,5. Reprise à ×1,5, 5/5. Bilan et journal conservés, campagne inchangée. Exercice isolé dans la chronique de la période, sans modifier la lecture.",
       "id": "INC-SYS-ATB",
       "category": "systems",
-      "name": "Rythme ATB proposé"
+      "name": "Rythme ATB proposé",
+      "implementationPaths": [
+        "src/comic-atb-roster.js",
+        "src/comic-atb.js",
+        "src/comic-atb-ui.js",
+        "src/comic-atb.css",
+        "src/universe-ui.js",
+        "src/main.js",
+        "src/continuity.js",
+        "src/chronicles.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/coordination.json",
+        "scripts/lot31-coordination-browser.mjs",
+        "tests/lot31-coordination.test.js",
+        "docs/qa/lot31-coordination.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-coordination.json",
+        "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+      }
     },
     {
       "status": "Validé",
@@ -1619,7 +1707,7 @@
       }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "Aucune rumeur de scène coupée n’est intégrée à Incursion.",
@@ -1636,10 +1724,24 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 33 · 64 fiches contrôlées. Les quatre essais utilisant INC-S-PAIR sans preuve primaire du passage ont été refusés. Aucune attribution nouvelle.",
       "id": "INC-CNT-NO-CUT",
       "category": "continuity",
-      "name": "Contenus non attestés"
+      "name": "Contenus non attestés",
+      "implementationPaths": [
+        "src/comic-integrity.js",
+        "src/continuity-data.js",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot33-continuite.test.js",
+        "docs/lot33/continuite.md",
+        "docs/qa/lot33-continuite.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot33-continuite.json",
+        "sha256": "0520de9ab0bf9c9b654f4c2ef9b70943390eb07853479759fa6b090b4698a343"
+      }
     }
   ],
   "coverage": [

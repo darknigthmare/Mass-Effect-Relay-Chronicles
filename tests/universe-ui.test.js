@@ -219,3 +219,20 @@ test('reading and power-reference tabs preserve context gates and active battle 
   assert.ok(html.includes('data-id="powers" aria-pressed="true">Pouvoirs'));
   assert.ok(html.includes(`data-universe-record="${power.id}"`));
 });
+
+test('Les opérations de terrain ne sont accessibles que pour Galaxy ou Infiltrator, hors combat actif', () => {
+  for (const [work, period] of [['GAL', 'gal'], ['INF', 'inf']]) {
+    const ctx = context(work, period);
+    const view = viewFor(ctx);
+    const control = () => renderUniverseScreen(view, uiFor(ctx)).match(/<button [^>]*data-do="field-operation"[^>]*>/g);
+    assert.equal(control().length, 1);
+    assert.doesNotMatch(control()[0], /disabled/);
+    view.battle = { winner: null };
+    assert.match(control()[0], /disabled/);
+    view.battle.winner = 'party';
+    assert.doesNotMatch(control()[0], /disabled/);
+    assert.doesNotMatch(renderUniverseScreen(view, uiFor(ctx, { periodId: '' })), /data-do="field-operation"/);
+  }
+  const me1 = context('ME1', 'me1');
+  assert.doesNotMatch(renderUniverseScreen(viewFor(me1), uiFor(me1)), /data-do="field-operation"/);
+});

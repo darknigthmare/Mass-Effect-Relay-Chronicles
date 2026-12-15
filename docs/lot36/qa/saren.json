@@ -1,0 +1,120 @@
+{
+  "baseCommit": "a6bcfd6fed58811fb2900d8cdbc4aa92d2f1f2cc",
+  "node": "v24.19.0",
+  "browser": "154.0.8037.57",
+  "url": "http://127.0.0.1:4337/?qa",
+  "passed": true,
+  "errors": [],
+  "runs": [
+    {
+      "skill": "charm",
+      "firstReply": "appeal",
+      "firstRank": 7,
+      "firstReward": 2,
+      "firstVictory": true,
+      "loaded": true,
+      "sequence": [
+        "appeal",
+        "appeal",
+        "appeal"
+      ],
+      "finalRank": 9,
+      "finalReward": 24,
+      "shield": 90,
+      "finalVictory": true
+    },
+    {
+      "skill": "intimidate",
+      "firstReply": "pressure",
+      "firstRank": 7,
+      "firstReward": 2,
+      "firstVictory": true,
+      "loaded": true,
+      "sequence": [
+        "pressure",
+        "pressure",
+        "pressure"
+      ],
+      "finalRank": 9,
+      "finalReward": 25,
+      "shield": 90,
+      "finalVictory": true
+    },
+    {
+      "skill": "refused",
+      "firstReply": "refused",
+      "firstRank": 7,
+      "firstReward": 0,
+      "firstVictory": true,
+      "sequence": [
+        "refused"
+      ],
+      "finalRank": 8,
+      "finalReward": 0,
+      "shield": 180,
+      "finalVictory": true,
+      "loaded": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "CHC-persuasion-de-saren",
+      "passed": true,
+      "complete": true,
+      "note": "Virmire au rang 7, trois réponses finales au rang 9, reprise des échanges et effet unique sur le bouclier.",
+      "observed": "Les deux talents sont testés sous le seuil et au seuil, puis après reprise. Six victoires ATB, trois issues de dialogue. Le lien perturbé réduit le bouclier initial de 180 à 90. Le refus conserve 180.",
+      "limits": "Seuils de Gamer Guides et GameFAQs. Prima ne chiffre pas le bénéfice du doute de Virmire. Dialogues, réserve de points et rencontre synthétique adaptés au projet. Les parties historiques non guidées conservent leurs anciens critères.",
+      "implementationPaths": [
+        "src/saren-persuasion.js",
+        "src/saren-persuasion.css",
+        "src/mission-dialogues.js",
+        "src/mission-confrontations.js",
+        "src/main.js",
+        "src/state.js",
+        "src/completion-persistence-campaign.js"
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "docs/lot36/qa/saren-talents.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "e3b0232a97be8fdf8941c349b8fd22553933b9c91d548f9b832c0fdea2998253"
+    },
+    {
+      "file": "docs/lot36/qa/saren-virmire.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "1f7b2247a89203284557f60f40f95641bfbb65eb898edb68aa60439290e153d3"
+    },
+    {
+      "file": "docs/lot36/qa/saren-rupture.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "9bcd051f9ec75a11b127e8654599f0d01a621abd9012f2e448f0d263d6f68364"
+    },
+    {
+      "file": "docs/lot36/qa/saren-decision.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "fe4c031c5fb992e41499a136f2a73032ca7e56b1f9a6b8a67531085f411098f5"
+    },
+    {
+      "file": "docs/lot36/qa/saren-rapport.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "cc68017d0fecb15ca18216f6000df5e61de770bde75906605a7edc8432267212"
+    },
+    {
+      "file": "docs/lot36/qa/saren-seuil.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "22b3d23be1f56a5212b58805730618e4ed23cfce327379c67c97341b7e451b10"
+    }
+  ],
+  "evidence": [
+    "docs/lot36/qa/saren-sources.json"
+  ],
+  "scope": "Parties préparées par transactions de campagne. Achats et répliques par les menus, relecture après chaque étape. Simulations ATB accélérées, sans changement de statistiques ni de PV."
+}

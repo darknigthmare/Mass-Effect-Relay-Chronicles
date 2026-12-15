@@ -1,0 +1,36 @@
+{
+  "baseCommit": "9d5346303b2ca2e29c4f8e740e6b0ab85a431ad7",
+  "node": "v24.19.0",
+  "command": "node --test --test-reporter=tap tests/chronicle-powers-lot28.test.js",
+  "entries": [
+    "ME2-POW-ADRENALINE",
+    "ME3-POW-ADRENALINE",
+    "ME2-POW-NEURAL",
+    "ME2-POW-GETH-SHIELD",
+    "ME3-POW-DEFENSE-MATRIX"
+  ],
+  "passed": true,
+  "checks": [
+    "five sourced cards resolve only to their actual trials and the matrix purge adds no duplicate power",
+    "ME2 adrenaline doubles only the soldier gauge and applies one launch bonus after an accepted order",
+    "ME3 adrenaline doubles only the soldier gauge and applies one launch bonus after an accepted order",
+    "adrenaline expires, checks readiness, and a non-weapon decision forfeits the bonus",
+    "charged orders snapshot the adrenaline multiplier exactly once at launch",
+    "neural shock rejects every protected or immune target without spending the order on a valid neighbour",
+    "neural shock interrupts an actual channel and suspends the target clock once for its resisted duration",
+    "Legion restores only missing shield and its temporary boost remains personal and non-stackable",
+    "a hit delays geth regeneration and KO clears the active effect",
+    "EDI trades ATB speed for resistance, then sacrifices her protection for a capped emergency purge",
+    "the matrix cannot be refreshed mid-effect; natural expiry cancels both benefit and cost",
+    "Chronicles rebuild real workshops without carrying live timers, altered equipment or combat bonuses"
+  ],
+  "sha256": {
+    "tests/chronicle-powers-lot28.test.js": "87306d0a3ec0fbed8498bc2bfeb3019545abcf9b5e222bcdfbd91fd68dbd7f7a",
+    "src/completion-chronicles-powers.js": "fa24c2fc53aa10981c392142ff308007376df9557a9c57f8d0d91f6a0d13ba63",
+    "src/universe-actors.js": "e7ab4769b25f456e63c626529313d73985425fc826628b6b29569f21d5f43d90",
+    "src/universe-powers.js": "a7f4a322676b2b7b3dd10de86559aafe8e6a84f1281b04ec5c481e17a168b5f6",
+    "src/combat.js": "be5772d08a685abf32acdb88f146d3d24851bcb7fdfa70357a479d91be360ace",
+    "src/universe-ui.js": "e235cd6d52753dbfd73b96b403b5698930e64208099619335744e2b3150d6eca"
+  },
+  "scope": "Contrôles natifs des prototypes ATB dans les Chroniques. Aucun contrôle de fidélité artistique, de campagne complète ou de valeurs d’origine."
+}

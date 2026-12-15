@@ -2,6 +2,13 @@ import { getLevelLayout } from './level-layout-data.js';
 import { getMissionPOIs } from './mission-progress.js';
 
 export const EDEN_SUPPORT = 'eden-prime:support';
+// The three replies lead to the same rescue. Never infer a tone for a save
+// in which the player was not offered this choice.
+export const EDEN_SUPPORT_OPTIONS = Object.freeze([
+  { replyId: 'support', label: 'Williams, vous venez avec nous. On vous ramène à bord.' },
+  { replyId: 'comfort', label: 'Prenez votre temps. Je reste ici avec vous.', tone: 'paragon' },
+  { replyId: 'report', label: 'Williams, faites votre rapport en chemin. On part.', tone: 'renegade' },
+].map(Object.freeze));
 export const EDEN_CLUE = 'eden-prime:dig-report';
 const EDEN = 'eden-prime';
 const FIRST = 'eden-prime:encounter-1';

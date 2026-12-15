@@ -246,3 +246,21 @@ test('unsupported Web Audio degrades to silence without throwing', async () => {
     assert.equal(env.timers.size, 0);
   }, { supported: false });
 });
+
+test('le répertoire distingue ouverture et retour, et respecte la coupure du son', async () => {
+  await withAudio(async (audio, env) => {
+    await audio.unlock();
+    const tones=[];
+    audio._tone=(frequency)=>{tones.push(frequency);return true};
+    for(const event of ['library-open','library-back']){
+      env.advance(.5);
+      assert.equal(audio.play(event),true);
+    }
+    assert.deepEqual(tones,[392,588,588,392]);
+    audio.setEnabled(false);
+    env.advance(.5);
+    assert.equal(audio.play('library-open'),false);
+    assert.equal(audio.play('library-back'),false);
+    assert.equal(tones.length,4);
+  });
+});

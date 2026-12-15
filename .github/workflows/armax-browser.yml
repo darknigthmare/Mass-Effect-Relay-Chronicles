@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - 'src/armax-*'
+      - 'tests/armax-*'
+      - 'DLC/LesDettesDeNacre/nacre_roster_design.json'
+      - 'scripts/armax-repertoire-browser.mjs'
       - 'src/main.js'
       - 'src/gamepad-controls.js'
       - 'tests/gamepad-controls.test.js'
@@ -44,7 +47,7 @@ jobs:
           test -x "$PLAYWRIGHT_EXECUTABLE_PATH"
 
           node --input-type=module <<'NODE'
-          import { readFile, writeFile } from 'node:fs/promises';
+          import { readFile, writeFile, readdir } from 'node:fs/promises';
           import { createHash } from 'node:crypto';
           import { execFileSync } from 'node:child_process';
           const paths = [
@@ -53,14 +56,10 @@ jobs:
             'src/main.js',
             'src/gamepad-controls.js',
             'tests/gamepad-controls.test.js',
-            'src/armax-data.js',
-            'src/armax-expansion-data.js',
-            'src/armax-engine.js',
-            'src/armax-campaign.js',
-            'src/armax-ui.js',
-            'src/armax-ui.css',
-            'tests/armax-engine.test.js',
-            'tests/armax-expansion.test.js',
+            'scripts/armax-repertoire-browser.mjs',
+            'DLC/LesDettesDeNacre/nacre_roster_design.json',
+            ...(await readdir('src')).filter(name=>name.startsWith('armax-')).map(name=>'src/'+name),
+            ...(await readdir('tests')).filter(name=>name.startsWith('armax-')).map(name=>'tests/'+name),
           ];
           const sourceSha256 = Object.fromEntries(await Promise.all(paths.map(async path => [
             path, createHash('sha256').update(await readFile(path)).digest('hex'),
@@ -81,6 +80,8 @@ jobs:
 
           ARMAX_SELF_HOST=1 GAME_URL=http://127.0.0.1:4187/ ARMAX_QA_DIR=test-results/armax \
             node scripts/armax-browser.mjs 2>&1 | tee test-results/armax/armax-browser.log
+          ARMAX_SELF_HOST=1 GAME_URL=http://127.0.0.1:4187/ ARMAX_QA_DIR=test-results/armax \
+            node scripts/armax-repertoire-browser.mjs 2>&1 | tee test-results/armax/repertoire.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

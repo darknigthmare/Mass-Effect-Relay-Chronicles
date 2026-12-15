@@ -11,7 +11,7 @@ const prefix = 'shepard-combat-world';
 await mkdir(out, { recursive: true });
 const configs = Object.fromEntries(await Promise.all(['male', 'female'].map(async appearance => [appearance, JSON.parse(await readFile(new URL(`public/assets/shepard-${appearance}-animation.json`, root), 'utf8'))])));
 const hash = data => createHash('sha256').update(data).digest('hex');
-const sourcePaths = ['src/world.js', 'src/customization-render.js', 'vite.config.js', 'scripts/shepard-combat-world-browser.mjs', ...['male', 'female'].flatMap(appearance => [`public/assets/shepard-${appearance}-animation.json`, `public/assets/shepard-${appearance}-combat-atlas.png`])];
+const sourcePaths = ['src/world.js', 'src/world-sprite-alpha.js', 'src/weapon-presentation.js', 'src/customization-render.js', 'vite.config.js', 'scripts/shepard-combat-world-browser.mjs', ...['male', 'female'].flatMap(appearance => [`public/assets/shepard-${appearance}-animation.json`, `public/assets/shepard-${appearance}-combat-atlas.png`])];
 const sourceHashes = Object.fromEntries(await Promise.all(sourcePaths.map(async path => [path, hash(await readFile(new URL(path, root)))])));
 const report = {
   schemaVersion: 1, at: new Date().toISOString(), passed: false,
@@ -69,6 +69,7 @@ try {
   });
   const cases = ['male', 'female'].flatMap(appearance => [
     ...['aim', 'power', 'hit', 'down'].map(pose => ({ appearance, pose, variant: 'default' })),
+    { appearance, pose: 'aim', variant: 'colors' },
     { appearance, pose: 'down', variant: 'colors' }, { appearance, pose: 'down', variant: 'helmet' },
   ]);
   for (const item of cases) {
@@ -95,8 +96,25 @@ try {
       const world = window.__RELAY_TEST__.getWorld(), fixture = window.__SHEPARD_COMBAT_WORLD_FIXTURE__;
       const actor = world.battleActors.get('shepard'), map = actor.body.material.map, source = map.userData.relayCustomizationSource || map;
       const frame = world.characterAnimations[actor.key].combat.frames[pose], [x, y, width, height] = frame.rect;
+      // Alpha cleanup can replace the atlas image with a canvas. Read the URL
+      // recorded at load time and the UVs of the actor's actual atlas clone.
+      const atlasName = `combat-${actor.key}`, atlas = world.atlases[atlasName];
+      const url = world._atlasUrls.get(atlasName), slice = world.spriteCache.get(`${atlasName}:${actor.id}`);
+      if (!url || slice?.image !== atlas.image) throw new Error(`Missing loaded atlas or frame for ${frame.id}`);
+      const texture = new URL(url, document.baseURI).href;
+      if (atlas.image.src && atlas.image.src !== texture) throw new Error(`Unexpected atlas image for ${frame.id}`);
+      const mount = source.userData.weaponMount;
+      if (!mount && source !== slice) throw new Error(`Unexpected body texture for ${frame.id}`);
       const sourceCanvas = document.createElement('canvas'); sourceCanvas.width = width; sourceCanvas.height = height;
-      const context = sourceCanvas.getContext('2d', { willReadFrequently: true }); context.drawImage(source.image, x, y, width, height, 0, 0, width, height);
+      const context = sourceCanvas.getContext('2d');
+      context.drawImage(atlas.image, x, y, width, height, 0, 0, width, height);
+      // Aim removes part of the artwork before recoloring. Compare the
+      // displayed alpha against that same cutout, in frame-local coordinates.
+      if (mount) {
+        context.translate(-x, -y);
+        context.globalCompositeOperation = 'destination-out';
+        context.fill(new Path2D(mount.mask));
+      }
       const original = context.getImageData(0, 0, width, height).data;
       const displayed = map.isCanvasTexture ? map.image.getContext('2d').getImageData(0, 0, width, height).data : original;
       const counts = { alphaChanged: 0, changedInHead: 0, changedOutsideHead: 0, helmetChangedInHead: 0, helmetChangedOutsideHead: 0, visorPixels: 0, visorAxisMin: 1, visorAxisMax: 0 };
@@ -129,14 +147,15 @@ try {
         actor.body.localToWorld(bounds); bounds.project(world.camera);
         projected.push([(bounds.x * .5 + .5) * innerWidth, (-bounds.y * .5 + .5) * innerHeight]);
       }
-      return { appearance, pose, variant, key: actor.key, frameId: actor.animationFrame, texture: source.image.src,
-        rect: frame.rect, pivot: frame.pivot, repeat: source.repeat.toArray(), offset: source.offset.toArray(),
-        atlas: { width: source.image.width, height: source.image.height },
+      return { appearance, pose, variant, key: actor.key, frameId: actor.animationFrame, texture,
+        rect: frame.rect, pivot: frame.pivot, repeat: slice.repeat.toArray(), offset: slice.offset.toArray(),
+        atlas: { width: atlas.image.width, height: atlas.image.height },
+        maskRect: mount?.rect ?? null, canvasSize: map.isCanvasTexture ? [map.image.width, map.image.height] : null,
         heightScale: parameters.height * actor.body.scale.y / actor.height,
         displayWidth: parameters.width * actor.body.scale.x, displayHeight: parameters.height * actor.body.scale.y,
         rotationZ: actor.body.rotation.z, groundAnchorError: pivot.distanceTo(expectedAnchor), headRegion: frame.headRegion, headAxis: frame.headAxis,
-        metadataMatchesFrame: source.userData.relayAnimationFrame?.id === frame.id,
-        tintCanvas: !!map.isCanvasTexture, textureRepeat: map.repeat.toArray(), textureOffset: map.offset.toArray(),
+        metadataMatchesFrame: slice.userData.relayAnimationFrame?.id === frame.id && source.userData.relayAnimationFrame?.id === frame.id,
+        tintCanvas: map !== source && !!map.isCanvasTexture, textureRepeat: map.repeat.toArray(), textureOffset: map.offset.toArray(),
         projectedBounds: { left: Math.min(...projected.map(p => p[0])), top: Math.min(...projected.map(p => p[1])), right: Math.max(...projected.map(p => p[0])), bottom: Math.max(...projected.map(p => p[1])) },
         pixels: counts, nativeTexturePNG: variant === 'helmet' && map.isCanvasTexture ? map.image.toDataURL('image/png') : null,
         drawCalls: world.renderer.info.render.calls, triangles: world.renderer.info.render.triangles };
@@ -149,7 +168,7 @@ try {
     report.currentCase = metrics;
     const expected = configs[item.appearance].combat.frames[item.pose], config = configs[item.appearance].combat;
     assert.equal(metrics.key, item.appearance === 'male' ? 'shepard' : 'femshep'); assert.equal(metrics.frameId, expected.id);
-    assert.equal(new URL(metrics.texture).pathname, `/assets/${config.file}`);
+    assert.equal(metrics.texture, new URL(`/assets/${config.file}`, baseURL).href);
     assert.deepEqual(metrics.rect, expected.rect); assert.deepEqual(metrics.pivot, expected.pivot);
     assert.deepEqual(metrics.headRegion, expected.headRegion); assert.equal(metrics.headAxis, expected.headAxis);
     assert.equal(metrics.metadataMatchesFrame, true); assert.deepEqual(metrics.atlas, { width: config.width, height: config.height });
@@ -159,10 +178,15 @@ try {
     close(metrics.heightScale, expected.heightScale, 'relative height'); close(metrics.groundAnchorError, 0, 'ground anchor');
     assert.equal(metrics.rotationZ, 0); assert.ok(metrics.drawCalls > 0 && metrics.triangles > 0);
     assert.ok(metrics.projectedBounds.left >= 0 && metrics.projectedBounds.right <= 1280 && metrics.projectedBounds.top >= 0 && metrics.projectedBounds.bottom <= 800, 'complete sprite plane remains in the actual viewport');
+    assert.deepEqual(metrics.maskRect, item.pose === 'aim' ? expected.rect : null);
+    assert.equal(metrics.tintCanvas, item.variant !== 'default');
+    if (metrics.maskRect || metrics.tintCanvas) {
+      assert.deepEqual(metrics.canvasSize, [w, h]);
+      assert.deepEqual(metrics.textureRepeat, [1, 1]); assert.deepEqual(metrics.textureOffset, [0, 0]);
+    }
     assert.equal(metrics.pixels.alphaChanged, 0);
     if (item.variant !== 'default') {
-      assert.equal(metrics.tintCanvas, true); assert.deepEqual(metrics.textureRepeat, [1, 1]); assert.deepEqual(metrics.textureOffset, [0, 0]);
-      assert.ok(metrics.pixels.changedInHead > 0 && metrics.pixels.changedOutsideHead > 0, 'both head colours and armour colours reach the actual KO texture');
+      assert.ok(metrics.pixels.changedInHead > 0 && metrics.pixels.changedOutsideHead > 0, `head and armour colours reach the ${item.pose} texture`);
     }
     if (item.variant === 'helmet') {
       assert.equal(metrics.headAxis, 'x'); assert.ok(metrics.pixels.helmetChangedInHead > 0); assert.equal(metrics.pixels.helmetChangedOutsideHead, 0);

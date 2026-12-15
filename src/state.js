@@ -1,3 +1,17 @@
+import { createPersuasion, normalizePersuasion } from './saren-persuasion.js';
+import { normalizeAsteroidRescue } from './asteroid-rescue.js';
+import { validWrexMission } from './wrex-mission.js';
+import { validTaliData } from './tali-data.js';
+import { validShepardLog } from './shepard-log.js';
+import { validJenkinsService } from './jenkins-service.js';
+import { normalizeExpeditions, checkpointChange, expeditionAt } from './expeditions.js';
+import { EDEN_QUAY, normalizeEdenQuay, fieldCampaign } from './eden-quay.js';
+import { STG_BRIEFING, getCampBriefing } from './virmire-camp.js';
+import { fieldInterview } from './field-interviews.js';
+import { resolveDialogueNode } from './dialogue-resume.js';
+import { createMissionDialogues, normalizeMissionDialogues } from './mission-dialogues.js';
+import { createDepartures, normalizeDepartures, pendingDeparture } from './lot31-departures.js';
+import { createShipDispatch, normalizeShipDispatch } from './ship-dispatch.js';
 import { createMissionProgress, normalizeMissionProgress, canCompleteMission } from './mission-progress.js';
 import { createTalentState, normalizeTalents } from './campaign-talents.js';
 import { initialInventory, normalizeInventory } from './loadout.js';
@@ -16,8 +30,10 @@ import { createResolveVirmireState, normalizeResolveVirmireState, isResolveVirmi
   getResolveVirmireAwayCrew, reconcileResolveVirmireParty, transitionResolveVirmire, resolveVirmireTravelGate } from './resolve-virmire.js';
 import { createResolveOrigins, normalizeResolveOrigins } from './resolve-origins.js';
 import { createResolveEndgameState, normalizeResolveEndgame } from './resolve-endgame.js';
-import { normalizeCompanionRelations } from './companion-relations.js';
-import { ashleySupportPending, edenDigReportAvailable } from './eden-prologue.js';
+import { createCompanionBonds, normalizeCompanionBonds, normalizeCompanionRelations } from './companion-relations.js';
+import { EDEN_SUPPORT_OPTIONS, ashleySupportPending, edenDigReportAvailable } from './eden-prologue.js';
+
+import { createLaboratory, normalizeLaboratory, laboratoryPending, confrontationReady } from './mission-confrontations.js';
 
 export const SAVE_KEY = 'relay-chronicles.save.v1';
 const SAVE_VERSION = 1;
@@ -50,7 +66,13 @@ export function newGame({ name = 'Shepard', classId = 'soldier', difficulty = 'n
     mode: MODES.has(mode) ? mode : 'wait',
     zone: 'normandy', party: ['shepard', 'kaidan', 'jenkins'], recruited: ['kaidan', 'jenkins'],
     lost: [], completed: [], cleared: [], collected: [], flags: {}, choices: {},
-    story: createStoryState(), companionRelations: {}, missionProgress: createMissionProgress(), talents: createTalentState(),
+    shipDispatch: createShipDispatch(),
+    departures: createDepartures(),
+    missionDialogues: createMissionDialogues(),
+    laboratory: createLaboratory(),
+    story: createStoryState(), companionRelations: {}, companionBonds: createCompanionBonds(),
+    missionProgress: createMissionProgress(), talents: createTalentState(),
+    ...(guidedPrologue ? { persuasion: createPersuasion() } : {}),
     assignments: createAssignmentState(), campaignProgress: createCampaignProgress({ guidedPrologue }), advanceFeros: createAdvanceFerosState(),
     resolveCitadel: createResolveCitadelState(), resolveNoveria: createResolveNoveriaState(),
     resolveVirmire: createResolveVirmireState(), resolveOrigins: createResolveOrigins(), resolveEndgame: createResolveEndgameState(),
@@ -103,6 +125,7 @@ export function canStartEncounter(state, id) {
   if (!unlockedZones(state).includes(zone)) return { ok: false, reason: 'Destination indisponible.' };
   if (state.zone !== zone) return { ok: false, reason: 'Rejoignez cette destination avant le combat.' };
   if (state.completed.includes(zone)) return { ok: false, reason: 'Cette mission est déjà accomplie.' };
+  if (id === 'noveria:boss' && laboratoryPending(state)) return { ok: false, reason: 'Terminez l’enquête au poste des laboratoires avant de rejoindre Bénézia.' };
   if (zone === 'eden-prime' && index > 0) {
     if (ashleySupportPending(state)) return { ok: false, reason: 'Portez d’abord assistance à la survivante.' };
     if (edenDigReportAvailable(state)) return { ok: false, reason: 'Consultez les relevés du site de fouille pour localiser la balise.' };
@@ -136,6 +159,7 @@ export function confirmCampaignBriefing(state) {
 export function canTravelCampaign(state, targetZone) {
   const current = decodeSave({ format: 'relay-chronicles', version: SAVE_VERSION, state });
   if (!current) return { ok: false, reason: 'Progression invalide.' };
+  if (pendingDeparture(current) && targetZone !== current.zone) return { ok: false, reason: 'Terminez la procédure de départ.' };
   const deployment = resolveVirmireTravelGate(current, targetZone);
   if (!deployment.ok) return deployment;
   return getDestinationAccess(current, targetZone, { unlocked: unlockedZones(current) });
@@ -146,6 +170,7 @@ export function canTravelCampaign(state, targetZone) {
 export function travelCampaign(state, targetZone) {
   const current = decodeSave({ format: 'relay-chronicles', version: SAVE_VERSION, state });
   if (!current) return { ok: false, reason: 'Progression invalide.' };
+  if (pendingDeparture(current) && targetZone !== current.zone) return { ok: false, reason: 'Terminez la procédure de départ.' };
   const deployment = resolveVirmireTravelGate(current, targetZone);
   if (!deployment.ok) return deployment;
   const access = getDestinationAccess(current, targetZone, { unlocked: unlockedZones(current) });
@@ -241,6 +266,8 @@ export function winResolveCitadelEncounter(state, id) {
 export function applyResolveVirmireInteraction(state, id, choiceId) {
   const current = decodeSave({ format: 'relay-chronicles', version: SAVE_VERSION, state });
   if (!current) return { ok: false, reason: 'Progression invalide.' };
+  if (id === STG_BRIEFING && (!fieldCampaign(state) || !getCampBriefing(current).ok))
+    return { ok: false, reason: 'Affectation du commando indisponible.' };
   const result = transitionResolveVirmire(current, id, choiceId);
   if (!result.ok) return result;
   if (result.progress) current.resolveVirmire = result.progress;
@@ -296,19 +323,44 @@ export function availableCrew(state) {
   return state.recruited.filter(id => OWN(CREW, id) && !state.lost.includes(id) && !['shepard', 'jenkins'].includes(id) && !away.includes(id));
 }
 
-export function confirmEdenSupport(state) {
+export function applyFieldInterview(state, id, replyId) {
+  const current = decodeSave({ format: 'relay-chronicles', version: SAVE_VERSION, state });
+  if (!current || !fieldCampaign(state)) return { ok: false, reason: 'Cette enquête est indisponible.' };
+  const result = fieldInterview(current, id, replyId);
+  if (!result.ok) return result;
+  const key = id === EDEN_QUAY ? 'edenQuay' : 'missionDialogues';
+  current[key] = result.progress;
+  if (result.loss) {
+    current.lost.push('wrex');
+    current.party = reconcileResolveVirmireParty(current);
+  }
+  addLog(current, result.log.title, result.log.text);
+  const checked = decodeSave({ format: 'relay-chronicles', version: SAVE_VERSION, state: current });
+  if (!checked) return { ok: false, reason: 'Entretien invalide.' };
+  state[key] = checked[key];
+  if (result.loss) {
+    state.lost = checked.lost;
+    state.party = checked.party;
+  }
+  state.logs = checked.logs;
+  return result;
+}
+
+export function confirmEdenSupport(state, tone = 'support') {
+  if (!EDEN_SUPPORT_OPTIONS.some(option => option.replyId === tone)) return { ok: false, reason: 'Réponse indisponible.' };
   const current = decodeSave({ format: 'relay-chronicles', version: SAVE_VERSION, state });
   if (!ashleySupportPending(current) || !recruit(current, 'ashley')) return { ok: false, reason: 'Ce soutien est déjà consigné ou indisponible.' };
   state.recruited = current.recruited;
   state.party = ['shepard', 'kaidan', 'ashley'];
   state.logs = current.logs;
+  state.campaignProgress = { ...current.campaignProgress, prologue: { ...current.campaignProgress.prologue, supportTone: tone } };
   return { ok: true };
 }
 
 export function recordEdenDigClue(state) {
   const current = decodeSave({ format: 'relay-chronicles', version: SAVE_VERSION, state });
   if (!edenDigReportAvailable(current)) return { ok: false, reason: 'Ce relevé est déjà consigné ou indisponible.' };
-  state.campaignProgress = { ...current.campaignProgress, prologue: { digClue: true } };
+  state.campaignProgress = { ...current.campaignProgress, prologue: { ...current.campaignProgress.prologue, digClue: true } };
   addLog(state, 'Recherche de la balise', 'Le relevé du site de fouille indique le spatioport comme prochaine destination.');
   return { ok: true };
 }
@@ -321,8 +373,24 @@ export function setSquad(state, ids) {
   return true;
 }
 
+export function recordExpedition(state, zone, snapshot) {
+  const current = decodeSave({ format: 'relay-chronicles', version: SAVE_VERSION, state });
+  if (!current || !safeTree(snapshot)) return false;
+  const next = checkpointChange(current, zone, snapshot);
+  if (!next) return false;
+  if (!next.changed) return true;
+  current.expeditions = { ...current.expeditions, [zone]: next.entry };
+  if (next.log) addLog(current, ...next.log);
+  if (!decodeSave({ format: 'relay-chronicles', version: SAVE_VERSION, state: current })) return false;
+  state.expeditions = current.expeditions;
+  if (next.log) state.logs = current.logs;
+  return true;
+}
+
 export function winEncounter(state, id) {
   if (!canStartEncounter(state, id).ok) return false;
+  if (state.expeditions?.[state.zone] && expeditionAt(state, id)) return false;
+  if (id === 'noveria:boss' && state.laboratory && state.laboratory.security !== 'locked' && !confrontationReady(state, id)) return false;
   const legacyNoveria = id.startsWith('noveria:') && isResolveNoveriaUntouched(state);
   state.cleared.push(id);
   // Native historical callers can still cross the retained chapter boundary;
@@ -462,7 +530,7 @@ function uniqueStrings(value, allowed, maxLength = 100) {
     && value.every(item => typeof item === 'string' && allowed(item));
 }
 
-function validateProgression(state) {
+function validateProgression(state, input) {
   const stages = { flags: { briefed: state.flags.briefed === true }, completed: [] };
   for (const zone of state.completed) {
     if (!unlockedZones(stages).includes(zone)) return false;
@@ -493,6 +561,7 @@ function validateProgression(state) {
   if (!unlocked.includes('citadel') && citadelCrew.some(id => state.recruited.includes(id))) return false;
   if (state.completed.includes('citadel') && !state.recruited.includes('tali')) return false;
   const expectedLost = jenkinsLost ? ['jenkins'] : [];
+  if (input.missionDialogues?.wrex === 'fallen') expectedLost.push('wrex');
   if (state.completed.includes('virmire')) expectedLost.push(state.choices.virmire === 'save-kaidan' ? 'ashley' : 'kaidan');
   if (state.lost.length !== expectedLost.length || !expectedLost.every(id => state.lost.includes(id))) return false;
   if (state.collected.some(id => id !== 'normandy:medbay-restock' && !unlocked.includes(id.split(':')[0]))) return false;
@@ -508,6 +577,7 @@ export function decodeSave(raw) {
     const input = data.state;
     // Older campaign saves have no context field. An explicit foreign or
     // malformed context must never be silently converted into the ME1 campaign.
+    if (OWN(input, 'mediaId') && input.mediaId !== 'ME1' || OWN(input, 'periodId') && input.periodId !== 'me1') return null;
     if (OWN(input, 'context')) {
       const context = input.context;
       if (!plain(context) || !OWN(context, 'mediaId') || !OWN(context, 'periodId')
@@ -580,7 +650,7 @@ export function decodeSave(raw) {
       paragon: input.paragon, renegade: input.renegade, playedSeconds: input.playedSeconds,
       position, ending: input.ending, settings,
     };
-    if (!validateProgression(state)) return null;
+    if (!validateProgression(state, input)) return null;
     // Feros outcomes can make the Cipher discoverable before the chapter is
     // turned in; story migration must validate that codex against those facts.
     if (OWN(input, 'advanceFeros') && input.advanceFeros === undefined) return null;
@@ -600,11 +670,37 @@ export function decodeSave(raw) {
     if (state.party.some(id => getResolveVirmireAwayCrew(state).includes(id))) return null;
     state.story = migrateStoryState(OWN(input, 'story') ? input.story : undefined, state);
     if (!state.story) return null;
+    if (OWN(input, 'shipDispatch') && input.shipDispatch === undefined) return null;
+    state.shipDispatch = normalizeShipDispatch(input.shipDispatch, state);
+    if (!state.shipDispatch) return null;
     state.companionRelations = normalizeCompanionRelations(OWN(input, 'companionRelations') ? input.companionRelations : undefined, state);
     if (!state.companionRelations) return null;
+    state.companionBonds = normalizeCompanionBonds(OWN(input, 'companionBonds') ? input.companionBonds : undefined, state);
+    if (!state.companionBonds) return null;
     if (OWN(input, 'campaignProgress') && input.campaignProgress === undefined) return null;
     state.campaignProgress = normalizeCampaignProgress(OWN(input, 'campaignProgress') ? input.campaignProgress : undefined, state);
     if (!state.campaignProgress) return null;
+    if (OWN(input, 'asteroidRescue')) {
+      state.asteroidRescue = normalizeAsteroidRescue(input.asteroidRescue, state);
+      if (!state.asteroidRescue) return null;
+    }
+    if (OWN(input, 'taliData')) {
+      if (!validTaliData(input.taliData, state)) return null;
+      state.taliData = { ...input.taliData, fragments: [...input.taliData.fragments] };
+    }
+    if (state.campaignProgress.prologue && !state.flags.jenkinsLost && !state.party.includes('jenkins')) return null;
+    if (OWN(input, 'jenkinsService')) {
+      if (!validJenkinsService(input.jenkinsService, state)) return null;
+      state.jenkinsService = { ...input.jenkinsService };
+    }
+    if (OWN(input, 'shepardLog')) {
+      if (!validShepardLog(input.shepardLog, state)) return null;
+      state.shepardLog = { ...input.shepardLog };
+    }
+    if (OWN(input, 'edenQuay')) {
+      state.edenQuay = normalizeEdenQuay(input.edenQuay, state);
+      if (!state.edenQuay) return null;
+    }
     if (state.flags.jenkinsLost === true && !state.recruited.includes('ashley')
       && (!ashleySupportPending(state) || state.completed.includes('eden-prime') || state.cleared.includes('eden-prime:encounter-2'))) return null;
     state.assignments = migrateAssignmentState(OWN(input, 'assignments') ? input.assignments : undefined, state);
@@ -616,10 +712,37 @@ export function decodeSave(raw) {
     state.missionProgress = normalizeMissionProgress(OWN(input, 'missionProgress') ? input.missionProgress : undefined, state);
     state.talents = normalizeTalents(OWN(input, 'talents') ? input.talents : undefined, state);
     if (!state.missionProgress || !state.talents) return null;
+    if (OWN(input, 'persuasion')) {
+      state.persuasion = normalizePersuasion(input.persuasion, state);
+      if (!state.persuasion) return null;
+    } else if (state.campaignProgress.prologue && !input.missionDialogues?.saren) {
+      state.persuasion = createPersuasion();
+    }
+    if (OWN(input, 'wrexMission')) {
+      if (!validWrexMission(input.wrexMission, state)) return null;
+      state.wrexMission = { ...input.wrexMission };
+    }
     const trackedOperation = OWN(input, 'trackedOperation') ? input.trackedOperation : null;
     if (trackedOperation !== null && (typeof trackedOperation !== 'string'
       || !listOperations(state).some(operation => operation.id === trackedOperation))) return null;
     state.trackedOperation = trackedOperation;
+    if (OWN(input, 'missionDialogues') && input.missionDialogues === undefined) return null;
+    state.missionDialogues = normalizeMissionDialogues(input.missionDialogues, state);
+    if (!state.missionDialogues) return null;
+    if (OWN(input, 'laboratory') && input.laboratory === undefined) return null;
+    state.laboratory = normalizeLaboratory(input.laboratory, state);
+    if (!state.laboratory) return null;
+    if (OWN(input, 'dialogueResume')) {
+      if (!resolveDialogueNode(state, input.dialogueResume)) return null;
+      state.dialogueResume = { ...input.dialogueResume };
+    }
+    if (OWN(input, 'departures') && input.departures === undefined) return null;
+    state.departures = normalizeDepartures(input.departures, state);
+    if (!state.departures) return null;
+    if (OWN(input, 'expeditions')) {
+      state.expeditions = normalizeExpeditions(input.expeditions, state, unlockedZones(state));
+      if (!state.expeditions) return null;
+    }
     return state;
   } catch {
     return null;

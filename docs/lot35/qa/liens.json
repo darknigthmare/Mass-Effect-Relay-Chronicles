@@ -1,0 +1,273 @@
+{
+  "baseCommit": "b596a85c75dbb6629991523ddfb743116dac66d5",
+  "url": "http://127.0.0.1:4335/",
+  "browser": "154.0.8037.57",
+  "passed": true,
+  "errors": [],
+  "checks": [
+    {
+      "id": "CHC-romance-ashley",
+      "passed": true,
+      "complete": true,
+      "observed": "Shepard homme invite Ashley, entend Liara et choisit Ashley. Le couple exige une réponse distincte. Après sa mort sur Virmire, Ashley garde quatre échanges en mémoire et aucune action.",
+      "note": "Invitation d’Ashley, décision à trois et deuil vérifiés après import.",
+      "limits": "Scènes écrites pour le jeu et étapes de sa campagne ME1. Aucune cinématique reproduite.",
+      "implementationPaths": [
+        "src/companion-relations.js",
+        "src/companion-bond-data.js",
+        "src/completion-narrative-ui.js",
+        "src/completion-relations.css"
+      ]
+    },
+    {
+      "id": "CHC-romance-kaidan",
+      "passed": true,
+      "complete": true,
+      "observed": "Avec Shepard femme, Kaidan déclare ses sentiments après l’invitation de Liara. Sa sélection laisse une invitation à confirmer. Le couple puis la rupture sont relus dans la sauvegarde.",
+      "note": "Parcours de Kaidan, choix exclusif, consentement et rupture vérifiés au toucher.",
+      "limits": "Les profils sont ceux de la campagne ME1 du dépôt. Les répliques sont originales.",
+      "implementationPaths": [
+        "src/companion-relations.js",
+        "src/companion-bond-data.js",
+        "src/completion-narrative-ui.js",
+        "src/completion-relations.css"
+      ]
+    },
+    {
+      "id": "CHC-romance-liara",
+      "passed": true,
+      "complete": true,
+      "observed": "Liara rejoint le groupe à Thérum. Une mission sépare son amitié et l’invitation. Deux reprises du même choix montrent son engagement explicite ou un refus après la mort de Kaidan.",
+      "note": "Recrutement, progression et décision avec chacun des deux profils vérifiés.",
+      "limits": "La progression utilise les étapes de mission du dépôt et ses dialogues originaux.",
+      "implementationPaths": [
+        "src/companion-relations.js",
+        "src/companion-bond-data.js",
+        "src/completion-narrative-ui.js",
+        "src/completion-relations.css"
+      ]
+    },
+    {
+      "id": "CHC-conflit-amoureux",
+      "passed": true,
+      "complete": true,
+      "observed": "Les deux ordres de déclaration, les trois issues et l’annulation sont joués. Chaque décision reçoit deux répliques et une écriture. Après la perte de Kaidan, aucune discussion à trois ne subsiste.",
+      "note": "Arbitrage partagé, mémorisé et distinct du consentement final.",
+      "limits": "Discussion facultative entre Liara et un équipier humain présent. Les notes personnelles restent privées.",
+      "implementationPaths": [
+        "src/companion-relations.js",
+        "src/companion-bond-data.js",
+        "src/completion-narrative-ui.js",
+        "src/completion-relations.css"
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "docs/lot35/qa/liens-declarations.png",
+      "sha256": "d07932dd501409c7e097a3d935afbf9c71b6d8e47178643a7fa16b5f831a602e",
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      }
+    },
+    {
+      "file": "docs/lot35/qa/liens-ashley.png",
+      "sha256": "4d6d9c1e75fdd16e53c64b14895bd939b8cf5f812edd3613b5b8b5afa9d4f7c1",
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      }
+    },
+    {
+      "file": "docs/lot35/qa/liens-kaidan.png",
+      "sha256": "0d2fe24419a61446d03bcb19ab269e578e3340e3a64340ee102f99c10a700bc3",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "docs/lot35/qa/liens-liara.png",
+      "sha256": "e8d99b6c08e135f14c9be09f6197297ea98527331d0567f6a92d96c1f896bc40",
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      }
+    }
+  ],
+  "preparation": "Horloge navigateur pilotée. Missions, recrutement et amitiés préparés avec les fonctions de campagne. Import public sur le titre. Les déclarations, décisions et réponses sont jouées depuis Commando et relues dans la sauvegarde automatique.",
+  "runs": [
+    {
+      "scenario": "Ashley puis Liara · réponse à Ashley",
+      "appearance": "male",
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      },
+      "lost": [
+        "jenkins"
+      ],
+      "choices": [
+        {
+          "companion": "ashley",
+          "action": "invite",
+          "after": 4,
+          "profile": "male",
+          "stage": "invited"
+        },
+        {
+          "companion": "liara",
+          "action": "confide",
+          "after": 4,
+          "profile": "male",
+          "other": "ashley",
+          "stage": "interested"
+        },
+        {
+          "companion": "liara",
+          "action": "yield",
+          "after": 4,
+          "other": "ashley",
+          "stage": "platonic",
+          "otherStage": "invited"
+        },
+        {
+          "companion": "ashley",
+          "action": "accept",
+          "after": 4,
+          "stage": "partners"
+        }
+      ]
+    },
+    {
+      "scenario": "Décès d’Ashley après engagement",
+      "appearance": "male",
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      },
+      "lost": [
+        "jenkins",
+        "ashley"
+      ],
+      "choices": []
+    },
+    {
+      "scenario": "Liara puis Kaidan · choix de Kaidan au toucher",
+      "appearance": "female",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "lost": [
+        "jenkins"
+      ],
+      "choices": [
+        {
+          "companion": "liara",
+          "action": "invite",
+          "after": 4,
+          "profile": "female",
+          "stage": "invited"
+        },
+        {
+          "companion": "kaidan",
+          "action": "confide",
+          "after": 4,
+          "profile": "female",
+          "other": "liara",
+          "stage": "interested"
+        },
+        {
+          "companion": "kaidan",
+          "action": "choose",
+          "after": 4,
+          "other": "liara",
+          "stage": "invited",
+          "otherStage": "platonic"
+        },
+        {
+          "companion": "kaidan",
+          "action": "accept",
+          "after": 4,
+          "stage": "partners"
+        },
+        {
+          "companion": "kaidan",
+          "action": "end",
+          "after": 4,
+          "stage": "ended"
+        }
+      ]
+    },
+    {
+      "scenario": "Reprise de la décision · choix de Liara",
+      "appearance": "female",
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      },
+      "lost": [
+        "jenkins"
+      ],
+      "choices": [
+        {
+          "companion": "liara",
+          "action": "choose",
+          "after": 4,
+          "other": "kaidan",
+          "stage": "invited",
+          "otherStage": "platonic"
+        },
+        {
+          "companion": "liara",
+          "action": "accept",
+          "after": 4,
+          "stage": "partners"
+        }
+      ]
+    },
+    {
+      "scenario": "Autre issue · conserver les deux amitiés",
+      "appearance": "male",
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      },
+      "lost": [
+        "jenkins"
+      ],
+      "choices": [
+        {
+          "companion": "ashley",
+          "action": "neither",
+          "after": 4,
+          "other": "liara",
+          "stage": "platonic",
+          "otherStage": "platonic"
+        }
+      ]
+    },
+    {
+      "scenario": "Décès de Kaidan avant le choix · Liara garde sa propre réponse",
+      "appearance": "female",
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      },
+      "lost": [
+        "jenkins",
+        "kaidan"
+      ],
+      "choices": [
+        {
+          "companion": "liara",
+          "action": "decline",
+          "after": 5,
+          "stage": "platonic"
+        }
+      ]
+    }
+  ]
+}

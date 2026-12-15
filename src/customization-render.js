@@ -1,9 +1,10 @@
+import { faceLandmark, facePainter } from './shepard-features.js';
 import { initialCustomization, normalizeCustomization, getCustomizationPalette } from './customization.js';
 
 // One pixel treatment shared by the fitting-room preview and the world sprites.
 // It keeps the authored geometry, shading and animation. The colour regions are
-// heuristic until dedicated masks are authored; face shape, iris shape and hair
-// silhouette are preview-design choices, not deformations of these flat atlases.
+// heuristic for legacy sprites. The walking and combat poses have individual
+// landmarks for iris, hairline and facial detail on the original silhouettes.
 const rgb = hex => [1, 3, 5].map(index => Number.parseInt(hex.slice(index, index + 2), 16));
 const clamp = value => Math.max(0, Math.min(255, Math.round(value)));
 const brightness = color => color[0] * .299 + color[1] * .587 + color[2] * .114;
@@ -19,12 +20,13 @@ export function hasVisualCustomization(customization, appearance = 'male', inCom
   const current = normalizeCustomization(customization, appearance) || initialCustomization(appearance);
   const base = initialCustomization(appearance);
   return ['primary', 'secondary', 'accent', 'pattern', 'finish'].some(key => current.armor[key] !== base.armor[key])
-    || current.face.skinTone !== base.face.skinTone || current.face.hairColor !== base.face.hairColor
+    || Object.keys(base.face).some(key => current.face[key] !== base.face[key])
     || current.armor.helmet === 'visible' || current.armor.helmet === 'combat' && inCombat;
 }
 
 /** Mutates and returns an ImageData-like object; no DOM or WebGL is required. */
-export function tintCustomizationPixels(imageData, customization, { appearance = 'male', direction = 'front', inCombat = false, headRegion, headAxis = 'y' } = {}) {
+export function tintCustomizationPixels(imageData, customization, options = {}) {
+  const { appearance = 'male', direction = 'front', inCombat = false, headRegion, headAxis = 'y' } = options;
   const current = normalizeCustomization(customization, appearance) || initialCustomization(appearance);
   if (!hasVisualCustomization(current, appearance, inCombat)) return imageData;
   const { data, width, height } = imageData;
@@ -37,12 +39,15 @@ export function tintCustomizationPixels(imageData, customization, { appearance =
     const shade = Math.max(.25, Math.min(1.55, value / reference));
     for (let channel = 0; channel < 3; channel++) data[index + channel] = clamp(data[index + channel] * (1 - strength) + color[channel] * shade * strength);
   };
+  const mark = !helmet && faceLandmark(appearance, options);
+  const detail = mark && facePainter(mark, current.face, base.face, palette, appearance === 'female', paint);
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
     const index = (y * width + x) * 4;
     if (data[index + 3] < 24) continue;
     const color = [data[index], data[index + 1], data[index + 2]], [r, g, b] = color, value = brightness(color);
     const v = y / height, u = x / width;
     const inHead = head && u >= head[0] && u < head[0] + head[2] && v >= head[1] && v < head[1] + head[3];
+    if (detail && (head ? inHead : v < .24) && detail(index, x, y, r, g, b, value)) continue;
     const headV = head ? headAxis === 'x' ? (u - head[0]) / head[2] : (v - head[1]) / head[3] : v;
     const skin = (head ? inHead : v < .25) && r > 92 && g > 56 && b > 35 && r > g * 1.09 && g > b * 1.08;
     const hair = (head ? inHead : v < .18) && !skin && r > 27 && r > g * 1.08 && r >= b && value < 130;
@@ -54,7 +59,7 @@ export function tintCustomizationPixels(imageData, customization, { appearance =
       continue;
     }
     if (skin) { if (skinChanged) paint(index, palette.skin, value, 180); continue; }
-    if (hair) { if (hairChanged) paint(index, palette.hair, value, appearance === 'female' ? 56 : 45); continue; }
+    if (hair) { if (hairChanged && !detail) paint(index, palette.hair, value, appearance === 'female' ? 56 : 45); continue; }
     // Authored head regions let horizontal poses tint their armour all the way
     // across the frame without treating the boots/shoulders as a face.
     if ((head ? inHead : v <= .19 || v >= .95) || value < 15 || value > 241) continue;

@@ -11,8 +11,9 @@ export const ORIGINS = {
   earthborn: { name: 'Terrien', description: 'Vous avez grandi dans les rues de la Terre avant de rejoindre l’Alliance.' },
 };
 
+// French labels confirmed in the EA PC manual, p. 9 (docs/lot36/qa/profil-source.json).
 export const PSYCHOLOGICAL_PROFILES = {
   'sole-survivor': { name: 'Rescapé', description: 'Vous avez survécu à la destruction de votre unité sur Akuze.' },
   'war-hero': { name: 'Héros de guerre', description: 'Vous avez défendu Elysium lors du Blitz skyllien.' },
-  ruthless: { name: 'Impitoyable', description: 'Vous avez mené une opération militaire à son terme, au prix de lourdes pertes.' },
+  ruthless: { name: 'Impitoyable', description: 'Sur Torfan, vous avez poursuivi l’offensive au prix de lourdes pertes.' },
 };

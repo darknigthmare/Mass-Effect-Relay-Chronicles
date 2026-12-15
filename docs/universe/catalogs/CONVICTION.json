@@ -665,7 +665,7 @@
       "name": "Approche du Normandy SR-2 — paysage sonore"
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "À vérifier",
       "priority": "P1",
       "description": "Vega réagit à une information diffusée sur Shepard. ",
@@ -682,10 +682,27 @@
         "CON-S-WIKI"
       ],
       "reference": "Mass Effect: Conviction, récit court",
-      "notes": "Ne remplace pas la lecture du numéro.",
+      "notes": "Ne remplace pas la lecture du numéro. Lot 30 · Conviction · annonce sur Oméga, avant l’incident. Repère de segment uniquement. Les détails sont à vérifier.",
       "id": "CON-SC-NEWS-REF",
       "category": "lore",
-      "name": "Nouvelle et réaction"
+      "name": "Nouvelle et réaction",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js",
+        "src/library-directory.css"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/lot30/qa/sources-archives.json",
+        "docs/qa/lot30-archives.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-archives.json",
+        "sha256": "662789316f83f7acf3b7cfc8857b7422f8f4ca84428a569c4fd70f515517237a"
+      }
     },
     {
       "status": "Défini",
@@ -875,7 +892,7 @@
       "name": "Nouvelle et réaction — contrôle du parcours"
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "À vérifier",
       "priority": "P1",
       "description": "Le wiki décrit une altercation entre Vega et des individus batariens. ",
@@ -892,10 +909,27 @@
         "CON-S-WIKI"
       ],
       "reference": "Mass Effect: Conviction, récit court",
-      "notes": "Ne remplace pas la lecture du numéro.",
+      "notes": "Ne remplace pas la lecture du numéro. Lot 30 · Conviction · incident au bar d’Oméga. Repère de segment uniquement. Les détails sont à vérifier.",
       "id": "CON-SC-BAR-REF",
       "category": "lore",
-      "name": "Altercation au bar"
+      "name": "Altercation au bar",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js",
+        "src/library-directory.css"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/lot30/qa/sources-archives.json",
+        "docs/qa/lot30-archives.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-archives.json",
+        "sha256": "662789316f83f7acf3b7cfc8857b7422f8f4ca84428a569c4fd70f515517237a"
+      }
     },
     {
       "status": "Défini",
@@ -1481,7 +1515,7 @@
       }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "Vega seul pendant l’incident; Anderson et les soldats sont des intervenants narratifs, pas une équipe de combat déverrouillée.",
@@ -1498,13 +1532,33 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 31 · Conviction · Le registre des affectations · Vega · 3 ordres identiques après rechargement. Exercice isolé dans la chronique de la période, sans modifier la lecture.",
       "id": "CON-SYS-GROUP",
       "category": "systems",
-      "name": "Groupe propre au chapitre"
+      "name": "Groupe propre au chapitre",
+      "implementationPaths": [
+        "src/comic-atb-roster.js",
+        "src/comic-atb.js",
+        "src/comic-atb-ui.js",
+        "src/comic-atb.css",
+        "src/universe-ui.js",
+        "src/main.js",
+        "src/continuity.js",
+        "src/chronicles.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/coordination.json",
+        "scripts/lot31-coordination-browser.mjs",
+        "tests/lot31-coordination.test.js",
+        "docs/qa/lot31-coordination.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-coordination.json",
+        "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+      }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "Confrontation de proximité courte; commandes défensives et sortie de prise. Pas de butin ni d’expérience accordée pour frapper des civils.",
@@ -1521,10 +1575,30 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 31 · Pause à 0,3 s / 1,0 s à ×0,5. Reprise à ×1,5, 5/5. Bilan et journal conservés, campagne inchangée. Exercice isolé dans la chronique de la période, sans modifier la lecture.",
       "id": "CON-SYS-ATB",
       "category": "systems",
-      "name": "Rythme ATB proposé"
+      "name": "Rythme ATB proposé",
+      "implementationPaths": [
+        "src/comic-atb-roster.js",
+        "src/comic-atb.js",
+        "src/comic-atb-ui.js",
+        "src/comic-atb.css",
+        "src/universe-ui.js",
+        "src/main.js",
+        "src/continuity.js",
+        "src/chronicles.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/coordination.json",
+        "scripts/lot31-coordination-browser.mjs",
+        "tests/lot31-coordination.test.js",
+        "docs/qa/lot31-coordination.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-coordination.json",
+        "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+      }
     },
     {
       "status": "Validé",
@@ -1673,7 +1747,7 @@
       }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "Aucune rumeur de scène coupée n’est intégrée à Conviction.",
@@ -1690,10 +1764,24 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 33 · 68 fiches contrôlées. Les quatre essais utilisant CON-S-WIKI sans preuve primaire du passage ont été refusés. Aucune attribution nouvelle.",
       "id": "CON-CNT-NO-CUT",
       "category": "continuity",
-      "name": "Contenus non attestés"
+      "name": "Contenus non attestés",
+      "implementationPaths": [
+        "src/comic-integrity.js",
+        "src/continuity-data.js",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot33-continuite.test.js",
+        "docs/lot33/continuite.md",
+        "docs/qa/lot33-continuite.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot33-continuite.json",
+        "sha256": "0520de9ab0bf9c9b654f4c2ef9b70943390eb07853479759fa6b090b4698a343"
+      }
     }
   ],
   "coverage": [

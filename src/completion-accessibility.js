@@ -110,7 +110,13 @@ export function createCompletionAccessibility({ world = null, document: doc = gl
       <div class="setting-row"><label for="completion-effects">Intensité des effets<small data-display-value="effectIntensity">${Math.round(preferences.effectIntensity * 100)} %</small></label><input id="completion-effects" type="range" min="0" max="1" step=".1" value="${preferences.effectIntensity}" data-completion-display="effectIntensity"></div>
       <div class="setting-row"><label for="completion-contrast">Contraste renforcé<small>Textes, cadres et contrôles plus marqués.</small></label><input id="completion-contrast" type="checkbox" ${preferences.highContrast ? 'checked' : ''} data-completion-display="highContrast"></div>
       <p class="small">Les messages, dégâts et états restent affichés quand les effets sont réduits ou coupés.</p><p class="completion-display-status" data-display-status role="status">${esc(storageIssue || '')}</p>
-      <button class="secondary" data-completion-preview ${typeof onReadabilityPreview === 'function' ? '' : 'disabled'}>Tester la lisibilité des sous-titres</button></section>`;
+      <button class="secondary" data-completion-preview ${typeof onReadabilityPreview === 'function' ? '' : 'disabled'}>Tester la lisibilité des sous-titres</button></section>
+      <section class="completion-display-settings" aria-labelledby="gamepad-settings-title">
+        <h3 id="gamepad-settings-title">Commandes du RPG</h3>
+        <p class="small">Réaffectez les boutons, choisissez le stick de déplacement et réglez la course. Testez vos choix avant de les appliquer.</p>
+        <button type="button" class="secondary" data-gamepad-options aria-haspopup="dialog">Configurer la manette</button>
+        <p class="completion-display-status" data-gamepad-saved role="status"></p>
+      </section>`;
   }
   function input(event) {
     const target = event.target, key = target?.dataset?.completionDisplay;

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { buildTherumRoute } from './therum-road-scene.js';
 import { isLevelGround, nearestLevelGround } from './level-layout-data.js';
 
 function surface(world, polygon, material, y = -.012) {
@@ -135,7 +136,12 @@ export function buildFrontierScene(world,layout) {
   authoredArchitecture(world,layout);
   for(const[index,room]of layout.rooms.entries()){
     if(room.kind==='ruins')ruins(world,layout,room);
-    world._sign(room.label.toUpperCase(),room.center.x-10,2.2,room.center.z+11,6.2);
+    // Sector names at the three road checkpoints are already on the gate.
+    // Keep the other two signs off the driving line and face the field camera.
+    if(layout.id==='therum'){
+      const point=room.id==='landing'?[-35,71]:room.id==='lava'?[28,6]:null;
+      if(point)world._sign(room.label.toUpperCase(),point[0],2.2,point[1],6.2,'#b9edf0',Math.atan2(23,27));
+    }else world._sign(room.label.toUpperCase(),room.center.x-10,2.2,room.center.z+11,6.2);
   }
   const rock=world._material(layout.ridgeColor,.98,.02);
   for(let i=0;i<170;i++) {
@@ -146,7 +152,7 @@ export function buildFrontierScene(world,layout) {
     const h=.7+world.rand()*2.2,mesh=world._mesh(new THREE.IcosahedronGeometry(radius,0),rock,x,h*.38,z);mesh.scale.y=h/radius;mesh.rotation.y=world.rand()*6.28;world.colliders.push({kind:'circle',x,z,radius:radius*.8});
   }
   if(layout.id==='therum'){
-
+    world.therumRoute=buildTherumRoute(world,layout);
     for(const[x,z]of [[-39,58],[37,-13],[-16,-82]])if(!reserved(layout,x,z,2))world._smoke(x,z,.8,true);
     world._sign('SITE PROTHÉEN · SIGNAL DE DÉTRESSE',-10,3,-88,8);
   } else if(layout.id==='noveria') {

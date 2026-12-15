@@ -1,0 +1,110 @@
+.armax-ally {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+.armax-ally {
+  margin-top: 8px;
+  border-top: 1px solid #345269;
+  padding-top: 8px;
+}
+.armax-ally img {
+  width: 42px;
+  height: 45px;
+  object-fit: cover;
+  object-position: 50% 12%;
+  border: 1px solid #3f6274;
+  background: linear-gradient(130deg, #21435b, #0a1823);
+}
+.armax-ally > div {
+  min-width: 0;
+  flex: 1;
+}
+.armax-ally strong,
+.armax-ally small {
+  display: block;
+  font-size: 13px;
+}
+.armax-ally small {
+  font-size: 12px;
+  margin-top: 3px;
+}
+.armax-profiles > div + div .armax-ally {
+  flex-direction: row-reverse;
+}
+.armax-ally strong {
+  color: #86dff9;
+}
+.armax-profiles > div + div .armax-ally strong {
+  color: #ffba79;
+}
+.armax-resumes {
+  display: grid;
+  gap: 5px;
+  margin-top: 10px;
+}
+.armax-resumes:empty {
+  display: none;
+}
+.armax-resumes button.secondary {
+  text-align: left;
+  color: #f5cf92;
+  margin: 0;
+}
+.armax-lobby .armax-profiles > div {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .armax-ally {
+    gap: 5px;
+  }
+  .armax-ally img {
+    width: 31px;
+    height: 39px;
+  }
+  .armax-ally strong,
+  .armax-ally small {
+    font-size: 11px;
+  }
+}
+
+.armax-match .armax-presentation {
+  position: absolute;
+  place-items: end center;
+  min-height: 0;
+  padding: 0;
+  pointer-events: none;
+  background: none;
+}
+.armax-match .armax-presentation > div {
+  padding: 5px 9px;
+  background: #061724f0;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  width: max-content;
+  max-width: 100%;
+  border-top: 1px solid #446788;
+  font-size: 13px;
+  color: #faf1d0;
+}
+.armax-match .armax-presentation button.secondary {
+  pointer-events: auto;
+  min-height: 38px;
+  font-size: 12px;
+  padding: 5px 11px;
+}
+@media (max-width: 760px) {
+  .armax-match .armax-presentation > div {
+    font-size: 11px;
+    padding: 3px;
+  }
+  .armax-match .armax-presentation button.secondary {
+    font-size: 11px;
+  }
+  .armax-match .armax-presentation span {
+    display: none;
+  }
+}

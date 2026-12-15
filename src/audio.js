@@ -137,7 +137,12 @@ export class AudioDirector {
     if (!this._context || !this._master || this._disposed) return;
     const now = this._context.currentTime;
     this._master.gain.cancelScheduledValues(now);
-    this._master.gain.setTargetAtTime(this.enabled && !this._hidden() ? this.volume : 0, now, 0.045);
+    const target = this.enabled && !this._hidden() ? this.volume : 0;
+    this._master.gain.setTargetAtTime(target, now, 0.045);
+    // A held effect must not reappear on unmute before its owner resyncs.
+    if (!target) for (const voice of this._voices) {
+      if (typeof voice.kind === 'symbol') this._release(voice, 0.02);
+    }
   }
 
   _profile() {
@@ -191,7 +196,7 @@ export class AudioDirector {
     }
   }
 
-  _drone(frequency, gain, type) {
+  _drone(frequency, gain, type, kind = 'music') {
     if (this._voices.size >= MAX_VOICES) return;
     const now = this._context.currentTime;
     const oscillator = this._context.createOscillator();
@@ -199,10 +204,10 @@ export class AudioDirector {
     oscillator.type = type;
     oscillator.frequency.value = frequency;
     envelope.gain.setValueAtTime(0.0001, now);
-    envelope.gain.linearRampToValueAtTime(gain, now + 1.8);
+    envelope.gain.linearRampToValueAtTime(gain, now + (kind === 'music' ? 1.8 : 0.035));
     oscillator.connect(envelope);
-    envelope.connect(this._music);
-    const voice = this._track(oscillator, envelope, 'music');
+    envelope.connect(kind === 'music' ? this._music : this._effects);
+    const voice = this._track(oscillator, envelope, kind);
     oscillator.start(now);
     return voice;
   }
@@ -253,6 +258,36 @@ export class AudioDirector {
     }
   }
 
+  /**
+   * A reusable group on the existing effects bus. Durations and delays are in
+   * seconds. No implicit unlock. Stop held tones explicitly or call stop() on
+   * pause/exit to fade this group's voices, including pending notes, in 20 ms.
+   */
+  createEffectGroup() {
+    const kind = Symbol('effects');
+    const audible = () => this._canPlay() && this.volume > 0;
+    const valid = (frequency, gain, type) => audible() && Number.isFinite(frequency) && frequency >= 20
+      && Number.isFinite(gain) && gain > 0 && gain <= 1 && ['sine', 'triangle', 'square', 'sawtooth'].includes(type);
+    const release = voice => this._release(voice, 0.02);
+    return {
+      audible,
+      tone: (frequency, duration, { gain = 0.1, type = 'sine', to, delay = 0 } = {}) => {
+        if (!valid(frequency, gain, type) || !Number.isFinite(duration) || duration <= 0
+          || !Number.isFinite(delay) || delay < 0 || (to !== undefined && !Number.isFinite(to))) return false;
+        return this._tone(frequency, this._context.currentTime + delay, duration, { gain, type, to, kind });
+      },
+      hold: (frequency, { gain = 0.05, type = 'sine' } = {}) => {
+        if (!valid(frequency, gain, type)) return null;
+        const voice = this._drone(frequency, gain, type, kind);
+        if (!voice) return null;
+        return { frequency, playing: () => !voice.released && this._voices.has(voice), stop: () => release(voice) };
+      },
+      stop: () => {
+        for (const voice of this._voices) if (voice.kind === kind) release(voice);
+      },
+    };
+  }
+
   /** Accepts a named event or a combat event containing actionId/type. */
   play(eventType) {
     if (!this._canPlay() || this.volume === 0) return false;
@@ -263,7 +298,11 @@ export class AudioDirector {
     if (now - (this._lastEvents.get(event) ?? -Infinity) < (event === 'ui' ? 0.07 : 0.045)) return false;
     this._lastEvents.set(event, now);
     const tone = (frequency, delay, duration, options = {}) => this._tone(frequency, now + delay, duration, options);
-    if (['ui', 'select', 'menu', 'confirm'].includes(event)) {
+    if (event === 'library-open' || event === 'library-back') {
+      const opening = event === 'library-open';
+      tone(opening ? 392 : 588, 0, 0.09, { gain: 0.04 });
+      tone(opening ? 588 : 392, 0.055, 0.11, { gain: 0.035 });
+    } else if (['ui', 'select', 'menu', 'confirm'].includes(event)) {
       tone(740, 0, 0.07, { gain: 0.06 });
       tone(990, 0.025, 0.06, { gain: 0.035 });
     } else if (event === 'shoot' || event === 'burst') {
