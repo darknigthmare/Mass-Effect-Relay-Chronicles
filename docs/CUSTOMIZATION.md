@@ -37,7 +37,7 @@ Lorsqu’une arme ou une armure remplace une pièce porteuse, la fiche indique l
 
 ## Portée visuelle
 
-Le mannequin et le portrait de l’atelier sont des aperçus 2D originaux. Les couleurs et préférences prises en charge par le rendu sont transmises au sprite de Shepard. Le terrain garde les silhouettes et les coupes de cheveux des atlas existants. Les préréglages de visage, formes de coiffure et yeux détaillés se lisent sur l’aperçu de l’atelier ; ils ne déforment pas un modèle facial 3D.
+Le [détail du visage](lot36/apparence.md) agrandit la texture du sprite de Shepard. Les cinq réglages du portrait sont repris dans les zones visibles des 32 pas et des huit poses de combat. Ils agissent sur la couleur des iris, les marques du visage, le teint, la ligne des cheveux et les ombres. Le cadrage, le contour de la silhouette et les points d’ancrage des atlas restent inchangés.
 
 Les silhouettes exactes de chaque modèle d’armure et d’arme, leurs accessoires dans toutes les directions, les coiffures animées et les transitions propres au matériel restent à produire. Aucun niveau de fidélité artistique 1:1 n’est déclaré par cette livraison.
 

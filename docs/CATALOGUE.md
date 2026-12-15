@@ -2,11 +2,11 @@
 
 ## Bilan consolidé · 15 décembre 2026
 
-Les 28 catalogues comptent **595 critères validés sur 6 711 (8,9 %)**. Les 6 116 fiches ouvertes comprennent **476 P0**, 5 526 P1 et 114 P2. Le catalogue principal réunit 284 fiches validées, 291 prototypes et 810 demandes définies. Ses P0 atteignent **210/231**.
+Les 28 catalogues comptent **605 critères validés sur 6 711 (9,0 %)**. Il reste 6 106 fiches ouvertes dont 476 P0. Le principal atteint **294/1 385 (21,2 %)** et **210/231** pour ses P0.
 
-Le [lot 35](lot35/README.md) ajoute quinze validations au catalogue principal. Elles concernent [Shepard](lot35/shepard.md), [Kaidan](lot35/kaidan.md), [Jenkins](lot35/jenkins.md), les [relations](lot35/liens.md) et les [décisions de campagne](lot35/decisions.md). Les choix passent à **26/34**. Les quêtes principales conservent les **63/63** du [lot 34](lot34/README.md).
+Le [lot 36](lot36/README.md) clôt les huit dernières fiches de choix du principal. [Le profil](lot36/profil.md) et [l’apparence](lot36/apparence.md) de Shepard, [les données de Tali](lot36/tali.md), [l’armure et le conflit de Wrex](lot36/wrex.md), [la persuasion de Saren](lot36/saren.md) et [les deux décisions de X57](lot36/asteroide.md) portent ce domaine à **34/34**. Deux objectifs de X57 portent les missions secondaires et DLC à **5/108**.
 
-La [revue des contenus coupés](lot35/coupes.md) ajoute 33 validations documentaires. Les 23 pistes incertaines gardent leur classement. Aucun statut graphique n’a changé. Le [bilan](lot35/avancement.md) et le [classeur](lot35/Progression_Relay_Chronicles.xlsx) détaillent les **66 domaines entièrement validés sur 725**. La [méthode](lot35/perimetre.md) distingue les contrôles de gameplay, de documentation et de fidélité visuelle.
+Les classeurs conservent leurs identifiants et les statuts graphiques. Les validations portent sur les critères de cette campagne condensée. Les costumes et l’échelle des sprites demandent encore une comparaison avec les scènes de référence. [Avancement](lot36/avancement.md) · [Classeur](lot36/Progression_Relay_Chronicles.xlsx) · [Méthode](lot36/perimetre.md) · [Rapport](lot36/qa/verification.json)
 
 ## Historique du catalogue principal
 

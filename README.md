@@ -4,6 +4,16 @@ Un RPG de fan en français : **personnages en sprites 2D, décors 3D, groupe de 
 
 **Version 0.3.0 : atelier de personnalisation du personnage, de l’armure et des armes.** La campagne ME1 condensée, ses 15 assignations, l’inventaire à neuf emplacements, les animations de Shepard et les Chroniques indépendantes restent présents. Ce dépôt contient le jeu, ses assets, son catalogue de production et son classeur Excel. La reconstitution intégrale de Mass Effect avec fidélité 1:1 reste un objectif de production ; les cartes, dialogues et rencontres actuels sont des adaptations explicitement suivies dans le catalogue.
 
+## Les décisions de Shepard · lot 36
+
+À bord du Normandy après la Citadelle, ouvrez **C** pour [chercher deux signaux avec Tali](docs/lot36/tali.md) ou [rendre son armure familiale à Wrex](docs/lot36/wrex.md). Dans **Pause → Talents**, développez le Charme ou l’Intimidation pour intervenir à Virmire et [tenter de convaincre Saren](docs/lot36/saren.md).
+
+Depuis **G → Astéroïde X57**, [arrêtez les trois propulseurs](docs/lot36/asteroide.md) et donnez vos ordres à la navette. Quatre dénouements sont possibles. **J → Rapports** conserve le résultat. Dans l’atelier, **Détail du visage** agrandit la texture utilisée en jeu.
+
+Le [lot 36](docs/lot36/README.md) porte les choix du principal à **34/34** et ses missions secondaires et DLC à **5/108**. Les 28 catalogues atteignent **605/6 711 critères validés (9,0 %)**. Les statuts graphiques sont inchangés.
+
+[Avancement](docs/lot36/avancement.md) · [Classeur filtrable](docs/lot36/Progression_Relay_Chronicles.xlsx) · [Vérifications](docs/lot36/qa/verification.json)
+
 ## Le commando et les conséquences de vos choix · lot 35
 
 Sur Virmire, vous pouvez rejoindre le volontaire à la tour antiaérienne ou retrouver l’autre équipier près de la bombe avant de confirmer l’évacuation. **J → Rapports** montre les conséquences de la mission, les résultats des enquêtes et les décisions politiques.
@@ -253,7 +263,7 @@ L’aperçu propose **Terrain / Visée / Pouvoir / Impact / Hors combat** pour l
 
 ![Atelier de personnalisation : création du personnage et aperçu du sprite](docs/screenshots/customization-creation.png)
 
-Le portrait détaillé est un dessin 2D de conception. Le mannequin réutilise le vrai sprite dans quatre directions ; les couleurs, motifs, finitions et réglages du casque sont transmis au rendu du terrain. Les formes de visage et de coiffure restent visibles sur le portrait de l’atelier. Les silhouettes exactes de chaque armure et de chaque arme restent à produire. Les ensembles complets et modules suivent l’organisation ME1 ; les revêtements et la retouche pendant la campagne sont des extensions de cette adaptation. Voir [le périmètre de personnalisation](docs/CUSTOMIZATION.md) et [les références par opus](docs/research/customization-sources.md).
+Le portrait détaillé est un dessin 2D de conception. Le mannequin reprend les sprites du terrain et du combat. Les réglages du visage agissent sur les couleurs, la ligne des cheveux et les ombres dans la silhouette existante. Les [40 poses de contrôle](docs/lot36/apparence.md) montrent également les limites de ces retouches. Les silhouettes exactes de chaque armure et de chaque arme restent à produire. Les ensembles complets et modules suivent l’organisation ME1 ; les revêtements et la retouche pendant la campagne sont des extensions de cette adaptation. Voir [le périmètre de personnalisation](docs/CUSTOMIZATION.md) et [les références par opus](docs/research/customization-sources.md).
 
 ## Poses des six compagnons et armes Legendary
 
