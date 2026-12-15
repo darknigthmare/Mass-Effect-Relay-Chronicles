@@ -64,3 +64,15 @@ PROGRESS_QA_DIR=test-results/lot35-final node scripts/lot28-progress-browser.mjs
 ```
 
 Les essais utilisent Chromium sous Linux avec rendu logiciel. Les vues étroites et les gestes tactiles sont émulés. Les performances sur appareil physique, les commandes manette et l’exécutable Windows n’ont pas été mesurés dans ce lot.
+
+## Campagne de contrôle
+
+Sur la révision de code `98bfd35`, le [scénario de campagne](../../scripts/campaign-browser.mjs) a parcouru les huit chapitres en difficulté normale, en classe Soldat et en mode Attente. L’interface et les accès de développement servent à rejoindre les étapes, accélérer le temps et donner des ordres ATB. Le script conserve les statistiques de la partie et valide les rencontres avec les transactions du jeu.
+
+```sh
+GAME_URL=http://127.0.0.1:4335/ PLAYWRIGHT_EXECUTABLE_PATH=/usr/bin/chromium node scripts/campaign-browser.mjs
+```
+
+Le [rapport de campagne](qa/campagne.json) compte 21 victoires principales et trois combats d’enquête. Après la fin et le rechargement, la reine rachni reste libre, Ashley a survécu à Virmire, les colons ont été protégés et le Conseil secouru. Les résultats couvrent ce parcours et les [quatre variantes ciblées](decisions.md).
+
+[Novéria](qa/parcours-noveria.png) · [Tempête](qa/parcours-blizzard.png) · [Ilos](qa/parcours-ilos.png) · [Citadelle](qa/parcours-citadelle.png)

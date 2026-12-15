@@ -39,3 +39,5 @@ Il reste 21 P0 dans le principal. Cinq portent sur les autres membres de l’éq
 Les 2 118 tests natifs ont réussi. Les 461 fichiers servis correspondent à la compilation et les 18 scripts de production ne contiennent pas le point d’accès aux commandes de test. Les parcours publics vérifient l’import, la sauvegarde, la relecture et les deux retours de Virmire. Les huit codes de décision des anciens journaux sont traduits à l’affichage.
 
 [Ashley revient à bord](qa/public-shepard-female-rapports.jpg) · [Kaidan revient à bord](qa/public-shepard-male-rapports.jpg) · [Registre en jeu](qa/registre.png)
+
+La [campagne de contrôle](qa/campagne.json) couvre les huit chapitres, les 21 rencontres principales et les trois combats d’enquête, puis le rechargement de la partie terminée. Cette partie utilise le serveur de développement et une simulation accélérée.
