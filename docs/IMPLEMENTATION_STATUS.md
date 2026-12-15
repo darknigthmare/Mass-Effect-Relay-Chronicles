@@ -2,11 +2,11 @@
 
 ## Bilan consolidé · 15 décembre 2026
 
-Les 28 catalogues comptent **547 critères validés sur 6 711 (8,2 %)**. Les 6 164 fiches ouvertes comprennent **486 P0**, 5 564 P1 et 114 P2. Le catalogue principal réunit 269 fiches validées, 300 prototypes et 816 fiches définies.
+Les 28 catalogues comptent **595 critères validés sur 6 711 (8,9 %)**. Les 6 116 fiches ouvertes comprennent **476 P0**, 5 526 P1 et 114 P2. Le catalogue principal réunit 284 fiches validées, 291 prototypes et 810 demandes définies. Ses P0 atteignent **210/231**.
 
-Le [lot 34](lot34/README.md) complète les **63 fiches de la catégorie Quêtes principales**. Les 21 rencontres ATB rejoignent les 42 quêtes validées au [lot 33](lot33/README.md). Les [contrôles en jeu](lot34/rencontres.md) couvrent les compositions, les ordres ennemis, les deux issues et le retour à l’exploration. Le mode de calcul suit les critères de cette adaptation condensée. Les statuts graphiques sont conservés.
+Le [lot 35](lot35/README.md) ajoute quinze validations au catalogue principal. Elles concernent [Shepard](lot35/shepard.md), [Kaidan](lot35/kaidan.md), [Jenkins](lot35/jenkins.md), les [relations](lot35/liens.md) et les [décisions de campagne](lot35/decisions.md). Les choix passent à **26/34**. Les quêtes principales conservent les **63/63** du [lot 34](lot34/README.md).
 
-Le [bilan](lot34/avancement.md) et le [classeur](lot34/Progression_Relay_Chronicles.xlsx) détaillent les **59 domaines entièrement validés sur 725**. La [méthode](lot34/perimetre.md) précise le périmètre des contrôles. Les [comparaisons artistiques](lot31/echelle.md) et les [éditions reliées](lot34/editions.md) ont encore respectivement trois et deux critères qualité ouverts.
+La [revue des contenus coupés](lot35/coupes.md) ajoute 33 validations documentaires. Les 23 pistes incertaines gardent leur classement. Aucun statut graphique n’a changé. Le [bilan](lot35/avancement.md) et le [classeur](lot35/Progression_Relay_Chronicles.xlsx) détaillent les **66 domaines entièrement validés sur 725**. La [méthode](lot35/perimetre.md) distingue les contrôles de gameplay, de documentation et de fidélité visuelle.
 
 ## Historique du lot Resolve
 

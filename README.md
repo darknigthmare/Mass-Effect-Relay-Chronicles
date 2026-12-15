@@ -4,6 +4,16 @@ Un RPG de fan en français : **personnages en sprites 2D, décors 3D, groupe de 
 
 **Version 0.3.0 : atelier de personnalisation du personnage, de l’armure et des armes.** La campagne ME1 condensée, ses 15 assignations, l’inventaire à neuf emplacements, les animations de Shepard et les Chroniques indépendantes restent présents. Ce dépôt contient le jeu, ses assets, son catalogue de production et son classeur Excel. La reconstitution intégrale de Mass Effect avec fidélité 1:1 reste un objectif de production ; les cartes, dialogues et rencontres actuels sont des adaptations explicitement suivies dans le catalogue.
 
+## Le commando et les conséquences de vos choix · lot 35
+
+Sur Virmire, vous pouvez rejoindre le volontaire à la tour antiaérienne ou retrouver l’autre équipier près de la bombe avant de confirmer l’évacuation. **J → Rapports** montre les conséquences de la mission, les résultats des enquêtes et les décisions politiques.
+
+Dans **Commando**, contactez Jenkins avant la première patrouille, prenez des nouvelles de Kaidan après son quart ou répondez à deux déclarations. Le **Dossier Shepard** reprend votre portrait et permet de garder trois souvenirs personnels de la campagne.
+
+Le [bilan du lot](docs/lot35/README.md) compte **210 priorités P0 validées sur 231 dans le principal**. Les 28 catalogues atteignent **595/6 711 (8,9 %)**. Sur les 48 nouvelles validations, quinze concernent les personnages, les poses de combat et les choix. Les 33 autres portent sur la [documentation des contenus coupés](docs/lot35/coupes.md).
+
+[Parcours de jeu](docs/lot35/README.md) · [Avancement](docs/lot35/avancement.md) · [Classeur filtrable](docs/lot35/Progression_Relay_Chronicles.xlsx) · [Résultats et preuves](docs/lot35/qa/verification.json)
+
 ## Les 21 rencontres de campagne · lot 34
 
 Le bandeau de combat affiche le nom du contact, le temps écoulé et le dernier événement. Le cadrage garde le commando et les adversaires au-dessus des commandes. Le déploiement et la fin de la rencontre peuvent être interrompus avec **Échap** ou passés avec **Espace**. Le bilan détaille les ordres donnés et les points de vie de chaque équipier.
