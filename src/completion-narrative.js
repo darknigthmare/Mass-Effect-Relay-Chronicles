@@ -98,7 +98,7 @@ export function narrativeTopicText(state, conversationId, topicId, fallback) {
       const support = remembrance === 'letter' ? 'L’infirmerie peut accueillir ceux qui veulent écrire aux proches, au calme.'
         : remembrance === 'together' ? 'Parler ensemble aide. Certains auront aussi besoin de silence.'
         : `${virmire.survivorName} a besoin de votre présence, même sans rien dire.`;
-      return `Je viens de ranger le dossier de ${virmire.lostName}. Chaque fois, c’est le même geste. Il ne devient jamais plus facile. ${support}`;
+      return `Je viens de ranger le dossier ${virmire.lost === 'ashley' ? 'd’' : 'de '}${virmire.lostName}. Chaque fois, c’est le même geste. Il ne devient jamais plus facile. ${support}`;
     }
   }
   if (conversationId === 'chakwas' && topicId === 'commander-history') {

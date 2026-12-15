@@ -1,0 +1,158 @@
+{
+  "baseCommit": "a6bcfd6fed58811fb2900d8cdbc4aa92d2f1f2cc",
+  "node": "v24.19.0",
+  "browser": "154.0.8037.57",
+  "url": "http://127.0.0.1:4337/?qa",
+  "passed": true,
+  "checks": [
+    {
+      "id": "CHC-donnees-de-tali",
+      "passed": true,
+      "complete": true,
+      "note": "Deux relevés sur trois mondes. Le partage ou le refus modifie le lien de Tali et le rapport de campagne.",
+      "observed": "Quatre visites sur trois cartes, erreurs de transcription corrigées et validation différée. Les deux réponses se relisent dans le commando après import. Les deux exports téléchargés gardent le choix, la relation et les deux sources.",
+      "limits": "Parcours et dialogues originaux de la campagne condensée. Les relevés remplacent les avant-postes de l’affectation originale. La suite ME2 et la comparaison de la tenue avec une capture du jeu restent ouvertes.",
+      "implementationPaths": [
+        "src/tali-data.js",
+        "src/tali-service.js",
+        "src/tali-service.css",
+        "src/companion-relations.js",
+        "src/main.js",
+        "src/state.js",
+        "src/completion-persistence-campaign.js"
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "docs/lot36/qa/tali-signal.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "d6e6943d50318e94296a03daf4252b823b334a8d7db340f7f0751ec65a4e5634"
+    },
+    {
+      "file": "docs/lot36/qa/tali-choix.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "124c63c2f45c6788bf4196e41493ffdebb6e8c5e3af91cf8017f925d765d36d0"
+    },
+    {
+      "file": "docs/lot36/qa/tali-lien.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "b837608ff40ba1e56917d41571eff35c6931cf39e34c7b29e61b12460eb88e39"
+    },
+    {
+      "file": "docs/lot36/qa/tali-mobile.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "e3a107d160370d2ed565c06225bed36e867226d934693d2edc121e3d111b3403"
+    },
+    {
+      "file": "docs/lot36/qa/tali-rapport.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "78294c1e41a1e62c6fb1694a812a2db5bcfbd87f0e1ee556d607247940143538"
+    }
+  ],
+  "runs": [
+    {
+      "choice": "shared",
+      "fragments": [
+        "therum",
+        "feros"
+      ],
+      "visits": [
+        {
+          "poi": "tali-data:therum",
+          "nearby": "tali-data:therum",
+          "distance": 3.5102329987007774,
+          "remaining": 0.09257750686973769,
+          "party": [
+            "shepard",
+            "tali",
+            "kaidan"
+          ],
+          "errors": [],
+          "source": "Tali’Zorah nar Rayya"
+        },
+        {
+          "poi": "tali-data:feros",
+          "nearby": "tali-data:feros",
+          "distance": 3.51023299870079,
+          "remaining": 0.09257750686972649,
+          "party": [
+            "shepard",
+            "tali",
+            "kaidan"
+          ],
+          "errors": [],
+          "source": "Tali’Zorah nar Rayya"
+        }
+      ],
+      "relation": "Confiance renforcée",
+      "response": "Je mettrai votre nom à côté du mien sur le relevé. Quand mon père lira les deux signatures, il comprendra que je ne suis plus seule à écouter.",
+      "exported": {
+        "choice": "shared",
+        "sharedWithTali": true,
+        "sources": [
+          "therum",
+          "feros"
+        ],
+        "relationship": "Confiance renforcée"
+      },
+      "resumed": true,
+      "bytes": 13231
+    },
+    {
+      "choice": "withheld",
+      "fragments": [
+        "noveria",
+        "therum"
+      ],
+      "visits": [
+        {
+          "poi": "tali-data:noveria",
+          "nearby": "tali-data:noveria",
+          "distance": 3.5088670994566633,
+          "remaining": 0.09682738962052037,
+          "party": [
+            "shepard",
+            "liara",
+            "kaidan"
+          ],
+          "errors": [],
+          "source": "Tali’Zorah nar Rayya · Liaison du Normandy"
+        },
+        {
+          "poi": "tali-data:therum",
+          "nearby": "tali-data:therum",
+          "distance": 3.5102329987007774,
+          "remaining": 0.09257750686973769,
+          "party": [
+            "shepard",
+            "liara",
+            "kaidan"
+          ],
+          "errors": [],
+          "source": "Tali’Zorah nar Rayya · Liaison du Normandy"
+        }
+      ],
+      "relation": "Réserve sur le partage",
+      "response": "J’avais déjà préparé le message pour le Rayya. Il faudra que je trouve autre chose à rapporter. Les relevés resteront dans les archives du Normandy.",
+      "exported": {
+        "choice": "withheld",
+        "sharedWithTali": false,
+        "sources": [
+          "noveria",
+          "therum"
+        ],
+        "relationship": "Réserve sur le partage"
+      },
+      "resumed": true,
+      "bytes": 13250
+    }
+  ],
+  "errors": [],
+  "scope": "Partie préparée après Ilos. Les transactions natives assurent les trajets et les victoires antérieures. Le moteur de navigation avance sans attente. Les relevés, les dialogues, la relecture et les exports passent par le jeu."
+}

@@ -75,7 +75,11 @@ export function getChronicleContinuity(rawContext, rawRecord) {
       : context.mediaId === 'ME2' ? 'Projet Lazare · choix ME1 consultables après le retour de Shepard ; prologue et campagne ME2 non implémentés.'
         : 'Héritage ME1 consultable · événements et relations ME2/ME3 non importés.',
     missing: ['Les liens et les notes privées restent propres à la campagne ME1. Pour ME2 et ME3, aucun état de romance n’est importé en jeu.',
-      'Wrex : aucun choix de confrontation ou état de survie ultérieur n’est déduit.',
+      record?.save.state.missionDialogues?.wrex === 'fallen'
+        ? 'Wrex est mort au camp de Virmire. Aucun autre chef de clan n’est déduit.'
+        : record?.save.state.missionDialogues?.wrex
+          ? 'Wrex a survécu au désaccord de Virmire. Ses choix dans les épisodes suivants restent inconnus.'
+          : 'Wrex : aucun choix de confrontation ou état de survie ultérieur n’est déduit.',
       'Relations : les échanges enregistrés ne constituent pas un score de confiance ME3.',
       'Événements ME2, mission suicide et choix ME3 : aucune valeur fournie.'],
   };

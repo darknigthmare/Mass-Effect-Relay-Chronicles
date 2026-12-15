@@ -82,7 +82,7 @@ ${Object.entries(overall.priorities)
 - « Défini » indique une demande décrite. Certaines ont déjà une implémentation partielle. « Prototype » indique un travail partiel. « Intégré » indique un raccord vérifié. Seul « Validé » ferme le critère concerné.
 - Chaque ligne appartient à son catalogue source, même si elle cite un autre opus. Le principal comprend aussi des fiches ME2, ME3 et transverses. Les ventilations ci-dessous reprennent les mêmes lignes.
 - Les [périmètres jouables et registres annexes](perimetre.md) détaillent les expériences de Simulation, les Chroniques, Armax et les ressources visuelles. Le [classeur filtrable](Progression_Relay_Chronicles.xlsx) permet de retrouver chaque identifiant.
-- Les [preuves du lot](README.md) détaillent les dossiers du commando, les choix de campagne et la revue des contenus coupés. Une modification du moteur seule ne certifie aucun critère.
+- Les [preuves du lot](README.md) détaillent les choix de Shepard, les missions de Tali et Wrex, la persuasion et le sauvetage sur X57. Une modification du moteur seule ne certifie aucun critère.
 
 ## Domaines les plus avancés
 
@@ -120,7 +120,7 @@ ${Object.entries({ Validé: 0, ...principalAssets })
 
 Exécuter \`npm run build:universe\` puis \`npm run progress\` pour régénérer ce tableau et ses [données détaillées](statistiques.json). Le contrôle \`npm run progress -- --check\` compare les identifiants, les priorités, les statuts, les catégories et les empreintes des JSON sources avec le registre du jeu et vérifie les deux rapports sans les réécrire.
 `;
-const dir = new URL('../docs/lot35/', import.meta.url);
+const dir = new URL('../docs/lot36/', import.meta.url);
 const check = process.argv.includes('--check');
 if (!check) await mkdir(dir, { recursive: true });
 for (const [file, data] of [

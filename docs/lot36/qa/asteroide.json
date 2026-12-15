@@ -1,0 +1,223 @@
+{
+  "baseCommit": "a6bcfd6fed58811fb2900d8cdbc4aa92d2f1f2cc",
+  "passed": true,
+  "errors": [],
+  "checks": [
+    {
+      "id": "CHC-otages-x57",
+      "passed": true,
+      "complete": true,
+      "note": "Ordres de sauvetage et de poursuite confirmés séparément. Le journal décompte les otages secourus et décédés.",
+      "observed": "Trois otages secourus si la navette rejoint le refuge. Trois décès si elle intercepte Balak. Annulation sans effet et reprise entre les ordres.",
+      "limits": "Mission de liaison depuis le Normandy. Circuits et textes originaux du projet. Aucune visite libre de la surface.",
+      "implementationPaths": [
+        "src/asteroid-rescue.js",
+        "src/asteroid-ui.js",
+        "src/asteroid-ui.css",
+        "src/main.js",
+        "src/state.js",
+        "src/completion-persistence-campaign.js"
+      ]
+    },
+    {
+      "id": "CHC-traitement-de-balak",
+      "passed": true,
+      "complete": true,
+      "note": "Le rapport du DLC sépare fuite, détention, abandon et décès. Chaque cas précise si un retour reste possible.",
+      "observed": "Les quatre conclusions persistent dans la sauvegarde et le rapport X57 téléchargé. La survie après abandon reste inconnue.",
+      "limits": "Le bilan déclare les conditions du retour. Aucun épisode ultérieur ni transfert jouable vers ME3.",
+      "implementationPaths": [
+        "src/asteroid-rescue.js",
+        "src/asteroid-ui.js",
+        "src/asteroid-ui.css",
+        "src/main.js",
+        "src/state.js",
+        "src/completion-persistence-campaign.js"
+      ]
+    },
+    {
+      "id": "SIDE-x57-desactiver-les-propulseurs",
+      "passed": true,
+      "complete": true,
+      "note": "Trois circuits de refroidissement sur le plan de X57, avec reprise en cours de rotation.",
+      "observed": "Les circuits ouest, est et central sont résolus en 20 rotations. La menace orbitale demeure jusqu’au troisième arrêt. Le plan se met à jour à chaque arrêt.",
+      "limits": "Mission de liaison depuis le Normandy. Circuits et textes originaux du projet. Aucune visite libre de la surface.",
+      "implementationPaths": [
+        "src/asteroid-rescue.js",
+        "src/asteroid-ui.js",
+        "src/asteroid-ui.css",
+        "src/main.js",
+        "src/state.js",
+        "src/completion-persistence-campaign.js"
+      ]
+    },
+    {
+      "id": "SIDE-x57-otages-et-balak",
+      "passed": true,
+      "complete": true,
+      "note": "La navette ne peut rejoindre qu’une des deux cibles. Le choix de poursuite ouvre trois issues pour Balak.",
+      "observed": "Une partie rejouée aux deux embranchements produit quatre fins et quatre bilans distincts. Aucune modification du groupe, des choix de campagne ou des récompenses.",
+      "limits": "Mission de liaison depuis le Normandy. Circuits et textes originaux du projet. Aucune visite libre de la surface.",
+      "implementationPaths": [
+        "src/asteroid-rescue.js",
+        "src/asteroid-ui.js",
+        "src/asteroid-ui.css",
+        "src/main.js",
+        "src/state.js",
+        "src/completion-persistence-campaign.js"
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "docs/lot36/qa/asteroide-appel.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "87ad8529d755c6b35d171757b96dd5bc91bf7f42f6f3052a9fe3410f8e22fb10"
+    },
+    {
+      "file": "docs/lot36/qa/asteroide-circuit.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "07bda2948941d0cade8bf1ffce29427f7cdf3f3350f591e23f93e39b190b1c14"
+    },
+    {
+      "file": "docs/lot36/qa/asteroide-mobile.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "b6bc724ce7acff2b984f9b54f680afd3564e48e5a2f41cf9df8446ffa36171e3"
+    },
+    {
+      "file": "docs/lot36/qa/asteroide-priorite.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "71a6b4935dcce2689d058900b5579af6f7713a2dedbbdf97c1b408f82392a7be"
+    },
+    {
+      "file": "docs/lot36/qa/asteroide-escaped.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "0c5bb6c81e95bfb31af58e1744673d4e1861a11073a4440842df1ac61d8838fd"
+    },
+    {
+      "file": "docs/lot36/qa/asteroide-journal.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "73bb1aec4d6a4f79c09acc4188e1a1cc1b1cc867bf98c8dadc3bd37d21482f42"
+    },
+    {
+      "file": "docs/lot36/qa/asteroide-poursuite.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "167da10dadbbd3f1371e8e7c3b07570922d5b6d452686a948c0c053c75960e4b"
+    },
+    {
+      "file": "docs/lot36/qa/asteroide-custody.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "7168213bdd984973090909933a4b12871949b86b0ccaebf12396a49cbc11d3f9"
+    },
+    {
+      "file": "docs/lot36/qa/asteroide-abandoned.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "ac760927d4205cf4c0df798374b238bd3d9489f1371d8bde67002402aa1f1971"
+    },
+    {
+      "file": "docs/lot36/qa/asteroide-dead.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "8ed1871168621cfee24a5090261928b29dc3b97a39e2b9bcfd97eb1e926eb079"
+    }
+  ],
+  "runs": [
+    {
+      "priority": "rescue",
+      "outcome": "escaped",
+      "hostages": {
+        "total": 3,
+        "rescued": 3,
+        "dead": 0,
+        "pending": 0
+      },
+      "balakStatus": "at-large",
+      "exportBytes": 12846,
+      "journal": "ASTÉROÏDE X57 · DLC\nPROPULSEURS\n3 / 3 à l’arrêt\nTERRA NOVA\nCollision évitée\nBÂTIMENT PRINCIPAL\n3 otages secourus · aucun décès\nBALAK\nBalak en fuite\n\nBalak s’est échappé. Un nouveau contact est possible."
+    },
+    {
+      "priority": "chase",
+      "outcome": "custody",
+      "hostages": {
+        "total": 3,
+        "rescued": 0,
+        "dead": 3,
+        "pending": 0
+      },
+      "balakStatus": "in-custody",
+      "exportBytes": 12998,
+      "journal": "ASTÉROÏDE X57 · DLC\nPROPULSEURS\n3 / 3 à l’arrêt\nTERRA NOVA\nCollision évitée\nBÂTIMENT PRINCIPAL\n3 otages décédés · aucun survivant\nBALAK\nBalak détenu\n\nL’Alliance a placé Balak en détention. Il ne peut pas revenir tant qu’il y reste."
+    },
+    {
+      "priority": "chase",
+      "outcome": "abandoned",
+      "hostages": {
+        "total": 3,
+        "rescued": 0,
+        "dead": 3,
+        "pending": 0
+      },
+      "balakStatus": "unconfirmed",
+      "exportBytes": 12995,
+      "journal": "ASTÉROÏDE X57 · DLC\nPROPULSEURS\n3 / 3 à l’arrêt\nTERRA NOVA\nCollision évitée\nBÂTIMENT PRINCIPAL\n3 otages décédés · aucun survivant\nBALAK\nSort de Balak inconnu\n\nBalak est resté sur X57. Sa survie et son éventuel retour restent incertains."
+    },
+    {
+      "priority": "chase",
+      "outcome": "dead",
+      "hostages": {
+        "total": 3,
+        "rescued": 0,
+        "dead": 3,
+        "pending": 0
+      },
+      "balakStatus": "excluded",
+      "exportBytes": 12949,
+      "journal": "ASTÉROÏDE X57 · DLC\nPROPULSEURS\n3 / 3 à l’arrêt\nTERRA NOVA\nCollision évitée\nBÂTIMENT PRINCIPAL\n3 otages décédés · aucun survivant\nBALAK\nMort de Balak confirmée\n\nBalak est mort. Aucun retour n’est possible."
+    }
+  ],
+  "url": "http://127.0.0.1:4337/",
+  "browser": "154.0.8037.57",
+  "node": "v24.19.0",
+  "scope": "Sauvegardes ME1 préparées par les transactions natives. Partie au Normandy après Ilos. Les 3 circuits, la reprise et les 4 conclusions se jouent dans le navigateur sans accès QA. Les rencontres de la Citadelle sont validées par API avant la relecture et le téléchargement public des quatre bilans.",
+  "keyboardRotation": true,
+  "reloaded": true,
+  "circuits": [
+    {
+      "id": "west",
+      "rotations": 4,
+      "disabled": [
+        "west"
+      ],
+      "orbitSafe": false
+    },
+    {
+      "id": "east",
+      "rotations": 9,
+      "disabled": [
+        "west",
+        "east"
+      ],
+      "orbitSafe": false
+    },
+    {
+      "id": "central",
+      "rotations": 7,
+      "disabled": [
+        "west",
+        "central",
+        "east"
+      ],
+      "orbitSafe": true
+    }
+  ],
+  "cancelled": true
+}

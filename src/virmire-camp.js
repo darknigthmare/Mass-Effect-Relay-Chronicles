@@ -1,5 +1,6 @@
 // The STG roster and the argument on the beach use the existing team
 // reconciliation and encounter dialogue. Neither action starts the battle.
+import { wrexNeeded, acceptsWrexOutcome } from './wrex-conflict.js';
 import { CREW } from './game-data.js';
 import { getEncounterDialogue, resolveEncounterDialogue } from './mission-dialogues.js';
 import {
@@ -44,12 +45,26 @@ export function getCampBriefing(state) {
     return { ...option, party, label: option.label + ' Avec vous · ' + names(party) };
   });
   if (choices.some((option) => !option)) return unavailable;
+  const warn =
+    serving(state, 'wrex') &&
+    state.wrexMission &&
+    !['short', 'family', 'charm', 'intimidate'].some((id) => acceptsWrexOutcome(state, id));
+  if (warn)
+    choices.push({
+      id: 'prepare',
+      label: 'Différer le départ pour préparer le commando.',
+      blockedExit: true,
+      conversationEnd: true,
+    });
   return {
     ...model,
     choices,
     text:
       'Saren se sert de ce laboratoire pour lever une armée de Krogans. Le STG fera diversion pendant votre infiltration. Ashley ou Kaidan doit prendre la tête de mon autre équipe. ' +
       (serving(state, 'wrex') ? 'Wrex veut vous parler des recherches de Saren avant le départ. ' : '') +
+      (warn
+        ? 'Sa vie est en jeu. Avant de vous engager, rendez-lui son armure à bord ou atteignez le rang 8 en Charme ou en Intimidation. '
+        : '') +
       'Sur le trajet, vous pourrez nous aider aux communications, au relais satellite et à la plateforme des drones.',
   };
 }
@@ -59,6 +74,13 @@ export function getCampWrex(state) {
   const model = getEncounterDialogue(state, encounter);
   if (!model) return null;
   const direct = state.party?.includes('wrex') === true;
+  const choices = model.choices.map((choice) => ({ ...choice, reason: choice.disabled ? choice.reason : '' }));
+  if (state.wrexMission && !wrexNeeded(state))
+    choices.push({
+      replyId: 'fallen',
+      label: 'Refuser tout compromis · risque de perdre Wrex.',
+      tone: 'renegade',
+    });
   return {
     ...model,
     direct,
@@ -66,7 +88,7 @@ export function getCampWrex(state) {
       (direct ? 'Au camp, Wrex s’écarte du groupe.' : 'Depuis le poste de liaison, Wrex vous appelle.') +
       ' ' +
       model.text,
-    choices: model.choices.map((choice) => ({ ...choice, reason: choice.disabled ? choice.reason : '' })),
+    choices,
   };
 }
 
@@ -93,6 +115,19 @@ export function transitionCampWrex(state, replyId) {
     !(Math.hypot(state.position.x - camp.x, state.position.z - camp.z) <= 7)
   )
     return { ok: false, reason: 'Rejoignez le camp du STG pour cet échange.' };
+  if (replyId === 'fallen' && state.wrexMission && !wrexNeeded(state)) {
+    const response =
+      'La confrontation a dégénéré. Wrex est mort au camp. Kirrahe a recueilli sa plaque et prévenu le Normandy.';
+    return {
+      ok: true,
+      loss: true,
+      progress: { ...state.missionDialogues, wrex: 'fallen' },
+      log: { title: 'Virmire · Perte de Wrex', text: response },
+      response,
+      speaker: 'Rapport du STG',
+      portrait: 'kirrahe',
+    };
+  }
   const result = resolveEncounterDialogue(state, encounter, replyId);
   if (!result) return { ok: false, reason: 'Les conditions de cette réponse ne sont pas réunies.' };
   return {
@@ -113,6 +148,11 @@ export function campObjective(state) {
 }
 
 const outcomes = new Map([
+  ['family', 'Le souvenir de son armure familiale a convaincu Wrex.'],
+  ['charm', 'Wrex accepte votre appel à la liberté des siens.'],
+  ['intimidate', 'Wrex refuse de se soumettre à Saren.'],
+  ['short', 'Wrex reste avec le commando en sous-effectif.'],
+  ['fallen', 'Wrex est mort au camp du STG. Le groupe a été réorganisé.'],
   ['trust', 'Wrex se souvient de votre échange sur les clans et vous fait confiance.'],
   ['appeal', 'Votre appel à la liberté des enfants krogans a convaincu Wrex.'],
   ['pressure', 'Wrex refuse de laisser Saren décider pour lui.'],

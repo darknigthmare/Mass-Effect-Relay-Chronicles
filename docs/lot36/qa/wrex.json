@@ -1,0 +1,272 @@
+{
+  "baseCommit": "a6bcfd6fed58811fb2900d8cdbc4aa92d2f1f2cc",
+  "passed": true,
+  "errors": [],
+  "checks": [
+    {
+      "id": "CHC-armure-de-wrex",
+      "passed": true,
+      "complete": true,
+      "observed": "Piste de la balise, erreur de caisse, récupération et reprise avant restitution. Réponse familiale active après remise et bloquée avec la caisse encore à bord.",
+      "note": "La remise de l’armure à Wrex ouvre une réponse à Virmire. Sa seule récupération ne suffit pas.",
+      "limits": "Tuntau est une intervention radio dirigée à bord. Les décors, le combat et le décryptage de la base ne sont pas simulés.",
+      "implementationPaths": [
+        "src/wrex-mission.js",
+        "src/main.js",
+        "src/state.js",
+        "src/completion-persistence-campaign.js",
+        "src/wrex-conflict.js",
+        "src/mission-dialogues.js"
+      ]
+    },
+    {
+      "id": "CHC-conflit-de-wrex",
+      "passed": true,
+      "complete": true,
+      "observed": "Cinq issues depuis le camp, dont une par liaison. Refus au rang 7, annulation puis confirmation de la perte, reprise et journal. Cinq exports finaux relus.",
+      "note": "Armure rendue, Charme 8, Intimidation 8, commando réduit ou perte confirmée. Le groupe et le bilan suivent la décision.",
+      "limits": "Confrontation écrite. Les différentes mises en scène de la mort sont réunies en une décision irréversible. Les anciens dialogues restent lisibles.",
+      "implementationPaths": [
+        "src/wrex-mission.js",
+        "src/main.js",
+        "src/state.js",
+        "src/completion-persistence-campaign.js",
+        "src/virmire-camp.js",
+        "src/field-interviews.js",
+        "src/wrex-conflict.js",
+        "src/mission-dialogues.js",
+        "src/saren-persuasion.js",
+        "src/companion-relations.js",
+        "src/advance-continuity.js"
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "docs/lot36/qa/wrex-tuntau.jpg",
+      "sha256": "f8a19d539de808916b3f1259ef7622bb82ddd08eb01a4da9a6d7af6b779d8ad8",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "docs/lot36/qa/wrex-restitution.jpg",
+      "sha256": "0527abd2d0e6e66ae08bb536d2129043b4aee17fb19893d0c2b35ed6f9b524fd",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "docs/lot36/qa/wrex-family.jpg",
+      "sha256": "3c4d0e2de9171566d765c18d4b1c7bb5aebe5ad422d9373674e08fde300ffe13",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "docs/lot36/qa/wrex-charm.jpg",
+      "sha256": "9faad164388702d825ab245c2d159e8491764122c0d88b82ea39854e250b64a8",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "docs/lot36/qa/wrex-mobile.jpg",
+      "sha256": "ad487d3f716695b263a5c71cc11c17ca5ca916e6c5a7274cf8eb6517f7860c48",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/lot36/qa/wrex-avertissement.jpg",
+      "sha256": "9e81787bde18719f936bcbc77cdad4f563288d19720a5299fa92e5d21282b652",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "docs/lot36/qa/wrex-confirmation.jpg",
+      "sha256": "6047d247fcf619f0adc26d0950be2609265fdbae35d97e00ca050575b36aa743",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "docs/lot36/qa/wrex-journal.jpg",
+      "sha256": "1373a786719ef4bc9e43ba6e9173c7560387ee97d1172a90f20863071f0abe00",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "runs": [
+    {
+      "outcome": "family",
+      "armor": "returned",
+      "route": "signal",
+      "party": [
+        "shepard",
+        "wrex",
+        "kaidan"
+      ],
+      "lost": [
+        "jenkins"
+      ],
+      "ranks": {
+        "charm": 0,
+        "intimidate": 0
+      },
+      "replies": {
+        "family": true,
+        "charm": false,
+        "intimidate": false,
+        "fallen": true,
+        "leave": true
+      },
+      "finalReport": {
+        "armor": "returned",
+        "route": "signal",
+        "outcome": "family",
+        "fallen": false
+      },
+      "finalLosses": [
+        "jenkins",
+        "ashley"
+      ]
+    },
+    {
+      "outcome": "charm",
+      "armor": null,
+      "route": null,
+      "party": [
+        "shepard",
+        "tali",
+        "kaidan"
+      ],
+      "lost": [
+        "jenkins"
+      ],
+      "ranks": {
+        "charm": 8,
+        "intimidate": 0
+      },
+      "replies": {
+        "family": false,
+        "charm": true,
+        "intimidate": false,
+        "fallen": true,
+        "leave": true
+      },
+      "finalReport": {
+        "armor": null,
+        "route": null,
+        "outcome": "charm",
+        "fallen": false
+      },
+      "finalLosses": [
+        "jenkins",
+        "ashley"
+      ]
+    },
+    {
+      "outcome": "intimidate",
+      "armor": null,
+      "route": null,
+      "party": [
+        "shepard",
+        "wrex",
+        "kaidan"
+      ],
+      "lost": [
+        "jenkins"
+      ],
+      "ranks": {
+        "charm": 0,
+        "intimidate": 8
+      },
+      "replies": {
+        "family": false,
+        "charm": false,
+        "intimidate": true,
+        "fallen": true,
+        "leave": true
+      },
+      "finalReport": {
+        "armor": null,
+        "route": null,
+        "outcome": "intimidate",
+        "fallen": false
+      },
+      "finalLosses": [
+        "jenkins",
+        "ashley"
+      ]
+    },
+    {
+      "outcome": "short",
+      "armor": null,
+      "route": null,
+      "party": [
+        "shepard",
+        "wrex",
+        "kaidan"
+      ],
+      "lost": [
+        "jenkins"
+      ],
+      "ranks": {
+        "charm": 0,
+        "intimidate": 0
+      },
+      "replies": {
+        "family": false,
+        "charm": false,
+        "intimidate": false,
+        "short": true,
+        "leave": true
+      },
+      "finalReport": {
+        "armor": null,
+        "route": null,
+        "outcome": "short",
+        "fallen": false
+      },
+      "finalLosses": [
+        "jenkins",
+        "ashley"
+      ]
+    },
+    {
+      "outcome": "fallen",
+      "armor": "recovered",
+      "route": "signal",
+      "party": [
+        "shepard",
+        "kaidan",
+        "garrus"
+      ],
+      "lost": [
+        "jenkins",
+        "wrex"
+      ],
+      "ranks": {
+        "charm": 7,
+        "intimidate": 0
+      },
+      "replies": {
+        "family": false,
+        "charm": false,
+        "intimidate": false,
+        "fallen": true,
+        "leave": true
+      },
+      "finalReport": {
+        "armor": "recovered",
+        "route": "signal",
+        "outcome": "fallen",
+        "fallen": true
+      },
+      "finalLosses": [
+        "jenkins",
+        "wrex",
+        "ashley"
+      ]
+    }
+  ],
+  "url": "http://127.0.0.1:4337/?qa",
+  "node": "v24.19.0",
+  "scope": "Chapitres, combats et affectations préalables préparés avec les transactions natives. Import, quête de bord, briefing, confrontation et journal joués dans Chromium. Après reprise de chaque sauvegarde locale, progression au dénouement et export vérifiés avec les API natives.",
+  "browser": "154.0.8037.57"
+}

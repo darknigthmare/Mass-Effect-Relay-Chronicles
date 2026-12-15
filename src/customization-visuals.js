@@ -20,9 +20,9 @@ export function armorVisualOrigin(item) {
 }
 
 const scopes = {
-  'face.preset': 'Portrait uniquement',
-  'face.eyeColor': 'Portrait uniquement',
-  'face.hairStyle': 'Portrait uniquement',
+  'face.preset': 'Portrait et zones visibles en jeu',
+  'face.eyeColor': 'Portrait et zones visibles en jeu',
+  'face.hairStyle': 'Portrait et zones visibles en jeu',
   'face.skinTone': 'Portrait et zones visibles en jeu',
   'face.hairColor': 'Portrait et zones visibles en jeu',
   'armor.primary': 'Tenue en jeu',

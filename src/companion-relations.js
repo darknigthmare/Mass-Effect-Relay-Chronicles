@@ -1,3 +1,4 @@
+import { taliDataExchange } from './tali-data.js';
 import { STORY_CONVERSATIONS } from './story-data.js';
 import { getResolveVirmireAwayCrew } from './resolve-virmire.js';
 import { BOND_EXCHANGES, getBondExchange } from './companion-bond-data.js';
@@ -114,6 +115,10 @@ function campaignCrew(state, id) {
 }
 
 function aliveAt(state, id, chapters) {
+  // Wrex can die at the briefing, before Virmire enters completed chapters.
+  // His existing friendship survives as history. Editing still requires canEdit.
+  if (id === 'wrex' && has(state.lost, id))
+    return state.resolveVirmire?.briefed === true && !chapters.includes('virmire');
   return !has(state.lost, id) || (['ashley', 'kaidan'].includes(id) && has(state.completed, 'virmire')
     && !chapters.includes('virmire'));
 }
@@ -255,6 +260,10 @@ export function getCompanionBond(state, id, { editable = false } = {}) {
     const { label, response } = getBondExchange(id, action, mirrored ? event.companion : event.other);
     history.push({ id: action, label, response });
   }
+  // A decision on the pilgrimage is remembered without creating an invitation
+  // or replacing a later friendship exchange.
+  const pilgrimage = id === 'tali' && taliDataExchange(state);
+  if (pilgrimage) history.splice(state.taliData.after, 0, pilgrimage);
   const eligible = compatible(id, record?.profile ?? state.appearance);
   let reason = unavailableReason(status, stage), ids = [], other;
   if (!reason && !hasHistory(state, id)) reason = 'Abordez d’abord un sujet avec cet équipier à bord du Normandy.';
@@ -280,7 +289,8 @@ export function getCompanionBond(state, id, { editable = false } = {}) {
   const conflict = ids.includes('choose');
   const label = status === 'lost' ? stage === 'partners' ? 'En deuil' : 'En mémoire'
     : conflict ? 'Deux déclarations · À vous de choisir' : BOND_LABELS[stage];
-  return { stage, label, status, eligible, reason, history, actions };
+  const currentLabel = pilgrimage && stage === 'none' ? pilgrimage.relationship : label;
+  return { stage, label: currentLabel, status, eligible, reason, history, actions };
 }
 
 export function changeCompanionBond(state, id, actionId) {

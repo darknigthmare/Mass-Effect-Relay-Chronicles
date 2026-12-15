@@ -297,13 +297,14 @@ async function workshopReview(page) {
   console.log('terrain');
 
   await choose('face.hairStyle', 'tied');
-  assert.match(await field('face.hairStyle').innerText(), /Portrait uniquement/);
-  assert.equal(sha((await preview()).image), sha(original.image));
+  assert.match(await field('face.hairStyle').innerText(), /Portrait et zones visibles en jeu/);
+  const styled = await preview();
+  assert.notEqual(sha(styled.image), sha(original.image));
   console.log('coiffure');
   await choose('face.skinTone', 'deep');
   assert.match(await field('face.skinTone').innerText(), /zones visibles en jeu/);
   const skin = await preview();
-  assert.notEqual(sha(skin.image), sha(original.image));
+  assert.notEqual(sha(skin.image), sha(styled.image));
   await capture(page, 'portrait');
   await click('custom-compare');
   assert.equal(sha((await preview()).image), sha(original.image));
@@ -349,7 +350,7 @@ async function workshopReview(page) {
   assert.equal(sha((await preview()).image), sha(helmet.image));
   const imageHash = (frame) => sha(Buffer.from(frame.image.split(',')[1], 'base64'));
   report.comparisons = {
-    terrain: { initial: imageHash(original), hairstyleUnchanged: true, skin: imageHash(skin), compareRestored: true },
+    terrain: { initial: imageHash(original), hairstyle: imageHash(styled), hairstyleUnchanged: false, skin: imageHash(skin), compareRestored: true },
     combat: { noHelmet: imageHash(bare), helmet: imageHash(helmet), compareRestored: true },
   };
   await capture(page, 'combat');

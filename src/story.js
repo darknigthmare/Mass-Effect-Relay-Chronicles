@@ -1,5 +1,6 @@
 import { CODEX, CHAPTERS, CLASSES } from './game-data.js';
 import { unitLossText } from './commando-topics.js';
+import { profileTopicPossible, profileReaction } from './profile-reactions.js';
 import { kaidanTopicPossible, l2FollowupText } from './kaidan-l2.js';
 import { STORY_CONVERSATIONS, STORY_CODEX } from './story-data.js';
 import { getFrontierNPC, frontierNPCVisible } from './frontier-characters.js';
@@ -61,6 +62,7 @@ function gatePossible(state, story, gate, historical = false) {
 
 function topicPossible(state, story, conversation, topic, historical = false) {
   if (conversation.companion && !recruited(state, conversation.companion)) return false;
+  if (conversation === STORY_CONVERSATIONS.chakwas && !profileTopicPossible(story, topic.id)) return false;
   if (conversation.companion === 'kaidan' && !kaidanTopicPossible(story, topic.id)) return false;
   return gatePossible(state, story, conversation.gate, historical) && gatePossible(state, story, topic.gate, historical);
 }
@@ -185,7 +187,7 @@ export function getConversation(state, id) {
       ? 'Vous m’avez conseillé de respecter les procédures pour protéger les innocents. C’est le conseil que je garde en tête.'
       : 'Vous m’avez conseillé de privilégier les résultats lorsque les procédures bloquent une enquête. C’est la position que vous m’avez donnée.';
     result.text = narrativeTopicText(state, id, topic.id, result.text);
-    return result;
+    return profileReaction(state, story, id, result);
   }) };
 }
 

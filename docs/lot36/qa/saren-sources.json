@@ -1,0 +1,95 @@
+{
+  "id": "CHC-persuasion-de-saren",
+  "consultedAt": "2026-12-15",
+  "scope": "Relevé de règles de jeu. Empreintes du PDF et des pages HTML à la consultation. Le texte des pages peut varier.",
+  "sources": [
+    {
+      "id": "ME1-MANUAL",
+      "label": "Manuel PC français, Electronic Arts",
+      "url": "https://eaassets-a.akamaihd.net/eahelp/manuals/mass-effect-manuals_PC_fr.pdf",
+      "section": "Roue de conversation, puis Autres talents, p. 33",
+      "observed": "Investir dans le Charme et l’Intimidation ouvre des choix distincts signalés en bleu et rouge. Aucun seuil pour Saren.",
+      "sha256": "17fa35a20690481d7b29edaa06c618a7b74ff85bb03fb3ec4b5b9ef9b6f5516c"
+    },
+    {
+      "id": "PRIMA-SAREN-VIRMIRE",
+      "label": "Prima Games, guide PC, chapitre 5, objectif 4",
+      "url": "https://primagames.com/eguides/mass-effect-pc-eguide/walkthrough/chapter-5-virmire/objective-4-set-the-nuke-flee-virmire",
+      "section": "Conversation précédant le duel sur Virmire",
+      "observed": "Persuasion conditionnée par le talent. Gain de moralité et confrontation maintenue.",
+      "sha256": "95d222f0a9d9278bdf35cb41b8662dc18f99b70fbe4d79064f6caaa803597f21"
+    },
+    {
+      "id": "PRIMA-SAREN-CITADEL",
+      "label": "Prima Games, guide PC, chapitre 8, objectif 3",
+      "url": "https://primagames.com/eguides/mass-effect-pc-eguide/walkthrough/chapter-8-endgame/objective-3-break-the-cycle",
+      "section": "Dialogue de la tour et note sur Virmire",
+      "observed": "Le doute exprimé sur Virmire facilite la confrontation finale. L’effet chiffré et un éventuel seuil distinct ne sont pas fournis.",
+      "sha256": "1b4381131146575536d623fd98c4926781395075e352e7361f5e4e71f60c232f"
+    },
+    {
+      "id": "PRIMA-MORALITY",
+      "label": "Prima Games, guide PC, moralité",
+      "url": "https://primagames.com/eguides/mass-effect-pc-eguide/essentials/spectre-orientation-department/morality",
+      "section": "Charm and Intimidate Opportunity Summary et Your Moral Rewards",
+      "observed": "Options grisées sous le seuil et progression des emplacements liée à la moralité. Les difficultés présentées dans le tableau sont des moyennes par zone.",
+      "sha256": "a5abc3d1973deabba78582468b1afba9746c04c20bbd34b0cf76ed971c72c44c"
+    },
+    {
+      "id": "GG-SAREN-CAP",
+      "label": "Gamer Guides, Legendary Edition, talents de Shepard",
+      "url": "https://www.gamerguides.com/mass-effect-1-legendary-edition/guide/talents/shepard-specific/charm",
+      "section": "Charm, table des rangs",
+      "observed": "Douze rangs sur la piste de Charme.",
+      "sha256": "8e283cdc415e79d575194484bdbfdcddba95325b3a09a6498a06f77f6a08225f"
+    },
+    {
+      "id": "GG-SAREN-VIRMIRE",
+      "label": "Gamer Guides, Legendary Edition, Virmire",
+      "url": "https://www.gamerguides.com/mass-effect-1-legendary-edition/guide/walkthrough/missions-virmire/virmire-base-main-level",
+      "section": "Base Main Level, encadré Charm/Intimidate du passage sur Saren",
+      "observed": "Charme ou Intimidation au rang 7. Deux points dans la réputation associée. Le duel a lieu dans tous les cas.",
+      "sha256": "95000d2af73829b74f831c3ffbbb086db5760ec7d9f04d0ca010b3390018e033"
+    },
+    {
+      "id": "GG-SAREN-CITADEL",
+      "label": "Gamer Guides, Legendary Edition, Race Against Time",
+      "url": "https://www.gamerguides.com/mass-effect-1-legendary-edition/guide/walkthrough/race-against-time/race-against-time-final-battle",
+      "section": "Final Battle, Showdown with Saren",
+      "observed": "Trois contrôles successifs de Charme ou Intimidation au rang 9, puis 24 points de Conciliation ou 25 de Pragmatisme.",
+      "sha256": "0ed64449b8334d38f688d2c9aa35ae521f4e8cdf6d81c0b902fa09043438ac8f"
+    },
+    {
+      "id": "FAQ-SAREN-51033",
+      "label": "GameFAQs, Xbox 360, guide de etjester",
+      "url": "https://gamefaqs.gamespot.com/xbox360/930279-mass-effect/faqs/51033",
+      "section": "Virmire, 15 − Saren et combat précédant The Council’s Fate",
+      "observed": "Seuils de 7 puis de 9, gains de 2 puis de 24 ou 25 points.",
+      "sha256": "cd1baae3d2966dbd5db72d7c382c98389a4bc36f447d8ef4b41442613d97f4fd"
+    },
+    {
+      "id": "FAQ-SAREN-58939",
+      "label": "GameFAQs, Xbox 360, guide de Haeravon",
+      "url": "https://gamefaqs.gamespot.com/xbox360/930279-mass-effect/faqs/58939",
+      "section": "Encadrés CHARM/INTIMIDATE et ALIGNMENT de Virmire et de la tour",
+      "observed": "Les deux talents demandent sept rangs à Virmire. À la tour, trois tentatives consécutives au même seuil de neuf, gains de 24 ou de 25 points.",
+      "sha256": "3c5be1fa57383ff27a5e47a91051b4da04f6e54c4cf4f3067e6d01f8986d20da"
+    }
+  ],
+  "thresholds": {
+    "virmire": {
+      "charm": 7,
+      "intimidate": 7,
+      "paragonReward": 2,
+      "renegadeReward": 2
+    },
+    "citadel": {
+      "charm": 9,
+      "intimidate": 9,
+      "rounds": 3,
+      "paragonReward": 24,
+      "renegadeReward": 25
+    }
+  },
+  "limits": "Les seuils suivent les parcours documentés par Gamer Guides et GameFAQs. Le guide Prima ne fournit aucun barème distinct sans doute préalable. La réserve de points, les répliques et l’avantage sur le bouclier final correspondent à la campagne condensée."
+}

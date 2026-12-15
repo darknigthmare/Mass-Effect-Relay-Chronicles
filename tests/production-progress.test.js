@@ -22,7 +22,7 @@ test('le bilan du jeu et le suivi exporté comptent chaque identifiant source un
   const rows = books.flatMap((c) => c.book.entries.map((entry) => ({ ...entry, catalogWorkId: c.id })));
   const report = productionBreakdown(UNIVERSE_RECORDS, UNIVERSE_WORKS);
   assert.deepEqual(report, productionBreakdown(rows, UNIVERSE_WORKS));
-  const file = JSON.parse(await readFile(new URL('../docs/lot35/statistiques.json', import.meta.url), 'utf8'));
+  const file = JSON.parse(await readFile(new URL('../docs/lot36/statistiques.json', import.meta.url), 'utf8'));
   for (const key of Object.keys(report)) assert.deepEqual(file[key], report[key]);
   assert.deepEqual(file.digests, Object.fromEntries(books.map((c) => [c.path, c.sha256])));
   for (const key of ['byCatalogue', 'byCategory']) {

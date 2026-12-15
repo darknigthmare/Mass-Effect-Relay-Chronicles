@@ -1,3 +1,4 @@
+import { renderPersuasionReport } from './saren-persuasion.js';
 // Campaign-only investigation and encounter boundaries. The laboratory and
 // saved dialogue choices are separate from enemy phases and fleet orders.
 import { normalizeMissionDialogues } from './mission-dialogues.js';
@@ -252,6 +253,7 @@ export function renderConfrontationJournal(state) {
       : 'Entretien consigné. La confrontation avec la matriarche reste à terminer.';
     html += `<article class="journal-entry" data-confrontation="benezia"><h3>Novéria · Bénézia</h3><p>${text}</p></article>`;
   }
+  html += renderPersuasionReport(state);
   if (receipts?.saren) {
     const result =
       receipts.saren === 'refused'

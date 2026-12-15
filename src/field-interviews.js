@@ -15,6 +15,41 @@ export function openFieldInterview(state, id, { speak, closeScreen, apply, refre
   const isQuay = id === EDEN_QUAY;
   const conversationId = isQuay ? 'eden-quay' : 'mission-wrex';
   const leave = { label: 'Revenir sur le terrain.', replyId: 'leave', conversationEnd: true, run: closeScreen };
+  function confirmLoss() {
+    let resolved = false;
+    const once = (fn) => () => {
+      if (resolved) return;
+      resolved = true;
+      fn();
+    };
+    speak(
+      'Shepard · décision de commandement',
+      'Si vous maintenez cet ordre, Wrex mourra au camp et quittera définitivement votre commando. Vous pouvez encore reprendre le dialogue.',
+      [
+        { label: 'Reprendre le dialogue.', replyId: 'cancel-loss', run: once(() => show()) },
+        {
+          label: 'Maintenir l’ordre. Wrex ne reviendra pas.',
+          replyId: 'confirm-loss',
+          tone: 'renegade',
+          run: once(() => {
+            const result = apply(id, 'fallen');
+            if (!result.ok) {
+              toast(result.reason, true);
+              return show();
+            }
+            refresh();
+            speak(result.speaker, result.response, [leave], result.portrait, {
+              conversationId,
+              topicId: 'response',
+              replyId: 'fallen',
+            });
+          }),
+        },
+      ],
+      'shepard',
+      { conversationId, topicId: 'confirm-loss' },
+    );
+  }
   function show(details = false) {
     const model = isQuay ? getEdenQuay(state) : getCampWrex(state);
     if (!model) return closeScreen();
@@ -27,6 +62,10 @@ export function openFieldInterview(state, id, { speak, closeScreen, apply, refre
       reason,
       run: () => {
         if (done || disabled) return;
+        if (!isQuay && replyId === 'fallen') {
+          done = true;
+          return confirmLoss();
+        }
         const result = apply(id, replyId);
         if (!result.ok) return toast(result.reason, true);
         done = true;

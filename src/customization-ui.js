@@ -1,3 +1,4 @@
+import { faceLandmark } from './shepard-features.js';
 import { CLASSES, actorFor } from './game-data.js';
 import { ITEMS, GEAR_CATALOG, SLOT_LABELS, WEAPON_LABELS, ARMOR_LABELS, listInventory, itemCompatibility } from './loadout.js';
 import { CUSTOMIZATION_OPTIONS, createCustomizationDraft, customizationPreviewState, validateCustomizationDraft, getCustomizationPalette, prepareCustomizationEquipment } from './customization.js';
@@ -193,13 +194,15 @@ function previewMarkup(state, ui) {
     <div class="custom-preview-top"><span>${ui.customCompare ? 'Configuration actuelle' : 'Aperçu des modifications'}</span><span class="custom-n7">N<span>7</span></span></div>
     <div class="custom-stage"><div class="custom-stage-grid"></div><div class="custom-orbit custom-orbit-one"></div><div class="custom-orbit custom-orbit-two"></div>
     ${portrait ? `<div class="custom-portrait-frame">${customizationFaceSVG(draft)}<span class="custom-portrait-caption">Portrait de conception 2D</span></div><div class="custom-terrain-preview"><canvas class="custom-sprite-canvas" data-custom-canvas width="360" height="480" role="img" aria-label="Sprite de terrain personnalisé"></canvas><span>Sprite de terrain</span></div>` : `<canvas class="custom-sprite-canvas" data-custom-canvas width="${combat ? 960 : 720}" height="${combat ? 720 : 900}" role="img" aria-label="${esc(spriteLabel)}"></canvas>`}
+    ${tab === 'character' ? `<button type="button" class="custom-detail-switch" data-do="custom-detail" aria-pressed="${!!ui.customDetail}">${ui.customDetail ? 'Vue d’ensemble' : 'Détail du visage'}</button>` : ''}
+    ${ui.customDetail && tab === 'character' ? `<div class="custom-face-detail"><canvas width="360" height="360" data-face-detail role="img" aria-label="Détail du sprite de Shepard"></canvas><span>${combat ? 'Combat' : 'Terrain'} · agrandissement</span></div>` : ''}
     <p class="custom-preview-loading" data-preview-status role="status">Chargement de l’aperçu…</p>
     </div>
     <div class="custom-preview-identity"><div class="eyebrow">${draft.appearance === 'female' ? 'Commandante' : 'Commandant'} · ${esc(CLASSES[state.classId].name)}</div><h3>${esc(state.name)}</h3><p>${esc(tab === 'weapons' ? weapon?.name || 'Dotation de base' : armor?.name || 'Dotation de base')}</p></div>
     <div class="custom-pose-controls" role="group" aria-label="Pose de l’aperçu">${Object.entries(CUSTOMIZATION_POSES).map(([id, label]) => `<button data-do="custom-pose" data-id="${id}" aria-pressed="${pose === id}" class="${pose === id ? 'selected' : ''}" ${id !== 'field' && !combatFrames?.[id] ? 'disabled title="Pose indisponible pour cette apparence"' : ''}>${label}</button>`).join('')}</div>
     <div class="custom-view-controls" aria-label="Vue du sprite" ${combat ? 'aria-describedby="custom-pose-view-note"' : ''}>${VIEWS.map(([id, label]) => `<button data-do="custom-view" data-id="${id}" aria-pressed="${!combat && (ui.customView || 'front') === id}" aria-label="Vue ${label.toLowerCase()}" class="${!combat && (ui.customView || 'front') === id ? 'selected' : ''}" ${combat ? 'disabled' : ''}>${label}</button>`).join('')}</div>
     ${combat ? '<p class="custom-pose-note" id="custom-pose-view-note">Vue trois-quarts fixe. Retrouvez les quatre directions en mode Terrain.</p>' : ''}
-    <p class="custom-render-note">${combat ? 'Pose N7. Arme illustrée générique ; consultez la fiche pour le matériel équipé.' : tab === 'character' ? 'Traits et coiffure sur le portrait. Teint et couleurs repris en jeu.' : 'Couleurs affichées sur la tenue N7. Les objets sélectionnés déterminent les bonus.'}${draft.customization.armor.helmet === 'combat' ? combat ? ' Casque de combat affiché.' : ' Casque réservé aux poses de combat.' : ''}</p>
+    <p class="custom-render-note">${combat ? 'Pose N7. Arme illustrée générique ; consultez la fiche pour le matériel équipé.' : tab === 'character' ? 'Le portrait et les sprites partagent vos réglages. La silhouette de base est conservée.' : 'Couleurs affichées sur la tenue N7. Les objets sélectionnés déterminent les bonus.'}${draft.customization.armor.helmet === 'combat' ? combat ? ' Casque de combat affiché.' : ' Casque réservé aux poses de combat.' : ''}</p>
     </section>`;
 }
 
@@ -311,7 +314,23 @@ export async function paintCustomizationPreview(root, state, ui) {
     const crop = document.createElement('canvas'); crop.width = frame.rect[2]; crop.height = frame.rect[3];
     crop.getContext('2d').drawImage(source, ...frame.rect, 0, 0, crop.width, crop.height);
     const tinted = renderCustomizationSprite(crop, draft.customization, { appearance: draft.appearance,
-      direction: combat ? 'front' : direction, inCombat: combat, headRegion: frame.headRegion, headAxis: frame.headAxis });
+      direction: combat ? 'front' : direction, inCombat: combat, headRegion: frame.headRegion, headAxis: frame.headAxis,
+      frameId: frame.id, frameIndex: frame.index ?? 0 });
+    const closeup = ui.customDetail && root.querySelector('[data-face-detail]');
+    if (closeup) {
+      const mark = faceLandmark(draft.appearance, {frameId:frame.id,frameIndex:frame.index ?? 0,direction,inCombat:combat});
+      if (mark) {
+        const {x,y,scale,cos,sin,mirror,gap,back}=mark;
+        const side=Math.min(74*scale,tinted.width,tinted.height);
+        const offset=back?0:(gap?7:13)*scale*mirror;
+        const left=Math.round(Math.max(0,Math.min(tinted.width-side,x-offset*cos-side/2)));
+        const top=Math.round(Math.max(0,Math.min(tinted.height-side,y-offset*sin-side*.43)));
+        const ctx=closeup.getContext('2d');
+        ctx.imageSmoothingEnabled=false;
+        ctx.drawImage(tinted,left,top,side,side,0,0,closeup.width,closeup.height);
+        closeup.dataset.crop=[left,top,side,side].join(',');
+      }
+    }
     const context = target.getContext('2d');
     context.clearRect(0, 0, target.width, target.height); context.imageSmoothingEnabled = true; context.imageSmoothingQuality = 'high';
     if (combat) {

@@ -1,3 +1,6 @@
+import { acceptsSarenReceipt, answerSaren, sarenDialogue } from './saren-persuasion.js';
+import { acceptsWrexOutcome, wrexConflictOptions } from './wrex-conflict.js';
+
 // Original campaign exchanges. The existing encounter gate owns geography,
 // recovery and objectives. These receipts describe a spoken choice only and
 // never stand in for a battle, a recruitment or a completed chapter.
@@ -15,11 +18,11 @@ const exchange = {
   'noveria:boss': 'benezia',
   'citadel-finale:boss': 'saren',
 };
-const gate = (state, key) => {
+const gate = (state, key, savedReply = null) => {
   if (!campaign(state)) return false;
   if (key === 'wrex')
     return (
-      crew(state, 'wrex') &&
+      (crew(state, 'wrex') || (savedReply === 'fallen' && includes(state.recruited, 'wrex'))) &&
       state.resolveVirmire?.briefed === true &&
       ['therum', 'feros', 'noveria'].filter((zone) => includes(state.completed, zone)).length >= 2
     );
@@ -34,7 +37,9 @@ const gate = (state, key) => {
 export const createMissionDialogues = () => ({ version: 1, wrex: null, benezia: null, saren: null });
 
 function possible(state, key, reply) {
-  if (!gate(state, key)) return false;
+  if (!gate(state, key, reply)) return false;
+  if (key === 'wrex' && state.wrexMission) return acceptsWrexOutcome(state, reply);
+  if (key === 'saren' && state.persuasion) return acceptsSarenReceipt(state, reply);
   if (key === 'benezia')
     return reply === 'influence' || reply === 'records' || (reply === 'liara' && crew(state, 'liara'));
   if (reply === 'appeal') return score(state.paragon, key === 'wrex' ? 20 : 40);
@@ -45,7 +50,7 @@ function possible(state, key, reply) {
 // Recheck prerequisites on import, but never require that yesterday's speaker
 // remain in today's deployed party. No invented decisions in old saves.
 export function normalizeMissionDialogues(raw, state) {
-  if (raw === undefined) return createMissionDialogues();
+  if (raw === undefined) return acceptsSarenReceipt(state, null) ? createMissionDialogues() : null;
   if (!raw || typeof raw !== 'object' || ![Object.prototype, null].includes(Object.getPrototypeOf(raw))) return null;
   const result = createMissionDialogues();
   if (Reflect.ownKeys(raw).length !== Object.keys(result).length) return null;
@@ -55,7 +60,7 @@ export function normalizeMissionDialogues(raw, state) {
     if (key === 'version' ? field.value !== 1 : field.value !== null && !possible(state, key, field.value)) return null;
     result[key] = field.value;
   }
-  return result;
+  return acceptsSarenReceipt(state, result.saren) ? result : null;
 }
 
 function lines(state, key) {
@@ -69,36 +74,38 @@ function lines(state, key) {
       question: 'Que fait Saren de ceux qui sortent des cuves ?',
       detail:
         'Des numéros de série. Une unité, un poste, un supérieur. Il n’y a pas le nom d’un seul clan. Mais si on détruit la base, qui pourra encore examiner les recherches ?',
-      options: [
-        [
-          'trust',
-          personal === 'hope'
-            ? 'Vous vouliez leur rendre l’avenir. Qui le choisira ici ?'
-            : 'Vous m’avez parlé des clans. Lequel décidera pour ces enfants ?',
-          'Vous écoutiez, à bord. Saren a déjà choisi leur vie pour eux. Je ne lui livrerai pas les clans. On continue ensemble.',
-          null,
-          'Abordez le génophage avec Wrex à bord du Normandy.',
-        ],
-        [
-          'appeal',
-          'Qu’ils puissent grandir libres, Wrex.',
-          'Des enfants élevés pour lui obéir… D’accord. Vous aurez mon soutien.',
-          'paragon',
-          '20 points conciliants requis.',
-        ],
-        [
-          'pressure',
-          'Saren mise sur votre colère. Il vous tient déjà.',
-          'Il me croit assez naïf pour accepter ses conditions ? Il se trompe. Comptez sur moi.',
-          'renegade',
-          '20 points pragmatiques requis.',
-        ],
-        [
-          'truce',
-          'Nous ne sommes pas d’accord. Protégeons d’abord l’équipe.',
-          'Je garde un œil sur les nôtres. Le reste, on en reparlera quand on sera sortis.',
-        ],
-      ],
+      options: state.wrexMission
+        ? wrexConflictOptions(state)
+        : [
+            [
+              'trust',
+              personal === 'hope'
+                ? 'Vous vouliez leur rendre l’avenir. Qui le choisira ici ?'
+                : 'Vous m’avez parlé des clans. Lequel décidera pour ces enfants ?',
+              'Vous écoutiez, à bord. Saren a déjà choisi leur vie pour eux. Je ne lui livrerai pas les clans. On continue ensemble.',
+              null,
+              'Abordez le génophage avec Wrex à bord du Normandy.',
+            ],
+            [
+              'appeal',
+              'Qu’ils puissent grandir libres, Wrex.',
+              'Des enfants élevés pour lui obéir… D’accord. Vous aurez mon soutien.',
+              'paragon',
+              '20 points conciliants requis.',
+            ],
+            [
+              'pressure',
+              'Saren mise sur votre colère. Il vous tient déjà.',
+              'Il me croit assez naïf pour accepter ses conditions ? Il se trompe. Comptez sur moi.',
+              'renegade',
+              '20 points pragmatiques requis.',
+            ],
+            [
+              'truce',
+              'Nous ne sommes pas d’accord. Protégeons d’abord l’équipe.',
+              'Je garde un œil sur les nôtres. Le reste, on en reparlera quand on sera sortis.',
+            ],
+          ],
     };
   }
   if (key === 'benezia')
@@ -164,6 +171,10 @@ function lines(state, key) {
 const persuaded = (reply) => reply === 'appeal' || reply === 'pressure';
 
 export function getEncounterDialogue(state, id) {
+  if (state?.persuasion && (id === 'virmire:boss' || id === 'citadel-finale:boss')) {
+    if (!normalizeMissionDialogues(state.missionDialogues, state)) return null;
+    return sarenDialogue(state, id);
+  }
   if (
     typeof id !== 'string' ||
     !Object.hasOwn(exchange, id) ||
@@ -195,6 +206,11 @@ export function resolveEncounterDialogue(state, id, reply) {
   const chosen = model?.choices.find((choice) => choice.replyId === reply && !choice.disabled);
   if (!chosen) return null;
   const progress = normalizeMissionDialogues(state.missionDialogues, state);
+  if (model.turn !== undefined) {
+    const result = answerSaren(state, id, reply);
+    progress.saren = result.ending;
+    return { progress, ...result };
+  }
   progress[model.key] = reply;
   const note =
     model.key !== 'saren'
@@ -230,6 +246,10 @@ export function applyEncounterDialogue(state, id, enemies) {
 export function showEncounterDialogue(state, poi, { speak, closeScreen, autosave, startEncounter, addLog }) {
   const model = getEncounterDialogue(state, poi?.id);
   if (!model) return false;
+  // A loss changes the roster. Only the camp can commit it, after confirmation.
+  if (state.wrexMission && model.key === 'wrex' && model.choices.every((choice) => choice.disabled)) {
+    model.text += ' Revenez au camp du STG pour affronter le désaccord avant de partir.';
+  }
   const context = { conversationId: 'mission-' + model.key };
   let finished = false;
   function show(detail) {
@@ -244,11 +264,17 @@ export function showEncounterDialogue(state, poi, { speak, closeScreen, autosave
       run: () => {
         if (finished) return;
         const result = resolveEncounterDialogue(state, poi.id, replyId);
-        if (!result) return;
+        if (!result || result.turn !== model.turn) return;
         finished = true;
+        if (result.persuasion) {
+          state.persuasion = result.persuasion;
+          if (result.points) state[result.stat] = Math.min(1_000_000_000, state[result.stat] + result.points);
+        }
         state.missionDialogues = result.progress;
         addLog(state, result.title, result.log);
         autosave();
+        if (result.pending)
+          return showEncounterDialogue(state, poi, { speak, closeScreen, autosave, startEncounter, addLog });
         let started = false;
         const response = [result.answer, result.note].filter(Boolean).join(' ');
         speak(

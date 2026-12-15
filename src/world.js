@@ -352,6 +352,7 @@ export class WorldView {
     const [top, bottom] = this.walkConfig.rowBounds[row], width = this.walkConfig.cellWidth - 2, height = bottom - top - 2;
     const image = this.atlases.walk.image;
     texture.repeat.set(width / image.width, height / image.height);
+    texture.userData.relayWalkIndex = frame;
     const x = this.walkConfig.columns[frame] + 1;
     texture.offset.set(x / image.width, 1 - (bottom - 1) / image.height);
     if (!fitCommanderWalk(actor, image, x, top + 1, width, height)) {
@@ -1388,7 +1389,11 @@ export class WorldView {
       try {
         const canvas = document.createElement('canvas'); canvas.width = rect[2]; canvas.height = rect[3];
         canvas.getContext('2d').drawImage(source.image, ...rect, 0, 0, rect[2], rect[3]);
-        const tinted = renderCustomizationSprite(canvas, customization, { appearance: this.commanderAppearance, direction, inCombat, headRegion, headAxis });
+        const authored = source.userData?.relayAnimationFrame;
+        const tinted = renderCustomizationSprite(canvas, customization, {
+          appearance: this.commanderAppearance, direction, inCombat, headRegion, headAxis,
+          frameId: authored?.id, frameIndex: authored?.index ?? source.userData?.relayWalkIndex,
+        });
         const texture = prepareSpriteTexture(new THREE.CanvasTexture(tinted));
         texture.anisotropy = 4; texture.magFilter = THREE.LinearFilter;
         texture.userData.relayCustomizationSource = source;

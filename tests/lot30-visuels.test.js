@@ -80,7 +80,7 @@ test('the workshop explains pending changes with the original value until the pl
     assert.ok(html.includes('Actuel · ' + before.label));
     const scope = visualChangeScope(field, before.id, after.id);
     assert.ok(scope && html.includes(scope));
-    assert.equal(scope === 'Portrait uniquement', ['face.preset', 'face.eyeColor', 'face.hairStyle'].includes(field));
+    assert.equal(scope === 'Portrait et zones visibles en jeu', section === 'face');
     draft.customization[section][name] = before.id;
     assert.doesNotMatch(render(), /data-visual-change/);
   }

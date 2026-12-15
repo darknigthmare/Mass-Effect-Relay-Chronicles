@@ -200,7 +200,7 @@ async function validateSave() {
 async function battle(id) {
   await page.evaluate((p) => window.__RELAY_TEST__.startBattle(p), id);
   await expeditions.beforeBattle(id);
-  const reply = { 'virmire:encounter-1': 'truce', 'noveria:boss': 'influence', 'citadel-finale:boss': 'refused' }[id];
+  const reply = { 'virmire:encounter-1': 'family', 'noveria:boss': 'influence', 'virmire:boss': 'refused', 'citadel-finale:boss': 'refused' }[id];
   if (reply && (await page.locator('[data-conversation-id^="mission-"]').count())) {
     await page.locator(`[data-reply-id="${reply}"]`).press('Enter');
     await page.locator('[data-reply-id=start]').press('Enter');
@@ -291,6 +291,11 @@ try {
   for (const id of ['kaidan', 'ashley', 'garrus', 'wrex']) await click(`[data-do="crew-select"][data-id="${id}"]`);
   await click('[data-do="crew-confirm"]');
   assert.deepEqual(await page.evaluate(() => window.__RELAY_TEST__.getState().party), ['shepard', 'garrus', 'wrex']);
+  await click('[data-do="squad"]');
+  await click('[data-do="wrex-mission"]');
+  await replies('accept', 'archive', 'heirloom', 'return', 'back');
+  await click('[data-do="close"]');
+  assert.equal(await page.evaluate(() => window.__RELAY_TEST__.getState().wrexMission?.armor), 'returned');
   for (const zone of ['noveria', 'therum', 'virmire', 'feros', 'ilos', 'citadel-finale']) {
     await travel(zone);
     for (const suffix of ['encounter-1', 'encounter-2', 'boss']) {
@@ -306,6 +311,8 @@ try {
   const ending = await page.evaluate(() => structuredClone(window.__RELAY_TEST__.getState()));
   assert.equal(ending.completed.length, 8);
   assert.ok(ending.lost.includes('kaidan'));
+  assert.equal(ending.missionDialogues.wrex, 'family');
+  assert.equal(ending.lost.includes('wrex'), false);
   assert.ok(!ending.party.includes('kaidan'));
   await page.screenshot({ path: new URL('08-ending.png', out).pathname });
   // Reload the real autosave through the title-screen button.

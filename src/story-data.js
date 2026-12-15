@@ -3,6 +3,7 @@
 import { FRONTIER_STORY_CONVERSATIONS } from './frontier-characters.js';
 import { HORIZON_STORY_CONVERSATIONS } from './horizon-characters.js';
 import { clanDebate, familyLetters, medicalFollowup, unitLoss } from './commando-topics.js';
+import { profileMemory, profileCommand } from './profile-reactions.js';
 import { l2Watch, l2Followup } from './kaidan-l2.js';
 
 export const STORY_CONVERSATIONS = {
@@ -28,6 +29,8 @@ export const STORY_CONVERSATIONS = {
       medicalFollowup,
       { id: 'medigel', label: 'Les soins du commando', text: 'Le médi-gel permet de stabiliser et de soigner rapidement les blessures sur le terrain. Gardez une réserve pour les urgences et préparez votre équipement avant le déploiement.' },
       { id: 'commander-history', label: 'Mon dossier de service', text: 'Votre dossier de service accompagne le suivi médical de cette mission.', catalogId: 'CHC-origine-de-shepard' },
+      profileMemory,
+      profileCommand,
       { id: 'virmire-loss', label: 'Les absents après Virmire', text: 'Nous devons prendre soin du commando après cette perte.', gate: 'after-virmire', catalogId: 'CHC-mort-narrative' },
     ],
   },

@@ -18,9 +18,9 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.hyperlink import Hyperlink
 
 ROOT = Path(__file__).resolve().parents[1]
-LOT = 35
-PREVIOUS_REGISTER = 34
-BASE = 'b596a85'
+LOT = 36
+PREVIOUS_REGISTER = 35
+BASE = 'a6bcfd6'
 DATE = datetime(2026, 12, 15)
 MONTHS = ('janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
           'septembre', 'octobre', 'novembre', 'décembre')

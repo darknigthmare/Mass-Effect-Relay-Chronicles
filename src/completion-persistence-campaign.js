@@ -1,3 +1,7 @@
+import { persuasionReport } from './saren-persuasion.js';
+import { asteroidReport } from './asteroid-rescue.js';
+import { wrexMissionReport } from './wrex-mission.js';
+import { taliDataReport } from './tali-data.js';
 import { decodeSave, encodeSave } from './state.js';
 import { ferosColonyReport } from './advance-feros.js';
 import { endgameReport } from './resolve-endgame.js';
@@ -22,6 +26,10 @@ function detailedFerosReport(state) {
 }
 
 const REPORTS = {
+  persuasionReport,
+  asteroidReport,
+  wrexMissionReport,
+  taliDataReport,
   decisionReport,
   ferosReport: detailedFerosReport,
   endgameReport: state => {
