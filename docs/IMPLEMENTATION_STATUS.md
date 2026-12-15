@@ -1,10 +1,12 @@
 # État de livraison
 
-## Bilan consolidé · 14 décembre 2026
+## Bilan consolidé · 15 décembre 2026
 
-Sur les 28 catalogues, **512 critères sur 6 711 sont validés (7,6 %)**. Les **6 199 fiches ouvertes** comprennent **510 P0**, 5 575 P1 et 114 P2. Dans le principal, 245 fiches sont validées, 321 sont au stade du prototype et 819 sont définies.
+Les 28 catalogues comptent **526 critères validés sur 6 711 (7,8 %)**. Les 6 185 fiches ouvertes comprennent **507 P0**, 5 564 P1 et 114 P2. Le catalogue principal réunit 248 fiches validées, 321 prototypes et 816 fiches définies.
 
-Le [lot 31](lot31/README.md) ajoute 43 validations. La campagne propose de nouvelles décisions et les Chroniques comprennent 42 exercices de coordination. Les [comparaisons de taille](lot31/echelle.md) laissent trois contrôles qualité du principal ouverts. Le [bilan consolidé](lot31/avancement.md) et le [classeur](lot31/Progression_Relay_Chronicles.xlsx) mesurent les critères de production. La [méthode](lot31/perimetre.md) précise les limites de cette mesure.
+Le [lot 33](lot33/README.md) ajoute deux traversées en Mako et les décisions du siège de la Citadelle. Les 42 quêtes QST remplissent leurs critères. Avec les 21 rencontres ATB encore au stade du prototype, la catégorie « Quêtes principales » atteint 42/63 (66,7 %). Les [onze validations de continuité](lot33/continuite.md) portent à 58 le nombre de domaines entièrement validés sur 725.
+
+Le [bilan](lot33/avancement.md) et le [classeur](lot33/Progression_Relay_Chronicles.xlsx) détaillent les résultats par domaine. La [méthode](lot33/perimetre.md) précise le périmètre de ces chiffres. Les [comparaisons de taille](lot31/echelle.md) laissent trois contrôles qualité du principal ouverts.
 
 ## Historique du lot Resolve
 

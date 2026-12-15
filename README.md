@@ -4,6 +4,14 @@ Un RPG de fan en français : **personnages en sprites 2D, décors 3D, groupe de 
 
 **Version 0.3.0 : atelier de personnalisation du personnage, de l’armure et des armes.** La campagne ME1 condensée, ses 15 assignations, l’inventaire à neuf emplacements, les animations de Shepard et les Chroniques indépendantes restent présents. Ce dépôt contient le jeu, ses assets, son catalogue de production et son classeur Excel. La reconstitution intégrale de Mass Effect avec fidélité 1:1 reste un objectif de production ; les cartes, dialogues et rencontres actuels sont des adaptations explicitement suivies dans le catalogue.
 
+## Campagne · lot 33
+
+Pilotez le Mako dans le blizzard de **Novéria** et les ruines d’**Ilos**. À la **Citadelle**, trois ordres répartissent les secours entre les blessés et les quais. Pour commencer, activez le premier point d’affrontement de la zone. La partie mémorise les balises et les ordres déjà donnés.
+
+Les **42 quêtes QST sur 42** satisfont leurs critères. Les 21 rencontres ATB de la même catégorie restent au stade du prototype. Onze contrôles de continuité des récits dessinés portent à **58 sur 725** le nombre de domaines entièrement validés. Les 28 catalogues comptent **526 critères validés sur 6 711 (7,8 %)**.
+
+[Parcours et commandes](docs/lot33/README.md) · [Avancement par domaine](docs/lot33/avancement.md) · [Classeur de suivi](docs/lot33/Progression_Relay_Chronicles.xlsx) · [Contrôles et résultats](docs/lot33/qa/verification.json)
+
 ## Archives canoniques et sprites · lot 32
 
 **Armax → Archives canoniques** ouvre les **216 fiches de la saga**, avec recherche, filtres par opus/catégorie/disponibilité, vues alternatives, références et téléchargement du PNG sélectionné. Les **onze nouveaux sprites individuels** couvrent quatre Geths, Henry Lawson, Blood Dragon féminine, Reckoner Knight féminine, les deux Adhis, le M-920 Cain ME2 et le P.A.W.
@@ -12,15 +20,7 @@ Le catalogue réconcilié compte **292 fiches illustrées sur 326**, dont **182 
 
 [Détail et vérifications du lot 32](docs/armax/lot32/README.md) · [Classeur de suivi](docs/armax/lot32/Armax_Canonical_Lot32.xlsx) · [Manifeste des sprites et références](docs/armax/lot32/asset-manifest.json) · [Manques restants](docs/armax/lot32/REMAINING.md)
 
-## Avancement et gameplay · lot 31
-
-Les 28 catalogues comptent **512 critères validés sur 6 711 (7,6 %)**. Les onze catégories Systèmes des récits dessinés et six catégories Connaissances viennent d’atteindre 100 % sur leurs critères actuels. [47 catégories sont complètes](docs/lot31/avancement.md).
-
-- **Campagne** · Mener les [entretiens d’Eden Prime et du camp de Virmire](docs/lot31/commando.md), enquêter aux [laboratoires de Novéria](docs/lot31/mission.md) et organiser [l’extraction et la levée du blocus](docs/lot31/deuil.md).
-- **Chroniques** · Choisir **Coordination ATB** pour essayer [42 exercices](docs/lot31/coordination.md). Dans **Library Edition**, comparer [onze repères supplémentaires](docs/lot31/reperes.md).
-- **Catalogue de production → En route vers 100 %** classe les catégories ouvertes. **Journal → Progression** suit les quêtes et les objectifs de votre partie.
-
-[Bilan détaillé](docs/lot31/avancement.md) · [Classeur filtrable](docs/lot31/Progression_Relay_Chronicles.xlsx) · [Guides et vérifications](docs/lot31/README.md) · [Lot précédent](docs/lot30/README.md)
+[Lot 31 · Entretiens du commando, enquête à Novéria et exercices de coordination](docs/lot31/README.md)
 
 ## Historique de la vérification des P0
 
