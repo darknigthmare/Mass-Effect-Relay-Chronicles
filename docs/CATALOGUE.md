@@ -2,11 +2,11 @@
 
 ## Bilan consolidé · 15 décembre 2026
 
-Les 28 catalogues comptent **526 critères validés sur 6 711 (7,8 %)**. Les 6 185 fiches ouvertes comprennent **507 P0**, 5 564 P1 et 114 P2. Le catalogue principal réunit 248 fiches validées, 321 prototypes et 816 fiches définies.
+Les 28 catalogues comptent **547 critères validés sur 6 711 (8,2 %)**. Les 6 164 fiches ouvertes comprennent **486 P0**, 5 564 P1 et 114 P2. Le catalogue principal réunit 269 fiches validées, 300 prototypes et 816 fiches définies.
 
-Le [lot 33](lot33/README.md) ajoute deux traversées en Mako et les décisions du siège de la Citadelle. Les 42 quêtes QST remplissent leurs critères. Avec les 21 rencontres ATB encore au stade du prototype, la catégorie « Quêtes principales » atteint 42/63 (66,7 %). Les [onze validations de continuité](lot33/continuite.md) portent à 58 le nombre de domaines entièrement validés sur 725.
+Le [lot 34](lot34/README.md) complète les **63 fiches de la catégorie Quêtes principales**. Les 21 rencontres ATB rejoignent les 42 quêtes validées au [lot 33](lot33/README.md). Les [contrôles en jeu](lot34/rencontres.md) couvrent les compositions, les ordres ennemis, les deux issues et le retour à l’exploration. Le mode de calcul suit les critères de cette adaptation condensée. Les statuts graphiques sont conservés.
 
-Le [bilan](lot33/avancement.md) et le [classeur](lot33/Progression_Relay_Chronicles.xlsx) détaillent les résultats par domaine. La [méthode](lot33/perimetre.md) précise le périmètre de ces chiffres. Les [comparaisons de taille](lot31/echelle.md) laissent trois contrôles qualité du principal ouverts.
+Le [bilan](lot34/avancement.md) et le [classeur](lot34/Progression_Relay_Chronicles.xlsx) détaillent les **59 domaines entièrement validés sur 725**. La [méthode](lot34/perimetre.md) précise le périmètre des contrôles. Les [comparaisons artistiques](lot31/echelle.md) et les [éditions reliées](lot34/editions.md) ont encore respectivement trois et deux critères qualité ouverts.
 
 ## Historique du catalogue principal
 

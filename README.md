@@ -4,13 +4,15 @@ Un RPG de fan en français : **personnages en sprites 2D, décors 3D, groupe de 
 
 **Version 0.3.0 : atelier de personnalisation du personnage, de l’armure et des armes.** La campagne ME1 condensée, ses 15 assignations, l’inventaire à neuf emplacements, les animations de Shepard et les Chroniques indépendantes restent présents. Ce dépôt contient le jeu, ses assets, son catalogue de production et son classeur Excel. La reconstitution intégrale de Mass Effect avec fidélité 1:1 reste un objectif de production ; les cartes, dialogues et rencontres actuels sont des adaptations explicitement suivies dans le catalogue.
 
-## Campagne · lot 33
+## Les 21 rencontres de campagne · lot 34
 
-Pilotez le Mako dans le blizzard de **Novéria** et les ruines d’**Ilos**. À la **Citadelle**, trois ordres répartissent les secours entre les blessés et les quais. Pour commencer, activez le premier point d’affrontement de la zone. La partie mémorise les balises et les ordres déjà donnés.
+Le bandeau de combat affiche le nom du contact, le temps écoulé et le dernier événement. Le cadrage garde le commando et les adversaires au-dessus des commandes. Le déploiement et la fin de la rencontre peuvent être interrompus avec **Échap** ou passés avec **Espace**. Le bilan détaille les ordres donnés et les points de vie de chaque équipier.
 
-Les **42 quêtes QST sur 42** satisfont leurs critères. Les 21 rencontres ATB de la même catégorie restent au stade du prototype. Onze contrôles de continuité des récits dessinés portent à **58 sur 725** le nombre de domaines entièrement validés. Les 28 catalogues comptent **526 critères validés sur 6 711 (7,8 %)**.
+Les **63 fiches de la catégorie Quêtes principales** sont validées, dont les 42 quêtes du lot précédent et les 21 rencontres ATB. Les contrôles du lot 34 couvrent les deux issues de chaque confrontation dans cette campagne condensée. Au total, **59 domaines sur 725** sont entièrement validés et **547 critères sur 6 711 (8,2 %)** sont remplis.
 
-[Parcours et commandes](docs/lot33/README.md) · [Avancement par domaine](docs/lot33/avancement.md) · [Classeur de suivi](docs/lot33/Progression_Relay_Chronicles.xlsx) · [Contrôles et résultats](docs/lot33/qa/verification.json)
+[Guide du combat](docs/lot34/README.md) · [Les 21 scènes](docs/lot34/qa/arenes/planche.jpg) · [Avancement](docs/lot34/avancement.md) · [Classeur de suivi](docs/lot34/Progression_Relay_Chronicles.xlsx) · [Rapport des tests](docs/lot34/qa/verification.json)
+
+Le [lot 33](docs/lot33/README.md) ajoute la conduite en Mako sur Novéria et Ilos ainsi que les trois décisions orbitales à la Citadelle. Les balises et les ordres déjà donnés sont conservés à la reprise.
 
 ## Archives canoniques et sprites · lot 32
 
