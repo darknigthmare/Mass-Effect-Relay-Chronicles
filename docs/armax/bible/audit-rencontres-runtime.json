@@ -1,0 +1,1693 @@
+{
+  "sourceCommit": "7507ab68f00c9dd939f90bc055a54168d7203a18",
+  "policy": "Static runtime data inspection only; no tests executed",
+  "stats": {
+    "bosses": 20,
+    "enemies": 20,
+    "phases": 80,
+    "fullDesign": 0,
+    "finisherCompatible": 0
+  },
+  "entries": [
+    {
+      "id": "nacre_boss_01",
+      "name": "Odran Kell",
+      "species": "Humain",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_01_phase_1",
+            "name": "Contrôle de passage",
+            "threshold": 100,
+            "action": "melee",
+            "actionName": "Frappe engagée",
+            "warning": 30,
+            "recovery": 30,
+            "counterplay": "Reculer hors de portée pendant l’annonce, puis punir la récupération."
+          },
+          {
+            "id": "nacre_boss_01_phase_2",
+            "name": "File prioritaire",
+            "threshold": 66,
+            "action": "zone",
+            "actionName": "Zone verrouillée",
+            "warning": 48,
+            "recovery": 36,
+            "counterplay": "Sortir de la zone verrouillée au début de l’annonce, ou sauter son activation."
+          },
+          {
+            "id": "nacre_boss_01_phase_3",
+            "name": "Mainlevée forcée",
+            "threshold": 33,
+            "action": "charge",
+            "actionName": "Percée physique",
+            "warning": 36,
+            "recovery": 42,
+            "counterplay": "Sauter la percée physique ou la bloquer, puis punir le freinage."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_01"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_01.png"
+    },
+    {
+      "id": "nacre_boss_02",
+      "name": "Terea Soth",
+      "species": "Asari",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_02_phase_1",
+            "name": "Objet sous scellé",
+            "threshold": 100,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 42,
+            "recovery": 30,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          },
+          {
+            "id": "nacre_boss_02_phase_2",
+            "name": "Zone réservée",
+            "threshold": 66,
+            "action": "pulse",
+            "actionName": "Impulsion locale",
+            "warning": 48,
+            "recovery": 36,
+            "counterplay": "Sortir du rayon local annoncé, ou tenir la garde."
+          },
+          {
+            "id": "nacre_boss_02_phase_3",
+            "name": "Rupture du mandat",
+            "threshold": 33,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 36,
+            "recovery": 48,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_02"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_02.png"
+    },
+    {
+      "id": "nacre_boss_03",
+      "name": "Halek Orr",
+      "species": "Galarien",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_03_phase_1",
+            "name": "Contrôle croisé",
+            "threshold": 100,
+            "action": "trap",
+            "actionName": "Balise de proximité",
+            "warning": 48,
+            "recovery": 30,
+            "counterplay": "Sauter la mine ou s’en éloigner ; une seule mine active par adversaire."
+          },
+          {
+            "id": "nacre_boss_03_phase_2",
+            "name": "Nouvelle expertise",
+            "threshold": 66,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 42,
+            "recovery": 36,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          },
+          {
+            "id": "nacre_boss_03_phase_3",
+            "name": "Facture finale",
+            "threshold": 33,
+            "action": "zone",
+            "actionName": "Zone verrouillée",
+            "warning": 54,
+            "recovery": 48,
+            "counterplay": "Sortir de la zone verrouillée au début de l’annonce, ou sauter son activation."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_03"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_03.png"
+    },
+    {
+      "id": "nacre_boss_04",
+      "name": "Karrh Bhekt",
+      "species": "Batarien",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_04_phase_1",
+            "name": "Saisie conservatoire",
+            "threshold": 100,
+            "action": "melee",
+            "actionName": "Frappe engagée",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Reculer hors de portée pendant l’annonce, puis punir la récupération."
+          },
+          {
+            "id": "nacre_boss_04_phase_2",
+            "name": "Pièce manquante",
+            "threshold": 66,
+            "action": "zone",
+            "actionName": "Zone verrouillée",
+            "warning": 48,
+            "recovery": 42,
+            "counterplay": "Sortir de la zone verrouillée au début de l’annonce, ou sauter son activation."
+          },
+          {
+            "id": "nacre_boss_04_phase_3",
+            "name": "Sous réserve",
+            "threshold": 33,
+            "action": "throw",
+            "actionName": "Prise annoncée",
+            "warning": 36,
+            "recovery": 48,
+            "counterplay": "Sauter avant la prise ou appuyer sur Prise dans les dix frames de déprojection."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_04"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_04.png"
+    },
+    {
+      "id": "nacre_boss_05",
+      "name": "Karnak Vohl",
+      "species": "Krogan",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_05_phase_1",
+            "name": "Prise de poste",
+            "threshold": 100,
+            "action": "charge",
+            "actionName": "Percée physique",
+            "warning": 36,
+            "recovery": 42,
+            "counterplay": "Sauter la percée physique ou la bloquer, puis punir le freinage."
+          },
+          {
+            "id": "nacre_boss_05_phase_2",
+            "name": "Charge hors norme",
+            "threshold": 66,
+            "action": "sweep",
+            "actionName": "Balayage bas",
+            "warning": 54,
+            "recovery": 42,
+            "counterplay": "Sauter le balayage bas ou tenir la garde basse."
+          },
+          {
+            "id": "nacre_boss_05_phase_3",
+            "name": "Dette de force",
+            "threshold": 33,
+            "action": "melee",
+            "actionName": "Frappe engagée",
+            "warning": 30,
+            "recovery": 54,
+            "counterplay": "Reculer hors de portée pendant l’annonce, puis punir la récupération."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_05"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_05.png"
+    },
+    {
+      "id": "nacre_boss_06",
+      "name": "Theral Oss",
+      "species": "Turien",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_06_phase_1",
+            "name": "Clause de distance",
+            "threshold": 100,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 42,
+            "recovery": 36,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          },
+          {
+            "id": "nacre_boss_06_phase_2",
+            "name": "Champ réservé",
+            "threshold": 66,
+            "action": "trap",
+            "actionName": "Balise de proximité",
+            "warning": 48,
+            "recovery": 42,
+            "counterplay": "Sauter la mine ou s’en éloigner ; une seule mine active par adversaire."
+          },
+          {
+            "id": "nacre_boss_06_phase_3",
+            "name": "Dernier avertissement",
+            "threshold": 33,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 30,
+            "recovery": 48,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_06"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_06.png"
+    },
+    {
+      "id": "nacre_boss_07",
+      "name": "Tuteur-6",
+      "species": "Méca de manutention original",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": true,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_07_phase_1",
+            "name": "Arrêt de quai",
+            "threshold": 100,
+            "action": "melee",
+            "actionName": "Frappe engagée",
+            "warning": 42,
+            "recovery": 36,
+            "counterplay": "Reculer hors de portée pendant l’annonce, puis punir la récupération."
+          },
+          {
+            "id": "nacre_boss_07_phase_2",
+            "name": "Réaffectation",
+            "threshold": 66,
+            "action": "zone",
+            "actionName": "Zone verrouillée",
+            "warning": 54,
+            "recovery": 42,
+            "counterplay": "Sortir de la zone verrouillée au début de l’annonce, ou sauter son activation."
+          },
+          {
+            "id": "nacre_boss_07_phase_3",
+            "name": "Mode manuel",
+            "threshold": 33,
+            "action": "sweep",
+            "actionName": "Balayage bas",
+            "warning": 36,
+            "recovery": 54,
+            "counterplay": "Sauter le balayage bas ou tenir la garde basse."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_07"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_07.png"
+    },
+    {
+      "id": "nacre_boss_08",
+      "name": "Neven Saal",
+      "species": "Drell",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_08_phase_1",
+            "name": "Déposition",
+            "threshold": 100,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 36,
+            "recovery": 36,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          },
+          {
+            "id": "nacre_boss_08_phase_2",
+            "name": "Témoin contradictoire",
+            "threshold": 66,
+            "action": "trap",
+            "actionName": "Balise de proximité",
+            "warning": 42,
+            "recovery": 42,
+            "counterplay": "Sauter la mine ou s’en éloigner ; une seule mine active par adversaire."
+          },
+          {
+            "id": "nacre_boss_08_phase_3",
+            "name": "Hors procès-verbal",
+            "threshold": 33,
+            "action": "charge",
+            "actionName": "Percée physique",
+            "warning": 24,
+            "recovery": 48,
+            "counterplay": "Sauter la percée physique ou la bloquer, puis punir le freinage."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_08"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_08.png"
+    },
+    {
+      "id": "nacre_boss_09",
+      "name": "Talin Rorr",
+      "species": "Volus",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_09_phase_1",
+            "name": "Provision",
+            "threshold": 100,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 48,
+            "recovery": 36,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          },
+          {
+            "id": "nacre_boss_09_phase_2",
+            "name": "Intérêts composés",
+            "threshold": 66,
+            "action": "shield",
+            "actionName": "Réserve de protection",
+            "warning": 42,
+            "recovery": 42,
+            "counterplay": "Interrompre la recharge annoncée ; deux réserves plafonnées, sans soin de vie."
+          },
+          {
+            "id": "nacre_boss_09_phase_3",
+            "name": "Solde négatif",
+            "threshold": 33,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 36,
+            "recovery": 54,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_09"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_09.png"
+    },
+    {
+      "id": "nacre_boss_10",
+      "name": "Barud",
+      "species": "Elcor",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_10_phase_1",
+            "name": "Avec fermeté : accès fermé",
+            "threshold": 100,
+            "action": "charge",
+            "actionName": "Percée physique",
+            "warning": 54,
+            "recovery": 42,
+            "counterplay": "Sauter la percée physique ou la bloquer, puis punir le freinage."
+          },
+          {
+            "id": "nacre_boss_10_phase_2",
+            "name": "Avec doute : ordre maintenu",
+            "threshold": 66,
+            "action": "melee",
+            "actionName": "Frappe engagée",
+            "warning": 60,
+            "recovery": 48,
+            "counterplay": "Reculer hors de portée pendant l’annonce, puis punir la récupération."
+          },
+          {
+            "id": "nacre_boss_10_phase_3",
+            "name": "Avec résolution : vérification",
+            "threshold": 33,
+            "action": "zone",
+            "actionName": "Zone verrouillée",
+            "warning": 48,
+            "recovery": 60,
+            "counterplay": "Sortir de la zone verrouillée au début de l’annonce, ou sauter son activation."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_10"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_10.png"
+    },
+    {
+      "id": "nacre_boss_11",
+      "name": "Foreuse M4 — Espace clos",
+      "species": "Machine minière originale",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": true,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_11_phase_1",
+            "name": "Avance de taille",
+            "threshold": 100,
+            "action": "sweep",
+            "actionName": "Balayage bas",
+            "warning": 60,
+            "recovery": 48,
+            "counterplay": "Sauter le balayage bas ou tenir la garde basse."
+          },
+          {
+            "id": "nacre_boss_11_phase_2",
+            "name": "Débourrage",
+            "threshold": 66,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 54,
+            "recovery": 48,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          },
+          {
+            "id": "nacre_boss_11_phase_3",
+            "name": "Coupure de sécurité",
+            "threshold": 33,
+            "action": "melee",
+            "actionName": "Frappe engagée",
+            "warning": 48,
+            "recovery": 60,
+            "counterplay": "Reculer hors de portée pendant l’annonce, puis punir la récupération."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_11"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_11.png"
+    },
+    {
+      "id": "nacre_boss_12",
+      "name": "Grue GM-9 — Dernière prise",
+      "species": "Grue de déconstruction originale",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": true,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_12_phase_1",
+            "name": "Descente de pince",
+            "threshold": 100,
+            "action": "zone",
+            "actionName": "Zone verrouillée",
+            "warning": 60,
+            "recovery": 48,
+            "counterplay": "Sortir de la zone verrouillée au début de l’annonce, ou sauter son activation."
+          },
+          {
+            "id": "nacre_boss_12_phase_2",
+            "name": "Balancement",
+            "threshold": 66,
+            "action": "sweep",
+            "actionName": "Balayage bas",
+            "warning": 66,
+            "recovery": 54,
+            "counterplay": "Sauter le balayage bas ou tenir la garde basse."
+          },
+          {
+            "id": "nacre_boss_12_phase_3",
+            "name": "Charge libérée",
+            "threshold": 33,
+            "action": "zone",
+            "actionName": "Zone verrouillée",
+            "warning": 42,
+            "recovery": 66,
+            "counterplay": "Sortir de la zone verrouillée au début de l’annonce, ou sauter son activation."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_12"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_12.png"
+    },
+    {
+      "id": "nacre_boss_13",
+      "name": "Myra Nenn",
+      "species": "Humaine",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_13_phase_1",
+            "name": "Perte déclarée",
+            "threshold": 100,
+            "action": "trap",
+            "actionName": "Balise de proximité",
+            "warning": 54,
+            "recovery": 36,
+            "counterplay": "Sauter la mine ou s’en éloigner ; une seule mine active par adversaire."
+          },
+          {
+            "id": "nacre_boss_13_phase_2",
+            "name": "Plan de secours",
+            "threshold": 66,
+            "action": "zone",
+            "actionName": "Zone verrouillée",
+            "warning": 48,
+            "recovery": 42,
+            "counterplay": "Sortir de la zone verrouillée au début de l’annonce, ou sauter son activation."
+          },
+          {
+            "id": "nacre_boss_13_phase_3",
+            "name": "Pertes non couvertes",
+            "threshold": 33,
+            "action": "sweep",
+            "actionName": "Balayage bas",
+            "warning": 36,
+            "recovery": 54,
+            "counterplay": "Sauter le balayage bas ou tenir la garde basse."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_13"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_13.png"
+    },
+    {
+      "id": "nacre_boss_14",
+      "name": "Cercle des verrous",
+      "species": "Système VI original de sûreté",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": true,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_14_phase_1",
+            "name": "Accès classé",
+            "threshold": 100,
+            "action": "zone",
+            "actionName": "Zone verrouillée",
+            "warning": 54,
+            "recovery": 42,
+            "counterplay": "Sortir de la zone verrouillée au début de l’annonce, ou sauter son activation."
+          },
+          {
+            "id": "nacre_boss_14_phase_2",
+            "name": "Chaîne de garde",
+            "threshold": 66,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 60,
+            "recovery": 48,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          },
+          {
+            "id": "nacre_boss_14_phase_3",
+            "name": "Autorisation manuelle",
+            "threshold": 33,
+            "action": "sweep",
+            "actionName": "Balayage bas",
+            "warning": 42,
+            "recovery": 60,
+            "counterplay": "Sauter le balayage bas ou tenir la garde basse."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_14"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_14.png"
+    },
+    {
+      "id": "nacre_boss_15",
+      "name": "Murène-2",
+      "species": "Robot d'inspection original",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": true,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_15_phase_1",
+            "name": "Inspection",
+            "threshold": 100,
+            "action": "melee",
+            "actionName": "Frappe engagée",
+            "warning": 48,
+            "recovery": 42,
+            "counterplay": "Reculer hors de portée pendant l’annonce, puis punir la récupération."
+          },
+          {
+            "id": "nacre_boss_15_phase_2",
+            "name": "Tronçonnage",
+            "threshold": 66,
+            "action": "sweep",
+            "actionName": "Balayage bas",
+            "warning": 54,
+            "recovery": 48,
+            "counterplay": "Sauter le balayage bas ou tenir la garde basse."
+          },
+          {
+            "id": "nacre_boss_15_phase_3",
+            "name": "Retour au rail",
+            "threshold": 33,
+            "action": "pulse",
+            "actionName": "Impulsion locale",
+            "warning": 42,
+            "recovery": 60,
+            "counterplay": "Sortir du rayon local annoncé, ou tenir la garde."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_15"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_15.png"
+    },
+    {
+      "id": "nacre_boss_16",
+      "name": "Severa Dhal",
+      "species": "Asari",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_16_phase_1",
+            "name": "Bien retenu",
+            "threshold": 100,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 36,
+            "recovery": 36,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          },
+          {
+            "id": "nacre_boss_16_phase_2",
+            "name": "Droit d'usage",
+            "threshold": 66,
+            "action": "zone",
+            "actionName": "Zone verrouillée",
+            "warning": 54,
+            "recovery": 42,
+            "counterplay": "Sortir de la zone verrouillée au début de l’annonce, ou sauter son activation."
+          },
+          {
+            "id": "nacre_boss_16_phase_3",
+            "name": "Résiliation",
+            "threshold": 33,
+            "action": "pulse",
+            "actionName": "Impulsion locale",
+            "warning": 42,
+            "recovery": 54,
+            "counterplay": "Sortir du rayon local annoncé, ou tenir la garde."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_16"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_16.png"
+    },
+    {
+      "id": "nacre_boss_17",
+      "name": "Iven Marr",
+      "species": "Humain",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_17_phase_1",
+            "name": "Circuit fermé",
+            "threshold": 100,
+            "action": "zone",
+            "actionName": "Zone verrouillée",
+            "warning": 42,
+            "recovery": 36,
+            "counterplay": "Sortir de la zone verrouillée au début de l’annonce, ou sauter son activation."
+          },
+          {
+            "id": "nacre_boss_17_phase_2",
+            "name": "Dérivation",
+            "threshold": 66,
+            "action": "sweep",
+            "actionName": "Balayage bas",
+            "warning": 54,
+            "recovery": 42,
+            "counterplay": "Sauter le balayage bas ou tenir la garde basse."
+          },
+          {
+            "id": "nacre_boss_17_phase_3",
+            "name": "Rupture de charge",
+            "threshold": 33,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 30,
+            "recovery": 54,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_17"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_17.png"
+    },
+    {
+      "id": "nacre_boss_18",
+      "name": "Raddak Norek",
+      "species": "Batarien",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_18_phase_1",
+            "name": "Canal privé",
+            "threshold": 100,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 36,
+            "recovery": 36,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          },
+          {
+            "id": "nacre_boss_18_phase_2",
+            "name": "Embargo local",
+            "threshold": 66,
+            "action": "trap",
+            "actionName": "Balise de proximité",
+            "warning": 48,
+            "recovery": 42,
+            "counterplay": "Sauter la mine ou s’en éloigner ; une seule mine active par adversaire."
+          },
+          {
+            "id": "nacre_boss_18_phase_3",
+            "name": "Dernière fréquence",
+            "threshold": 33,
+            "action": "pulse",
+            "actionName": "Impulsion locale",
+            "warning": 54,
+            "recovery": 60,
+            "counterplay": "Sortir du rayon local annoncé, ou tenir la garde."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_18"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_18.png"
+    },
+    {
+      "id": "nacre_boss_19",
+      "name": "Veshan Prax",
+      "species": "Turien",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_19_phase_1",
+            "name": "Lecture seule",
+            "threshold": 100,
+            "action": "melee",
+            "actionName": "Frappe engagée",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Reculer hors de portée pendant l’annonce, puis punir la récupération."
+          },
+          {
+            "id": "nacre_boss_19_phase_2",
+            "name": "Purge signée",
+            "threshold": 66,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 60,
+            "recovery": 48,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          },
+          {
+            "id": "nacre_boss_19_phase_3",
+            "name": "Autorité révoquée",
+            "threshold": 33,
+            "action": "throw",
+            "actionName": "Prise annoncée",
+            "warning": 36,
+            "recovery": 54,
+            "counterplay": "Sauter avant la prise ou appuyer sur Prise dans les dix frames de déprojection."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_19"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_19.png"
+    },
+    {
+      "id": "nacre_boss_20",
+      "name": "Elyne Korda",
+      "species": "Humaine",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "boss",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_boss_20_phase_1",
+            "name": "Priorité contractuelle",
+            "threshold": 100,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 60,
+            "recovery": 48,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          },
+          {
+            "id": "nacre_boss_20_phase_2",
+            "name": "Abandon d'actifs",
+            "threshold": 66,
+            "action": "zone",
+            "actionName": "Zone verrouillée",
+            "warning": 66,
+            "recovery": 54,
+            "counterplay": "Sortir de la zone verrouillée au début de l’annonce, ou sauter son activation."
+          },
+          {
+            "id": "nacre_boss_20_phase_3",
+            "name": "Mainlevée",
+            "threshold": 33,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 36,
+            "recovery": 66,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_20"
+      ],
+      "sprite": "assets/armax/lot22/originals/bosses/nacre_boss_20.png"
+    },
+    {
+      "id": "nacre_enemy_01",
+      "name": "Porte-scellés",
+      "species": "Humain",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_01_routine",
+            "name": "Garde de contrôle",
+            "threshold": 100,
+            "action": "melee",
+            "actionName": "Frappe engagée",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Reculer hors de portée pendant l’annonce, puis punir la récupération."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_01",
+        "nacre_stage_02",
+        "nacre_stage_20"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_01.png"
+    },
+    {
+      "id": "nacre_enemy_02",
+      "name": "Sentinelle de quai",
+      "species": "Turien",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_02_routine",
+            "name": "Contrôle de ligne",
+            "threshold": 100,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_01",
+        "nacre_stage_06",
+        "nacre_stage_18"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_02.png"
+    },
+    {
+      "id": "nacre_enemy_03",
+      "name": "Percepteur d'abordage",
+      "species": "Batarien",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_03_routine",
+            "name": "Briseur rapproché",
+            "threshold": 100,
+            "action": "throw",
+            "actionName": "Prise annoncée",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Sauter avant la prise ou appuyer sur Prise dans les dix frames de déprojection."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_04",
+        "nacre_stage_16"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_03.png"
+    },
+    {
+      "id": "nacre_enemy_04",
+      "name": "Veilleuse biotique",
+      "species": "Asari",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_04_routine",
+            "name": "Contrôle de zone",
+            "threshold": 100,
+            "action": "zone",
+            "actionName": "Zone verrouillée",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Sortir de la zone verrouillée au début de l’annonce, ou sauter son activation."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_02",
+        "nacre_stage_13"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_04.png"
+    },
+    {
+      "id": "nacre_enemy_05",
+      "name": "Sapeur de facturation",
+      "species": "Galarien",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_05_routine",
+            "name": "Pièges de proximité",
+            "threshold": 100,
+            "action": "trap",
+            "actionName": "Balise de proximité",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Sauter la mine ou s’en éloigner ; une seule mine active par adversaire."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_03",
+        "nacre_stage_13",
+        "nacre_stage_17"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_05.png"
+    },
+    {
+      "id": "nacre_enemy_06",
+      "name": "Récupérateur de dette",
+      "species": "Krogan",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_06_routine",
+            "name": "Pression lourde",
+            "threshold": 100,
+            "action": "charge",
+            "actionName": "Percée physique",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Sauter la percée physique ou la bloquer, puis punir le freinage."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_05",
+        "nacre_stage_10",
+        "nacre_stage_11"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_06.png"
+    },
+    {
+      "id": "nacre_enemy_07",
+      "name": "Baliseur discret",
+      "species": "Drell",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_07_routine",
+            "name": "Attaque de flanc",
+            "threshold": 100,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_08",
+        "nacre_stage_18"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_07.png"
+    },
+    {
+      "id": "nacre_enemy_08",
+      "name": "Garant mobile",
+      "species": "Volus",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_08_routine",
+            "name": "Soutien de protection",
+            "threshold": 100,
+            "action": "shield",
+            "actionName": "Réserve de protection",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Interrompre la recharge annoncée ; deux réserves plafonnées, sans soin de vie."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_02",
+        "nacre_stage_06",
+        "nacre_stage_09",
+        "nacre_stage_16"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_08.png"
+    },
+    {
+      "id": "nacre_enemy_09",
+      "name": "Éclaireuse à faux signal",
+      "species": "Humaine",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_09_routine",
+            "name": "Embuscade technologique",
+            "threshold": 100,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_06",
+        "nacre_stage_08",
+        "nacre_stage_19"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_09.png"
+    },
+    {
+      "id": "nacre_enemy_10",
+      "name": "Chalumiste sous contrat",
+      "species": "Vorcha",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_10_routine",
+            "name": "Pression à courte portée",
+            "threshold": 100,
+            "action": "sweep",
+            "actionName": "Balayage bas",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Sauter le balayage bas ou tenir la garde basse."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_12",
+        "nacre_stage_13",
+        "nacre_stage_17"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_10.png"
+    },
+    {
+      "id": "nacre_enemy_11",
+      "name": "Porte-charge blindé",
+      "species": "Elcor",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_11_routine",
+            "name": "Mur mobile",
+            "threshold": 100,
+            "action": "charge",
+            "actionName": "Percée physique",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Sauter la percée physique ou la bloquer, puis punir le freinage."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_10",
+        "nacre_stage_20"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_11.png"
+    },
+    {
+      "id": "nacre_enemy_12",
+      "name": "Inspecteur des interfaces",
+      "species": "Quarien",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_12_routine",
+            "name": "Sabotage ciblé",
+            "threshold": 100,
+            "action": "trap",
+            "actionName": "Balise de proximité",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Sauter la mine ou s’en éloigner ; une seule mine active par adversaire."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_03",
+        "nacre_stage_09",
+        "nacre_stage_16"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_12.png"
+    },
+    {
+      "id": "nacre_enemy_13",
+      "name": "Limier de cale",
+      "species": "Méca quadrupède original",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_13_routine",
+            "name": "Poursuite basse",
+            "threshold": 100,
+            "action": "charge",
+            "actionName": "Percée physique",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Sauter la percée physique ou la bloquer, puis punir le freinage."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_01",
+        "nacre_stage_07",
+        "nacre_stage_12"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_13.png"
+    },
+    {
+      "id": "nacre_enemy_14",
+      "name": "Agent de clôture",
+      "species": "Méca léger original",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_14_routine",
+            "name": "Garde programmable",
+            "threshold": 100,
+            "action": "melee",
+            "actionName": "Frappe engagée",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Reculer hors de portée pendant l’annonce, puis punir la récupération."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_04",
+        "nacre_stage_14",
+        "nacre_stage_19"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_14.png"
+    },
+    {
+      "id": "nacre_enemy_15",
+      "name": "Sonde de marquage",
+      "species": "Drone original",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_15_routine",
+            "name": "Désignation de cible",
+            "threshold": 100,
+            "action": "zone",
+            "actionName": "Zone verrouillée",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Sortir de la zone verrouillée au début de l’annonce, ou sauter son activation."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_03",
+        "nacre_stage_08",
+        "nacre_stage_14",
+        "nacre_stage_18"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_15.png"
+    },
+    {
+      "id": "nacre_enemy_16",
+      "name": "Mule magnétique",
+      "species": "Plateforme cargo originale",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_16_routine",
+            "name": "Contrôle par obstacle",
+            "threshold": 100,
+            "action": "charge",
+            "actionName": "Percée physique",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Sauter la percée physique ou la bloquer, puis punir le freinage."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_05",
+        "nacre_stage_07",
+        "nacre_stage_10",
+        "nacre_stage_11"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_16.png"
+    },
+    {
+      "id": "nacre_enemy_17",
+      "name": "Nacelle de brouillage",
+      "species": "Appareil fixe original",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": true,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_17_routine",
+            "name": "Dénégation de soutien",
+            "threshold": 100,
+            "action": "pulse",
+            "actionName": "Impulsion locale",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Sortir du rayon local annoncé, ou tenir la garde."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_09",
+        "nacre_stage_15",
+        "nacre_stage_17"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_17.png"
+    },
+    {
+      "id": "nacre_enemy_18",
+      "name": "Araignée soudeuse",
+      "species": "Robot de service original",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_18_routine",
+            "name": "Danger de sol",
+            "threshold": 100,
+            "action": "sweep",
+            "actionName": "Balayage bas",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Sauter le balayage bas ou tenir la garde basse."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_05",
+        "nacre_stage_11",
+        "nacre_stage_12",
+        "nacre_stage_15"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_18.png"
+    },
+    {
+      "id": "nacre_enemy_19",
+      "name": "Tourelle à collerette",
+      "species": "Tourelle originale",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": true,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_19_routine",
+            "name": "Pression angulaire",
+            "threshold": 100,
+            "action": "projectile",
+            "actionName": "Tir annoncé",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Garder debout ou sauter la ligne de tir ; avancer pendant la récupération."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_04",
+        "nacre_stage_14",
+        "nacre_stage_19"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_19.png"
+    },
+    {
+      "id": "nacre_enemy_20",
+      "name": "Sonde de poursuite",
+      "species": "Microdrone original",
+      "status": "Prototype condensé",
+      "animationStatus": "pose_fixe",
+      "fullKitImplemented": false,
+      "finisherCompatible": false,
+      "encounter": {
+        "kind": "enemy",
+        "stationary": false,
+        "fullDesignImplemented": false,
+        "implementationScope": "Actions simples annoncées. Auxiliaires, pièces destructibles, couverts et interactions de décor restent à produire.",
+        "phases": [
+          {
+            "id": "nacre_enemy_20_routine",
+            "name": "Harcèlement mesuré",
+            "threshold": 100,
+            "action": "pulse",
+            "actionName": "Impulsion locale",
+            "warning": 30,
+            "recovery": 36,
+            "counterplay": "Sortir du rayon local annoncé, ou tenir la garde."
+          }
+        ]
+      },
+      "stageIds": [
+        "nacre_stage_07",
+        "nacre_stage_15",
+        "nacre_stage_20"
+      ],
+      "sprite": "assets/armax/lot22/originals/enemies/nacre_enemy_20.png"
+    }
+  ]
+}
