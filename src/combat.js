@@ -15,10 +15,12 @@ import { tacticalEnabled, initializeTacticalBattle, getTacticalState, getTactica
 import { createBossPhasePlan, advanceBossPhases, bossDamageBlocked, getBossTargetReason, bossActorCanAct } from './boss-phases.js';
 import { CAMPAIGN_TALENT_ACTIONS, campaignTalentActionAllowed, campaignTalentActionDescription,
   campaignTalentDamageMultiplier, applyCampaignTalentAction } from './campaign-talents.js';
-import { SIGNATURE_ACTIONS, signatureActionAllowed, planSignatureAction, planSignatureArmorBreak,
+import { SIGNATURE_ACTIONS, signatureActionAllowed, planSignatureAction, planSignatureArmorBreak, signatureATBTime,
   signatureTargetable, signatureDamageMultiplier, signatureIncomingDamageMultiplier, signatureOffensiveAction } from './completion-chronicles-powers.js';
 import { chroniclePositionsEnabled, planChronicleMove, chronicleChargeTargetCheck, commitChronicleDisplacement,
-  CHRONICLE_CHARGE_RANGE } from './continuation-chronicles-positions.js';
+  CHRONICLE_CHARGE_RANGE, SINGULARITY_RANGE, SINGULARITY_RADIUS, singularityTargetCheck, inSingularityField,
+  commitSingularityField, refreshSingularityField } from './continuation-chronicles-positions.js';
+import { bioticTrialActionAllowed, hasBioticTrial } from './chronicle-biotic-trials.js';
 
 export { getTacticalState, getTacticalPosition, getTacticalCoverState } from './tactical-positions.js';
 export { getBossPhaseView } from './boss-phases.js';
@@ -79,8 +81,9 @@ const BASE_ACTIONS = ['shoot', 'burst', 'cover', 'reposition'];
 const PRIMARY_ACTIONS = new Set(['shoot', 'burst', 'reload', 'strike', 'acid', 'cover', 'reposition', 'advance', 'withdraw']);
 const WEAPON_ACTIONS = new Set(['shoot', 'burst', 'signature']);
 const BIOTIC_ACTIONS = new Set(['throw', 'lift', 'warp', 'singularity', 'barrier', 'stasis', 'pull', 'reave', 'shockwave', 'slam', 'dominate', 'bioticCharge', 'nova']);
-const TECH_ACTIONS = new Set(['overload', 'sabotage', 'hack', 'incinerate', 'cryoBlast', 'energyDrain', 'tacticalCloak', 'techArmor', 'techArmorDetonate']);
-const DISABLING_STATUSES = ['stasis', 'lift', 'singularity', 'stagger', 'pull', 'frozen', 'slam'];
+const TECH_ACTIONS = new Set(['overload', 'sabotage', 'hack', 'incinerate', 'cryoBlast', 'energyDrain', 'tacticalCloak', 'techArmor', 'techArmorDetonate',
+  'neuralShock', 'gethShieldBoost', 'defenseMatrix', 'purgeDefenseMatrix']);
+const DISABLING_STATUSES = ['stasis', 'lift', 'singularity', 'stagger', 'pull', 'frozen', 'slam', 'neuralShock'];
 const DIFFICULTY = {
   story: { enemyDamage: 0.65, enemySpeed: 0.8, focusChance: 0.2 },
   easy: { enemyDamage: 0.8, enemySpeed: 0.9, focusChance: 0.4 },
@@ -394,6 +397,7 @@ export function setBattleMode(battle, mode) {
 function opponents(battle, actor) {
   const hacked = actor.statuses.hacked > EPSILON || actor.statuses.dominated > EPSILON;
   return battle.actors.filter(target => target.id !== actor.id && living(target)
+    && !(target.dominationCamp === actor.team && target.statuses.dominated > EPSILON)
     && signatureTargetable(target) && (hacked ? target.team === actor.team : target.team !== actor.team));
 }
 
@@ -413,6 +417,7 @@ function actionIds(actor, battle) {
   ids.push(...actor.powers.filter(id => !BASE_ACTIONS.includes(id) && !['medigel', 'signature', 'reload', 'cancelChannel', 'ammoOff', 'advance', 'withdraw'].includes(id)
     && !MEDICAL_ACTION_IDS.includes(id) && (!AMMO_ACTIONS.has(id) || getAmmoActionProfile(actor.mediaId, id))
     && (!Object.hasOwn(CAMPAIGN_TALENT_ACTIONS, id) || campaignTalentActionAllowed(actor, id))
+    && bioticTrialActionAllowed(actor, id)
     && (!Object.hasOwn(SIGNATURE_ACTIONS, id) || signatureActionAllowed(actor, id))));
   ids.push(...medicalActionIds(battle, actor));
   if (actor.ammoModeId) ids.push('ammoOff');
@@ -432,6 +437,22 @@ function futureTargetReason(target, actionId) {
   if (actionId === 'dominate' && (synthetic(target) || target.dominateImmune)) return 'Domination exige un organique non immunisé.';
   if (actionId === 'energyDrain' && !synthetic(target) && !protectedTarget(target)) return 'Drain d’énergie exige des boucliers ou un synthétique.';
   return null;
+}
+
+function trialControlReason(actor, target, actionId) {
+  if (actionId === 'dominate' && (synthetic(target) || target.dominateImmune)) return 'Domination exige un organique non immunisé.';
+  if (target.statuses.stasis > EPSILON) return 'La stase protège cette cible.';
+  if (protectedTarget(target) || target.statuses.barrier > EPSILON) return 'Retirez les boucliers ou la barrière avant ce contrôle.';
+  const status = actionId === 'singularity' ? 'singularity' : 'dominated';
+  if (target.statuses[status] > EPSILON) return 'Ce contrôle est déjà actif.';
+  const duration = effectDuration(actor, actionId, actionId === 'singularity' ? 3 : 8);
+  if (target.controlImmune || duration * (1 - target.controlResistance) < .1) return 'Cette cible résiste au contrôle.';
+  return null;
+}
+
+function trialCenterReason(battle, actor, target, actionId) {
+  return trialControlReason(actor, target, actionId)
+    || (actionId === 'singularity' && singularityTargetCheck(battle, actor, target).reason) || null;
 }
 
 function unavailableReason(battle, actor, actionId) {
@@ -456,6 +477,10 @@ function unavailableReason(battle, actor, actionId) {
     if (!move.ok) return move.reason;
   }
   if (actor.cooldowns[actionId] > EPSILON) return `Recharge : ${Math.ceil(actor.cooldowns[actionId])} s.`;
+  if (hasBioticTrial(actor, actionId)) {
+    const reasons = opponents(battle, actor).map(target => trialCenterReason(battle, actor, target, actionId));
+    if (reasons.length && reasons.every(Boolean)) return [...new Set(reasons)].join(' ');
+  }
   if (Object.hasOwn(SIGNATURE_ACTIONS, actionId)) {
     if (actionId === 'bioticCharge' && chroniclePositionsEnabled(battle)) {
       const plans = opponents(battle, actor).map(target => planSignatureAction({ battle, actor, actionId, targets: [target] }));
@@ -516,7 +541,14 @@ export function getActions(battle, actorId) {
       : ACTIONS[id].description.replace(/(?:24|48|42) points de chaleur/, `${Math.round(heatCost * 10) / 10} points de chaleur`);
     if (profile) description = `${profile.mechanicNote} ${profile.mode === 'clip-channel' ? `${profile.ammoPerTick} munition par impulsion, au maximum ${Math.ceil(profile.duration / profile.tickInterval)} impulsions.` : ''}`;
     if (id === 'bioticCharge' && !chroniclePositionsEnabled(battle)) description = 'Approche abstraite au contact : impact biotique, récupération de la moitié des boucliers maximum et exposition aux dégâts +15 % pendant trois secondes ATB.';
+    if (id === 'tacticalCloak') description = 'Votre jauge ATB est accélérée de 25 % pendant le camouflage. ' + description;
+    if (id === 'nova') description = `Nova dépense les ${Math.ceil(actor.shield)} points de bouclier actuels. Après l’onde, il restera 0 point face à la riposte. Les dégâts dépendent de la fraction dépensée.`;
+    const trial = hasBioticTrial(actor, id);
+    if (trial && id === 'dominate') description = '100 ATB. Un organique exposé se retourne contre son camp pendant 8 s de base. Votre groupe ne peut plus le cibler pendant la conversion.';
+    if (trial && id === 'singularity') description = `100 ATB. Choisissez une cible exposée à ${SINGULARITY_RANGE} unités ATB maximum. Les cibles vulnérables dans un rayon de ${SINGULARITY_RADIUS} unités sont suspendues pendant 3 s de base.`;
     return { id, ...ACTIONS[id], ...(clipShot ? { heatCost: 0, ammoCost: weaponAmmoCost(actor, id) } : heatCost === undefined ? {} : { heatCost }),
+      ...(trial || Object.hasOwn(SIGNATURE_ACTIONS, id) ? { atbCost: 100 } : {}),
+      ...(trial && id === 'singularity' ? { range: SINGULARITY_RANGE, radius: SINGULARITY_RADIUS, rangeUnits: 'unités de scène ATB' } : {}),
       ...(profile?.mode === 'heat-beam' ? { heatCost: profile.heatPerSecond * profile.duration * actor.weaponHeatMultiplier, channelDuration: profile.duration } : {}),
       ...(profile?.mode === 'clip-channel' ? { channelDuration: profile.duration } : {}),
       ...(chargeProfile(profile) ? { channelDuration: profile.chargeDuration, chargeDuration: profile.chargeDuration } : {}),
@@ -591,6 +623,7 @@ function applyDamage(battle, source, target, rawAmount, { ignoreCover = false, i
     if (target.tacticalHeld === true) delete target.tacticalHeld;
     target.cover = false;
     target.statuses = {};
+    delete target.dominationCamp;
     target.cryoStacks = 0;
     emit(battle, { type: 'defeat', actorId: source?.id, targetId: target.id, message: `${target.name} est hors combat.` });
     for (const waitingActor of battle.actors.filter(candidate => candidate.channel?.targetId === target.id)) stopChannel(battle, waitingActor, 'cible hors combat');
@@ -836,6 +869,17 @@ function resolveTargets(battle, actor, actionId, targetId) {
     return { targets: [ally] };
   }
   const candidates = opponents(battle, actor);
+  if (target?.dominationCamp === actor.team && target.statuses.dominated > EPSILON) return { error: 'Cette cible combat temporairement à vos côtés.' };
+  if (hasBioticTrial(actor, actionId)) {
+    if (!candidates.includes(target)) return { error: 'Choisissez un adversaire vivant pour cet essai.' };
+    const error = trialCenterReason(battle, actor, target, actionId);
+    if (error) return { error };
+    if (actionId === 'dominate') return { targets: [target] };
+    const { center } = singularityTargetCheck(battle, actor, target);
+    const neighbours = candidates.filter(other => other !== target && inSingularityField(battle, center, other)
+      && !trialControlReason(actor, other, actionId));
+    return { targets: [target, ...neighbours], center };
+  }
   if (target && living(target) && target.team !== actor.team && !signatureTargetable(target)) return { error: 'Le camouflage tactique empêche de commander une nouvelle action sur cette cible.' };
   if (definition.target === 'enemies') {
     if (targetId != null && !candidates.some(candidate => candidate.id === targetId)) return { error: 'Cible adverse invalide.' };
@@ -887,7 +931,7 @@ function prepareAction(battle, args) {
   if (movement && !movement.ok) return movement;
   const signaturePlan = Object.hasOwn(SIGNATURE_ACTIONS, actionId) ? planSignatureAction({ battle, actor, actionId, targets }) : null;
   if (signaturePlan && !signaturePlan.ok) return { ok: false, reason: signaturePlan.reason };
-  return { ok: true, actor, targets, deployment, ammoSelection, movement, signaturePlan,
+  return { ok: true, actor, targets, deployment, ammoSelection, movement, signaturePlan, center: resolution.center,
     ...(tacticalEnabled(battle) ? { range: getTacticalRange(actor, actionId, definition),
       distance: checks.find(check => check.target.id === targetId)?.distance ?? null } : {}) };
 }
@@ -899,9 +943,11 @@ export function getTargetAvailability(battle, order) {
   const target = battle?.actors?.find(candidate => candidate.id === order?.targetId);
   const geometry = actor && target && Object.hasOwn(ACTIONS, order?.actionId)
     ? order.actionId === 'bioticCharge' && chroniclePositionsEnabled(battle) ? chronicleChargeTargetCheck(battle, actor, target)
+      : order.actionId === 'singularity' && hasBioticTrial(actor, order.actionId) ? singularityTargetCheck(battle, actor, target)
       : tacticalEnabled(battle) ? tacticalTargetCheck(battle, actor, target, order.actionId, ACTIONS[order.actionId]) : null : null;
   return { ok: prepared.ok, reason: prepared.ok ? null : prepared.reason,
     ...(geometry ? { range: geometry.range, distance: geometry.distance, rangeUnits: 'unités de scène ATB' } : {}),
+    ...(geometry?.center ? { center: geometry.center, radius: geometry.radius } : {}),
     ...(Object.hasOwn(prepared, 'range') ? { range: prepared.range, distance: prepared.distance, rangeUnits: 'unités de scène ATB' } : {}),
     ...(prepared.ok ? { targetIds: prepared.targets.map(target => target.id), atbCost: order.actionId === 'cancelChannel' ? 0 : 100,
       ...(prepared.movement ? { movement: { from: prepared.movement.from, to: prepared.movement.to } }
@@ -1137,7 +1183,13 @@ export function performAction(battle, { actorId, actionId, targetId } = {}) {
       emit(battle, { type: 'status', actorId, targetId: target.id, status: 'warp', duration: target.statuses.warp });
     }
   } else if (actionId === 'singularity') {
-    for (const enemy of targets) applyControl(battle, actor, enemy, 'singularity', 3 * powerMultiplier(actor, actionId));
+    const duration = prepared.center ? effectDuration(actor, actionId, 3) : 3 * powerMultiplier(actor, actionId);
+    for (const enemy of targets) applyControl(battle, actor, enemy, 'singularity', duration);
+    if (prepared.center) {
+      commitSingularityField(battle, prepared.center, targets.map(item => item.id));
+      emit(battle, { type: 'singularityField', actorId, actionId, center: prepared.center, radius: SINGULARITY_RADIUS,
+        targetIds: targets.map(item => item.id), message: `Singularité suspend ${targets.length} cible(s) autour du point choisi.` });
+    }
   } else if (actionId === 'barrier') {
     const amount = Math.min(actor.maxShield - actor.shield, (26 + actor.maxShield * 0.55) * powerMultiplier(actor, actionId));
     actor.shield += amount;
@@ -1196,7 +1248,12 @@ export function performAction(battle, { actorId, actionId, targetId } = {}) {
       target._slamDamage = (30 + actor.attack * .65) * powerMultiplier(actor, actionId);
     }
   } else if (actionId === 'dominate') {
-    applyControl(battle, actor, target, 'dominated', effectDuration(actor, actionId, 8));
+    if (applyControl(battle, actor, target, 'dominated', effectDuration(actor, actionId, 8)) && hasBioticTrial(actor, actionId)) {
+      target.dominationCamp = actor.team;
+      stopChannel(battle, target, 'domination');
+      emit(battle, { type: 'dominationStart', actorId, actionId, targetId: target.id, duration: target.statuses.dominated,
+        message: `${target.name} combat temporairement à vos côtés.` });
+    }
   } else if (actionId === 'fragGrenade' || actionId === 'stickyGrenade') {
     actor.grenadeCharges--;
     const damage = actionId === 'fragGrenade' ? 24 + actor.attack * .6 : 30 + actor.attack * .7;
@@ -1226,6 +1283,12 @@ export function performAction(battle, { actorId, actionId, targetId } = {}) {
     delete actor.statuses.tacticalCloak;
     emit(battle, { type: 'cloakEnd', actorId, actionId, message: `${actor.name} se révèle en lançant son ordre offensif.` });
   }
+  if (actor.statuses.adrenalineRush > EPSILON && actionId !== 'adrenalineRush') {
+    delete actor.statuses.adrenalineRush;
+    emit(battle, { type: 'adrenalineEnd', actorId, actionId, message: WEAPON_ACTIONS.has(actionId)
+      ? `${actor.name} utilise son bonus d’adrénaline.` : `${actor.name} renonce au bonus de tir.` });
+  }
+  refreshSingularityField(battle);
   updateWinner(battle);
   battle.waiting = !battle.winner && waitingForDecision(battle);
   return { ok: true, reason: null, events: battle.events.slice(startIndex) };
@@ -1262,6 +1325,10 @@ function tickActor(battle, actor, dt) {
   }
   if (!living(actor)) return;
   const channelTime = tickChannel(battle, actor, dt);
+  const atbTime = battle.chroniclePositions?.singularity?.targetIds.includes(actor.id) && actor.statuses.singularity > EPSILON
+    ? Math.max(0, dt - actor.statuses.singularity) : signatureATBTime(actor, dt);
+  const gethTime = actor.statuses.gethShieldBoost > EPSILON && signatureActionAllowed(actor, 'gethShieldBoost')
+    ? Math.min(dt, actor.statuses.gethShieldBoost) : 0;
   for (const key of Object.keys(actor.cooldowns)) {
     actor.cooldowns[key] = Math.max(0, finite(actor.cooldowns[key], 0) - dt);
     if (actor.cooldowns[key] <= EPSILON) delete actor.cooldowns[key];
@@ -1269,6 +1336,10 @@ function tickActor(battle, actor, dt) {
   for (const key of Object.keys(actor.statuses)) {
     actor.statuses[key] = Math.max(0, finite(actor.statuses[key], 0) - dt);
     if (actor.statuses[key] <= EPSILON) delete actor.statuses[key];
+  }
+  if (actor.dominationCamp && !(actor.statuses.dominated > EPSILON)) {
+    delete actor.dominationCamp;
+    emit(battle, { type: 'dominationEnd', targetId: actor.id, message: `${actor.name} retrouve son camp.` });
   }
   if (!(actor.statuses.fortification > EPSILON)) actor.fortificationShield = 0;
   actor.heat = Math.max(0, actor.heat - (dt - channelTime) * (9 + actor.weaponCoolingBonus));
@@ -1278,13 +1349,20 @@ function tickActor(battle, actor, dt) {
   }
   const boosted = actor.statuses.shieldBoost > EPSILON;
   const shieldDelay = boosted ? 1 : actor.cover ? SHIELD_RECHARGE.coverDelay : SHIELD_RECHARGE.exposedDelay;
-  const shieldRate = (actor.cover ? SHIELD_RECHARGE.coverRate : SHIELD_RECHARGE.exposedRate) + (boosted ? 6 : 0);
-  if (battle.elapsed - actor.lastDamagedAt >= shieldDelay && actor.shield < actor.maxShield) {
+  const baseRate = actor.cover ? SHIELD_RECHARGE.coverRate : SHIELD_RECHARGE.exposedRate;
+  const shieldRate = baseRate + (boosted ? 6 : 0);
+  if (gethTime > 0 && actor.shield < actor.maxShield) {
+    // Split a step at both the one-second recovery delay and the end of the boost.
+    const sinceHit = battle.elapsed - actor.lastDamagedAt, remainder = dt - gethTime;
+    const accelerated = clamp(sinceHit - remainder - 1, 0, gethTime);
+    const regular = clamp(sinceHit - shieldDelay, 0, remainder);
+    actor.shield = Math.min(actor.maxShield, actor.shield + accelerated * (baseRate + 6) + regular * shieldRate);
+  } else if (battle.elapsed - actor.lastDamagedAt >= shieldDelay && actor.shield < actor.maxShield) {
     actor.shield = Math.min(actor.maxShield, actor.shield + dt * shieldRate);
   }
   if (!disabled(actor)) {
     const modifier = actor.team === 'enemy' ? DIFFICULTY[battle.difficulty].enemySpeed : 1;
-    actor.atb = Math.min(100, actor.atb + dt * 20 * actor.speed * modifier);
+    actor.atb = Math.min(100, actor.atb + atbTime * 20 * actor.speed * modifier);
   }
 }
 
@@ -1363,6 +1441,7 @@ export function tickBattle(battle, dt, { paused = false } = {}) {
     for (const actor of battle.actors) tickActor(battle, actor, step);
     tickProjectiles(battle, step);
     advanceSummons(battle);
+    refreshSingularityField(battle);
     updateWinner(battle);
     if (battle.winner) break;
     // A player decision wins simultaneous readiness in wait mode; active mode has no such pause.

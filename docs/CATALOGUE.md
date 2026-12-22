@@ -1,5 +1,15 @@
 # Catalogue de production — Mass Effect Relay Chronicles
 
+## Bilan consolidé · 15 décembre 2026
+
+Les 28 catalogues comptent **605 critères validés sur 6 711 (9,0 %)**. Il reste 6 106 fiches ouvertes dont 476 P0. Le principal atteint **294/1 385 (21,2 %)** et **210/231** pour ses P0.
+
+Le [lot 36](lot36/README.md) clôt les huit dernières fiches de choix du principal. [Le profil](lot36/profil.md) et [l’apparence](lot36/apparence.md) de Shepard, [les données de Tali](lot36/tali.md), [l’armure et le conflit de Wrex](lot36/wrex.md), [la persuasion de Saren](lot36/saren.md) et [les deux décisions de X57](lot36/asteroide.md) portent ce domaine à **34/34**. Deux objectifs de X57 portent les missions secondaires et DLC à **5/108**.
+
+Les classeurs conservent leurs identifiants et les statuts graphiques. Les validations portent sur les critères de cette campagne condensée. Les costumes et l’échelle des sprites demandent encore une comparaison avec les scènes de référence. [Avancement](lot36/avancement.md) · [Classeur](lot36/Progression_Relay_Chronicles.xlsx) · [Méthode](lot36/perimetre.md) · [Rapport](lot36/qa/verification.json)
+
+## Historique du catalogue principal
+
 Mise à jour : **2026-11-20** · Version 0.3.0
 
 Ce catalogue contient **1 385 fiches**, organisées en **26 catégories** et **28 onglets Excel**. Il décrit un plan de couverture du premier Mass Effect, puis une extension séparée vers ME2 et ME3. Le nombre de fiches mesure le travail suivi ; il ne mesure pas le nombre de fonctionnalités terminées.
@@ -10,9 +20,9 @@ Ce catalogue contient **1 385 fiches**, organisées en **26 catégories** et *
 - [Vérification des 34 panneaux ciblés du lot P0](qa/p0-workbook-verification.json).
 - [Revue des 70 panneaux du lot Resolve](qa/resolve-tracking-workbook-visual-final-01-review.json) · [Publication du suivi](qa/resolve-tracking-publication-final-01-report.json) · [Bilan Resolve](RESOLVE.md). Les aperçus et rapports des lots précédents restent historiques.
 
-## État réel
+## État au premier lot P0
 
-La vérification du lot P0 met à jour 10 fiches et 19 cellules, avec 8 critères fonctionnels fermés. Le registre complet conserve 6 520 critères ouverts, dont 645 P0, 5 761 P1 et 114 P2. [Suivi et preuves du lot](P0.md)
+La vérification du lot P0 met à jour 10 fiches et 19 cellules, avec 8 critères fonctionnels fermés. Le registre complet conservait alors 6 520 critères ouverts, dont 645 P0, 5 761 P1 et 114 P2. [Suivi et preuves du lot](P0.md)
 
 | Statut du contenu | Fiches | Signification |
 | --- | ---: | --- |

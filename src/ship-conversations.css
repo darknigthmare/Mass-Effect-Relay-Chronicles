@@ -1,0 +1,36 @@
+.ship-contacts {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  align-items:stretch;
+  gap:10px;
+  margin:12px 0 18px;
+}
+.ship-contacts article {
+  display:flex;
+  flex-direction:column;
+  background:#081c2a;
+  border:1px solid #355868;
+}
+.ship-contacts .secondary,.ship-contacts .ship-next,.ship-contacts span.small {
+  padding:12px 15px;
+  text-align:left;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  font-size:14px;
+}
+.ship-contacts .secondary {font-size:12px;min-height:44px}
+.ship-contacts .ship-next {
+  display:grid;
+  align-content:center;
+  gap:6px;
+  flex:1;
+  background:transparent;
+  color:#d5ebfc;
+  border:0;
+  border-left:3px solid #81ddd4;
+  letter-spacing:normal;
+  text-transform:none;
+}
+.ship-next b {color:#8be8df;font-size:13px}
+.ship-contacts .ship-next:hover {background:#173d53}
+.ship-contacts button:focus-visible {outline:2px solid white;outline-offset:-3px}

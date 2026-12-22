@@ -1,0 +1,111 @@
+.armax-rush {
+  background: radial-gradient(ellipse at 75% 12%, #113044, transparent 60%), #06111b;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.armax-rush .armax-header { align-items: center; flex-wrap: wrap; max-width: 1280px; margin: auto; }
+.armax-rush-body { max-width: 1080px; margin: clamp(14px, 3.5vh, 38px) auto; }
+.armax-rush-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 13px;
+  color: #aec8d6;
+}
+.armax-rush-meta strong { font-size: 20px; color: #f2f7fa; }
+.armax-rush-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 14px 0 0;
+  background: #294858;
+  border: 1px solid #294858;
+}
+.armax-rush-stats > div { background: #0b2030; padding: 14px 20px; }
+.armax-rush-stats dt { color: #a3c3d5; text-transform: uppercase; font-size: 12px; letter-spacing: .08em; }
+.armax-rush-stats dd { margin: 4px 0 0; font-size: clamp(18px, 2.5vw, 28px); font-weight: 600; color: #dbeef7; }
+.armax-rush-stats div:nth-child(2) dd { color: #edc384; }
+.armax-rush-stats div:nth-child(3) dd { color: #93e2d0; }
+.armax-rush-banner {
+  position: relative;
+  isolation: isolate;
+  background: #0e2637;
+  border: 1px solid #385a70;
+  border-top: none;
+}
+.armax-rush-stage, .armax-rush-banner::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -3;
+}
+.armax-rush-banner::before {
+  content: '';
+  background: linear-gradient(92deg, #04101bfa, #04101bd9 48%, #04101b66 90%);
+  z-index: -2;
+}
+.armax-rush-portrait {
+  position: absolute;
+  bottom: 0;
+  right: 3%;
+  width: 34%;
+  height: 94%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 6px 7px #06101ecc);
+  z-index: -1;
+}
+.armax-rush-banner article { padding: clamp(20px, 3vw, 36px); max-width: 65%; }
+.armax-rush-banner h2 {
+  margin: 10px 0 6px;
+  font-size: clamp(24px, 3vw, 42px);
+  font-weight: 600;
+  line-height: 1.16;
+}
+.armax-rush-banner strong { font-size: 15px; color: #b6d8e9; }
+.armax-rush-banner p { font-size: 15px; line-height: 1.5; }
+.armax-rush-banner .armax-kicker { margin: 0; line-height: 1.35; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.armax-rush-banner .primary { padding: 14px 22px; margin-top: 16px; }
+.armax-rush-health { font-size: 14px; color: #9dead8; }
+.armax-rush-body > h2 { margin: 25px 0 12px; font-size: 21px; }
+.armax-rush-body .armax-message { margin-top: 14px; }
+.armax-rush-rules { color: #afc2d0; line-height: 1.5; font-size: 14px; margin: 12px 0; }
+.armax-rush-route {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.armax-rush-route li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: #0d1e2a;
+  color: #adbfce;
+  border: 1px solid #1d3646;
+  font-size: 14px;
+}
+.armax-rush-route li.current { border-color: #dcb270; color: #fed297; }
+.armax-rush-route li.cleared { color: #9dead8; }
+.armax-rush-route strong { font-weight: 550; }
+.armax-rush-route small { display: block; margin-top: 4px; }
+.armax-rush-route b { font-weight: 400; font-size: 13px; }
+@media (max-width: 680px) {
+  .armax-rush-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .armax-rush-stats > div { padding: 8px 12px; }
+  .armax-rush-stats dt { font-size: 10px; }
+  .armax-rush-banner article { padding: 16px; max-width: none; }
+  .armax-rush-banner h2, .armax-rush-banner .armax-kicker, .armax-rush-banner strong { display: block; width: 66%; }
+  .armax-rush-banner .armax-kicker { font-size: 10px; }
+  .armax-rush-portrait { top: 4%; right: 2%; height: 38%; width: 31%; object-position: center top; }
+  .armax-rush-banner::before { background: linear-gradient(35deg, #04101bfa 35%, #04101bbf 65%, #04101b66); }
+  .armax-rush-banner .primary { padding: 10px 18px; width: 100%; }
+  .armax-rush-banner p, .armax-rush-rules { font-size: 13px; }
+}

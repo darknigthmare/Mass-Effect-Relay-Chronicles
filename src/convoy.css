@@ -1,0 +1,512 @@
+.convoy-window {
+  --ice: #8cf6ef;
+  --edge: #83d9f25e;
+  --warn: #ffcd81;
+  --panel: linear-gradient(125deg, #041323f7, #0c2639ed);
+  --gutter: clamp(14px, 2.6vw, 44px);
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  font-size: clamp(14px, 1.15vw, 18px);
+  font-variant-numeric: tabular-nums;
+  color: #f1f8ff;
+  background: #06111c;
+  text-align: left;
+  user-select: none;
+}
+.convoy-window::backdrop {
+  background: #020913;
+}
+.convoy-window [hidden] {
+  display: none !important;
+}
+.convoy-window canvas,
+.drive-dash,
+.drive-screen,
+.drive-flash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+.drive-flash {
+  background: radial-gradient(ellipse, transparent 45%, #ea442faa);
+  opacity: 0;
+  pointer-events: none;
+}
+.convoy-window button {
+  min-height: 44px;
+  border: 1px solid var(--edge);
+  background: #082339dc;
+  color: #f1f8ff;
+  cursor: pointer;
+  padding: 0.58em 1em;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: 0.01em;
+  touch-action: manipulation;
+  border-radius: 2px;
+}
+.convoy-window button:hover,
+.convoy-window button:active {
+  background: #1b5064;
+  border-color: var(--ice);
+}
+.convoy-window button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.convoy-window button[aria-pressed='true'] {
+  color: var(--ice);
+  border-color: #70e2dc8c;
+}
+.convoy-window .drive-primary {
+  background: var(--ice);
+  color: #022432;
+  box-shadow: 0 2px 16px #3ed6d524;
+}
+.convoy-window .drive-primary:hover {
+  background: white;
+}
+.convoy-window small,
+.drive-track,
+.drive-weather,
+.drive-gauge,
+.drive-speed {
+  font-size: 0.73em;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+  font-weight: 650;
+  color: #a4d9ec;
+}
+.drive-dash {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: max(1em, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right))
+    max(1.15em, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+  background: linear-gradient(#011020af, transparent 21%, transparent 72%, #02111bd1);
+}
+.drive-dash header,
+.drive-dash footer,
+.drive-telemetry,
+.drive-gauge,
+.drive-keys,
+.drive-pads,
+.drive-buttons,
+.drive-fork,
+.drive-track > div {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.drive-dash header,
+.drive-dash footer {
+  justify-content: space-between;
+  gap: 1.6em;
+  text-shadow: 0 2px 6px #031323;
+}
+.drive-dash header {
+  background: linear-gradient(95deg, #021726e6, #061c2bd1);
+  border-left: 3px solid var(--ice);
+  border-bottom: 1px solid var(--edge);
+  padding: 0.65em 1em;
+}
+.drive-where small {
+  color: var(--ice);
+}
+.drive-where h2 {
+  font-size: 1.34em;
+  letter-spacing: 0;
+  font-weight: 650;
+  line-height: 1.12;
+  margin: 0.14em 0 0;
+}
+.drive-where h2 span {
+  font-weight: 400;
+  opacity: 0.84;
+  margin-left: 0.25em;
+}
+.drive-track {
+  width: clamp(200px, 30vw, 600px);
+  margin: 0 auto;
+}
+.drive-track > div {
+  justify-content: space-between;
+}
+.drive-track progress,
+.drive-gauge meter {
+  appearance: none;
+  border: none;
+  display: block;
+  height: 6px;
+  background: #31516b;
+  border-radius: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.drive-track progress {
+  margin-top: 0.65em;
+}
+.drive-track progress::-webkit-progress-bar {
+  background: #365670;
+}
+.drive-track progress::-webkit-progress-value {
+  background: var(--ice);
+}
+.drive-track progress::-moz-progress-bar {
+  background: var(--ice);
+}
+.drive-weather {
+  text-align: right;
+}
+.drive-weather strong {
+  display: block;
+  color: #fff;
+  font-size: 1.65em;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.drive-weather.storm strong {
+  color: var(--warn);
+}
+.drive-banners {
+  position: absolute;
+  top: clamp(93px, 7.5em, 148px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94%, 640px);
+  text-align: center;
+}
+.drive-fork {
+  justify-content: center;
+  gap: 2px;
+}
+.drive-fork span,
+.drive-report {
+  display: inline-block;
+  background: #01162bea;
+  padding: 0.56em 1em;
+  border: 1px solid var(--edge);
+  color: #e6f3ff;
+  font-weight: 600;
+}
+.drive-fork .chosen {
+  background: var(--ice);
+  color: #042137;
+  border-color: #cefff9;
+}
+.drive-report {
+  margin-top: 0.48em;
+  color: var(--warn);
+  font-size: 0.91em;
+}
+.drive-report:empty {
+  display: none;
+}
+.drive-telemetry {
+  background: #01182be8;
+  border-left: 3px solid var(--ice);
+  padding: 0.76em 1.22em;
+}
+.drive-speed b {
+  display: block;
+  color: #fff;
+  font-size: 3em;
+  line-height: 1.06;
+  font-weight: 500;
+  letter-spacing: 0;
+  min-width: 2ch;
+}
+.drive-gauge {
+  gap: 0.65em;
+  margin: 0.35em 0;
+}
+.drive-gauge span {
+  width: 11.5ch;
+}
+.drive-gauge strong {
+  width: 3ch;
+  text-align: right;
+  color: white;
+}
+.drive-gauge meter {
+  width: clamp(80px, 12vw, 215px);
+  --tint: var(--ice);
+}
+.drive-gauge.shield meter {
+  --tint: #64baff;
+}
+.drive-gauge meter::-webkit-meter-bar {
+  border: none;
+  border-radius: 0;
+  background: #375269;
+}
+.drive-gauge meter::-webkit-meter-optimum-value {
+  background: var(--tint);
+}
+.drive-gauge meter::-moz-meter-bar {
+  background: var(--tint);
+}
+.drive-keys {
+  font-size: 0.84em;
+  gap: 1.4em;
+  color: #fff;
+  text-shadow:
+    0 1px 3px #001,
+    0 2px 6px #001;
+}
+.drive-pads {
+  display: none;
+}
+.drive-screen {
+  display: flex;
+  align-items: center;
+  padding: var(--gutter);
+  padding-left: clamp(14px, 6vw, 108px);
+  background: linear-gradient(90deg, #020a14ca, transparent 88%);
+  overflow: auto;
+}
+.drive-brief {
+  box-sizing: border-box;
+  width: min(33em, 100%);
+  margin-block: auto;
+  padding: clamp(18px, 2.1vw, 36px);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-top: 3px solid var(--ice);
+  box-shadow: 0 8px 42px #020a14a3;
+}
+.drive-brief small {
+  color: var(--ice);
+  letter-spacing: 0.2em;
+}
+.drive-brief h2 {
+  font-size: clamp(26px, 2.75vw, 44px);
+  line-height: 1.08;
+  font-weight: 580;
+  letter-spacing: -0.025em;
+  margin: 0.36em 0;
+}
+.drive-brief strong,
+.drive-manual b {
+  color: var(--warn);
+}
+.drive-brief p {
+  color: #daebf8;
+  line-height: 1.48;
+  margin: 1em 0;
+}
+.drive-brief [role='alert'] {
+  color: var(--warn);
+}
+.drive-manual {
+  font-size: 0.92em;
+  border-top: 1px solid var(--edge);
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 1rem;
+}
+.drive-manual span {
+  display: block;
+  margin-top: 0.68em;
+  color: #bcd6e4;
+}
+.drive-buttons {
+  flex-wrap: wrap;
+  margin-top: 1.3em;
+  gap: 0.66em;
+}
+@media (pointer: coarse), (max-width: 860px) {
+  .drive-keys {
+    display: none;
+  }
+  .drive-pads {
+    display: flex;
+    justify-content: space-between;
+    gap: 3px;
+    position: absolute;
+    bottom: clamp(78px, 7em, 105px);
+    left: var(--gutter);
+    right: var(--gutter);
+  }
+  .drive-pads div {
+    display: flex;
+    gap: 5px;
+  }
+  .drive-pads button {
+    padding: 0;
+    touch-action: none;
+    width: clamp(44px, 8.2vw, 70px);
+    height: clamp(48px, 8.2vw, 70px);
+    font-size: 1.5em;
+    font-weight: 500;
+    background: #001b30ce;
+  }
+  .drive-telemetry {
+    padding: 0.6em;
+    gap: 0.7em;
+  }
+  .drive-dash header,
+  .drive-dash footer {
+    gap: 0.55em;
+  }
+}
+@media (max-width: 670px) {
+  .drive-dash {
+    padding-inline: 10px;
+  }
+  .drive-dash header {
+    padding: 0.5em;
+    flex-wrap: wrap;
+  }
+  .drive-where {
+    flex: 1;
+  }
+  .drive-where h2 {
+    font-size: 1.12em;
+  }
+  .drive-weather small {
+    font-size: 0.95em;
+    letter-spacing: 0;
+  }
+  .drive-where small {
+    font-size: 0.65em;
+    letter-spacing: 0.04em;
+  }
+  .drive-track {
+    order: 4;
+    width: 100%;
+    font-size: 0.66em;
+  }
+  .drive-banners {
+    top: 8em;
+  }
+  .drive-banners span {
+    padding: 0.5em 0.65em;
+    font-size: 0.9em;
+  }
+  .drive-gauge meter {
+    width: clamp(36px, 14vw, 96px);
+  }
+  .drive-gauge {
+    font-size: 0.64em;
+    gap: 0.42em;
+    letter-spacing: 0.03em;
+  }
+  .drive-speed b {
+    font-size: 2.4em;
+  }
+  .drive-dash button:not([data-drive]) {
+    padding: 0.45em 0.6em;
+    font-size: 0.92em;
+  }
+  .drive-dash [data-convoy='pause'] span {
+    display: none;
+  }
+  .drive-dash [data-convoy='pause'] {
+    min-width: 44px;
+  }
+  .drive-fork span {
+    letter-spacing: 0;
+  }
+  .drive-screen {
+    padding: 14px;
+    background: #02152166;
+  }
+  .drive-manual {
+    font-size: 1em;
+  }
+  .drive-buttons button {
+    flex: 1 0 auto;
+  }
+}
+@media (max-height: 500px) {
+  .drive-dash {
+    padding: 7px 12px;
+  }
+  .drive-dash header {
+    padding: 0.29em 0.6em;
+  }
+  .drive-banners {
+    top: 4.4em;
+  }
+  .drive-track {
+    display: none;
+  }
+  .drive-telemetry {
+    padding: 0.22em 0.56em;
+  }
+  .drive-pads {
+    bottom: 4.36em;
+  }
+  .drive-pads button {
+    height: 44px;
+    width: 44px;
+  }
+  .drive-speed b {
+    font-size: 2.2em;
+  }
+  .drive-fork span,
+  .drive-report {
+    padding: 0.28em 0.65em;
+    font-size: 0.82em;
+  }
+  .drive-brief {
+    width: min(97%, 680px);
+    font-size: 13px;
+    padding: 14px;
+  }
+  .drive-brief p,
+  .drive-buttons {
+    margin: 0.58em 0;
+  }
+  .drive-manual {
+    padding-bottom: 0.6em;
+  }
+  .drive-screen {
+    padding: 10px 15px;
+  }
+  .drive-brief h2 {
+    font-size: 22px;
+  }
+}
+
+.drive-pause-icon {
+  display: inline-block;
+  box-sizing: border-box;
+  height: 0.84em;
+  width: 0.65em;
+  border-inline: 3px solid currentColor;
+  vertical-align: -0.01em;
+}
+@media (max-width: 370px) {
+  .drive-telemetry {
+    padding-inline: 5px;
+    gap: 5px;
+  }
+  .drive-gauge {
+    letter-spacing: 0;
+    gap: 3px;
+  }
+  .drive-gauge span {
+    width: 10ch;
+  }
+  .drive-gauge meter {
+    width: 33px;
+  }
+  .drive-dash [data-convoy='assist'] {
+    max-width: 85px;
+  }
+}

@@ -114,13 +114,73 @@ export function makoDirectionFrame(state) {
     : (away > 0 ? 'back' : 'front');
 }
 
+// Road widths match buildFrontierScene. A tyre crossing the shoulder loses
+// grip progressively. The unpaved basalt in the volcanic cut is the slowest.
+export function makoSurface(position, layout) {
+  if (layout?.id !== MAKO.zoneId) return { speed: 1, grip: 1, drag: 1 };
+  const { x, z } = position;
+  let road = 0;
+  for (const path of layout.paths) {
+    const half = path.kind === 'return' ? 1.7 : 2.9;
+    for (let i = 1; i < path.points.length; i++) {
+      const [ax, az] = path.points[i - 1],
+        [bx, bz] = path.points[i];
+      const dx = bx - ax,
+        dz = bz - az;
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
+      const edge = Math.hypot(x - ax - dx * t, z - az - dz * t) - half;
+      road = Math.max(road, Math.min(1, 0.5 - edge / MAKO.radius));
+    }
+  }
+  const cut = Math.max(0, Math.min(1, (z + 27) / 6, (12 - z) / 6, (x + 6) / 6));
+  const rough = (1 - road) * (0.56 + 0.44 * cut);
+  return { speed: 1 - 0.36 * rough, grip: 1 - 0.45 * rough, drag: 1 + 0.65 * rough };
+}
+
+// A clicked waypoint is an exact stop, including on a hairpin. Limit speed
+// by the distance still available for braking after this integration step.
+function guidedStep(next, goal, speed, acceleration, dt) {
+  const x = goal.x - next.position.x,
+    z = goal.z - next.position.z,
+    distance = Math.hypot(x, z);
+  const ux = distance ? x / distance : 0,
+    uz = distance ? z / distance : 0;
+  const projected = Math.max(0, next.velocity.x * ux + next.velocity.z * uz);
+  const brake = MAKO.acceleration * 1.5;
+  const safe = Math.sqrt((brake * dt) ** 2 + 2 * brake * distance) - brake * dt;
+  const velocity = Math.min(speed, projected + acceleration * dt, safe);
+  const arrived = distance - velocity * dt < 0.02;
+  const travel = arrived ? distance : velocity * dt;
+  next.velocity = arrived ? { x: 0, z: 0 } : { x: ux * velocity, z: uz * velocity };
+  return { x: ux * travel, z: uz * travel };
+}
+
+function manualStep(next, stick, speed, surface, dt) {
+  const before = next.velocity;
+  if (length(stick) <= 0.001) {
+    const drag = MAKO.drag * surface.drag,
+      damping = Math.exp(-drag * dt);
+    next.velocity = { x: before.x * damping, z: before.z * damping };
+    if (length(next.velocity) < 0.02) next.velocity = { x: 0, z: 0 };
+    const travel = (1 - damping) / drag;
+    return { x: before.x * travel, z: before.z * travel };
+  }
+  // Integrate the acceleration interval and any remaining cruise separately.
+  // Releasing boost on a loose shoulder decelerates instead of snapping speed.
+  const change = { x: stick.x * speed - before.x, z: stick.z * speed - before.z };
+  const acceleration = MAKO.acceleration * surface.grip;
+  const duration = Math.min(dt, length(change) / acceleration);
+  const delta = limitVector(change, acceleration * duration);
+  next.velocity = { x: before.x + delta.x, z: before.z + delta.z };
+  return { x: next.velocity.x * dt - delta.x * duration * 0.5, z: next.velocity.z * dt - delta.z * duration * 0.5 };
+}
+
 /**
- * input.x/z are WORLD axes, after the same camera-basis conversion used on foot.
- * dt is bounded; stalls do not teleport. Every <= .18-unit substep asks the world
- * to test the WHOLE radius-1.45 footprint against ground and padded colliders.
- * Missing/throwing ground callbacks stop the Mako rather than bypass collisions.
+ * input.x/z are world axes after the camera-basis conversion used on foot.
+ * Test the whole footprint at each substep. Neither a stall nor an invalid
+ * ground callback can skip a gate or a lava pool.
  */
-export function stepMako(state, input, dt, isVehicleWalkable) {
+export function stepMako(state, input, dt, isVehicleWalkable, layout) {
   const next = getMakoState(state);
   if (!next || !next.mounted || !Number.isFinite(dt) || dt <= 0) return next;
   const elapsed = Math.min(dt, MAX_DT);
@@ -129,36 +189,28 @@ export function stepMako(state, input, dt, isVehicleWalkable) {
     return next;
   }
   const stick = validPoint(input) ? limitVector(input, 1) : { x: 0, z: 0 };
-  const speed = input?.boost === true ? MAKO.boostSpeed : MAKO.maxSpeed;
-  if (length(stick) > .001) {
-    const change = { x: stick.x * speed - next.velocity.x, z: stick.z * speed - next.velocity.z };
-    const delta = limitVector(change, MAKO.acceleration * elapsed);
-    next.velocity.x += delta.x;
-    next.velocity.z += delta.z;
-  } else {
-    const damping = Math.exp(-MAKO.drag * elapsed);
-    next.velocity.x *= damping;
-    next.velocity.z *= damping;
-    if (length(next.velocity) < .02) next.velocity = { x: 0, z: 0 };
-  }
-  next.velocity = limitVector(next.velocity, speed);
-  // Preserve intended facing when a wall stops all motion.
+  const surface = makoSurface(next.position, layout);
+  const speed = (input?.boost === true ? MAKO.boostSpeed : MAKO.maxSpeed) * surface.speed;
+  const guided = validPoint(input?.goal) && length(stick) <= 0.001;
+  const motion = guided
+    ? guidedStep(next, input.goal, speed, MAKO.acceleration * surface.grip, elapsed)
+    : manualStep(next, stick, speed, surface, elapsed);
   next.heading = makoDirectionFrame(next);
-  const steps = Math.max(1, Math.ceil(length(next.velocity) * elapsed / MAX_SUBSTEP));
-  for (let index = 0; index < steps; index += 1) {
-    const dx = next.velocity.x * elapsed / steps;
-    const dz = next.velocity.z * elapsed / steps;
-    const x = next.position.x, z = next.position.z;
+  const steps = Math.max(1, Math.ceil(length(motion) / MAX_SUBSTEP));
+  let dx = motion.x / steps,
+    dz = motion.z / steps;
+  for (let index = 0; index < steps; index++) {
+    const { x, z } = next.position;
     if (walkable(isVehicleWalkable, x + dx, z + dz, MAKO.radius)) {
       next.position.x += dx;
       next.position.z += dz;
       continue;
     }
-    // Slide along an obstacle; test the second axis from the already moved point.
+    // Slide along an obstacle. Test the second axis from the already moved point.
     if (dx && walkable(isVehicleWalkable, x + dx, z, MAKO.radius)) next.position.x += dx;
-    else next.velocity.x = 0;
+    else dx = next.velocity.x = 0;
     if (dz && walkable(isVehicleWalkable, next.position.x, z + dz, MAKO.radius)) next.position.z += dz;
-    else next.velocity.z = 0;
+    else dz = next.velocity.z = 0;
   }
   return next;
 }

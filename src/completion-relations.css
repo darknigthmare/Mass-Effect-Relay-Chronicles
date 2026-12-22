@@ -1,0 +1,145 @@
+/* The same shortcuts lead to a live conversation aboard and to its record on missions. */
+.bond-shortcuts,
+[data-companion-relations],
+.bond-report {
+  --bond-size: calc(14px * var(--completion-text-scale, 1));
+  font-size: var(--bond-size);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.bond-shortcuts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 18px 0 24px;
+}
+.bond-shortcuts .section-label { width: 100%; margin: 0 0 3px; }
+.bond-shortcuts button.secondary,
+.bond-card .bond-actions .secondary,
+.bond-card .bond-up {
+  padding: 10px 14px;
+  text-transform: none;
+  letter-spacing: .01em;
+  text-align: left;
+  min-height: 44px;
+  font-weight: 500;
+  min-width: 0;
+}
+.bond-shortcuts .secondary {
+  flex: 0 1 auto;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--teal);
+  background: #081825;
+}
+.bond-shortcuts strong, .bond-shortcuts button span { display: block; }
+.bond-shortcuts button span { color: var(--teal); margin-top: 2px; }
+[data-companion-relations] { margin-top: 30px; }
+[data-companion-relations] .bond-card {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px 24px;
+  padding: 18px;
+  margin: 12px 0;
+  background: linear-gradient(105deg, #102635, #071420);
+  border: 1px solid var(--line);
+  scroll-margin: 6px;
+}
+.bond-card > :where(header, .bond-up, .bond-shared:not(:has(~ .bond-note))) {
+  grid-column: 1 / -1;
+}
+.bond-card header { display: flex; align-items: center; gap: 16px; }
+.bond-card header h3 {
+  font-size: 1.15em;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+.bond-portrait {
+  flex: none;
+  width: 68px;
+  aspect-ratio: 4 / 5;
+  background-size: 400% 200%;
+  background-repeat: no-repeat;
+  background-color: #06131f;
+  border: 1px solid var(--line);
+}
+.bond-card[data-relation-status="lost"] .bond-portrait { filter: grayscale(1); }
+.bond-card h4 {
+  margin: 0;
+  color: var(--teal);
+  font-size: 1.14em;
+  font-weight: 500;
+}
+.bond-card[data-relation-status="lost"] h4 { color: var(--gold); }
+.bond-card .bond-reason { margin-top: 6px; }
+.bond-reply { margin: 10px 0; padding-inline-start: 12px; border-inline-start: 2px solid var(--teal); }
+.bond-reply strong, .bond-history strong { font-weight: 500; color: var(--teal); }
+.bond-card .bond-reply p { color: #eef7fa; }
+.bond-history summary { cursor: pointer; padding: 10px 0; color: var(--teal); }
+.bond-history ol, .bond-report ul { padding-inline-start: 20px; }
+.bond-history ol { margin: 4px 0 0; }
+.bond-history li, .bond-report li { margin: 6px 0; }
+.bond-card .bond-note { border-inline-start: 1px solid var(--line); padding-inline-start: 20px; }
+.bond-card .bond-note p:first-child { color: var(--gold); margin-bottom: 4px; }
+.bond-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.bond-actions button { max-width: 100%; }
+.bond-shared .bond-actions .secondary { border-color: var(--teal); }
+.bond-note .bond-actions .secondary { background: transparent; border-color: var(--line); }
+.bond-card .bond-up {
+  justify-self: start;
+  font-size: var(--bond-size);
+  background: none;
+  border: 0;
+  color: var(--teal);
+  padding-inline: 0;
+}
+.bond-shortcuts button.secondary:is(:hover,:focus),
+.bond-card .bond-actions .secondary:is(:hover,:focus) { background: #234b56; border-color: var(--teal); }
+.bond-card .bond-up:is(:hover,:focus), .bond-history summary:hover { text-decoration: underline; }
+.bond-card .bond-up:focus, .bond-history summary:focus, .bond-actions button:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+@media (min-width: 761px) {
+  .bond-card:has(.bond-up) header { grid-column: 1; }
+  .bond-card .bond-up { grid-column: 2; grid-row: 1; place-self: start end; }
+}
+@media (max-width: 760px) {
+  [data-companion-relations] .bond-card { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .bond-card header { gap: 12px; align-items: start; }
+  .bond-portrait { width: 50px; }
+  .bond-card .bond-note { padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); }
+  .bond-shortcuts .secondary { flex: 1 1 140px; }
+}
+@media (max-height: 540px), (max-width: 540px) {
+  body.completion-accessibility .screen:has([data-companion-relations]) .screen-foot {
+    max-height: 27dvh;
+    overflow-y: auto;
+  }
+  .screen:has([data-companion-relations]) .squad-footer { min-width: 0; max-width: 100%; }
+}
+@media (max-width: 540px) {
+  .screen:has([data-companion-relations]) .screen-foot button {
+    padding: 10px 12px;
+    letter-spacing: .05em;
+  }
+  .screen:has([data-companion-relations]) .squad-footer > span { flex-basis: 100%; }
+  .screen:has([data-companion-relations]) .screen-foot .primary { width: 100%; }
+}
+
+.bond-card .bond-decision {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #162837;
+  border-inline-start: 2px solid var(--gold);
+  color: #f3e1bb;
+}
+.bond-card .bond-decision + .bond-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.bond-card .bond-actions .secondary[data-bond-action="neither"] {
+  grid-column: 1 / -1;
+  border-color: var(--line);
+}
+.bond-card .bond-actions .secondary[data-bond-action="confide"] { border-color: var(--gold); }

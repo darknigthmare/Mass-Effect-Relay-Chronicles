@@ -1,0 +1,121 @@
+{
+  "baseCommit": "816ce2368c714c0ab3fc8b2091c97c766b5f7628",
+  "scope": "Contrôle des critères individuels pour les adaptations originales de Relay Chronicles. Aucune consultation de volume relié, aucune certification de fidélité visuelle.",
+  "command": "node --test --test-reporter=tap tests/field-operations.test.js",
+  "passed": true,
+  "native": [
+    "gal · deux ordres, deux dénouements, quatre moments d’amélioration et parcours sans achat",
+    "inf · deux ordres, deux dénouements, quatre moments d’amélioration et parcours sans achat",
+    "rescue · deux ordres, deux dénouements, quatre moments d’amélioration et parcours sans achat",
+    "Les commandes cardinales et les trajets évitent les trois piliers et les bords de la grille",
+    "Le sas exige deux indices puis une décision, même avec la portée auxiliaire",
+    "Un récit reconstruit le rang à partir de pas réalisables, y compris les détours de parité paire",
+    "La lecture refuse les mutations de structure, les gains forgés et les trajets impossibles",
+    "Les deux opérations INF, GAL et les sauvegardes de campagne restent indépendantes"
+  ],
+  "sha256": {
+    "docs/lot30/qa/gal-masque.png": "ff6c4c1e44ab0decda88df9b85d0d1d088bd5933dffc4a32e0e606f067fbc144",
+    "docs/lot30/qa/gal-retour.png": "fdbcc6a7b01de57156d96889cc3a1207a089ef5f8ccf50e29ec7b6d36f9153a1",
+    "docs/lot30/qa/gal-visible.png": "27e4c52fd600fa4e8d8677a9dd0a28b954dae61bb85aaa8e03224e01993beb58",
+    "docs/lot30/qa/inf-masque.png": "7f423694ed65a5897a36460c7234e87f6579937747b41ba38d0a3e38ddc69963",
+    "docs/lot30/qa/inf-retour.png": "0978495683f1f6fe1f1c1d86ec5f29b8f96d152e11336f08928ca0750ca7a7c5",
+    "docs/lot30/qa/inf-visible.png": "0691c74b95525a1788c47c85f150260fa1d7875b2ab4cbbb100218f3bda73feb",
+    "docs/lot30/qa/operations.json": "3a2ac43b6ee6346999e32ec09d28c5141726684568f2548e9ffd8a392df0c04e",
+    "scripts/lot30-operations-browser.mjs": "48fd09a79fac8b393942c977373eb61688313cce2f803e4ca0699b562b46bdfa",
+    "src/field-operations.js": "54180c9888366405b58f013d184b222a76858b897971ff6aa7e1a81633db4c5c",
+    "src/field-renderer.js": "713ed9ff09bfa733d3fd40d421f989394c83534206f251cfce776ceb85aa105d",
+    "src/field-ui.css": "08f168beaa47b3c5909e5badc621e6fbbff86b23d78ee878df5d1bc1a4ce78c5",
+    "src/field-ui.js": "72e96b7b77eed080b78817068bac8d0898c5728558b6b6c1db9850b2d500c9a9",
+    "src/main.js": "274b9871c853f6001aa5bfb2f86ef79956bbd86bc8e36ae11928e98aa20ceb99",
+    "src/universe-ui.js": "1f56d4b1d1f95f7d578b5c732d659cd14337904047f00028f9771df01cbe9a17",
+    "tests/field-operations.test.js": "9aa76fc29c6250f1a85cae230c8164edbb2b92a580becb61d57e618c52ce2804"
+  },
+  "checks": [
+    {
+      "id": "GAL-SYS-SAVE",
+      "passed": true,
+      "exactDescription": "Schéma de sauvegarde proposé.",
+      "exactCriterion": "Charger avant et après un embranchement restitue le même état.",
+      "observation": "Fermeture puis rechargement de l’opération avant et après décision. État sérialisé, journal et position identiques. Extraction et annulation de remise à zéro vérifiées. Exercice original de terrain, avec progression propre à chaque dossier.",
+      "implementationPaths": [
+        "src/field-operations.js",
+        "src/field-renderer.js",
+        "src/field-ui.js",
+        "src/field-ui.css",
+        "src/universe-ui.js",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/field-operations.test.js",
+        "scripts/lot30-operations-browser.mjs",
+        "docs/lot30/qa/operations.json"
+      ]
+    },
+    {
+      "id": "GAL-SYS-CAMERA",
+      "passed": true,
+      "exactDescription": "Règle de présentation proposée.",
+      "exactCriterion": "Un personnage derrière un pilier disparaît proprement sans passer devant le sol.",
+      "observation": "Dalle arrière à z = −1. Combinaison orange mesurée sur les captures WebGL pour x = −1, 0 et 1. Mesures en pixels · 243, 0, 142. Exercice original de terrain, avec progression propre à chaque dossier.",
+      "implementationPaths": [
+        "src/field-operations.js",
+        "src/field-renderer.js",
+        "src/field-ui.js",
+        "src/field-ui.css",
+        "src/universe-ui.js",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/field-operations.test.js",
+        "scripts/lot30-operations-browser.mjs",
+        "docs/lot30/qa/operations.json",
+        "docs/lot30/qa/gal-visible.png",
+        "docs/lot30/qa/gal-masque.png",
+        "docs/lot30/qa/gal-retour.png"
+      ]
+    },
+    {
+      "id": "INF-SYS-SAVE",
+      "passed": true,
+      "exactDescription": "Schéma de sauvegarde proposé.",
+      "exactCriterion": "Charger avant et après un embranchement restitue le même état.",
+      "observation": "Fermeture puis rechargement de l’opération avant et après décision. État sérialisé, journal et position identiques. Extraction et annulation de remise à zéro vérifiées. Exercice original de terrain, avec progression propre à chaque dossier.",
+      "implementationPaths": [
+        "src/field-operations.js",
+        "src/field-renderer.js",
+        "src/field-ui.js",
+        "src/field-ui.css",
+        "src/universe-ui.js",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/field-operations.test.js",
+        "scripts/lot30-operations-browser.mjs",
+        "docs/lot30/qa/operations.json"
+      ]
+    },
+    {
+      "id": "INF-SYS-CAMERA",
+      "passed": true,
+      "exactDescription": "Règle de présentation proposée.",
+      "exactCriterion": "Un personnage derrière un pilier disparaît proprement sans passer devant le sol.",
+      "observation": "Dalle arrière à z = −1. Combinaison orange mesurée sur les captures WebGL pour x = −1, 0 et 1. Mesures en pixels · 243, 0, 142. Exercice original de terrain, avec progression propre à chaque dossier.",
+      "implementationPaths": [
+        "src/field-operations.js",
+        "src/field-renderer.js",
+        "src/field-ui.js",
+        "src/field-ui.css",
+        "src/universe-ui.js",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/field-operations.test.js",
+        "scripts/lot30-operations-browser.mjs",
+        "docs/lot30/qa/operations.json",
+        "docs/lot30/qa/inf-visible.png",
+        "docs/lot30/qa/inf-masque.png",
+        "docs/lot30/qa/inf-retour.png"
+      ]
+    }
+  ]
+}

@@ -156,3 +156,39 @@ body.completion-accessibility.completion-reduced-effects *::after { animation: n
   body.completion-accessibility .combat-log { top: 100px; width: calc(100vw - 32px); max-width: none; }
   body.completion-accessibility .interaction { left: auto; right: 14px; bottom: 20px; transform: none; max-width: calc(100vw - 150px); }
 }
+
+body.completion-high-contrast .gamepad-settings { --pad-edge: #8fbdce; --pad-accent: #a7fff1; }
+body.completion-high-contrast .gamepad-settings select { border-color: var(--pad-edge); }
+body.completion-accessibility.large-text .gamepad-settings label { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+body.completion-accessibility.large-text .gamepad-settings .pad-editor { max-height: none; }
+body.completion-accessibility.large-text .gamepad-settings .pad-scroll { overflow: visible; }
+body.completion-accessibility.large-text .gamepad-settings { scroll-padding: 16px; }
+html[data-input-method="gamepad"] .interaction kbd { white-space: nowrap; }
+html[data-input-method="gamepad"] .hud-nav .icon-button b { display: block; white-space: nowrap; margin: 0 0 2px; }
+html[data-input-method="gamepad"] .hud-nav .icon-button { padding: 6px 10px; }
+@media (max-width: 870px) {
+  html[data-input-method="gamepad"] .hud-nav .icon-button { padding: 6px 4px; letter-spacing: normal; }
+}
+@media (max-width: 700px) {
+  html[data-input-method="gamepad"] .hud-top { gap: 6px; padding: 10px 12px; }
+  html[data-input-method="gamepad"] .hud-nav {
+    display: grid;
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    flex: 0 0 min(55vw, 285px);
+    gap: 3px;
+  }
+  html[data-input-method="gamepad"] .hud-nav .icon-button {
+    grid-column: span 2;
+    font-size: 10px;
+    padding: 4px 1px;
+    line-height: 1.2;
+  }
+  html[data-input-method="gamepad"] .hud-nav .icon-button b { margin: 0; font-size: 10px; }
+  html[data-input-method="gamepad"] .hud-nav :is([data-do="squad"],[data-do="equipment"]) { grid-column: span 3; order: 1; }
+  html[data-input-method="gamepad"] .hud-nav :is([data-do="squad"],[data-do="equipment"]) b { display: none; }
+}
+@media (max-width: 380px) {
+  html[data-input-method="gamepad"] .location { padding-left: 6px; }
+  html[data-input-method="gamepad"] .location h2 { font-size: 16px; letter-spacing: .01em; }
+  html[data-input-method="gamepad"] .location .sub { letter-spacing: .06em; }
+}

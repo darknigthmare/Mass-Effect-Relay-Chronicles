@@ -1,0 +1,550 @@
+{
+  "baseCommit": "b596a85c75dbb6629991523ddfb743116dac66d5",
+  "passed": true,
+  "errors": [],
+  "checks": [
+    {
+      "id": "CHR-jenkins",
+      "passed": true,
+      "complete": true,
+      "observed": "Jenkins est déployé avec Shepard et Kaidan. Après son KO, une défaite et une nouvelle tentative rétablissent ses PV. La victoire est acquise avec 180 PV pour Jenkins. Seule sa validation consigne la perte. Au rechargement après le soutien à Ashley, le groupe et les deux entrées du dossier sont conservés.",
+      "note": "Liaison facultative avant le premier contact, puis dossier de Shepard et transmission archivée.",
+      "limits": "La perte est rattachée au premier groupe geth de cette campagne. La scène originale avec les drones n’est pas rejouée.",
+      "implementationPaths": [
+        "src/jenkins-service.js",
+        "src/main.js",
+        "src/state.js",
+        "src/eden-prologue.js",
+        "src/frontier-characters.js"
+      ]
+    },
+    {
+      "id": "SPR-jenkins-combat",
+      "passed": true,
+      "complete": true,
+      "observed": "Visée, contournement, impact et KO affichés sur le premier combat. Retour vérifié à la visée après chaque pose temporaire et après la nouvelle tentative. Aucun pixel de silhouette au seuil 51 hors des quatre cadres du PNG ou sur un bord des quatre textures rendues.",
+      "note": "Quatre poses existantes contrôlées dans Chromium avec le HUD de campagne et l’ordre « Contournement » en jeu.",
+      "limits": "Quatre poses fixes de trois quarts, une caméra de combat et une définition contrôlée. Aucune animation continue ni comparaison visuelle avec le jeu d’origine.",
+      "implementationPaths": [
+        "src/world.js",
+        "src/companion-animation-data.js",
+        "src/weapon-presentation.js",
+        "src/combat.js",
+        "src/encounter-motion.js",
+        "src/encounter-direction.js"
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "width": 1280,
+      "height": 720,
+      "file": "docs/lot35/qa/jenkins-liaison.jpg",
+      "sha256": "16afcf52a9394971b5da497296f0cb33b7d4715cdfc37d71cc3473881bc6e4dc"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "file": "docs/lot35/qa/jenkins-visee.jpg",
+      "sha256": "ab2493b9ef8a7a671ef15c3091bbe71b88bf71dc123c1b2562b9a4b0721f0acc"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "file": "docs/lot35/qa/jenkins-action.jpg",
+      "sha256": "8743d30ddc80c7c56e5f955f937927e1f732864db30e8f5abe7f1528f4054c0e"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "file": "docs/lot35/qa/jenkins-apres-action.jpg",
+      "sha256": "05defb2dfcd513022d9d7b8328b3c9244cb6486a5ed242074013404653096db0"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "file": "docs/lot35/qa/jenkins-impact.jpg",
+      "sha256": "1c6d9a52627a48322dba32ea3493f7a2168c9931d9fb7c00b699f445da034dcf"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "file": "docs/lot35/qa/jenkins-apres-impact.jpg",
+      "sha256": "9420908891534d950573cf3742f0728d28e2b90836d47cf3007345392e36146d"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "file": "docs/lot35/qa/jenkins-ko.jpg",
+      "sha256": "986677aa554e594c15ac44bbacef5e5ee49a112d2acfd5713f2a196d0ebaf9c7"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "file": "docs/lot35/qa/jenkins-reprise.jpg",
+      "sha256": "ab2493b9ef8a7a671ef15c3091bbe71b88bf71dc123c1b2562b9a4b0721f0acc"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "file": "docs/lot35/qa/jenkins-memoire.jpg",
+      "sha256": "153198ce070a17364c8420a2428b5361ab60fa38065f716a4964765fab2d87c1"
+    }
+  ],
+  "samples": [
+    {
+      "id": "visee",
+      "encounter": "eden-prime:encounter-1",
+      "phase": "active",
+      "elapsed": 0,
+      "frame": "jenkins-combat-aim",
+      "rendered": "jenkins-combat-aim",
+      "rect": [
+        183,
+        7,
+        341,
+        534
+      ],
+      "canvas": [
+        341,
+        534
+      ],
+      "corners": [
+        [
+          474,
+          228
+        ],
+        [
+          528,
+          228
+        ],
+        [
+          474,
+          294
+        ],
+        [
+          528,
+          294
+        ]
+      ],
+      "alphaPixels": 58847,
+      "borderPixels": 0,
+      "visible": true,
+      "alive": true,
+      "hp": 180,
+      "shield": 90,
+      "assetErrors": []
+    },
+    {
+      "id": "action",
+      "encounter": "eden-prime:encounter-1",
+      "phase": "active",
+      "elapsed": 5.57,
+      "frame": "jenkins-combat-power",
+      "rendered": "jenkins-combat-power",
+      "rect": [
+        946,
+        7,
+        355,
+        536
+      ],
+      "canvas": [
+        355,
+        536
+      ],
+      "corners": [
+        [
+          462,
+          198
+        ],
+        [
+          531,
+          198
+        ],
+        [
+          462,
+          280
+        ],
+        [
+          531,
+          280
+        ]
+      ],
+      "alphaPixels": 67781,
+      "borderPixels": 0,
+      "visible": true,
+      "alive": true,
+      "hp": 180,
+      "shield": 90,
+      "event": [
+        "action",
+        "jenkins",
+        "reposition"
+      ],
+      "assetErrors": []
+    },
+    {
+      "id": "apres-action",
+      "encounter": "eden-prime:encounter-1",
+      "phase": "active",
+      "elapsed": 6.47,
+      "frame": "jenkins-combat-aim",
+      "rendered": "jenkins-combat-aim",
+      "rect": [
+        183,
+        7,
+        341,
+        534
+      ],
+      "canvas": [
+        341,
+        534
+      ],
+      "corners": [
+        [
+          464,
+          198
+        ],
+        [
+          531,
+          198
+        ],
+        [
+          464,
+          279
+        ],
+        [
+          531,
+          279
+        ]
+      ],
+      "alphaPixels": 58847,
+      "borderPixels": 0,
+      "visible": true,
+      "alive": true,
+      "hp": 180,
+      "shield": 90,
+      "event": [
+        "action",
+        "jenkins",
+        "reposition"
+      ],
+      "assetErrors": []
+    },
+    {
+      "id": "impact",
+      "encounter": "eden-prime:encounter-1",
+      "phase": "active",
+      "elapsed": 68.05,
+      "frame": "jenkins-combat-hit",
+      "rendered": "jenkins-combat-hit",
+      "rect": [
+        163,
+        554,
+        419,
+        457
+      ],
+      "canvas": [
+        419,
+        457
+      ],
+      "corners": [
+        [
+          444,
+          210
+        ],
+        [
+          526,
+          209
+        ],
+        [
+          445,
+          279
+        ],
+        [
+          527,
+          278
+        ]
+      ],
+      "alphaPixels": 57382,
+      "borderPixels": 0,
+      "visible": true,
+      "alive": true,
+      "hp": 166.47577832005067,
+      "shield": 0,
+      "event": [
+        "damage",
+        "geth-1",
+        "shoot"
+      ],
+      "assetErrors": []
+    },
+    {
+      "id": "apres-impact",
+      "encounter": "eden-prime:encounter-1",
+      "phase": "active",
+      "elapsed": 68.65,
+      "frame": "jenkins-combat-aim",
+      "rendered": "jenkins-combat-aim",
+      "rect": [
+        183,
+        7,
+        341,
+        534
+      ],
+      "canvas": [
+        341,
+        534
+      ],
+      "corners": [
+        [
+          464,
+          198
+        ],
+        [
+          531,
+          198
+        ],
+        [
+          464,
+          279
+        ],
+        [
+          531,
+          279
+        ]
+      ],
+      "alphaPixels": 58847,
+      "borderPixels": 0,
+      "visible": true,
+      "alive": true,
+      "hp": 166.47577832005067,
+      "shield": 0,
+      "event": [
+        "damage",
+        "geth-1",
+        "shoot"
+      ],
+      "assetErrors": []
+    },
+    {
+      "id": "ko",
+      "encounter": "eden-prime:encounter-1",
+      "phase": "active",
+      "elapsed": 91.22,
+      "frame": "jenkins-combat-down",
+      "rendered": "jenkins-combat-down",
+      "rect": [
+        763,
+        785,
+        662,
+        193
+      ],
+      "canvas": [
+        662,
+        193
+      ],
+      "corners": [
+        [
+          429,
+          249
+        ],
+        [
+          534,
+          249
+        ],
+        [
+          429,
+          273
+        ],
+        [
+          534,
+          273
+        ]
+      ],
+      "alphaPixels": 67624,
+      "borderPixels": 0,
+      "visible": true,
+      "alive": false,
+      "hp": 0,
+      "shield": 0,
+      "event": [
+        "damage",
+        "geth-1",
+        "shoot"
+      ],
+      "assetErrors": []
+    },
+    {
+      "id": "reprise",
+      "encounter": "eden-prime:encounter-1",
+      "phase": "active",
+      "elapsed": 0,
+      "frame": "jenkins-combat-aim",
+      "rendered": "jenkins-combat-aim",
+      "rect": [
+        183,
+        7,
+        341,
+        534
+      ],
+      "canvas": [
+        341,
+        534
+      ],
+      "corners": [
+        [
+          474,
+          228
+        ],
+        [
+          528,
+          228
+        ],
+        [
+          474,
+          294
+        ],
+        [
+          528,
+          294
+        ]
+      ],
+      "alphaPixels": 58847,
+      "borderPixels": 0,
+      "visible": true,
+      "alive": true,
+      "hp": 180,
+      "shield": 90,
+      "assetErrors": []
+    }
+  ],
+  "url": "http://127.0.0.1:4352/?qa",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "scope": "Partie guidée préparée au premier contact. Chromium, WebGL logiciel, ATB actif en difficulté normale et horloge accélérée. Seconde tentative jouée par la routine de campagne.",
+  "browser": "154.0.8037.57",
+  "deployment": {
+    "stage": "deployed",
+    "party": [
+      "shepard",
+      "kaidan",
+      "jenkins"
+    ],
+    "loss": [],
+    "flag": false,
+    "active": true,
+    "actorButton": false
+  },
+  "atlas": {
+    "source": "/assets/companion-jenkins-combat.png",
+    "width": 1536,
+    "height": 1024,
+    "threshold": 51,
+    "outside": 0,
+    "poses": [
+      {
+        "pose": "aim",
+        "x": 183,
+        "y": 7,
+        "w": 341,
+        "h": 534,
+        "alphaPixels": 65948,
+        "padding": [
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      {
+        "pose": "power",
+        "x": 946,
+        "y": 7,
+        "w": 355,
+        "h": 536,
+        "alphaPixels": 73293,
+        "padding": [
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      {
+        "pose": "hit",
+        "x": 163,
+        "y": 554,
+        "w": 419,
+        "h": 457,
+        "alphaPixels": 63816,
+        "padding": [
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      {
+        "pose": "down",
+        "x": 763,
+        "y": 785,
+        "w": 662,
+        "h": 193,
+        "alphaPixels": 74536,
+        "padding": [
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    ]
+  },
+  "atKO": {
+    "party": [
+      "shepard",
+      "kaidan",
+      "jenkins"
+    ],
+    "lost": [],
+    "cleared": []
+  },
+  "beforeClaim": {
+    "winner": "party",
+    "jenkinsHP": 180
+  },
+  "afterClaim": {
+    "party": [
+      "shepard",
+      "kaidan"
+    ],
+    "lost": [
+      "jenkins"
+    ],
+    "flag": true,
+    "cleared": [
+      "eden-prime:encounter-1"
+    ]
+  },
+  "restored": {
+    "stage": "lost",
+    "party": [
+      "shepard",
+      "kaidan",
+      "ashley"
+    ],
+    "loss": [
+      "jenkins"
+    ],
+    "flag": true,
+    "record": {
+      "call": "colony",
+      "memorial": "name"
+    },
+    "active": false,
+    "actorButton": false
+  }
+}

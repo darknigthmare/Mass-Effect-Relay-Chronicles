@@ -1,11 +1,11 @@
 import { CHAPTERS } from './game-data.js';
 import { unlockedZones } from './state.js';
-import { getMissionTravelGate } from './mission-progress.js';
+import { getMissionExit, getMissionTravelGate } from './mission-progress.js';
 import { ashleySupportPending, briefingContactPending } from './eden-prologue.js';
 
 const investigations = ['therum', 'feros', 'noveria'];
 const finalInvestigations = [...investigations, 'virmire'];
-const known = zone => zone === 'normandy' || Object.hasOwn(CHAPTERS, zone);
+const known = zone => typeof zone === 'string' && (zone === 'normandy' || Object.hasOwn(CHAPTERS, zone));
 const label = zone => CHAPTERS[zone]?.name || 'Normandy SR-1';
 const locked = missing => ({ ok: false, reason: missing.join(' '), missing, status: 'locked' });
 
@@ -38,6 +38,11 @@ export function getDestinationAccess(state, zone, { unlocked } = {}) {
   }
   const departure = getMissionTravelGate(state, zone);
   if (!departure.ok) return locked([departure.reason]);
+  // A destination remaining on the Normandy map does not reopen the Conduit.
+  if (state.zone === 'citadel-finale' && zone === 'ilos')
+    return locked(['Le Conduit est à sens unique. Rejoignez le Normandy pour retourner sur Ilos.']);
+  if (state.zone === 'ilos' && zone === 'citadel-finale' && !getMissionExit(state))
+    return locked(['Le Conduit est fermé. Rejoignez le Normandy pour retourner à la Citadelle.']);
   if (zone === 'eden-prime' && briefingContactPending(state)) return locked(['Parlez à Nihlus à bord du Normandy avant le déploiement.']);
   if (zone !== state.zone && ashleySupportPending(state)) return locked(['Portez d’abord assistance à la survivante.']);
   return {

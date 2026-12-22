@@ -7,12 +7,16 @@ const corner = new Vector3();
 
 // Reserve a little more vertical room below the formation for combat commands.
 // The camera's target limits remain authored in world space.
-export function fitWorldCamera(camera, actors, { aspect, baseSpan, previousSpan, dt, combat }) {
+export function fitWorldCamera(camera, actors, { aspect, baseSpan, previousSpan, dt, combat, encounter = false }) {
   cameraRight.setFromMatrixColumn(camera.matrixWorld, 0);
   cameraUp.setFromMatrixColumn(camera.matrixWorld, 1);
   const minimumWidth = combat ? 20 : 16;
   let requiredSpan = Math.max(baseSpan, minimumWidth / aspect);
-  const viewOffset = combat ? -.12 : 0;
+  // On the campaign HUD the usable vertical band spans 13–60% of the
+  // viewport (NDC +.74 to -.20), with the arena centered at 36.5%.
+  const viewOffset = encounter ? -.27 : combat ? -.12 : 0;
+  const topLimit = (encounter ? .74 : .84) + viewOffset;
+  const bottomLimit = (encounter ? .20 : .76) - viewOffset;
   for (const actor of actors) {
     const body = actor.body;
     if (!actor.group.visible || !body?.visible || !body.geometry) continue;
@@ -33,7 +37,7 @@ export function fitWorldCamera(camera, actors, { aspect, baseSpan, previousSpan,
       const top = Math.max(screenY, screenY + headingY);
       const bottom = Math.min(screenY, screenY + headingY);
       requiredSpan = Math.max(requiredSpan, 2 * width / (.88 * aspect),
-        2 * top / (.84 + viewOffset), -2 * bottom / (.76 - viewOffset));
+        2 * top / topLimit, -2 * bottom / bottomLimit);
     }
   }
   const prior = Number.isFinite(previousSpan) ? previousSpan : requiredSpan;

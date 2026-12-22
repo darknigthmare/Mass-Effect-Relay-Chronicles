@@ -1,0 +1,130 @@
+/* No desktop command strip. Only real touch targets accept pointer events. */
+.armax-match .armax-touch {
+  --key: clamp(44px, 6vw, 62px);
+  --space: clamp(3px, 0.6vw, 8px);
+  position: absolute;
+  inset: auto var(--arena-edge) calc(var(--arena-safe-bottom) + var(--arena-meter-height) + 1.4dvh);
+  z-index: 8;
+  display: none;
+  pointer-events: none;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.armax-match[data-phase='playing'][data-touch='true']:not(.armax-lab-open, .armax-replay) .armax-touch {
+  display: flex;
+}
+.armax-touch .armax-dpad,
+.armax-touch .armax-attacks {
+  display: grid;
+  grid-template-columns: repeat(3, var(--key));
+  gap: var(--space);
+}
+.armax-touch .armax-attacks:has([data-armax-attack='S2'], [data-armax='partner']) {
+  grid-template-columns: repeat(4, var(--key));
+}
+.armax-match .armax-touch button {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  padding: 0;
+  min-height: var(--key);
+  color: #f4fcff;
+  font: 700 clamp(10px, calc(var(--key) * 0.215), 14px) / 1 var(--arena-font);
+  background: linear-gradient(#203b53c7, #061929d6);
+  border: 1px solid #97bad7db;
+  box-shadow:
+    inset 0 -2px 0 #89e2ff40,
+    0 1px 6px #00112055;
+  border-radius: 50%;
+  letter-spacing: 0;
+  text-transform: none;
+  text-shadow: 0 1px 3px black;
+  -webkit-touch-callout: none;
+}
+.armax-touch .armax-dpad [data-armax-hold='left'] {
+  grid-area: 2/1;
+}
+.armax-touch .armax-dpad [data-armax-hold='right'] {
+  grid-area: 2/3;
+}
+.armax-touch .armax-dpad [data-armax-hold='down'] {
+  grid-area: 3/2;
+}
+.armax-touch .armax-dpad [data-armax='jump'] {
+  grid-area: 1/2;
+}
+.armax-touch .armax-dpad [data-armax-hold='guard'] {
+  grid-area: 2/2;
+  color: #9ce3ff;
+}
+.armax-match .armax-dpad button:not([data-armax-hold='guard']) {
+  font:
+    500 calc(var(--key) * 0.74) / 1 Arial,
+    sans-serif;
+  border-radius: 25%;
+}
+.armax-match .armax-touch button:is([data-armax-attack='L'], [data-armax-attack='M'], [data-armax-attack='H']) {
+  font-size: calc(var(--key) * 0.4);
+  border-color: #87dbff;
+}
+.armax-match .armax-touch button[data-armax-attack^='S'] {
+  color: #a5e7ff;
+  font-size: calc(var(--key) * 0.31);
+}
+.armax-match .armax-touch :is(button[data-ready='true'], button[data-armax-attack='super']:enabled) {
+  background: #65431de0;
+  border-color: #ffe0ab;
+  color: #ffdb9a;
+}
+.armax-match .armax-touch button:disabled {
+  color: #b2bbc6a8;
+  border-color: #9aa9b680;
+}
+.armax-match .armax-touch button:active:not(:disabled) {
+  background: #146398;
+  border-color: white;
+  box-shadow: inset 0 0 13px #7deaff;
+}
+.armax-match[data-challenge='relay'] .armax-attacks {
+  grid-template-columns: repeat(3, var(--key));
+}
+.armax-match:is([data-challenge='guard'], [data-challenge='escape']) .armax-touch {
+  justify-content: center;
+}
+.armax-match:is([data-challenge='guard'], [data-challenge='escape']) .armax-dpad {
+  display: flex;
+}
+.armax-match:is([data-challenge='guard'], [data-challenge='escape']) .armax-dpad button {
+  border-radius: 10px;
+  min-width: clamp(58px, 16vw, 88px);
+}
+@media (orientation: landscape) {
+  .armax-match:not([data-challenge]) .armax-touch .armax-attacks:has([data-armax='duo']) {
+    grid-template-columns: repeat(5, var(--key));
+  }
+  /* In the 13-key layout keep the extra column on the lowest row, clear of the rival's torso. */
+  .armax-match:not([data-challenge])
+    .armax-attacks:has([data-armax='duo']):has([data-armax='assist']):has([data-armax-attack='S2'])
+    button:is(:first-child, :nth-child(5)) {
+    grid-column: 2;
+  }
+}
+@media (max-width: 540px) {
+  .armax-match .armax-touch {
+    --space: 3px;
+    --key: clamp(37px, 12.1vw, 48px);
+    inset-inline: max(6px, env(safe-area-inset-left)) max(6px, env(safe-area-inset-right));
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .armax-match .armax-touch {
+    --space: 3px;
+    --key: clamp(35px, 10.7dvh, 46px);
+    bottom: calc(var(--arena-safe-bottom) + var(--arena-meter-height));
+  }
+}
+@media (max-height: 580px) and (max-width: 450px) {
+  .armax-match .armax-touch {
+    --key: 36px;
+  }
+}

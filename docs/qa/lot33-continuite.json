@@ -1,0 +1,251 @@
+{
+  "baseCommit": "b91f4b044ee067667d3505f8e1efba38694a47e0",
+  "verifiedOn": "2026-12-15",
+  "node": "v24.19.0",
+  "scope": "Protection documentaire des classifications de onze récits. Preuves fictives en mémoire. Aucune consultation externe, certification de retrait ou validation de jeu.",
+  "command": "node --test --test-reporter=tap tests/lot33-continuite.test.js",
+  "passed": true,
+  "native": [
+    "Les onze catalogues de récits incluent les anthologies et la fiction interne",
+    "RED-CNT-NO-CUT · catalogue contrôlé et quatre tentatives sans preuve refusées",
+    "EVO-CNT-NO-CUT · catalogue contrôlé et quatre tentatives sans preuve refusées",
+    "INV-CNT-NO-CUT · catalogue contrôlé et quatre tentatives sans preuve refusées",
+    "HOM-CNT-NO-CUT · catalogue contrôlé et quatre tentatives sans preuve refusées",
+    "FOU-CNT-NO-CUT · catalogue contrôlé et quatre tentatives sans preuve refusées",
+    "INC-CNT-NO-CUT · catalogue contrôlé et quatre tentatives sans preuve refusées",
+    "INQ-CNT-NO-CUT · catalogue contrôlé et quatre tentatives sans preuve refusées",
+    "CON-CNT-NO-CUT · catalogue contrôlé et quatre tentatives sans preuve refusées",
+    "BLA-CNT-NO-CUT · catalogue contrôlé et quatre tentatives sans preuve refusées",
+    "HWB-CNT-NO-CUT · catalogue contrôlé et quatre tentatives sans preuve refusées",
+    "DIS-CNT-NO-CUT · catalogue contrôlé et quatre tentatives sans preuve refusées",
+    "Coupé attesté · un visa fictif ne correspond qu’à sa fiche, sa publication et son passage",
+    "Concept abandonné · un visa fictif ne correspond qu’à sa fiche, sa publication et son passage",
+    "Une affirmation explicite reste contrôlée sous un classement contradictoire ou détourné",
+    "Le constructeur du registre refuse le reclassement dans une copie isolée des 28 catalogues"
+  ],
+  "broader": {
+    "command": "node --test --test-reporter=tap tests/lot33-continuite.test.js tests/continuity-data.test.js tests/library-directory.test.js tests/production-progress.test.js",
+    "scope": "Avant synchronisation des statuts du lot 33.",
+    "passed": 35
+  },
+  "sha256": {
+    "src/comic-integrity.js": "f1bf64d173c6456e08744021e284d4bbf7df5a66448c668b97d03d2f9b481620",
+    "src/continuity-data.js": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09",
+    "scripts/build-universe-runtime.mjs": "bed844c8599043cad2df1a94281bacc62c776cb28b1c04258b2b6dcc9112699b",
+    "tests/lot33-continuite.test.js": "6f63bd870799cfd4df528a7870bfd4e6ccf6b66c7c972df283c8e09246dc46a0",
+    "docs/lot33/continuite.md": "8a3be7f967952899631bcee85d84b9ca32cb40218ec0cb8861050116ff04af79",
+    "scripts/lot33-reviews.mjs": "6606f97ac143f068bf66353c6cf4674d0739cbdaf345b4eb009b031a8be9a20f",
+    "scripts/universe-paths.mjs": "c7267c7b99f560880b73668afd844481cead739ac0b058dd76702473393b5473"
+  },
+  "checks": [
+    {
+      "id": "RED-CNT-NO-CUT",
+      "passed": true,
+      "exactDescription": "Aucune rumeur de scène coupée n’est intégrée à Redemption.",
+      "exactCriterion": "Une future fiche Coupé attesté ou Concept abandonné devra citer une preuve primaire spécifique.",
+      "entries": 117,
+      "sources": 9,
+      "refusals": 4,
+      "observation": "117 fiches contrôlées. Les quatre essais utilisant RED-S-BOOK sans preuve primaire du passage ont été refusés. Aucune attribution nouvelle.",
+      "implementationPaths": [
+        "src/comic-integrity.js",
+        "src/continuity-data.js",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot33-continuite.test.js",
+        "docs/lot33/continuite.md"
+      ]
+    },
+    {
+      "id": "EVO-CNT-NO-CUT",
+      "passed": true,
+      "exactDescription": "Aucune rumeur de scène coupée n’est intégrée à Evolution.",
+      "exactCriterion": "Une future fiche Coupé attesté ou Concept abandonné devra citer une preuve primaire spécifique.",
+      "entries": 122,
+      "sources": 6,
+      "refusals": 4,
+      "observation": "122 fiches contrôlées. Les quatre essais utilisant EVO-S-BOOK sans preuve primaire du passage ont été refusés. Aucune attribution nouvelle.",
+      "implementationPaths": [
+        "src/comic-integrity.js",
+        "src/continuity-data.js",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot33-continuite.test.js",
+        "docs/lot33/continuite.md"
+      ]
+    },
+    {
+      "id": "INV-CNT-NO-CUT",
+      "passed": true,
+      "exactDescription": "Aucune rumeur de scène coupée n’est intégrée à Invasion.",
+      "exactCriterion": "Une future fiche Coupé attesté ou Concept abandonné devra citer une preuve primaire spécifique.",
+      "entries": 117,
+      "sources": 6,
+      "refusals": 4,
+      "observation": "117 fiches contrôlées. Les quatre essais utilisant INV-S-BOOK sans preuve primaire du passage ont été refusés. Aucune attribution nouvelle.",
+      "implementationPaths": [
+        "src/comic-integrity.js",
+        "src/continuity-data.js",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot33-continuite.test.js",
+        "docs/lot33/continuite.md"
+      ]
+    },
+    {
+      "id": "HOM-CNT-NO-CUT",
+      "passed": true,
+      "exactDescription": "Aucune rumeur de scène coupée n’est intégrée à Homeworlds.",
+      "exactCriterion": "Une future fiche Coupé attesté ou Concept abandonné devra citer une preuve primaire spécifique.",
+      "entries": 171,
+      "sources": 6,
+      "refusals": 4,
+      "observation": "171 fiches contrôlées. Les quatre essais utilisant HOM-S-BOOK sans preuve primaire du passage ont été refusés. Aucune attribution nouvelle.",
+      "implementationPaths": [
+        "src/comic-integrity.js",
+        "src/continuity-data.js",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot33-continuite.test.js",
+        "docs/lot33/continuite.md"
+      ]
+    },
+    {
+      "id": "FOU-CNT-NO-CUT",
+      "passed": true,
+      "exactDescription": "Aucune rumeur de scène coupée n’est intégrée à Foundation.",
+      "exactCriterion": "Une future fiche Coupé attesté ou Concept abandonné devra citer une preuve primaire spécifique.",
+      "entries": 249,
+      "sources": 18,
+      "refusals": 4,
+      "observation": "249 fiches contrôlées. Les quatre essais utilisant FOU-S-VOL1 sans preuve primaire du passage ont été refusés. Aucune attribution nouvelle.",
+      "implementationPaths": [
+        "src/comic-integrity.js",
+        "src/continuity-data.js",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot33-continuite.test.js",
+        "docs/lot33/continuite.md"
+      ]
+    },
+    {
+      "id": "INC-CNT-NO-CUT",
+      "passed": true,
+      "exactDescription": "Aucune rumeur de scène coupée n’est intégrée à Incursion.",
+      "exactCriterion": "Une future fiche Coupé attesté ou Concept abandonné devra citer une preuve primaire spécifique.",
+      "entries": 64,
+      "sources": 3,
+      "refusals": 4,
+      "observation": "64 fiches contrôlées. Les quatre essais utilisant INC-S-PAIR sans preuve primaire du passage ont été refusés. Aucune attribution nouvelle.",
+      "implementationPaths": [
+        "src/comic-integrity.js",
+        "src/continuity-data.js",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot33-continuite.test.js",
+        "docs/lot33/continuite.md"
+      ]
+    },
+    {
+      "id": "INQ-CNT-NO-CUT",
+      "passed": true,
+      "exactDescription": "Aucune rumeur de scène coupée n’est intégrée à Inquisition.",
+      "exactCriterion": "Une future fiche Coupé attesté ou Concept abandonné devra citer une preuve primaire spécifique.",
+      "entries": 63,
+      "sources": 2,
+      "refusals": 4,
+      "observation": "63 fiches contrôlées. Les quatre essais utilisant INQ-S-PAIR sans preuve primaire du passage ont été refusés. Aucune attribution nouvelle.",
+      "implementationPaths": [
+        "src/comic-integrity.js",
+        "src/continuity-data.js",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot33-continuite.test.js",
+        "docs/lot33/continuite.md"
+      ]
+    },
+    {
+      "id": "CON-CNT-NO-CUT",
+      "passed": true,
+      "exactDescription": "Aucune rumeur de scène coupée n’est intégrée à Conviction.",
+      "exactCriterion": "Une future fiche Coupé attesté ou Concept abandonné devra citer une preuve primaire spécifique.",
+      "entries": 68,
+      "sources": 2,
+      "refusals": 4,
+      "observation": "68 fiches contrôlées. Les quatre essais utilisant CON-S-WIKI sans preuve primaire du passage ont été refusés. Aucune attribution nouvelle.",
+      "implementationPaths": [
+        "src/comic-integrity.js",
+        "src/continuity-data.js",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot33-continuite.test.js",
+        "docs/lot33/continuite.md"
+      ]
+    },
+    {
+      "id": "BLA-CNT-NO-CUT",
+      "passed": true,
+      "exactDescription": "Aucune rumeur de scène coupée n’est intégrée à Blasto: Eternity is Forever.",
+      "exactCriterion": "Une future fiche Coupé attesté ou Concept abandonné devra citer une preuve primaire spécifique.",
+      "entries": 82,
+      "sources": 3,
+      "refusals": 4,
+      "observation": "82 fiches contrôlées. Les quatre essais utilisant BLA-S-BOOK sans preuve primaire du passage ont été refusés. Aucune attribution nouvelle.",
+      "implementationPaths": [
+        "src/comic-integrity.js",
+        "src/continuity-data.js",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot33-continuite.test.js",
+        "docs/lot33/continuite.md"
+      ]
+    },
+    {
+      "id": "HWB-CNT-NO-CUT",
+      "passed": true,
+      "exactDescription": "Aucune rumeur de scène coupée n’est intégrée à He Who Laughs Best.",
+      "exactCriterion": "Une future fiche Coupé attesté ou Concept abandonné devra citer une preuve primaire spécifique.",
+      "entries": 71,
+      "sources": 2,
+      "refusals": 4,
+      "observation": "71 fiches contrôlées. Les quatre essais utilisant HWB-S-OMNI2 sans preuve primaire du passage ont été refusés. Aucune attribution nouvelle.",
+      "implementationPaths": [
+        "src/comic-integrity.js",
+        "src/continuity-data.js",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot33-continuite.test.js",
+        "docs/lot33/continuite.md"
+      ]
+    },
+    {
+      "id": "DIS-CNT-NO-CUT",
+      "passed": true,
+      "exactDescription": "Aucune rumeur de scène coupée n’est intégrée à Discovery.",
+      "exactCriterion": "Une future fiche Coupé attesté ou Concept abandonné devra citer une preuve primaire spécifique.",
+      "entries": 160,
+      "sources": 6,
+      "refusals": 4,
+      "observation": "160 fiches contrôlées. Les quatre essais utilisant DIS-S-BOOK sans preuve primaire du passage ont été refusés. Aucune attribution nouvelle.",
+      "implementationPaths": [
+        "src/comic-integrity.js",
+        "src/continuity-data.js",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot33-continuite.test.js",
+        "docs/lot33/continuite.md"
+      ]
+    }
+  ]
+}

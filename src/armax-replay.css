@@ -1,0 +1,251 @@
+/* The arena and both sides of the HUD retain their normal viewport bounds. */
+.armax-match.armax-replay :is(.armax-touch, [data-armax="pause"]) {
+  display: none !important;
+}
+.armax-match.armax-replay .armax-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.armax-replay-controls {
+  --cyan: #78d8ff;
+  --amber: #ffc174;
+  --inset: max(8px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --edge: calc(5px + var(--arena-safe-bottom, 0px));
+  position: absolute;
+  isolation: isolate;
+  z-index: 30;
+  inset-inline: 0;
+  margin-inline: auto;
+  bottom: calc(var(--edge) + var(--arena-meter-height, 11dvh));
+  width: min(1160px, calc(100% - 2 * var(--inset)));
+  padding: 5px 10px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 44px auto minmax(0, 1fr) 75px auto;
+  grid-template-areas: "toggle actions timeline speed menu" "result result result result result";
+  column-gap: 6px;
+  color: #d5ecfa;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  filter: drop-shadow(0 3px 9px #020d18b8);
+  pointer-events: auto;
+}
+.armax-replay-controls::before,
+.armax-replay-controls::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  clip-path: polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  background: linear-gradient(110deg, var(--cyan), #3a7fa5 12%, #335975 86%, var(--cyan));
+}
+.armax-replay-controls::after {
+  inset: 1px;
+  z-index: -1;
+  background: linear-gradient(105deg, #0c2e45, #071624 25%, #071624 82%, #0c2437);
+}
+.armax-replay-controls .armax-replay-meta {
+  grid-area: timeline;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  gap: 5px 12px;
+  margin: 2px 8px 0;
+  font-size: 11px;
+  line-height: 1.15;
+  color: #aac8dc;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.armax-replay-meta strong {
+  color: var(--cyan);
+  font: 700 11px/1.15 var(--arena-font, system-ui);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.armax-replay-meta [data-replay-stage],
+.armax-replay-format { overflow: hidden; text-overflow: ellipsis; }
+.armax-replay-meta [data-replay-position] { margin-left: auto; color: #d5ecfa; }
+.armax-replay-actions { grid-area: actions; display: flex; }
+.armax-replay-menu { grid-area: menu; display: flex; }
+.armax-replay-controls :is(button, select) {
+  min-height: 44px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #d5ecfa;
+  cursor: pointer;
+}
+.armax-replay-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  gap: 6px;
+  padding: 0 8px;
+}
+.armax-replay-controls svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  stroke-width: 1.8;
+  fill: none;
+}
+.armax-replay-controls [data-armax="replay-toggle"] {
+  grid-area: toggle;
+  background: var(--cyan);
+  color: #071624;
+  clip-path: polygon(0 7px, 7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+}
+.armax-replay-controls [data-armax="replay-toggle"] svg { fill: currentColor; }
+.armax-replay-controls select {
+  grid-area: speed;
+  min-width: 0;
+  background: #102e46;
+  color: var(--amber);
+  text-align: center;
+}
+.armax-replay-controls :is(button, select):hover:enabled { background: #18415f; color: white; }
+.armax-replay-controls :disabled { opacity: .45; cursor: default; }
+.armax-replay .armax-replay-controls :is(:focus-visible, [data-gamepad-focus]) {
+  outline: 2px solid var(--amber);
+  outline-offset: -2px;
+}
+.armax-replay .armax-replay-controls [data-armax="replay-toggle"]:is(:focus-visible, [data-gamepad-focus]) {
+  color: #071624;
+  background: var(--amber);
+  outline-color: #071624;
+  outline-offset: -4px;
+}
+.armax-replay-timeline {
+  grid-area: timeline;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px;
+  padding: 0 8px;
+  align-items: center;
+  color: #abc8dc;
+}
+.armax-replay-timeline span { padding-top: 16px; }
+.armax-replay-timeline [data-replay-time] { color: var(--amber); }
+.armax-replay-track { position: relative; }
+.armax-replay-track > div { position: absolute; inset: 30px 7px 0; pointer-events: none; }
+.armax-replay-track i {
+  position: absolute;
+  top: -5px;
+  height: 10px;
+  width: 2px;
+  background: #eefaff;
+  box-shadow: 0 0 2px #071624;
+}
+.armax-replay-track input {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  min-width: 0;
+  border: none;
+  margin: 0;
+  padding: 16px 0 0;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--cyan) var(--progress), #3a556c var(--progress))
+    50% 50% / calc(100% - 14px) 4px no-repeat content-box;
+}
+.armax-replay-track input::-webkit-slider-thumb {
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  background: var(--amber);
+  border: 2px solid #071624;
+  transform: rotate(45deg);
+}
+.armax-replay-track input::-moz-range-thumb {
+  height: 10px;
+  width: 10px;
+  background: var(--amber);
+  border: 2px solid #071624;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+.armax-replay-controls [data-replay-result] {
+  grid-area: result;
+  border-top: 1px solid #2d4b62;
+  margin: 4px 0 0;
+  padding: 6px 0 2px;
+  text-align: center;
+  text-wrap: pretty;
+  line-height: 1.35;
+  color: var(--amber);
+}
+.armax-replay-controls [data-replay-result]:empty { display: none; }
+.armax-replay-error { display: flex; justify-content: center; gap: 15px; }
+.armax-replay-error p { color: var(--amber); }
+
+/* The same three controls remain reachable by pointer, keyboard and gamepad. */
+.armax-replay-controls[data-folded="true"] {
+  width: max-content;
+  padding-inline: 6px;
+  gap: 0;
+  grid-template-columns: 44px auto;
+  grid-template-areas: "toggle menu";
+}
+.armax-replay-controls[data-folded="true"] > :not(.armax-replay-menu, [data-armax="replay-toggle"]),
+.armax-replay-controls[data-folded="true"] .armax-replay-menu span { display: none; }
+.armax-replay-controls[data-folded="true"] [data-armax="replay-fold"] svg { transform: rotate(180deg); }
+@media (min-width: 720px) {
+  .armax-replay-controls[data-folded="true"] { bottom: var(--edge); }
+}
+@media (max-width: 1120px) {
+  .armax-replay-meta [data-replay-stage] { display: none; }
+}
+@media (max-width: 920px) {
+  .armax-replay-menu span { display: none; }
+}
+@media (min-width: 661px) and (max-width: 810px) {
+  .armax-replay-meta .armax-replay-format { display: none; }
+}
+@media (max-width: 660px) {
+  .armax-replay-controls {
+    --inset: max(5px, env(safe-area-inset-left), env(safe-area-inset-right));
+    padding: 4px 5px;
+    column-gap: 2px;
+    grid-template-columns: 44px minmax(0, 1fr) 72px;
+    grid-template-areas: "info info menu" "timeline timeline timeline" "toggle actions speed" "result result result";
+  }
+  .armax-replay-controls .armax-replay-meta {
+    display: grid;
+    grid-area: info;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-self: center;
+    margin: 0 18px 0 6px;
+    gap: 4px 7px;
+    font-size: 10px;
+  }
+  .armax-replay-meta .armax-replay-format { grid-column: 1 / -1; grid-row: 2; }
+  .armax-replay-meta [data-replay-position] { margin-left: 0; }
+  .armax-replay-actions { justify-content: space-evenly; }
+  .armax-replay-menu { justify-self: end; }
+  .armax-replay-timeline span, .armax-replay-track input { padding-top: 0; }
+  .armax-replay-track > div { top: 22px; }
+}
+@media (max-height: 585px) {
+  .armax-replay-controls[data-folded="false"] { bottom: var(--edge); }
+  .armax-replay:has(.armax-replay-controls[data-folded="false"]) .armax-power { visibility: hidden; }
+}
+@media (max-height: 440px) and (max-width: 660px) {
+  .armax-replay-controls {
+    grid-template-areas: "timeline timeline menu" "toggle actions speed" "result result result";
+  }
+  .armax-replay-controls .armax-replay-meta { display: none; }
+  .armax-replay-timeline { margin-right: 16px; }
+}

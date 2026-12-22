@@ -1,3 +1,4 @@
+import { validDrillProgress } from './comic-atb.js';
 // Independent tactical chronicles. No function reads or writes the ME1 save key.
 import { createChronicleSession, normalizeChronicleSession, normalizeContext, canAccessContent } from './continuity.js';
 import { CHRONICLE_SCENARIOS, getUniverseActor, canUseUniverseActor, universeActorFor, listUniverseBuilds, getUniverseBuild } from './universe-actors.js';
@@ -58,6 +59,7 @@ export function normalizeChronicle(raw) {
     if (!session) return null;
     if (split.importedCampaign !== undefined) session.importedCampaign = split.importedCampaign;
     if (session.comicProgress && !validateComicProgress(session.context, session.comicProgress)) return null;
+    if (session.comicDrills && !validDrillProgress(session.context, session.comicDrills)) return null;
     if (session.comicFields && !validateComicFieldProgress(session.context, session.comicFields)) return null;
     for (const [storyId, index] of Object.entries(session.readingProgress)) {
       const story = getChronicleStory(storyId, session.context), page = story?.steps[index];
@@ -105,6 +107,7 @@ export function selectChronicleScenario(raw, scenarioId) {
   return { ok: true, session: { ...replacement, discovered: session.discovered, notes: session.notes,
     readingProgress: session.readingProgress, cleared: session.cleared,
     ...(session.comicProgress ? { comicProgress: session.comicProgress } : {}),
+    ...(session.comicDrills ? { comicDrills: session.comicDrills } : {}),
     ...(session.comicFields ? { comicFields: session.comicFields } : {}),
     ...(session.importedCampaign ? { importedCampaign: session.importedCampaign } : {}) } };
 }

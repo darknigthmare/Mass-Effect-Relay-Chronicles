@@ -1,0 +1,83 @@
+{
+  "baseCommit": "b596a85c75dbb6629991523ddfb743116dac66d5",
+  "url": "http://127.0.0.1:4335/",
+  "browser": "154.0.8037.57",
+  "clock": "Horloge de Chromium pilotée par Playwright pour les transitions et les captures.",
+  "passed": true,
+  "errors": [],
+  "checks": [
+    {
+      "id": "CHR-kaidan-alenko",
+      "passed": true,
+      "complete": true,
+      "observed": "Deux parcours à bord après la Citadelle, trois sujets chacun. La reprise restaure le canal privé. Le signe de relève mène à un autre échange sur écran étroit. Les quatre pouvoirs de Kaidan apparaissent dans la deuxième rencontre sur Eden Prime.",
+      "note": "Les migraines liées aux L2 donnent lieu à deux décisions mémorisées. Kaidan distingue les capacités biotiques de la Surcharge ou revient sur sa formation.",
+      "limits": "Dialogues français originaux. Le contrôle couvre le profil L2 et la sélection de pouvoirs ME1 du projet, sans validation des scènes, des voix ou des valeurs du jeu commercial.",
+      "implementationPaths": [
+        "src/continuation-banter.js",
+        "src/kaidan-l2.js",
+        "src/story-data.js",
+        "src/story.js",
+        "src/character-data.js",
+        "src/game-data.js",
+        "src/combat.js"
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "docs/lot35/qa/kaidan-quart.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "071a474a5f5372bcb66b580dd57f0f374042ecdc142d37beffba701fb38d18f5"
+    },
+    {
+      "file": "docs/lot35/qa/kaidan-private.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "832344711b56e7a08c7005f8ebc276557099f2d7fc1bc527eb5f98ca9e295ed1"
+    },
+    {
+      "file": "docs/lot35/qa/kaidan-relay.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "3624b420c1aaab744e7cec778aef8407adc24a31d8d29fb0a0bd946ba46f8b4c"
+    },
+    {
+      "file": "docs/lot35/qa/kaidan-sentinelle.png",
+      "width": 1366,
+      "height": 850,
+      "sha256": "540bac4b13e80ad236787c536c3fe482aa819d960ecc7c3d0af3cf0fd2bd1922"
+    }
+  ],
+  "fixtures": "Retours à bord après la Citadelle et deuxième rencontre sur Eden Prime. Sauvegardes préparées par le moteur puis importées depuis le titre. Aucun choix de dialogue de Kaidan préenregistré.",
+  "branches": [
+    {
+      "watch": "private",
+      "followup": "tech",
+      "text": "Vous avez vu la lumière de la Citadelle depuis le pont ? Magnifique. Avec une migraine, même son reflet sur la console me fait mal. J’ai enregistré « Besoin de relève » sur votre canal privé. Une seule touche, juste sous mon pouce. Même les yeux fermés, je la trouve.",
+      "answer": "Pour une Surcharge, je me sers de l’omni-tech. Pour une Projection, une Lévitation ou une Barrière, c’est moi qui crée le champ biotique. Mes L2 m’aident à le contrôler. Ce sont deux apprentissages distincts."
+    },
+    {
+      "watch": "relay",
+      "followup": "training",
+      "text": "Vous avez vu la lumière de la Citadelle depuis le pont ? Magnifique. Avec une migraine, même son reflet sur la console me fait mal. Deux doigts sur la tempe. Vous savez ce que j’aime dans ce signe ? Le jour où ce sera le quartier-maître qui le fera, ce sera à moi de prendre la relève.",
+      "answer": "À la station Gagarine, on apprenait à tenir un champ biotique. Moi, j’apprenais aussi à finir un exercice les yeux fermés pour que personne ne remarque la douleur. J’ai gardé cette habitude un peu trop longtemps."
+    }
+  ],
+  "restored": "Vous risquez de recevoir un message très court, Shepard. Quand les lettres disparaissent, je tape de mémoire. Mais ça, je peux le faire.",
+  "battleActions": [
+    "shoot",
+    "burst",
+    "cover",
+    "reposition",
+    "advance",
+    "withdraw",
+    "medigel",
+    "overload",
+    "throw",
+    "lift",
+    "barrier",
+    "signature"
+  ]
+}

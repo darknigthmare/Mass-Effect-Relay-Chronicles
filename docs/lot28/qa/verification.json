@@ -1,0 +1,278 @@
+{
+  "lot": 28,
+  "verifiedOn": "2026-12-14",
+  "base": "9d5346303b2ca2e29c4f8e740e6b0ab85a431ad7",
+  "sourceCommit": "1d2e9a33c54d0b8c913d79d56d0f39bf606df038",
+  "node": "v24.19.0",
+  "tests": {
+    "npm test": {
+      "tests": 1718,
+      "pass": 1718,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "powers": {
+      "command": "node --test --test-reporter=tap tests/chronicle-powers-lot28.test.js",
+      "passed": true,
+      "cases": [
+        "five sourced cards resolve only to their actual trials and the matrix purge adds no duplicate power",
+        "ME2 adrenaline doubles only the soldier gauge and applies one launch bonus after an accepted order",
+        "ME3 adrenaline doubles only the soldier gauge and applies one launch bonus after an accepted order",
+        "adrenaline expires, checks readiness, and a non-weapon decision forfeits the bonus",
+        "charged orders snapshot the adrenaline multiplier exactly once at launch",
+        "neural shock rejects every protected or immune target without spending the order on a valid neighbour",
+        "neural shock interrupts an actual channel and suspends the target clock once for its resisted duration",
+        "Legion restores only missing shield and its temporary boost remains personal and non-stackable",
+        "a hit delays geth regeneration and KO clears the active effect",
+        "EDI trades ATB speed for resistance, then sacrifices her protection for a capped emergency purge",
+        "the matrix cannot be refreshed mid-effect; natural expiry cancels both benefit and cost",
+        "Chronicles rebuild real workshops without carrying live timers, altered equipment or combat bonuses"
+      ],
+      "finalSourceHashes": {
+        "tests/chronicle-powers-lot28.test.js": "8905b80114e819b931b00bba6060759e3af7b3857c7c2226d82d2b129de93a75",
+        "src/completion-chronicles-powers.js": "d69abeb154ab72f633d03d0e2f7bca6d149574262b55bf76a91eef310860d3f0",
+        "src/universe-actors.js": "8fba7ec5677f614a232565649d1e3e6965cb643c49ef104fd2915a5f3fe127ac",
+        "src/universe-powers.js": "a7f4a322676b2b7b3dd10de86559aafe8e6a84f1281b04ec5c481e17a168b5f6",
+        "src/combat.js": "180e35f706782ee91fd2e9c6fdd530955ab168dd05502522c444f3bfb27dc18b",
+        "src/universe-ui.js": "e235cd6d52753dbfd73b96b403b5698930e64208099619335744e2b3150d6eca"
+      }
+    }
+  },
+  "production": {
+    "command": "npm run build",
+    "modules": 238,
+    "warning": "Certains modules dépassent 500 ko après minification.",
+    "served": "http://127.0.0.1:4208/",
+    "assetsMatchedByHttpSha256": 439,
+    "scriptsWithoutPrivateHook": 12,
+    "js": {
+      "armax-ui-C1Rf0GBL.js": "f8639a31bd01fbfbe879fb2deb4a25c32eb13b8b50b629a6b273b4df5a63feb2",
+      "chronicles-CBF_SukA.js": "d4c336ef077d2054f889393362cb07138617c9927c3ec09f62cdc368d7e88c37",
+      "comic-field-hPZBj6Vb.js": "5a97bb9945fe02b7c69dd9db5c126dd024129355f456d5ad4f6c58777ee3fc58",
+      "continuation-catalogue-CS7TfoRE.js": "bc3f39ad72222afb08ea1f2658d7e2c79b249ad1c086f5171ebef8bbc2a5dcdc",
+      "continuity-Bf7PVMvZ.js": "30323fae787003dd4c3143fc36f1d852d893c440cf45d0536906f14e5637d98a",
+      "expansion-C7rSqNeu.js": "95e5503b2155ff047dbfc7cee3fe695003815523af87e0bb7e11584f7282489d",
+      "index-BXBhyiIu.js": "ca0a3d00f40421316df48595edf66de04941f217d2b0bd54bcdf2eb88ccaa2be",
+      "three-DzUmNSTZ.js": "37ec181450de9e3f80aea5793edfd5069088b4b2b763b4c5b8a837aa25854e38",
+      "universe-actors-KQxo-B-d.js": "0ef849dd62e871f1f5e832633d5fc3356687cbaef181ac11d1beeb5d37dfe594",
+      "universe-data-DbV_CSoC.js": "ad45c4e0e6d3dc4be71c6e5132a5f83a9372117e550cafe8edba249751e76efd",
+      "universe-equipment-Rval2qAf.js": "8ccdcfae80a4c93fabfed8a4f84d2749e40c8b9ad78cf0699f154c6352e73c0d",
+      "universe-ui-MGBPq5ZV.js": "e3ee5bd38d52f7e1518b581178eeba7de6c8c604bf5e62aec7005b7a1f86f007"
+    }
+  },
+  "browser": {
+    "final": {
+      "report": "progression.json",
+      "command": "node scripts/lot28-progress-browser.mjs",
+      "checks": 6,
+      "captures": 7
+    },
+    "separateRuns": [
+      "Interventions BD, build intermédiaire index-Dvy3nTWq.js, voir interventions/comic-field-watch.json et terrain-bd.md.",
+      "Thérum sous Vite en développement avec WorldView isolée. Rencontres acquittées dans le test navigateur. Voir therum.json et exploration.md.",
+      "Bilan de partie avec deux sauvegardes de test, voir journal.md. Manette standard simulée, voir commandes.md. Pouvoirs avec horloge de simulation, voir pouvoirs.md."
+    ],
+    "archiveRegression": {
+      "command": "node scripts/continuation-catalogue-public.mjs",
+      "mode": "production",
+      "browser": "156.0.8078.4",
+      "sourceAndBuildVerified": true,
+      "reason": "Contrôle des 28 catalogues et des références. Le message de périmètre est visible dès l’ouverture.",
+      "checks": [
+        {
+          "name": "All 28 works, all statuses, combined French search, empty results, both page directions and selected detail match the current registry",
+          "passed": true
+        },
+        {
+          "name": "Every work exposes its actual source cards through safe HTTPS links; credits distinguish fan adaptation, documentary content and experiments and return to title",
+          "passed": true
+        },
+        {
+          "name": "Title and pause open the same documentary catalogue; return from cross-linked credits restores pause, and actual campaign exports show no content or resource mutation",
+          "passed": true
+        },
+        {
+          "name": "390×844 catalogue, detail and credits expose reachable controls without horizontal overflow, preserve the exported campaign, and retain the correct title/pause return destination",
+          "passed": true
+        }
+      ],
+      "workCount": 28,
+      "sourceCount": 28,
+      "exportsCompared": 3,
+      "layouts": [
+        {
+          "label": "mobile-catalogue",
+          "documentOverflow": false,
+          "screenOverflow": false,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "label": "mobile-detail",
+          "documentOverflow": false,
+          "screenOverflow": false,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "label": "mobile-credits",
+          "documentOverflow": false,
+          "screenOverflow": false,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        }
+      ],
+      "errors": []
+    }
+  },
+  "catalogue": {
+    "catalogs": 28,
+    "entries": 6711,
+    "statuses": {
+      "Défini": 5687,
+      "Prototype": 621,
+      "Intégré": 0,
+      "Validé": 403
+    },
+    "backlog": 6308,
+    "missingDependencies": 0,
+    "crossCatalogDuplicateIds": [],
+    "fidelity": "not-assessed"
+  },
+  "progress": {
+    "check": true,
+    "total": 6711,
+    "validated": 403,
+    "open": 6308,
+    "statuses": {
+      "Défini": 5687,
+      "Prototype": 621,
+      "Intégré": 0,
+      "Validé": 403
+    },
+    "priorities": {
+      "P0": {
+        "total": 787,
+        "validated": 250,
+        "open": 537
+      },
+      "P1": {
+        "total": 5804,
+        "validated": 147,
+        "open": 5657
+      },
+      "P2": {
+        "total": 120,
+        "validated": 6,
+        "open": 114
+      }
+    }
+  },
+  "archive": {
+    "ok": true,
+    "readOnly": true,
+    "workbooks": 27,
+    "records": 5326,
+    "statusCounts": {
+      "Défini": 4850,
+      "Prototype": 293,
+      "Intégré": 0,
+      "Validé": 183
+    },
+    "currentExportsVisuallyReviewed": 0
+  },
+  "workbook": {
+    "path": "docs/lot28/Progression_Relay_Chronicles.xlsx",
+    "sha256": "f3cf656cb90939bc51b19248def14c422937ee7c1867cab29fc22ac4ed31ce3c",
+    "command": "python3 scripts/build-lot28-workbook.py --check"
+  },
+  "limits": [
+    "Pas de certification artistique ou de fidélité intégrale.",
+    "Windows, téléphone et manette physiques non testés.",
+    "Le lot couvre des fonctionnalités ciblées. Il ne valide aucune campagne jouée de bout en bout."
+  ],
+  "hashes": {
+    "package.json": "78f635419723f7c5b1b4dac85a924e5551da1ce1297ac93f3fdb05e6fa3e5400",
+    "scripts/build-lot28-workbook.py": "a162abc2b614d4b392b3233266afaf1108cd878320a930790c06f57e0beefbf0",
+    "scripts/build-universe-runtime.mjs": "6464e4f565172e8e71ba2f1c2fe8d85147afa38af8559979afe4facd8a3237da",
+    "scripts/chronicle-powers-lot28-browser.mjs": "0455a15badf128f41bc401ab3914abb25591231248d0ce4ad7e4ac9b37e14196",
+    "scripts/comic-field-watch-browser.mjs": "c5d5ee141de2dbafe5f04ec6398c6ca02ca51833b05b744e60df2cdac6e549aa",
+    "scripts/lot28-progress-browser.mjs": "9b6cc3cba1e2a3902ed928b29253fc1424b79bb30a992cef66d7f0e2c3fbb44a",
+    "scripts/production-progress.mjs": "80cbd771f6e5321a36a9b070bc70092f8c4fa4885ea864398fb0fd9db533aaeb",
+    "src/combat.js": "180e35f706782ee91fd2e9c6fdd530955ab168dd05502522c444f3bfb27dc18b",
+    "src/comic-field-issues.js": "14a0d7ae8fd6f50141e41d75075a18e53660567192ae8083030263313cd093b4",
+    "src/comic-field-ui.js": "22bc7bcc1e282dfffd99a9a8bd9751e601be3740ed33143c72ae68b296371800",
+    "src/comic-field-watch.js": "8e09f7819e6e262ac444c1894605b7df4355fa4102ba4e64ae8d0b52d3076986",
+    "src/comic-field.css": "a3f1829543b2cf883c0fdf62b52f6b5887c3c72ed4c16578a671dac27e6d2b1f",
+    "src/comic-field.js": "ecfafcfb96d9297cf8345ab922800d985fbb11afb3632f4fa5eb994756a51f9b",
+    "src/completion-accessibility.css": "135c038da0049c1d2f9e35d57e79c1273fe8e5ce657e24c8155a47354009c199",
+    "src/completion-accessibility.js": "4d420282421ad5c6947281bdedbe0f4b3e06009404153ee3c3aa5061d6481661",
+    "src/completion-chronicles-powers.js": "d69abeb154ab72f633d03d0e2f7bca6d149574262b55bf76a91eef310860d3f0",
+    "src/continuation-catalogue.css": "bc31e4383dc960ec8fb2d596c05e8547221d1109a18bfc45da82f3e00b22cc6b",
+    "src/continuation-catalogue.js": "5fd0fbc073c463e0e324745c006232cdaf6ecf67d189b83250c187c31c93ffbc",
+    "src/frontier-scene.js": "ad491a182245df665671bad279c6ff31d0b27b780c7e05515b28c8337d8c95aa",
+    "src/frontier-vehicles.js": "ad264f592194963ae0077bbfa2e8d24ec5db8324d09ecd1ed3206ce1d5708356",
+    "src/gamepad-controls.css": "aa2a0cfc3ba879448ab71ac27b63644c44130f2b6f37d4f0f85de79aea205e3c",
+    "src/gamepad-controls.js": "d7f20fd6bccde65478c1aa00e673135d327e97097e00b4dfbe4371917140076f",
+    "src/gamepad-profile.js": "8eead4e7ff1dd238bce95b3988432b242fd727d7e9133003ba73d3344a4886cf",
+    "src/gamepad-settings.js": "9cc7c8f90f878bda9c55294ae1547ed0c637fb7a675b5066d77baf6330bdfc9d",
+    "src/main.js": "e6ba5295613cef1f6226c75c721e1d1b25e316ea5e86cb6c73b851f639891721",
+    "src/mission-progress-journal-ui.js": "c75eee6c3c407cd82310203fa0e45f575b0e08efd2f05275da94279bdd15bfbf",
+    "src/mission-progress-journal.css": "30a60bc5fee4d6be3d15bf8cc1743e32479529deba5dafc6921b19b574c37917",
+    "src/mission-progress-journal.js": "9db30a6fe8205d43ab987c804952286f17e0b0b58028bb2ff33d01dac52f9923",
+    "src/production-progress.js": "18fb522059f6bde146bedb0879fa9e226785bce7e2a837246cfa86b6ae3714ab",
+    "src/ship-conversations.css": "040ff263183694e9905075ea3790a1ddfd706ee252f0a4515288d95bf8aebf02",
+    "src/ship-conversations.js": "ad9e5e7d37239192b67c1ebabcf73643ce8d4364c9cdb3b94dc64952422bbeb0",
+    "src/therum-road-scene.js": "84f5e2cbab5f833e925346b0bc72254a6ce477871f3e2e020e2eb66d287d3596",
+    "src/therum-route.js": "de2b757ecfd176c19414e8c7a650bace13246fd8389482cbdccd89b746b29909",
+    "src/universe-actors.js": "8fba7ec5677f614a232565649d1e3e6965cb643c49ef104fd2915a5f3fe127ac",
+    "src/universe-data.js": "8d8a983cc8250df256d08dc1a27a2461803acb8f20e93318bb21e369f5042f6e",
+    "src/universe-equipment.js": "842eba9e2108ac108216118f49d1bb94e337b214f0ff5e21bb179430ec15bd34",
+    "src/universe-powers.js": "a7f4a322676b2b7b3dd10de86559aafe8e6a84f1281b04ec5c481e17a168b5f6",
+    "src/universe-ui.js": "e235cd6d52753dbfd73b96b403b5698930e64208099619335744e2b3150d6eca",
+    "src/world-navigation.js": "237468ff6dcc1d9072c31daae7c9c8cd0426867e59055632d9d3f6e89e8736ed",
+    "src/world.js": "b0068318dcd98d67a7e55b2f7672efaad2ba4488d4812d0993bc83d773584949",
+    "tests/chronicle-powers-lot28.test.js": "8905b80114e819b931b00bba6060759e3af7b3857c7c2226d82d2b129de93a75",
+    "tests/comic-field-watch.test.js": "4564796c1416344e762aaa58a44233883aeca6eccfa6ffec9b1758cb20b4fbe5",
+    "tests/completion-chronicles-powers.test.js": "7026cb1a13c8e690a58dc677b0c6c11ae9872969ab621e231fa71b612c94fcb3",
+    "tests/gamepad-options-browser.mjs": "907538867acaa22ff5b050be99c5f36dd852c0fd9ba1c879bc0d84673a78170e",
+    "tests/gamepad-profile.test.js": "95096b4e8ae6b7bf69b1b30712c4c4351baf7d34b8910aef7cace879f1cae10b",
+    "tests/mission-progress-journal-browser.mjs": "ffc2bc64c20adec412cfe9e0e76d675f0fed8af043f870cb8a933104e9f91785",
+    "tests/mission-progress-journal.test.js": "8556032f2214d606f7954f6232d5572ae6ab723a8002c3aeb9a3844c270654fd",
+    "tests/production-progress.test.js": "7ea5b96689abdc5fb5cd41e48b0f665209136779bf3a652209c059f40ceb329c",
+    "tests/ship-exchanges.test.js": "e1a53894f80b005d3a94205deb9341bd0eb88d80eed90d61f683e95f179b65ff",
+    "tests/therum-route-browser.mjs": "be36cfab04478fff24e55dcb488f9cdb190c9ebceda6e9a3e699ac161e5b3038",
+    "tests/therum-route.test.js": "7d5385a82a4b0c09f9ef86d83773a79ec5399430cc8cfbefe74c0efebcb69ff8",
+    "tests/universe-power-profiles.test.js": "71b3523f1537efa18a98cb9e94c09dd17a37a438f50e5211c0c45b01cd73c4d4"
+  },
+  "captures": {
+    "catalogues.png": "8ede330ad5f1ad008da3a10003260c04feb1ad10de0dbeba6a5cf168b678ab77",
+    "categories-mobile.png": "5c1ccc8218315401b96feadb8dba98a354c5f49e3f6cd378505d154df575f453",
+    "citadelle.png": "e847d7e61673a3058870e0f58d64af63123ef70345fb0e5167f1ac54fdbd8146",
+    "echanges.png": "85b18a31c9030c3bfc493238d23426bd25172566ec9ea13719d38d84b2eb8ecf",
+    "interventions/comic-field-emitter.png": "f32333ae75c008ce9e2cbb8befdd9fb654a0504a8983bf89dddacbcf23bd35a7",
+    "interventions/comic-field-fastened.png": "45edecdd49df1470ae3254d7df579dc44b970c7c93056bb63c4b5b098176daf4",
+    "interventions/comic-field-keyboard.png": "6f29293ab2ddf4e414a31ad3ea18b6bc3f987236ccc49c719b349cd140ea6400",
+    "interventions/comic-field-partner.png": "d07a68569fe8a2c34552ac5f6c9dd3732668347977aad6876461f8381ff3d17a",
+    "interventions/comic-field-patrol.png": "7651868e4466607e38cd302de2caf14cfe8c32e8889c3293e6db83c0e66d7f75",
+    "interventions/comic-field-return-mobile.png": "d71ff3a31ee833a087a9564ec691dae4a3858fde45d3a9cff79050fc59bb32de",
+    "interventions/comic-field-routes.png": "7508c3a51179cc37483409d9d731166a8151592214f2d9dbe773af1139fdebb3",
+    "interventions/comic-field-shelter-mobile.png": "46fd796b3892bfa132503efe096ab13bf7fbd6077dc83abf376ebe047e447336",
+    "interventions/comic-field-shelter.png": "3cdc4aedffd706b931f8d3b483149e6e1b68efae8b0ed7de6b3b9bd66a9774c7",
+    "journal-mobile.png": "54f2b99f2e5e728449289089fb6d6ec73d0616ffdbda0f7b97d14f444da928f6",
+    "journal.png": "1b570bf703b1792e8cc9e0b23539b62d2d414ee383ba10cfc870e2e6e9e6b118",
+    "manette.png": "926b46884fe0a0ea9d15eb5511b711449db77cbdb286e8420a7002c674c4b9f0",
+    "matrice.png": "0f603481cb726654cee8cfa918fa3e60d1f46541dc09c5875088ffc49b55a1ea",
+    "registre-mobile.png": "f80f4528eecc30707d98e9e57ed62cb4f1d2bf63d6a73d35787092f82beef581",
+    "registre.png": "edd751c7ac3d072d632059f81430660055bed629065b76a7395e22d6cc32cc1a",
+    "therum.png": "da866e2a7aeddefb9663545301816263a6490cd912d535c1bcedb69485fc8832"
+  }
+}

@@ -1,3 +1,7 @@
+import { persuasionReport } from './saren-persuasion.js';
+import { asteroidReport } from './asteroid-rescue.js';
+import { wrexMissionReport } from './wrex-mission.js';
+import { taliDataReport } from './tali-data.js';
 import { decodeSave, encodeSave } from './state.js';
 import { ferosColonyReport } from './advance-feros.js';
 import { endgameReport } from './resolve-endgame.js';
@@ -5,6 +9,7 @@ import { virmireReport } from './resolve-virmire.js';
 import { noveriaResolutionReport } from './resolve-noveria.js';
 import { getResolveOriginsSummary } from './resolve-origins.js';
 import { resolveCitadelReport } from './resolve-citadel.js';
+import { decisionReport } from './decision-report.js';
 
 // A portable record of the completed condensed ME1 campaign, never an ME2
 // playable save. Keep the complete validated snapshot so new narrative fields
@@ -21,6 +26,11 @@ function detailedFerosReport(state) {
 }
 
 const REPORTS = {
+  persuasionReport,
+  asteroidReport,
+  wrexMissionReport,
+  taliDataReport,
+  decisionReport,
   ferosReport: detailedFerosReport,
   endgameReport: state => {
     const report = endgameReport(state);

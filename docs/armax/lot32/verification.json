@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "lot": "lot32",
+  "producedOn": "2026-12-14",
+  "timezone": "Europe/Paris",
+  "baseCommit": "6086de7af19dcafcad543b8046b612151f79a544",
+  "scope": "Onze sprites canoniques fixes, galerie de consultation, inventaire et classeur ; contenu de combat Nacre conservé.",
+  "passed": true,
+  "currentCounts": {
+    "total": 326,
+    "withImage": 292,
+    "withoutImage": 34,
+    "certified1to1": 0,
+    "canonicalTotal": 216,
+    "canonicalWithImage": 182,
+    "canonicalWithoutImage": 34,
+    "originalTotal": 110,
+    "originalWithImage": 110,
+    "originalWithoutImage": 0,
+    "newPngFiles": 11,
+    "canonicalArchiveItems": 216,
+    "canonicalArchiveImageFiles": 183,
+    "originalArchiveItems": 110,
+    "playableNacreFighters": 10,
+    "newPlayableFighters": 0,
+    "remainingHistoricalRetryExclusions": 30,
+    "remainingOutsideHistoricalExclusions": 4,
+    "unresolvedGenerationRejections": 1
+  },
+  "artifactIntegrity": {
+    "newPngFiles": 11,
+    "totalPngBytes": 17242015,
+    "nativePixelsPreserved": true,
+    "rgbaPngHeadersChecked": true,
+    "selectedSha256Verified": true,
+    "opaqueSilhouettesInsideCanvas": true,
+    "catalogueIdsPreserved": 326,
+    "nacreIdentitiesPreserved": 110,
+    "previouslySelectedImagesReplaced": 0
+  },
+  "sourceHashes": {
+    "catalogue": "a02943cabf8d465d829c5d1e8ada7a5767f5ffff71b6955e2583e45c07afe0fd",
+    "manifest": "316eafdac12391f093bf06e8567ae6e3601a939a3833516e83be0ee9f0a946b5",
+    "remaining": "2570de94bdae8f2314a46b2e0e9a6f81111f2b37cbabf621d7cd1d899fa85a36",
+    "workbook": "290458caefde47890c93de708e5e7dd067be6981c250c8110a982cdaa744bd82",
+    "code": {
+      "src/armax-canonical-archive.js": "8119b8bb07dc88eb691e62740f91a48600a29a4eeff3ac22c7aad2cc78217096",
+      "src/armax-canonical-archive.css": "313b4bcad8ed768ae29e3af611a41a9cb42d8eb795f21bece5620a815a064624",
+      "src/armax-canonical-data.js": "25a455da4a44404c0628e2f1a2f986940e7ec48e944929a3e2926cc2f1e5f382",
+      "src/armax-ui.js": "6cf229ae75ba76a1a460ca6c5388a742d816734857ccfa0b63a21b1a327a025f",
+      "src/armax-lobby.js": "ef3fc65aebf04ac3cddeedecb42f33c3a1e517c71b97e05d4a53ef32a159afad",
+      "scripts/build-armax-lot32.mjs": "326b11dd18043a7e2119accfc0c32da6a109df0d781e7a0124981f7e7150c758",
+      "scripts/build-armax-canonical.mjs": "ce21fc6678590b81bb2ae7f9962938b95986271cc208ff16c960db8f69729210",
+      "scripts/armax-canonical-browser.mjs": "216d810fe7ba0c9e5eef2af68d4f916f45618ec61f619114aaadd1a9c0d40e2c",
+      "tests/armax-canonical.test.js": "caab3fdfd37d62c61598621511e079197fdd84c3201d8f9d8afd3830e064c1cc",
+      "scripts/build-armax-lot32-workbook.mjs": "d58877384b9bba2b8399fd0be41604a97eb95dd3c0a1156de557cc114d06538c"
+    }
+  },
+  "checks": [
+    {
+      "name": "catalogue_reproducibility",
+      "command": "node scripts/build-armax-lot32.mjs --check",
+      "passed": true
+    },
+    {
+      "name": "runtime_catalogue_reproducibility",
+      "command": "node scripts/build-armax-canonical.mjs --check",
+      "passed": true
+    },
+    {
+      "name": "targeted_tests",
+      "command": "node --test tests/armax-canonical.test.js tests/armax-archive.test.js tests/armax-lobby.test.js",
+      "passed": true,
+      "tests": 15
+    },
+    {
+      "name": "complete_existing_node_gate",
+      "command": "npm test",
+      "passed": true,
+      "tests": 1948,
+      "passedTests": 1948,
+      "failures": 0,
+      "skipped": 0,
+      "durationMs": 40183.534277,
+      "log": "qa/node-tests.log"
+    },
+    {
+      "name": "production_build",
+      "command": "npm run build",
+      "passed": true,
+      "transformedModules": 276,
+      "durationSeconds": 7.27,
+      "log": "qa/production-build.log",
+      "warnings": [
+        "Vite signale des chunks de plus de 500 kB ; le découpage global du jeu ne fait pas partie de cette validation."
+      ]
+    },
+    {
+      "name": "production_browser",
+      "passed": true,
+      "journeys": 10,
+      "newImagesDecodedAndHashed": 11,
+      "pageErrors": 0,
+      "capturesReviewed": 10,
+      "report": "qa/browser-verification.json",
+      "visualReview": "qa/browser-visual-review.json",
+      "browser": "158.0.8127.0",
+      "selfHostMode": "production",
+      "qaHarnessExposed": false
+    },
+    {
+      "name": "workbook",
+      "passed": true,
+      "report": "qa/workbook/workbook-verification.json",
+      "visualReview": "qa/workbook/visual-review.json",
+      "sheets": 4,
+      "rowsInCatalogue": 326,
+      "savedWorkbookReopened": true,
+      "formulaPerturbationRestored": true,
+      "historicalWorkbookUnchanged": true,
+      "excelDesktopExecuted": false
+    }
+  ],
+  "resolvedEnvironmentIssues": [
+    "Chromium Playwright non installé et téléchargement CDN indisponible : binaire public @sparticuz/chromium 158 utilisé uniquement pour le contrôle local, sans dépendance de jeu ajoutée.",
+    "Le preview lancé dans un autre processus d’exécution était inaccessible. Le contrôle final héberge vite.preview et le navigateur dans le même processus, puis ferme le serveur.",
+    "Première suite complète : 1 946/1 948, les 2 échecs résultaient uniquement de preuves historiques non matérialisées par le checkout partiel. Les 8 captures de boss et le classeur ME3 concernés ont été restaurés byte pour byte depuis HEAD ; la suite complète suivante passe 1 948/1 948 sans changement du code historique."
+  ],
+  "remainingLimits": [
+    "34 fiches sans image : 30 exclusions historiques de relance et 4 dossiers détaillés dans remaining-assets.json.",
+    "Fidélité artistique absolue 1:1 non certifiée ; les parties extrapolées, éditions et palettes incertaines restent documentées.",
+    "Les 11 PNG sont des poses fixes consultables. Aucun nouveau moveset, cycle animé, profil jouable ou comportement de combat canonique n’est déclaré terminé.",
+    "Quelques résidus alpha très faibles subsistent hors silhouette ; fichiers natifs conservés.",
+    "Le classeur a été contrôlé avec Artifact Tool et analyse du XML, sans exécution Excel Desktop."
+  ]
+}

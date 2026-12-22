@@ -105,8 +105,8 @@ export const comicIssueFields = freeze([
     team: ['Demandeuse de passage', 'Accompagnant'],
     nodes: [
       node('start', 'Porche du service', 12, 50,
-        'La demandeuse conserve le support fermé. Le plan du secteur indique un guichet et un atelier capable d’orienter les visiteurs.',
-        'Repérer les deux voies d’orientation'),
+        'La demandeuse conserve le support PT-02 fermé. Le plan du secteur indique un guichet et un atelier capable d’orienter les visiteurs.',
+        'Vérifier PT-02 et repérer les deux voies d’orientation'),
       node('desk', 'Guichet d’accueil', 34, 22,
         'Ce service ne traite pas lui-même la pièce. Son préposé peut expliquer le motif de refus et la procédure de relance.',
         'Demander le motif et la procédure utile'),

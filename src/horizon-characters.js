@@ -37,6 +37,9 @@ export function horizonNPCVisible(context, npcOrId) {
     || context.periodId !== undefined && context.periodId !== 'me1'
     || context.context?.mediaId !== undefined && context.context.mediaId !== 'ME1'
     || context.context?.periodId !== undefined && context.context.periodId !== 'me1') return false;
+  // Named civilians move to the sixteen encounter positions while under
+  // influence. Do not leave a second, freely conversing copy at the old post.
+  if (entry.zone === 'feros' && entry.id !== 'fai-dan' && context.advanceFeros?.gasIssued) return false;
   if (entry.zone === 'feros') return includes(context.completed,'citadel')
     && context.flags?.spectre === true && !includes(context.cleared,'feros:boss')
     && !includes(context.completed,'feros');

@@ -1,0 +1,429 @@
+/* The combat HUD owns the safe insets. Only the controls themselves capture
+   pointers, so the rest of the arena remains playable while reading a goal. */
+.armax-match .armax-practice {
+  --lab-cyan: #72d6ff;
+  --lab-gold: #ffc476;
+  --lab-top: calc(var(--arena-safe-top, 0px) + max(15dvh, 90px));
+  /* The clock above the pause key is 132 × 112 in the HUD. */
+  --lab-clear: calc(var(--top-edge) + var(--dial) * 112 / 132 + 43px);
+  --lab-edge: max(10px, 2vw);
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: block;
+  width: auto;
+  font:
+    500 13px/1.35 'Arial Narrow',
+    system-ui,
+    sans-serif;
+  color: #def2fc;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.armax-match.armax-team .armax-practice {
+  --lab-top: calc(var(--arena-safe-top, 0px) + max(19dvh, 132px));
+}
+.armax-practice :is(button, select) {
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.armax-match .armax-practice .secondary {
+  min-height: 36px;
+  padding: 7px 10px;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid #3a7593;
+  border-radius: 0;
+  color: #d6f1ff;
+  background: #0d2639;
+}
+.armax-match[data-touch='true'] .armax-practice button.secondary {
+  min-height: 42px;
+}
+.armax-match .armax-practice button:not(:disabled):is(:active, [aria-expanded='true'], [aria-pressed='true']),
+.armax-match .armax-practice [data-armax='practice-next'] {
+  color: var(--lab-gold);
+  border-color: #f0ac57;
+  background: #382918;
+}
+.armax-match .armax-practice :is(button, select):is(:focus-visible, [data-gamepad-focus]) {
+  outline: 2px solid var(--lab-gold);
+  outline-offset: -3px;
+}
+.armax-match .armax-practice .secondary:disabled {
+  opacity: 0.43;
+}
+@media (hover: hover) {
+  .armax-match .armax-practice button.secondary:not(:disabled):hover {
+    border-color: var(--lab-cyan);
+    background: #12415d;
+  }
+}
+.armax-match .armax-practice [data-armax='practice-toggle'] {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--arena-safe-bottom, 0px) + 2.5dvh);
+  transform: translateX(-50%);
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  width: clamp(70px, 23vw, 112px);
+  min-height: 32px;
+  background: #071624ea;
+  border-color: #71c8e7;
+  color: #ceefff;
+  font-family: Oxanium, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.armax-match:has(.armax-loading:not([hidden])) .armax-practice {
+  visibility: hidden;
+}
+.armax-practice [data-armax='practice-toggle'] kbd {
+  border: 1px solid #397194;
+  font:
+    600 10px system-ui,
+    sans-serif;
+  padding: 1px 3px;
+  color: var(--lab-cyan);
+}
+.armax-match[data-touch='true'] [data-armax='practice-toggle'] kbd {
+  display: none;
+}
+@media (max-width: 520px) {
+  .armax-practice [data-armax='practice-toggle'] kbd {
+    display: none;
+  }
+}
+.armax-practice [data-armax='practice-toggle'] svg {
+  flex: none;
+  color: var(--lab-cyan);
+}
+.armax-practice .practice-overlay {
+  position: absolute;
+  top: max(var(--lab-top), var(--lab-clear));
+  left: 50%;
+  width: min(630px, calc(100% - 2 * var(--lab-edge)));
+  transform: translateX(-50%);
+}
+.armax-practice :is(.practice-goal, .practice-signal) {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 6px 8px 6px 12px;
+  font-weight: 500;
+  background: #071624ef;
+  border-left: 3px solid var(--lab-gold);
+  box-shadow: 0 4px 12px #0004;
+}
+.armax-practice .practice-goal[data-complete='true'] {
+  color: #a3fddd;
+  border-color: #63d1ab;
+}
+.armax-practice .practice-goal span {
+  flex: 1;
+}
+.armax-practice .practice-signal {
+  width: fit-content;
+  margin: 0 auto;
+  color: #ffdda4;
+}
+.armax-practice .practice-menu {
+  position: absolute;
+  left: calc(var(--arena-safe-left, 0px) + var(--lab-edge));
+  top: var(--lab-top);
+  width: clamp(350px, 32vw, 440px);
+  max-width: calc(100% - 2 * var(--lab-edge) - var(--arena-safe-left, 0px) - var(--arena-safe-right, 0px));
+  max-height: calc(100% - var(--lab-top) - var(--arena-safe-bottom, 0px) - 3dvh);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  pointer-events: auto;
+  padding: 12px;
+  color: #c7eafa;
+  background: linear-gradient(120deg, #0d2a41fa, #071624fa 36%);
+  border: 1px solid #377b9b;
+  border-top: 2px solid var(--lab-cyan);
+  box-shadow: 0 10px 38px #0009;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.practice-menu .practice-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.practice-bar strong {
+  flex: 1;
+  font-family: Oxanium, system-ui, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ebf8ff;
+}
+.practice-menu :is(.practice-nav, .practice-tape) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.armax-match .practice-menu :is(.practice-nav, .practice-tape) .secondary {
+  padding-inline: 3px;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.practice-menu .practice-body {
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #4389a8 #071624;
+  padding-inline: 1px;
+}
+.practice-menu .practice-drawer {
+  display: grid;
+  gap: 9px;
+  padding: 7px 0;
+}
+.practice-menu .practice-context :is(.practice-goal, .practice-signal) {
+  flex-wrap: wrap;
+  width: 100%;
+  margin-bottom: 7px;
+  background: #102c41;
+}
+.practice-context .practice-goal span {
+  flex-basis: 100%;
+}
+.practice-menu small {
+  color: #a4c8dd;
+  font-size: 11px;
+}
+.practice-menu label {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 12px;
+  color: #c4e5f4;
+}
+.armax-practice .practice-menu select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 5px;
+  min-height: 38px;
+  font: inherit;
+  color: #edf8ff;
+  background: #06121f;
+  border: 1px solid #407393;
+  border-radius: 0;
+}
+.armax-match .practice-menu :is([data-armax='practice-lesson'], [data-armax='practice-apply']) {
+  border-color: var(--lab-cyan);
+  background: #143a52;
+}
+.practice-menu .practice-layout,
+.practice-players fieldset {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  min-width: 0;
+}
+.practice-menu .practice-layout {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.practice-layout label:last-child {
+  grid-column: 1/-1;
+}
+.practice-players {
+  display: grid;
+  gap: 7px;
+}
+.practice-players fieldset {
+  margin: 0;
+  padding: 6px 8px 10px;
+  border: 1px solid #305772;
+}
+.practice-players legend {
+  max-width: 100%;
+  padding-inline: 5px;
+  color: var(--lab-gold);
+  overflow-wrap: anywhere;
+}
+.armax-match .practice-menu output {
+  display: block;
+  padding: 8px 0;
+  margin-block: 3px 8px;
+  border-block: 1px solid #264e68;
+  color: #a3d8ed;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: left;
+  white-space: pre-line;
+}
+.practice-readout {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.practice-readout strong {
+  color: #a4f2d9;
+}
+[data-practice-history] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+[data-practice-history] li {
+  font-size: 11px;
+  color: #ccedfb;
+  padding: 4px 6px;
+  border: 1px solid #31536c;
+  background: #0b1d2b;
+}
+[data-practice-history] li:first-child {
+  color: var(--lab-gold);
+  border-color: #be8e55;
+}
+@media (max-width: 600px) {
+  .armax-match .armax-practice {
+    --lab-edge: 8px;
+    --lab-top: var(--lab-clear);
+    font-size: 12px;
+  }
+  .armax-practice .practice-menu {
+    top: auto;
+    bottom: calc(var(--arena-safe-bottom, 0px) + 1dvh);
+    max-height: min(max(225px, 38dvh), calc(100% - var(--lab-top)));
+    padding: 8px;
+    gap: 6px;
+    width: 100%;
+  }
+  .armax-match .practice-overlay button.secondary {
+    min-width: 52px;
+    padding: 5px;
+    font-size: 11px;
+  }
+  .practice-overlay .practice-goal {
+    gap: 5px;
+    padding: 5px 6px;
+  }
+  .armax-match .practice-menu .secondary {
+    font-size: 11px;
+    padding: 5px;
+  }
+  .practice-bar strong {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+}
+@media (max-height: 520px) {
+  .armax-match .armax-practice {
+    --lab-top: calc(var(--arena-safe-top, 0px) + max(14dvh, 60px));
+    font-size: 11px;
+  }
+  .armax-match.armax-team .armax-practice {
+    --lab-top: calc(var(--arena-safe-top, 0px) + max(18dvh, 80px));
+  }
+  .armax-practice .practice-menu {
+    top: var(--lab-top);
+    bottom: auto;
+    padding: 8px;
+    gap: 5px;
+  }
+  .armax-match .armax-practice button.secondary {
+    padding: 5px;
+    min-height: 30px;
+    font-size: 11px;
+  }
+  .armax-match[data-touch='true'] .armax-practice button.secondary {
+    min-height: 34px;
+  }
+  .practice-overlay .practice-goal {
+    padding: 3px 6px;
+    gap: 5px;
+  }
+}
+/* In a close fight the players' heads can reach the clock. Keep the hint
+   below the left life bar and the lesson controls under the right bar. */
+@media (orientation: landscape) {
+  .armax-practice .practice-overlay {
+    top: var(--lab-top);
+    width: calc(100% - 2 * var(--arena-edge));
+  }
+  .practice-overlay .practice-goal {
+    padding: 0;
+    border: 0;
+    align-items: flex-start;
+    background: none;
+    box-shadow: none;
+  }
+  .practice-overlay .practice-goal span {
+    flex: 0 0 min(34vw, 465px);
+    margin-right: auto;
+    padding: 7px 10px;
+    background: #071624ef;
+    border-left: 3px solid var(--lab-gold);
+    box-shadow: 0 4px 12px #0004;
+  }
+  .practice-overlay .practice-goal[data-complete='true'] span {
+    border-color: #63d1ab;
+  }
+  .practice-overlay .practice-signal {
+    margin-left: 0;
+    max-width: 34vw;
+  }
+}
+@media (orientation: landscape) and (max-width: 730px) {
+  .practice-overlay .practice-goal span {
+    padding: 4px 6px;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+}
+@media (max-width: 600px) and (max-height: 520px) {
+  .armax-match .armax-practice {
+    --lab-top: var(--lab-clear);
+  }
+  .armax-match.armax-team .armax-practice {
+    --lab-top: calc(var(--arena-safe-top) + 119px);
+  }
+}
+@media (max-width: 800px) and (min-width: 601px), (max-width: 600px) and (max-height: 520px) {
+  .armax-practice .practice-menu {
+    --lab-inset: max(var(--lab-top), var(--lab-clear));
+    top: var(--lab-inset);
+    max-height: calc(100% - var(--lab-inset) - var(--arena-safe-bottom, 0px) - 3dvh);
+  }
+}
+[data-practice-boxes] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+[data-practice-boxes] circle {
+  fill: #fff;
+  stroke: #050e18;
+  stroke-width: 0.04;
+}
+[data-practice-boxes] rect {
+  fill-opacity: 0.22;
+  stroke-width: 0.045;
+}
+[data-practice-boxes] .reach {
+  stroke: #ffb24d;
+  fill: #ff9636;
+}
+[data-practice-boxes] .target {
+  stroke: #74dcff;
+  fill: #2684ff;
+}

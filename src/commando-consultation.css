@@ -1,0 +1,37 @@
+/* Both crew and NPC atlases have 4 × 2 cells of 384 × 512 pixels.
+   Leave standalone SVG and generic portraits on their own layout. */
+.dialogue > .dialogue-portrait:not(.generic):not(.frontier-portrait) {
+  align-self: center;
+  aspect-ratio: 3 / 4;
+  min-height: 0;
+  width: min(100%, 62dvh);
+  background-size: 400% 200%;
+}
+.dialogue[data-conversation-id="chakwas"][data-current-topic="vision"] {
+  border-top-color: #78ded4;
+  background: linear-gradient(120deg, #0d2e36fa, #091725fc 72%);
+}
+.dialogue[data-conversation-id="chakwas"][data-current-topic="vision"] .speaker {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: #a6efe6;
+}
+.dialogue[data-conversation-id="chakwas"][data-current-topic="vision"] .speaker::after {
+  content: "";
+  display: block;
+  width: clamp(60px, 13vw, 120px);
+  height: 24px;
+  clip-path: polygon(0 48%, 22% 48%, 28% 33%, 33% 48%, 40% 48%, 45% 69%, 50% 0, 55% 90%, 60% 48%, 70% 48%, 76% 35%, 84% 48%, 100% 48%,
+    100% 55%, 82% 55%, 76% 44%, 71% 55%, 61% 55%, 55% 100%, 50% 26%, 46% 88%, 39% 55%, 32% 55%, 28% 42%, 23% 55%, 0 55%);
+  background: linear-gradient(90deg, #5ec9b6 30%, #d4fff6 50%, #5ec9b6 70%) 100% 50% / 220% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduced-motion) .dialogue[data-conversation-id="chakwas"][data-current-topic="vision"] .speaker::after {
+    animation: infirmary-monitor 1.8s linear 2;
+  }
+}
+@keyframes infirmary-monitor {
+  to { background-position: 0 50%; }
+}

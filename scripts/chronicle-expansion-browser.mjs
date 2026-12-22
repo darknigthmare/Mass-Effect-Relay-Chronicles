@@ -308,7 +308,7 @@ async function exerciseMigrationBuildsAndModules() {
 
   mark('explicit-class-preparation');
   const expectedClasses = ['default', 'soldier', 'engineer', 'adept', 'infiltrator', 'vanguard', 'sentinel'];
-  assert.deepEqual((await buildSelect(shepard).locator('option').evaluateAll(options => options.map(option => option.value))).sort(), [...expectedClasses].sort());
+  assert.deepEqual((await buildSelect(shepard).locator('option').evaluateAll(options => options.map(option => option.value))).sort(), [...expectedClasses, 'trial-dominate'].sort());
   for (const id of expectedClasses) {
     await buildSelect(shepard).selectOption(id);
     const actor = await preparedActor(shepard);
@@ -392,7 +392,7 @@ async function exerciseMigrationBuildsAndModules() {
   assert.equal(await gear(me2, 'weaponMod').count(), 0, 'ME3 weapon modifications are not invented in ME2');
   await prepare('MEA', 'mea', 'mea-equipment-workshop');
   const ryder = 'MEA-CHR-RYDER', ryderBase = await preparedActor(ryder);
-  assert.deepEqual((await buildSelect(ryder).locator('option').evaluateAll(options => options.map(option => option.value))).sort(), ['default', 'combat', 'biotic', 'tech'].sort());
+  assert.deepEqual((await buildSelect(ryder).locator('option').evaluateAll(options => options.map(option => option.value))).sort(), ['default', 'combat', 'biotic', 'tech', 'trial-singularity'].sort());
   for (const id of ['combat', 'biotic', 'tech']) {
     await buildSelect(ryder).selectOption(id); const actor = await preparedActor(ryder);
     for (const stat of ['hp', 'maxHp', 'shield', 'maxShield', 'attack', 'defense', 'speed']) assert.equal(actor[stat], ryderBase[stat]);

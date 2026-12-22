@@ -1,5 +1,15 @@
 # Suivi de réalisation et de fidélité
 
+## Bilan consolidé · 15 décembre 2026
+
+Les 28 catalogues comptent **605 critères validés sur 6 711 (9,0 %)**. Il reste 6 106 fiches ouvertes dont 476 P0. Le principal atteint **294/1 385 (21,2 %)** et **210/231** pour ses P0.
+
+Le [lot 36](lot36/README.md) clôt les huit dernières fiches de choix du principal. [Le profil](lot36/profil.md) et [l’apparence](lot36/apparence.md) de Shepard, [les données de Tali](lot36/tali.md), [l’armure et le conflit de Wrex](lot36/wrex.md), [la persuasion de Saren](lot36/saren.md) et [les deux décisions de X57](lot36/asteroide.md) portent ce domaine à **34/34**. Deux objectifs de X57 portent les missions secondaires et DLC à **5/108**.
+
+Les classeurs conservent leurs identifiants et les statuts graphiques. Les validations portent sur les critères de cette campagne condensée. Les costumes et l’échelle des sprites demandent encore une comparaison avec les scènes de référence. [Avancement](lot36/avancement.md) · [Classeur](lot36/Progression_Relay_Chronicles.xlsx) · [Méthode](lot36/perimetre.md) · [Rapport](lot36/qa/verification.json)
+
+## Historique du lot Resolve
+
 Le [lot Resolve](RESOLVE.md) met à jour **36 fiches et 118 cellules**, dont **32 critères fonctionnels fermés : 11 P0, 21 P1 et 0 P2**. Les descriptions et critères restent inchangés, les 151 Validé antérieurs sont préservés et aucun statut d’asset n’est promu. Le principal compte **852 Défini, 350 Prototype, 0 Intégré, 183 Validé** ; le registre complet, **5 887 Défini, 641 Prototype, 0 Intégré, 183 Validé**. L’[audit courant](qa/resolve-tracking-current-final-01-audit.json) conserve **6 528 critères ouverts : 653 P0, 5 761 P1 et 114 P2**.
 
 Le gel principal est vérifié par **1 246 tests natifs**, **27 captures DEV relues**, **70 panneaux Excel ouverts par sept agents** et **27 captures de production relues**. Le correctif distinct de recrutement tardif de Garrus passe ensuite la suite complète courante de **1 248 tests**, un parcours ciblé en développement et en production (4 et 4 captures), et une nouvelle compilation avec contrôle HTTP des **93 fichiers**. Les cinq familles principales restent attribuées au gel précédent et n’ont pas été rejouées intégralement sur ce dernier bundle. Le [rapport final](qa/resolve-report.json) distingue les deux phases, leurs sources et leurs limites. Les **32 autres classeurs** protégés restent inchangés ; aucune fidélité intégrale 1:1 ni partie Windows jouée n’est certifiée.

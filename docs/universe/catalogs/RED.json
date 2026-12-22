@@ -1152,7 +1152,7 @@
       "name": "Poursuite dans l’espace — paysage sonore"
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "À vérifier",
       "priority": "P1",
       "description": "Liara et Feron se rencontrent pendant la recherche. ",
@@ -1169,10 +1169,27 @@
         "RED-S-FERON"
       ],
       "reference": "Redemption #1–4, premier contact; pagination à contrôler",
-      "notes": "Ne remplace pas la lecture du numéro.",
+      "notes": "Ne remplace pas la lecture du numéro. Lot 30 · Redemption nº 1 · recherche de Shepard. Repère de segment uniquement. Les détails sont à vérifier.",
       "id": "RED-SC-CONTACT-REF",
       "category": "lore",
-      "name": "Contact sur Omega"
+      "name": "Contact sur Omega",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js",
+        "src/library-directory.css"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/lot30/qa/sources-archives.json",
+        "docs/qa/lot30-archives.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-archives.json",
+        "sha256": "662789316f83f7acf3b7cfc8857b7422f8f4ca84428a569c4fd70f515517237a"
+      }
     },
     {
       "status": "Défini",
@@ -1362,7 +1379,7 @@
       "name": "Contact sur Omega — contrôle du parcours"
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "À vérifier",
       "priority": "P1",
       "description": "Aria intervient dans la recherche du duo. ",
@@ -1379,10 +1396,27 @@
         "RED-S-FERON"
       ],
       "reference": "Redemption, recherche sur Omega",
-      "notes": "Ne remplace pas la lecture du numéro.",
+      "notes": "Ne remplace pas la lecture du numéro. Lot 30 · Redemption · recherche sur Oméga. Repère de segment uniquement. Les détails sont à vérifier.",
       "id": "RED-SC-AFTERLIFE-REF",
       "category": "lore",
-      "name": "Entretien à Afterlife"
+      "name": "Entretien à Afterlife",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js",
+        "src/library-directory.css"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/lot30/qa/sources-archives.json",
+        "docs/qa/lot30-archives.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-archives.json",
+        "sha256": "662789316f83f7acf3b7cfc8857b7422f8f4ca84428a569c4fd70f515517237a"
+      }
     },
     {
       "status": "Défini",
@@ -1572,7 +1606,7 @@
       "name": "Entretien à Afterlife — contrôle du parcours"
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "À vérifier",
       "priority": "P1",
       "description": "Tazzik supervise le transport du corps de Shepard depuis Omega. ",
@@ -1589,10 +1623,26 @@
         "RED-S-TAZZIK"
       ],
       "reference": "Redemption, transfert sur Omega; numéro à contrôler",
-      "notes": "Ne remplace pas la lecture du numéro.",
+      "notes": "Ne remplace pas la lecture du numéro. Lot 31 · Redemption · départ de Tazzik d’Oméga · TheGamer situe le départ de Tazzik avec la dépouille de Shepard. Le scénariste cite Tazzik au nº 2 et le trajet vers la base au nº 3. Le quai et le numéro du transfert restent à vérifier. Repère consultable sous « À vérifier ». Aucun exemplaire relié contrôlé.",
       "id": "RED-SC-DOCKS-REF",
       "category": "lore",
-      "name": "Docks et transfert"
+      "name": "Docks et transfert",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/reperes.json",
+        "docs/lot31/qa/sources-reperes.json",
+        "scripts/lot31-reperes-browser.mjs",
+        "tests/lot31-reperes.test.js",
+        "docs/qa/lot31-reperes.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-reperes.json",
+        "sha256": "d7a0c7cd45b0148b8f829138531107b8a6d45ad5e666149f1db7f2a4c2bd96b7"
+      }
     },
     {
       "status": "Défini",
@@ -2827,7 +2877,7 @@
       }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "Liara contrôlable; Feron partenaire d’infiltration selon le segment. Miranda et Aria restent des interlocutrices dans ce périmètre.",
@@ -2844,13 +2894,33 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 31 · Redemption · Dossier du duo · Liara et Feron · 6 ordres identiques après rechargement. Exercice isolé dans la chronique de la période, sans modifier la lecture.",
       "id": "RED-SYS-GROUP",
       "category": "systems",
-      "name": "Groupe propre au chapitre"
+      "name": "Groupe propre au chapitre",
+      "implementationPaths": [
+        "src/comic-atb-roster.js",
+        "src/comic-atb.js",
+        "src/comic-atb-ui.js",
+        "src/comic-atb.css",
+        "src/universe-ui.js",
+        "src/main.js",
+        "src/continuity.js",
+        "src/chronicles.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/coordination.json",
+        "scripts/lot31-coordination-browser.mjs",
+        "tests/lot31-coordination.test.js",
+        "docs/qa/lot31-coordination.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-coordination.json",
+        "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+      }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "Duo asymétrique proposé : contrôle de terrain pour Liara et préparation d’accès pour Feron; une réserve d’action peut servir à protéger le partenaire au lieu d’infliger des dégâts.",
@@ -2867,10 +2937,30 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 31 · Pause à 0,3 s / 1,3 s à ×0,5. Reprise à ×1,5, 5/5. Bilan et journal conservés, campagne inchangée. Exercice isolé dans la chronique de la période, sans modifier la lecture.",
       "id": "RED-SYS-ATB",
       "category": "systems",
-      "name": "Rythme ATB proposé"
+      "name": "Rythme ATB proposé",
+      "implementationPaths": [
+        "src/comic-atb-roster.js",
+        "src/comic-atb.js",
+        "src/comic-atb-ui.js",
+        "src/comic-atb.css",
+        "src/universe-ui.js",
+        "src/main.js",
+        "src/continuity.js",
+        "src/chronicles.js"
+      ],
+      "evidence": [
+        "docs/lot31/qa/coordination.json",
+        "scripts/lot31-coordination-browser.mjs",
+        "tests/lot31-coordination.test.js",
+        "docs/qa/lot31-coordination.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot31-coordination.json",
+        "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+      }
     },
     {
       "status": "Validé",
@@ -3019,7 +3109,7 @@
       }
     },
     {
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P1",
       "description": "Aucune rumeur de scène coupée n’est intégrée à Redemption.",
@@ -3036,10 +3126,24 @@
       ],
       "sourceIds": [],
       "reference": "Règle originale de production; les ancrages de continuité sont documentés dans les fiches REF.",
-      "notes": "",
+      "notes": "Lot 33 · 117 fiches contrôlées. Les quatre essais utilisant RED-S-BOOK sans preuve primaire du passage ont été refusés. Aucune attribution nouvelle.",
       "id": "RED-CNT-NO-CUT",
       "category": "continuity",
-      "name": "Contenus non attestés"
+      "name": "Contenus non attestés",
+      "implementationPaths": [
+        "src/comic-integrity.js",
+        "src/continuity-data.js",
+        "scripts/build-universe-runtime.mjs"
+      ],
+      "evidence": [
+        "tests/lot33-continuite.test.js",
+        "docs/lot33/continuite.md",
+        "docs/qa/lot33-continuite.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot33-continuite.json",
+        "sha256": "0520de9ab0bf9c9b654f4c2ef9b70943390eb07853479759fa6b090b4698a343"
+      }
     }
   ],
   "coverage": [

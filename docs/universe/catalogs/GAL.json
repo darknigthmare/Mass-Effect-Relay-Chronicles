@@ -1956,7 +1956,7 @@
       "id": "GAL-SYS-SAVE",
       "category": "systems",
       "name": "Sauvegarde de campagne",
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P0",
       "description": "Schéma de sauvegarde proposé.",
@@ -1971,13 +1971,31 @@
       "dependencies": [],
       "sourceIds": [],
       "reference": "Conception du fan game",
-      "notes": ""
+      "notes": "Lot 30 · Fermeture puis rechargement de l’opération avant et après décision. État sérialisé, journal et position identiques. Extraction et annulation de remise à zéro vérifiées. Exercice original de terrain, avec progression propre à chaque dossier.",
+      "implementationPaths": [
+        "src/field-operations.js",
+        "src/field-renderer.js",
+        "src/field-ui.js",
+        "src/field-ui.css",
+        "src/universe-ui.js",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/field-operations.test.js",
+        "scripts/lot30-operations-browser.mjs",
+        "docs/lot30/qa/operations.json",
+        "docs/qa/lot30-operations.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-operations.json",
+        "sha256": "30ad75302475640fe58001b7ee8f34275e6875002546eb6f6ca40d6b9c8bbb83"
+      }
     },
     {
       "id": "GAL-SYS-CAMERA",
       "category": "systems",
       "name": "Caméras fixes et sprites dans le décor 3D",
-      "status": "Défini",
+      "status": "Validé",
       "nature": "Extrapolation",
       "priority": "P0",
       "description": "Règle de présentation proposée.",
@@ -1992,7 +2010,28 @@
       "dependencies": [],
       "sourceIds": [],
       "reference": "Conception du fan game",
-      "notes": ""
+      "notes": "Lot 30 · Dalle arrière à z = −1. Combinaison orange mesurée sur les captures WebGL pour x = −1, 0 et 1. Mesures en pixels · 243, 0, 142. Exercice original de terrain, avec progression propre à chaque dossier.",
+      "implementationPaths": [
+        "src/field-operations.js",
+        "src/field-renderer.js",
+        "src/field-ui.js",
+        "src/field-ui.css",
+        "src/universe-ui.js",
+        "src/main.js"
+      ],
+      "evidence": [
+        "tests/field-operations.test.js",
+        "scripts/lot30-operations-browser.mjs",
+        "docs/lot30/qa/operations.json",
+        "docs/lot30/qa/gal-visible.png",
+        "docs/lot30/qa/gal-masque.png",
+        "docs/lot30/qa/gal-retour.png",
+        "docs/qa/lot30-operations.json"
+      ],
+      "validation": {
+        "reportPath": "docs/qa/lot30-operations.json",
+        "sha256": "30ad75302475640fe58001b7ee8f34275e6875002546eb6f6ca40d6b9c8bbb83"
+      }
     },
     {
       "id": "GAL-SYS-ACCESS",

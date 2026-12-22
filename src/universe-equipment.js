@@ -152,7 +152,8 @@ const freeze = value => {
   return value;
 };
 const records = Array.isArray(UNIVERSE_GROUPS.equipment) ? UNIVERSE_GROUPS.equipment : [];
-export const UNIVERSE_EQUIPMENT = freeze(records.filter(record => record.mediaId !== 'ME1').map(record => {
+// Keep production priority out of gameplay profiles and serialized snapshots.
+export const UNIVERSE_EQUIPMENT = freeze(records.filter(record => record.mediaId !== 'ME1').map(({ priority: _priority, ...record }) => {
   const definition = definitions[record.id];
   const requiredEditionProfile = OWN(editionRequirements, record.id) ? editionRequirements[record.id] : null;
   const requiresEdition = editionSpecificIds.has(record.id)

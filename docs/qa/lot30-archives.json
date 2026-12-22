@@ -1,0 +1,244 @@
+{
+  "baseCommit": "816ce2368c714c0ab3fc8b2091c97c766b5f7628",
+  "scope": "Contrôle des critères individuels pour les adaptations originales de Relay Chronicles. Aucune consultation de volume relié, aucune certification de fidélité visuelle.",
+  "command": "node --test --test-reporter=tap tests/lot30-archives.test.js",
+  "passed": true,
+  "native": [
+    "LIB-QA-DATES · les dates conservent le format, le marché et l’ISBN liés à chaque notice, à la précision disponible",
+    "RED-SC-CONTACT-REF · le segment est rattaché à un autre relevé du récit, avec une réserve explicite",
+    "RED-SC-AFTERLIFE-REF · le segment est rattaché à un autre relevé du récit, avec une réserve explicite",
+    "BLA-SC-TIME-REF · le segment est rattaché à un autre relevé du récit, avec une réserve explicite",
+    "INV-SC-BREACH-REF · le segment est rattaché à un autre relevé du récit, avec une réserve explicite",
+    "INV-SC-AVERNUS-REF · le segment est rattaché à un autre relevé du récit, avec une réserve explicite",
+    "HWB-SC-DECISION-REF · le segment est rattaché à un autre relevé du récit, avec une réserve explicite",
+    "CON-SC-NEWS-REF · le segment est rattaché à un autre relevé du récit, avec une réserve explicite",
+    "CON-SC-BAR-REF · le segment est rattaché à un autre relevé du récit, avec une réserve explicite",
+    "les cinq repères sans recoupement demeurent hors des comparaisons",
+    "LIB-QA-NARRATIVE · chaque méthode des 37 dossiers admet les deux fins et restitue les mêmes repères après reprise",
+    "LIB-QA-VISIBILITY et LIB-QA-NARRATIVE · toutes les positions des dix interventions ont une issue, une provenance et une légende lisible"
+  ],
+  "sha256": {
+    "docs/lot30/qa/archives-passage-mobile.png": "596d007aad9d222abcc1a4a62e9fca02c0e33f63bed351ccbdd3ff63e4bde43b",
+    "docs/lot30/qa/archives-volume-2.png": "bac2991c5e2b3a148fc45eee8ba300464260b709c6f5a9ef8c2a1dd5ed936c20",
+    "docs/lot30/qa/archives.json": "91dd3b498b070b57144be7693556e1cb4a24875daab26b96b3215038f6b0583d",
+    "docs/lot30/qa/sources-archives.json": "d21eeb0669bf78332c9422d5ac6f081cf59e0d1b7fda4b29b574b20a79abd44e",
+    "scripts/lot30-archives-browser.mjs": "4bed548376585a34a0d629435f3835c9f1bf075febe0c9134614fee000f3613f",
+    "src/comic-field-ui.js": "e8ecf2143e59e2b380b5bd7d12743fdfbf42f4b11d027c82e5b351182d06454b",
+    "src/comic-field.css": "127dc89ce3ee804ad361447f5e35f9bbf4a32ce911350222d1b37577c50747de",
+    "src/comic-field.js": "7502cee6c6cbe89a72a4e17f3cb02091b31e234e77da653250d9bd688c15017a",
+    "src/comic-library-dates.js": "410ef5a81b5bb3f82e67d03f1c38ef377c2c92476c53c423bb693206455f61c8",
+    "src/comic-library-markers.js": "bda2ae9d315783dfe61f79881dac9aaa9a4b7500c10e8b5bed3ba8c35b2084c7",
+    "src/comic-library.js": "e93cc664276a910bfaa2b27c5cdcb5a2de5a5145548860a7fadd39cafcacdeda",
+    "src/library-directory-data.js": "e14f9d9535de610ab21d4d20046d67f70c31cb3797544e53d8bdc9ef638b9e6f",
+    "src/library-directory.css": "a42a8556dc430d97c76ff3ad5e4572d17f11262179360bd434b7f71aa8e195d9",
+    "src/library-directory.js": "94cdfb63ec459ed315e69b50f0f3ddfc929056773c789ef3fc64a366d10294b1",
+    "tests/lot30-archives.test.js": "2077cc1f0658724303276528b1ad0e64288d29c37a21678197453d31d3a6daaa"
+  },
+  "checks": [
+    {
+      "id": "LIB-QA-DATES",
+      "passed": true,
+      "exactDescription": "Comparer la date annoncée du catalogue, la date de distribution et la date de l’exemplaire retenu.",
+      "exactCriterion": "Chaque date possède un format et une source; les valeurs inconnues restent vides.",
+      "observation": "Sept valeurs liées au bon ISBN et au format relié. Année seule conservée pour Open Library volume 2. La distribution observée et les dates des exemplaires restent inconnues.",
+      "implementationPaths": [
+        "src/comic-library.js",
+        "src/comic-library-dates.js"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/lot30/qa/sources-archives.json",
+        "docs/lot30/qa/archives-volume-2.png"
+      ]
+    },
+    {
+      "id": "LIB-QA-VISIBILITY",
+      "passed": true,
+      "exactDescription": "Vérifier la lisibilité des titres, volumes, numéros et badges de provenance dans le sommaire, sans dépendre de miniatures de couverture.",
+      "exactCriterion": "Le personnage contrôlé, les sorties et le signal de danger restent localisables sans désactiver le décor.",
+      "observation": "Les dix récits affichent leur portée et leur provenance. Les repères de la carte suivent la position, la sortie et la ronde sur les dix terrains. Vérification en jeu dans Homeworlds, secteur 6, danger en 7 et sortie 8.",
+      "implementationPaths": [
+        "src/comic-field-ui.js",
+        "src/comic-field.css",
+        "src/comic-library.js"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/lot30/qa/archives-passage-mobile.png"
+      ]
+    },
+    {
+      "id": "LIB-QA-NARRATIVE",
+      "passed": true,
+      "exactDescription": "Ne jamais transformer une compilation ou une galerie en nouvelle aventure canon. Aucun objet, pouvoir, personnage ou choix n’est débloqué dans la campagne par la seule présence d’un récit dans une édition.",
+      "exactCriterion": "Jouer chaque choix local et passer chaque cinématique produit les mêmes ancrages de conclusion; les divergences restent marquées adaptation.",
+      "observation": "Les conclusions archivées et passées concordent pour les deux méthodes et l’option de chaque dossier et intervention. Les ancrages et la chronique restent identiques hors progression de l’exercice. Le navigateur confirme que la sauvegarde de campagne est intacte.",
+      "implementationPaths": [
+        "src/comic-field.js",
+        "src/comic-library.js",
+        "src/comic-field-ui.js"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json"
+      ]
+    },
+    {
+      "id": "BLA-SC-TIME-REF",
+      "passed": true,
+      "exactDescription": "Le récit de film rapporte une immobilisation de Blasto liée au dispositif de Kronus. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Film fictif · confrontation avec Kronus. Repère de segment uniquement. Les détails sont à vérifier.",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js",
+        "src/library-directory.css"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/lot30/qa/sources-archives.json"
+      ]
+    },
+    {
+      "id": "CON-SC-NEWS-REF",
+      "passed": true,
+      "exactDescription": "Vega réagit à une information diffusée sur Shepard. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Conviction · annonce sur Oméga, avant l’incident. Repère de segment uniquement. Les détails sont à vérifier.",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js",
+        "src/library-directory.css"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/lot30/qa/sources-archives.json"
+      ]
+    },
+    {
+      "id": "CON-SC-BAR-REF",
+      "passed": true,
+      "exactDescription": "Le wiki décrit une altercation entre Vega et des individus batariens. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Conviction · incident au bar d’Oméga. Repère de segment uniquement. Les détails sont à vérifier.",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js",
+        "src/library-directory.css"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/lot30/qa/sources-archives.json"
+      ]
+    },
+    {
+      "id": "RED-SC-CONTACT-REF",
+      "passed": true,
+      "exactDescription": "Liara et Feron se rencontrent pendant la recherche. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Redemption nº 1 · recherche de Shepard. Repère de segment uniquement. Les détails sont à vérifier.",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js",
+        "src/library-directory.css"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/lot30/qa/sources-archives.json"
+      ]
+    },
+    {
+      "id": "RED-SC-AFTERLIFE-REF",
+      "passed": true,
+      "exactDescription": "Aria intervient dans la recherche du duo. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Redemption · recherche sur Oméga. Repère de segment uniquement. Les détails sont à vérifier.",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js",
+        "src/library-directory.css"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/lot30/qa/sources-archives.json"
+      ]
+    },
+    {
+      "id": "INV-SC-BREACH-REF",
+      "passed": true,
+      "exactDescription": "Le récit décrit des Adjutants libérés par un transport sur Omega. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Invasion · attaque initiale sur Oméga. Repère de segment uniquement. Les détails sont à vérifier.",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js",
+        "src/library-directory.css"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/lot30/qa/sources-archives.json"
+      ]
+    },
+    {
+      "id": "INV-SC-AVERNUS-REF",
+      "passed": true,
+      "exactDescription": "Le récit rapporte une opération à Avernus Station liée aux Adjutants. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Invasion nº 2 · repère d’Avernus. Repère de segment uniquement. Les détails sont à vérifier.",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js",
+        "src/library-directory.css"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/lot30/qa/sources-archives.json"
+      ]
+    },
+    {
+      "id": "HWB-SC-DECISION-REF",
+      "passed": true,
+      "exactDescription": "Le récit rapporté se conclut par une décision favorable à Joker comme pilote. ",
+      "exactCriterion": "L’ancrage reste bref et son numéro/segment est identifiable dans les sources; les détails non confirmés portent À vérifier.",
+      "observation": "Récit du Free Comic Book Day · décision après l’essai. Repère de segment uniquement. Les détails sont à vérifier.",
+      "implementationPaths": [
+        "src/comic-library-markers.js",
+        "src/library-directory.js",
+        "src/library-directory-data.js",
+        "src/library-directory.css"
+      ],
+      "evidence": [
+        "tests/lot30-archives.test.js",
+        "scripts/lot30-archives-browser.mjs",
+        "docs/lot30/qa/archives.json",
+        "docs/lot30/qa/sources-archives.json"
+      ]
+    }
+  ]
+}

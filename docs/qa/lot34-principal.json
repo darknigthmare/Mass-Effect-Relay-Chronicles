@@ -1,0 +1,1681 @@
+{
+  "baseCommit": "e6208ffd6c5c42d5301edf3d5d7a5508d1c8109e",
+  "verifiedAt": "2026-12-15T05:15:43.354044+00:00",
+  "passed": true,
+  "scope": "Les 21 rencontres ATB de la campagne condensée ont été vérifiées en difficulté normale avec des sauvegardes de départ préparées. Les essais natifs et les relevés Chromium en développement accélèrent les combats. Chaque essai contrôle la composition, des actions adverses, la défaite, la reprise, la victoire et le retour à l’exploration. Les relevés du rendu suivent le déploiement, les premiers échanges et les deux issues.",
+  "limits": "La mise en scène repose sur des effets et des trajectoires en 3D appliqués aux sprites du dépôt. Les vues à pose unique utilisent la même illustration pendant le mouvement. Les profils du Thorien et de Bénézia suivent le découpage des combats propre au jeu. Ces contrôles fonctionnels n’évaluent ni les planches de sprites, ni la fidélité aux lieux, aux animations ou aux compositions du jeu de référence.",
+  "native": {
+    "command": "node --test --test-reporter=tap --test-concurrency=1 tests/lot34-encounters.test.js tests/lot34-motion.test.js tests/lot34-stage.test.js tests/lot34-direction.test.js",
+    "version": "v24.19.0",
+    "passed": 62,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "replay": "node scripts/lot34-encounters.mjs",
+  "sourceHashes": {
+    "src/main.js": "3d8102d04f3697e2f1c3dd34e482a4e811de2cd9d0bd1d2cfee9e46b860145f5",
+    "src/world.js": "10076460788266e064afb75693c7f7f6a9b1ea6190755ee237c867164d582609",
+    "src/world-camera.js": "bb7a33cf808144abacd20c9157e53855ed3fdaa7cfadd23e79841ad7914fcb91",
+    "src/state.js": "363251521eb4c4375ab0a57f7df56aecd9e19e76462843186a0a6ed1c0791775",
+    "src/game-data.js": "e09c18ded014758c5c5ca8f9e80e3ffb9d759c8fe256ec926d911022ef1a2611",
+    "src/combat.js": "254a765b4b104d84135af30e455306a7c3893f71410cb62409950988f0604d8e",
+    "src/boss-phases.js": "dab61d936e2de431e460841a9886f93d9e0f234b1d0fa3d485fb3a676d1b7fdf",
+    "src/encounter-stage.js": "4ce2c0f51e523fa984cb5e317ba5b967b5b4906be1e59a704ca5f34e5b490ec7",
+    "src/encounter-motion.js": "ec2664674226de80e66a6f33020da495f092d1f49427658bedd14b4126d05579",
+    "src/encounter-direction.js": "86b490428e698a1285c4fd4a28afd0b7251921f12a6dd5ced1065549e52991ba",
+    "src/encounter-direction.css": "c7f12bd92a1913cabce445917d8245c3a044e92491ea8ea0b29cacec91c138a8"
+  },
+  "evidenceHashes": {
+    "tests/lot34-encounters.test.js": "3f2c018402bfddae631d37846f2627b97dccaa3642eb3fdea98cd642cc6e8065",
+    "tests/lot34-motion.test.js": "45c228911843cefdd04d99b047fc0b04679a15e6953b94855f87c21c5cb7248c",
+    "tests/lot34-stage.test.js": "ea21c64b9807d8acc551dc49eed6c8facebfd840f43496a894663328f32a9e07",
+    "tests/lot34-direction.test.js": "fcfb810070903a53da43f7cacd6c2738e8199f9b358180d58f341f87ae9ada20",
+    "tests/helpers/lot34-encounters.js": "00a73ff758b20f944748b0bf4a06db79eeca0a001b8f935c05a7ae1f07d8624d",
+    "scripts/helpers/campaign-battle.mjs": "86e1b873a52cbcd2e16bedafabb70e8cab5be6c4271a97d8a8346051c958960c",
+    "scripts/lot34-encounters-browser.mjs": "4c8a80783deef27be6f81c8d8a0591b468bcd77297edc53167100824070eb081",
+    "tests/helpers/completion-world-fixture.js": "deb73e8f84253ca2253106b76fdc3bcc5b96dc7794eecddf72c7d0c83e300df1",
+    "scripts/lot34-encounters.mjs": "7309e3abdd5ec6ab02cddc19ce477415897c64aa127da135a8ab6de962cf08c8",
+    "docs/lot34/qa/rencontres.json": "b3b2e78b9b3c95055c1364b381dda86d0c79c87e11ae46049eb10ef9b2ff4ed8",
+    "docs/lot34/qa/arenes/ENC-eden-prime-1-entry.jpg": "553e2880021b1cb0b28988ded047cba140c3ad18de34e25988e53ea2bf4e370a",
+    "docs/lot34/qa/arenes/ENC-eden-prime-1.jpg": "4e7faf11025291d2b230e9ccdfaae86c1211d70017fcadaade3bde3d7e0ee1b2",
+    "docs/lot34/qa/arenes/ENC-eden-prime-1-defeat.jpg": "e66c49fb1f13420149fa0c712c998a7af21d4e5ec18c69aa6f6760375287c9b1",
+    "docs/lot34/qa/arenes/ENC-eden-prime-1-victory.jpg": "39044c0c3bcfb2966e4847137c8d45e5adb9c5ffc4f4e401e3fbcf6b6728bb7c",
+    "docs/lot34/qa/arenes/ENC-eden-prime-2.jpg": "a76803ecb976410f5000ef3875f843f6ea41b7ae792a918bcb7fbc6ee977f853",
+    "docs/lot34/qa/arenes/ENC-eden-prime-3.jpg": "3400c033333653e9697b2b5e2d7b6988c218ae79f120d23ac85a0ec072628353",
+    "docs/lot34/qa/arenes/ENC-therum-1.jpg": "e07572b91a9c447e31a6a08f4af03916ab1f5e317dc1007ca10af6e30276a64a",
+    "docs/lot34/qa/arenes/ENC-therum-2.jpg": "687c4f3123077b4236a9ffdd541441b6674744bd212f32e321cf2cf5c8e741b3",
+    "docs/lot34/qa/arenes/ENC-therum-3.jpg": "48d4f55f2f3f09d69d5e0ad73239ea21c0e23eca1d95f9fc86ffcde5b8008cea",
+    "docs/lot34/qa/arenes/ENC-feros-1.jpg": "6680c346f73025715e6a6852e1f317ffe69151a830052e11c2fc45695536f00e",
+    "docs/lot34/qa/arenes/ENC-feros-2.jpg": "d3014afaa4880ac3759e1f341ca0aa9052b93dab99d51af4fe2ee133084ba094",
+    "docs/lot34/qa/arenes/ENC-feros-3.jpg": "70fb1ef8459b3016cdc464099d3ad73eefbe21b4616340087cd0cf73e3e012e5",
+    "docs/lot34/qa/arenes/ENC-noveria-1.jpg": "f2c6253bb845a19880ffad29caa3c68ff0ad7b2135c3eeba00262efa48b849a0",
+    "docs/lot34/qa/arenes/ENC-noveria-2.jpg": "5acead2ddd0d2bfebfae70e4d0d1ce5cb1cf47b60de03c5390fecdb7a6d9164d",
+    "docs/lot34/qa/arenes/ENC-noveria-3.jpg": "fa2271de5e6284e38eaa2f2c195e38a67a749757b4724d124425f0b4f91bef9b",
+    "docs/lot34/qa/arenes/ENC-virmire-1.jpg": "9200803c15c3b90f191e14a89f2a3a798e28bf350c4cba2c1ccb47b6487adabd",
+    "docs/lot34/qa/arenes/ENC-virmire-2.jpg": "29626a04019f4e7b139d1f4a15a21b1c8860b3768bcb0e41d0b27c29dfc2b45b",
+    "docs/lot34/qa/arenes/ENC-virmire-3.jpg": "4f47333000f894714c7a50001d354302cbf90a1868aeb996265e6c8a49b63525",
+    "docs/lot34/qa/arenes/ENC-ilos-1.jpg": "f6374f499a5e9e9c9d73765bc98ea22c6533c4ce1e13db99200f1ef0d56911df",
+    "docs/lot34/qa/arenes/ENC-ilos-2.jpg": "5c36e50c06122ac2cf335a8d56e8a086fbb742444aabff01dea4cbb94c19e852",
+    "docs/lot34/qa/arenes/ENC-ilos-3.jpg": "cf6ea666ea3c7e388ba2283cc39382aba5cd19f4f3c6f9df33da9791f44cc0cc",
+    "docs/lot34/qa/arenes/ENC-citadel-finale-1.jpg": "4ef443a43b9e068383557853b61f0a2238883048a8e1c5628f7ac4c3a6a2d9c2",
+    "docs/lot34/qa/arenes/ENC-citadel-finale-2.jpg": "50a265bbd3b9d15ddc6834401fb31952371cf04dd06ac24690c826ee98f3009c",
+    "docs/lot34/qa/arenes/ENC-citadel-finale-3.jpg": "b75bb985db5ddb93a33b3ca280fc3fc2377734fad8591d624e60c2aea737dd40"
+  },
+  "checks": [
+    {
+      "id": "ENC-eden-prime-1",
+      "poi": "eden-prime:encounter-1",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 1 du chapitre Eden Prime. Composition courante des profils : geth, geth.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Les deux soldats geth se mettent en place l’un après l’autre dans le pollen doré. Après la victoire et le dialogue de Kaidan, l’escouade reprend sa route.",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 129,97 s, reprise puis victoire en 15 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-eden-prime-1.jpg",
+      "native": {
+        "id": "ENC-eden-prime-1",
+        "poi": "eden-prime:encounter-1",
+        "passed": true,
+        "profiles": [
+          "geth",
+          "geth"
+        ],
+        "party": [
+          "shepard",
+          "kaidan",
+          "jenkins"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 129.95,
+          "actions": 45,
+          "enemyOrders": 45,
+          "enemyHits": 45,
+          "enemyActions": {
+            "geth-0": [
+              "shoot",
+              "burst"
+            ],
+            "geth-1": [
+              "burst",
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 15,
+          "actions": 10,
+          "enemyOrders": 3,
+          "enemyHits": 3,
+          "enemyActions": {
+            "geth-0": [
+              "shoot"
+            ],
+            "geth-1": [
+              "shoot",
+              "burst"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-eden-prime-2",
+      "poi": "eden-prime:encounter-2",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 2 du chapitre Eden Prime. Composition courante des profils : husk, husk, geth.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Les deux zombies s’avancent à pas rapides au milieu des braises. Le soldat geth qui les accompagne suit sa propre cadence.",
+      "observed": "3 adversaires au départ. Premier ordre ennemi · advance. Défaite en 118,92 s, reprise puis victoire en 20 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-eden-prime-2.jpg",
+      "native": {
+        "id": "ENC-eden-prime-2",
+        "poi": "eden-prime:encounter-2",
+        "passed": true,
+        "profiles": [
+          "husk",
+          "husk",
+          "geth"
+        ],
+        "party": [
+          "shepard",
+          "kaidan",
+          "ashley"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 118.9,
+          "actions": 78,
+          "enemyOrders": 78,
+          "enemyHits": 45,
+          "enemyActions": {
+            "husk-0": [
+              "advance",
+              "cover",
+              "reposition",
+              "strike"
+            ],
+            "husk-1": [
+              "advance",
+              "reposition",
+              "strike"
+            ],
+            "geth-2": [
+              "shoot",
+              "burst"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 6,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 16,
+          "actions": 14,
+          "enemyOrders": 5,
+          "enemyHits": 2,
+          "enemyActions": {
+            "husk-0": [
+              "advance"
+            ],
+            "husk-1": [
+              "advance"
+            ],
+            "geth-2": [
+              "burst"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 6,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-eden-prime-3",
+      "poi": "eden-prime:boss",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 3 du chapitre Eden Prime. Composition courante des profils : destroyer, sniper.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Autour de la balise, des étincelles marquent le déploiement du destructeur et du tireur. Le premier accuse moins les impacts que le second.",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 132,27 s, reprise puis victoire en 15 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-eden-prime-3.jpg",
+      "native": {
+        "id": "ENC-eden-prime-3",
+        "poi": "eden-prime:boss",
+        "passed": true,
+        "profiles": [
+          "destroyer",
+          "sniper"
+        ],
+        "party": [
+          "shepard",
+          "kaidan",
+          "ashley"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 132.3,
+          "actions": 36,
+          "enemyOrders": 36,
+          "enemyHits": 30,
+          "enemyActions": {
+            "destroyer-0": [
+              "shoot",
+              "overload"
+            ],
+            "sniper-1": [
+              "shoot",
+              "sabotage",
+              "burst"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 16,
+          "actions": 12,
+          "enemyOrders": 3,
+          "enemyHits": 3,
+          "enemyActions": {
+            "destroyer-0": [
+              "overload"
+            ],
+            "sniper-1": [
+              "burst",
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-therum-1",
+      "poi": "therum:encounter-1",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 1 du chapitre Therum. Composition courante des profils : recon-drone, rocket-geth.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Au barrage de la mine, le drone de reconnaissance entre en vol dans la poussière chaude. Son coéquipier arrive au sol.",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 120,72 s, reprise puis victoire en 10 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-therum-1.jpg",
+      "native": {
+        "id": "ENC-therum-1",
+        "poi": "therum:encounter-1",
+        "passed": true,
+        "profiles": [
+          "recon-drone",
+          "rocket-geth"
+        ],
+        "party": [
+          "shepard",
+          "kaidan",
+          "ashley"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 120.75,
+          "actions": 43,
+          "enemyOrders": 43,
+          "enemyHits": 43,
+          "enemyActions": {
+            "recon-drone-0": [
+              "shoot",
+              "burst"
+            ],
+            "rocket-geth-1": [
+              "shoot",
+              "burst"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 11,
+          "actions": 8,
+          "enemyOrders": 2,
+          "enemyHits": 2,
+          "enemyActions": {
+            "recon-drone-0": [
+              "shoot"
+            ],
+            "rocket-geth-1": [
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-therum-2",
+      "poi": "therum:encounter-2",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 2 du chapitre Therum. Composition courante des profils : shock-geth, turret.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Sous les projections incandescentes, le soldat de choc rejoint les ruines. La tourelle apparaît sur place et reste ancrée au sol.",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 119,97 s, reprise puis victoire en 15 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-therum-2.jpg",
+      "native": {
+        "id": "ENC-therum-2",
+        "poi": "therum:encounter-2",
+        "passed": true,
+        "profiles": [
+          "shock-geth",
+          "turret"
+        ],
+        "party": [
+          "shepard",
+          "kaidan",
+          "ashley"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 120,
+          "actions": 36,
+          "enemyOrders": 36,
+          "enemyHits": 36,
+          "enemyActions": {
+            "shock-geth-0": [
+              "shoot",
+              "burst"
+            ],
+            "turret-1": [
+              "burst",
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 15.5,
+          "actions": 11,
+          "enemyOrders": 3,
+          "enemyHits": 3,
+          "enemyActions": {
+            "shock-geth-0": [
+              "burst"
+            ],
+            "turret-1": [
+              "shoot",
+              "burst"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-therum-3",
+      "poi": "therum:boss",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 3 du chapitre Therum. Composition courante des profils : battlemaster, geth, sniper.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Des colonnes lumineuses jalonnent la fouille. Le maître de guerre krogan entre d’un pas lourd, accompagné d’un soldat geth et d’un tireur.",
+      "observed": "3 adversaires au départ. Premier ordre ennemi · burst. Défaite en 82,52 s, reprise puis victoire en 28,5 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-therum-3.jpg",
+      "native": {
+        "id": "ENC-therum-3",
+        "poi": "therum:boss",
+        "passed": true,
+        "profiles": [
+          "battlemaster",
+          "geth",
+          "sniper"
+        ],
+        "party": [
+          "shepard",
+          "kaidan",
+          "ashley"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 82.55,
+          "actions": 38,
+          "enemyOrders": 38,
+          "enemyHits": 33,
+          "enemyActions": {
+            "geth-1": [
+              "burst",
+              "shoot"
+            ],
+            "battlemaster-0": [
+              "burst",
+              "shoot"
+            ],
+            "sniper-2": [
+              "sabotage",
+              "burst",
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 6,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 30.5,
+          "actions": 28,
+          "enemyOrders": 11,
+          "enemyHits": 8,
+          "enemyActions": {
+            "geth-1": [
+              "shoot"
+            ],
+            "battlemaster-0": [
+              "barrier",
+              "burst",
+              "shoot"
+            ],
+            "sniper-2": [
+              "sabotage",
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 6,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-feros-1",
+      "poi": "feros:encounter-1",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 1 du chapitre Feros. Composition courante des profils : armature, geth, sniper.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "L’armature avance parmi les étincelles du barrage. Sa masse limite son recul par rapport au soldat et au tireur qui défendent le passage vers ExoGeni.",
+      "observed": "3 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 114,02 s, reprise puis victoire en 20 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-feros-1.jpg",
+      "native": {
+        "id": "ENC-feros-1",
+        "poi": "feros:encounter-1",
+        "passed": true,
+        "profiles": [
+          "armature",
+          "geth",
+          "sniper"
+        ],
+        "party": [
+          "shepard",
+          "kaidan",
+          "ashley"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 114,
+          "actions": 50,
+          "enemyOrders": 50,
+          "enemyHits": 46,
+          "enemyActions": {
+            "geth-1": [
+              "shoot",
+              "burst"
+            ],
+            "sniper-2": [
+              "shoot",
+              "sabotage",
+              "burst"
+            ],
+            "armature-0": [
+              "shoot",
+              "burst"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 6,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 20,
+          "actions": 14,
+          "enemyOrders": 4,
+          "enemyHits": 3,
+          "enemyActions": {
+            "geth-1": [
+              "shoot"
+            ],
+            "sniper-2": [
+              "sabotage",
+              "burst"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 6,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-feros-2",
+      "poi": "feros:encounter-2",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 2 du chapitre Feros. Composition courante des profils : creeper, creeper, asari.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Les deux rampants s’agitent dans les spores vertes sous la colonie. La commando asari se soulève brièvement lorsqu’elle lance un pouvoir.",
+      "observed": "3 adversaires au départ. Premier ordre ennemi · advance. Défaite en 116,17 s, reprise puis victoire en 25 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-feros-2.jpg",
+      "native": {
+        "id": "ENC-feros-2",
+        "poi": "feros:encounter-2",
+        "passed": true,
+        "profiles": [
+          "creeper",
+          "creeper",
+          "asari"
+        ],
+        "party": [
+          "shepard",
+          "kaidan",
+          "ashley"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 116.15,
+          "actions": 68,
+          "enemyOrders": 68,
+          "enemyHits": 39,
+          "enemyActions": {
+            "creeper-0": [
+              "advance",
+              "cover"
+            ],
+            "creeper-1": [
+              "advance",
+              "reposition",
+              "strike"
+            ],
+            "asari-2": [
+              "shoot",
+              "throw",
+              "burst"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 6,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 30.5,
+          "actions": 26,
+          "enemyOrders": 10,
+          "enemyHits": 4,
+          "enemyActions": {
+            "creeper-0": [
+              "advance",
+              "cover"
+            ],
+            "creeper-1": [
+              "advance",
+              "reposition"
+            ],
+            "asari-2": [
+              "throw",
+              "shoot",
+              "barrier"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 6,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-feros-3",
+      "poi": "feros:boss",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 3 du chapitre Feros. Profils de base : thorian, creeper. En campagne, budgets répartis en 6 objectifs neuraux et 3 renforts successifs, selon un séquençage ATB adapté.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Les nœuds apparaissent sur place et restent passifs. Les rampants entrent en renfort parmi les spores orangées.",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · advance. Défaite en 287,87 s, reprise puis victoire en 79,5 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-feros-3.jpg",
+      "native": {
+        "id": "ENC-feros-3",
+        "poi": "feros:boss",
+        "passed": true,
+        "profiles": [
+          "thorian",
+          "creeper"
+        ],
+        "party": [
+          "shepard",
+          "kaidan",
+          "ashley"
+        ],
+        "startShield": 0,
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 287.85,
+          "actions": 57,
+          "enemyOrders": 57,
+          "enemyHits": 50,
+          "enemyActions": {
+            "creeper-1": [
+              "advance",
+              "reposition",
+              "strike"
+            ]
+          },
+          "phases": [
+            0
+          ],
+          "sceneActors": 5,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 79.5,
+          "actions": 30,
+          "enemyOrders": 12,
+          "enemyHits": 3,
+          "enemyActions": {
+            "creeper-1": [
+              "advance",
+              "reposition",
+              "strike"
+            ],
+            "creeper-0": [
+              "advance",
+              "strike"
+            ],
+            "creeper-2": [
+              "advance",
+              "strike"
+            ]
+          },
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "sceneActors": 12,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-noveria-1",
+      "poi": "noveria:encounter-1",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 1 du chapitre Noveria. Composition courante des profils : rocket-drone, destroyer.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Dans la neige du Pic 15, le drone descend en diagonale. Le destructeur prend appui au sol avant l’ouverture des commandes ATB.",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · burst. Défaite en 129,62 s, reprise puis victoire en 15 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-noveria-1.jpg",
+      "native": {
+        "id": "ENC-noveria-1",
+        "poi": "noveria:encounter-1",
+        "passed": true,
+        "profiles": [
+          "rocket-drone",
+          "destroyer"
+        ],
+        "party": [
+          "shepard",
+          "kaidan",
+          "ashley"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 129.6,
+          "actions": 40,
+          "enemyOrders": 40,
+          "enemyHits": 40,
+          "enemyActions": {
+            "rocket-drone-0": [
+              "burst",
+              "shoot"
+            ],
+            "destroyer-1": [
+              "shoot",
+              "burst",
+              "overload"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 15.5,
+          "actions": 11,
+          "enemyOrders": 3,
+          "enemyHits": 3,
+          "enemyActions": {
+            "rocket-drone-0": [
+              "shoot"
+            ],
+            "destroyer-1": [
+              "overload",
+              "burst"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-noveria-2",
+      "poi": "noveria:encounter-2",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 2 du chapitre Noveria. Composition courante des profils : rachni-worker, rachni, rachni.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Une brume de spores flotte dans les laboratoires. L’ouvrier et les deux soldats rachnis s’avancent à intervalles décalés.",
+      "observed": "3 adversaires au départ. Premier ordre ennemi · advance. Défaite en 76,52 s, reprise puis victoire en 15 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-noveria-2.jpg",
+      "native": {
+        "id": "ENC-noveria-2",
+        "poi": "noveria:encounter-2",
+        "passed": true,
+        "profiles": [
+          "rachni-worker",
+          "rachni",
+          "rachni"
+        ],
+        "party": [
+          "shepard",
+          "kaidan",
+          "ashley"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 76.5,
+          "actions": 50,
+          "enemyOrders": 50,
+          "enemyHits": 33,
+          "enemyActions": {
+            "rachni-worker-0": [
+              "advance",
+              "cover",
+              "reposition",
+              "strike"
+            ],
+            "rachni-1": [
+              "acid"
+            ],
+            "rachni-2": [
+              "acid"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 6,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 20,
+          "actions": 17,
+          "enemyOrders": 7,
+          "enemyHits": 6,
+          "enemyActions": {
+            "rachni-worker-0": [
+              "advance"
+            ],
+            "rachni-1": [
+              "acid"
+            ],
+            "rachni-2": [
+              "acid"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 6,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-noveria-3",
+      "poi": "noveria:boss",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 3 du chapitre Noveria. Profils de base : benezia, asari. En campagne, séquençage adapté : 3 vagues asari, puis Bénézia vulnérable.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Des cristaux violets traversent la scène. Chaque vague de renforts entre séparément avant la levée de la protection de Bénézia.",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · throw. Défaite en 94,47 s, reprise puis victoire en 56 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-noveria-3.jpg",
+      "native": {
+        "id": "ENC-noveria-3",
+        "poi": "noveria:boss",
+        "passed": true,
+        "profiles": [
+          "benezia",
+          "asari"
+        ],
+        "party": [
+          "shepard",
+          "kaidan",
+          "ashley"
+        ],
+        "startShield": 170,
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 94.5,
+          "actions": 36,
+          "enemyOrders": 36,
+          "enemyHits": 30,
+          "enemyActions": {
+            "asari-1": [
+              "throw",
+              "burst",
+              "shoot",
+              "reposition"
+            ],
+            "benezia-0": [
+              "throw",
+              "stasis",
+              "burst",
+              "shoot",
+              "reposition"
+            ]
+          },
+          "phases": [
+            0
+          ],
+          "sceneActors": 5,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 56,
+          "actions": 40,
+          "enemyOrders": 13,
+          "enemyHits": 9,
+          "enemyActions": {
+            "asari-1": [
+              "throw"
+            ],
+            "benezia-0": [
+              "throw",
+              "burst",
+              "stasis",
+              "barrier",
+              "shoot"
+            ],
+            "asari-0": [
+              "throw"
+            ],
+            "asari-2": [
+              "shoot"
+            ]
+          },
+          "phases": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "sceneActors": 7,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-virmire-1",
+      "poi": "virmire:encounter-1",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 1 du chapitre Virmire. Composition courante des profils : assault-drone, sniper, krogan.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Le drone d’assaut arrive en survol dans les embruns. Le tireur et le mercenaire krogan rejoignent leurs positions sur la plage.",
+      "observed": "3 adversaires au départ. Premier ordre ennemi · burst. Défaite en 107,92 s, reprise puis victoire en 25 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-virmire-1.jpg",
+      "native": {
+        "id": "ENC-virmire-1",
+        "poi": "virmire:encounter-1",
+        "passed": true,
+        "profiles": [
+          "assault-drone",
+          "sniper",
+          "krogan"
+        ],
+        "party": [
+          "shepard",
+          "ashley",
+          "tali"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 107.95,
+          "actions": 50,
+          "enemyOrders": 50,
+          "enemyHits": 45,
+          "enemyActions": {
+            "assault-drone-0": [
+              "burst",
+              "shoot"
+            ],
+            "krogan-2": [
+              "shoot",
+              "burst"
+            ],
+            "sniper-1": [
+              "sabotage",
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 6,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 31,
+          "actions": 25,
+          "enemyOrders": 7,
+          "enemyHits": 5,
+          "enemyActions": {
+            "assault-drone-0": [
+              "burst"
+            ],
+            "krogan-2": [
+              "shoot",
+              "burst",
+              "barrier"
+            ],
+            "sniper-1": [
+              "sabotage",
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 6,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-virmire-2",
+      "poi": "virmire:encounter-2",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 2 du chapitre Virmire. Composition courante des profils : colossus, krogan.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Des étincelles traversent le site de recherche. À impact égal, le colosse recule moins que le krogan qui l’accompagne.",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 139,67 s, reprise puis victoire en 30 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-virmire-2.jpg",
+      "native": {
+        "id": "ENC-virmire-2",
+        "poi": "virmire:encounter-2",
+        "passed": true,
+        "profiles": [
+          "colossus",
+          "krogan"
+        ],
+        "party": [
+          "shepard",
+          "ashley",
+          "tali"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 139.7,
+          "actions": 37,
+          "enemyOrders": 37,
+          "enemyHits": 37,
+          "enemyActions": {
+            "krogan-1": [
+              "shoot",
+              "burst"
+            ],
+            "colossus-0": [
+              "burst",
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 31,
+          "actions": 23,
+          "enemyOrders": 5,
+          "enemyHits": 4,
+          "enemyActions": {
+            "krogan-1": [
+              "shoot",
+              "barrier"
+            ],
+            "colossus-0": [
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-virmire-3",
+      "poi": "virmire:boss",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 3 du chapitre Virmire. Composition courante des profils : saren, geth.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Sous la pluie, Saren et le soldat geth entrent en décalé. Le bilan du commando distingue les ordres de chacun et les actions adverses.",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · throw. Défaite en 94,02 s, reprise puis victoire en 42,5 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-virmire-3.jpg",
+      "native": {
+        "id": "ENC-virmire-3",
+        "poi": "virmire:boss",
+        "passed": true,
+        "profiles": [
+          "saren",
+          "geth"
+        ],
+        "party": [
+          "shepard",
+          "tali",
+          "liara"
+        ],
+        "startShield": 170,
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 89.1,
+          "actions": 33,
+          "enemyOrders": 33,
+          "enemyHits": 33,
+          "enemyActions": {
+            "saren-0": [
+              "throw",
+              "overload",
+              "shoot",
+              "burst"
+            ],
+            "geth-1": [
+              "shoot",
+              "burst"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 55,
+          "actions": 43,
+          "enemyOrders": 12,
+          "enemyHits": 9,
+          "enemyActions": {
+            "saren-0": [
+              "throw",
+              "shoot",
+              "barrier"
+            ],
+            "geth-1": [
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-ilos-1",
+      "poi": "ilos:encounter-1",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 1 du chapitre Ilos. Composition courante des profils : stalker, destroyer.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Le traqueur bondit parmi les feuilles des jardins. Le destructeur le rejoint d’un pas lourd avant le premier échange.",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 127,12 s, reprise puis victoire en 15 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-ilos-1.jpg",
+      "native": {
+        "id": "ENC-ilos-1",
+        "poi": "ilos:encounter-1",
+        "passed": true,
+        "profiles": [
+          "stalker",
+          "destroyer"
+        ],
+        "party": [
+          "shepard",
+          "ashley",
+          "tali"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 127.1,
+          "actions": 48,
+          "enemyOrders": 48,
+          "enemyHits": 48,
+          "enemyActions": {
+            "stalker-0": [
+              "shoot",
+              "burst"
+            ],
+            "destroyer-1": [
+              "overload",
+              "shoot",
+              "burst"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 16,
+          "actions": 12,
+          "enemyOrders": 3,
+          "enemyHits": 3,
+          "enemyActions": {
+            "stalker-0": [
+              "shoot"
+            ],
+            "destroyer-1": [
+              "overload",
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-ilos-2",
+      "poi": "ilos:encounter-2",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 2 du chapitre Ilos. Composition courante des profils : sapper, sniper.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Dans les galeries, le sapeur arrive d’un bond au milieu de colonnes ambrées. Le tireur geth garde ses appuis au sol.",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · sabotage. Défaite en 286,62 s, reprise puis victoire en 15 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-ilos-2.jpg",
+      "native": {
+        "id": "ENC-ilos-2",
+        "poi": "ilos:encounter-2",
+        "passed": true,
+        "profiles": [
+          "sapper",
+          "sniper"
+        ],
+        "party": [
+          "shepard",
+          "ashley",
+          "tali"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 286.65,
+          "actions": 81,
+          "enemyOrders": 81,
+          "enemyHits": 48,
+          "enemyActions": {
+            "sapper-0": [
+              "sabotage",
+              "shoot",
+              "burst"
+            ],
+            "sniper-1": [
+              "sabotage",
+              "burst",
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 15.5,
+          "actions": 11,
+          "enemyOrders": 3,
+          "enemyHits": 2,
+          "enemyActions": {
+            "sapper-0": [
+              "burst"
+            ],
+            "sniper-1": [
+              "shoot",
+              "sabotage"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-ilos-3",
+      "poi": "ilos:boss",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 3 du chapitre Ilos. Composition courante des profils : destroyer, destroyer, sniper.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Des signaux verts marquent l’accès au Conduit. Les deux destructeurs prennent position en décalé avec le tireur geth.",
+      "observed": "3 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 122,42 s, reprise puis victoire en 25 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-ilos-3.jpg",
+      "native": {
+        "id": "ENC-ilos-3",
+        "poi": "ilos:boss",
+        "passed": true,
+        "profiles": [
+          "destroyer",
+          "destroyer",
+          "sniper"
+        ],
+        "party": [
+          "shepard",
+          "ashley",
+          "tali"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 122.4,
+          "actions": 49,
+          "enemyOrders": 49,
+          "enemyHits": 42,
+          "enemyActions": {
+            "destroyer-0": [
+              "shoot",
+              "overload",
+              "burst"
+            ],
+            "destroyer-1": [
+              "shoot",
+              "overload",
+              "burst"
+            ],
+            "sniper-2": [
+              "shoot",
+              "sabotage",
+              "burst"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 6,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 25.5,
+          "actions": 20,
+          "enemyOrders": 6,
+          "enemyHits": 5,
+          "enemyActions": {
+            "destroyer-0": [
+              "burst"
+            ],
+            "destroyer-1": [
+              "overload",
+              "burst"
+            ],
+            "sniper-2": [
+              "sabotage",
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 6,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-citadel-finale-1",
+      "poi": "citadel-finale:encounter-1",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 1 du chapitre Citadelle assiégée. Composition courante des profils : geth, sniper, juggernaut.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Les étincelles des quais accompagnent l’entrée de trois geths. Le juggernaut réagit moins vivement aux impacts que le soldat et le tireur.",
+      "observed": "3 adversaires au départ. Premier ordre ennemi · shoot. Défaite en 128,77 s, reprise puis victoire en 25 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-citadel-finale-1.jpg",
+      "native": {
+        "id": "ENC-citadel-finale-1",
+        "poi": "citadel-finale:encounter-1",
+        "passed": true,
+        "profiles": [
+          "geth",
+          "sniper",
+          "juggernaut"
+        ],
+        "party": [
+          "shepard",
+          "kaidan",
+          "tali"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 128.8,
+          "actions": 55,
+          "enemyOrders": 55,
+          "enemyHits": 48,
+          "enemyActions": {
+            "geth-0": [
+              "shoot",
+              "burst"
+            ],
+            "sniper-1": [
+              "sabotage",
+              "shoot",
+              "burst"
+            ],
+            "juggernaut-2": [
+              "shoot",
+              "burst"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 6,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 25,
+          "actions": 19,
+          "enemyOrders": 6,
+          "enemyHits": 5,
+          "enemyActions": {
+            "geth-0": [
+              "shoot"
+            ],
+            "sniper-1": [
+              "sabotage",
+              "shoot"
+            ],
+            "juggernaut-2": [
+              "shoot",
+              "burst"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 6,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-citadel-finale-2",
+      "poi": "citadel-finale:encounter-2",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 2 du chapitre Citadelle assiégée. Composition courante des profils : destroyer, asari.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "Sur l’accès à la tour, des colonnes bleues encadrent la rencontre. Le destructeur et la commando asari suivent des mouvements distincts.",
+      "observed": "2 adversaires au départ. Premier ordre ennemi · burst. Défaite en 112,22 s, reprise puis victoire en 28 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-citadel-finale-2.jpg",
+      "native": {
+        "id": "ENC-citadel-finale-2",
+        "poi": "citadel-finale:encounter-2",
+        "passed": true,
+        "profiles": [
+          "destroyer",
+          "asari"
+        ],
+        "party": [
+          "shepard",
+          "kaidan",
+          "tali"
+        ],
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 112.2,
+          "actions": 37,
+          "enemyOrders": 37,
+          "enemyHits": 37,
+          "enemyActions": {
+            "asari-1": [
+              "burst",
+              "throw",
+              "shoot"
+            ],
+            "destroyer-0": [
+              "shoot",
+              "burst",
+              "overload"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 25,
+          "actions": 18,
+          "enemyOrders": 5,
+          "enemyHits": 4,
+          "enemyActions": {
+            "asari-1": [
+              "throw",
+              "shoot",
+              "barrier"
+            ],
+            "destroyer-0": [
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 5,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    },
+    {
+      "id": "ENC-citadel-finale-3",
+      "poi": "citadel-finale:boss",
+      "fromStatus": "Prototype",
+      "toStatus": "Validé",
+      "passed": true,
+      "exactDescription": "Rencontre ATB 3 du chapitre Citadelle assiégée. Composition courante des profils : saren-final.",
+      "exactCriterion": "Contrôler composition, actions ennemies, victoire, défaite et retour à l’exploration. Produire les animations et la mise en scène complètes.",
+      "note": "L’enveloppe synthétique de Saren bondit dans une pluie de débris rouges. Le bilan de combat précède le retour aux décisions de campagne.",
+      "observed": "1 adversaire au départ. Premier ordre ennemi · overload. Défaite en 230,02 s, reprise puis victoire en 35 s et retour à l’exploration.",
+      "capture": "docs/lot34/qa/arenes/ENC-citadel-finale-3.jpg",
+      "native": {
+        "id": "ENC-citadel-finale-3",
+        "poi": "citadel-finale:boss",
+        "passed": true,
+        "profiles": [
+          "saren-final"
+        ],
+        "party": [
+          "shepard",
+          "kaidan",
+          "tali"
+        ],
+        "startShield": 180,
+        "defeat": {
+          "winner": "enemy",
+          "seconds": 230,
+          "actions": 50,
+          "enemyOrders": 50,
+          "enemyHits": 36,
+          "enemyActions": {
+            "saren-final-0": [
+              "overload",
+              "sabotage",
+              "burst",
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 4,
+          "result": "defeat"
+        },
+        "victory": {
+          "winner": "party",
+          "seconds": 35.5,
+          "actions": 27,
+          "enemyOrders": 7,
+          "enemyHits": 6,
+          "enemyActions": {
+            "saren-final-0": [
+              "overload",
+              "sabotage",
+              "shoot"
+            ]
+          },
+          "phases": [],
+          "sceneActors": 4,
+          "result": "victory"
+        },
+        "exploration": true,
+        "saved": true,
+        "uniqueReward": {
+          "xp": 65,
+          "credits": 85
+        }
+      }
+    }
+  ]
+}

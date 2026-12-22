@@ -1,0 +1,482 @@
+/* Campaign encounters keep the battlefield between the two HUD rails. */
+.enc-head,
+.enc-cut,
+.enc-report {
+  --ice: #89e9f9;
+  --gold: #ffcf80;
+  --edge: #9ccde442;
+  --scale: var(--completion-text-scale, 1);
+  color: #f2f9ff;
+  font-variant-numeric: tabular-nums;
+}
+.enc-head {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 2vw;
+  background: linear-gradient(#010b18fa, #031325be 52%, transparent);
+  padding: max(1.7dvh, env(safe-area-inset-top)) max(2vw, env(safe-area-inset-right)) 4dvh
+    max(2vw, env(safe-area-inset-left));
+}
+.enc-location,
+.enc-tools,
+.enc-head .combat-badge,
+.enc-report li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.enc-location > div {
+  min-width: 0;
+}
+.enc-sign {
+  flex: none;
+  width: clamp(31px, 3.25vw, 62px);
+  color: var(--ice);
+}
+.enc-head small,
+.enc-cut small,
+.enc-tools small,
+.enc-head .combat-badge {
+  font-size: calc(clamp(10px, 0.82vw, 14px) * var(--scale));
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  color: var(--ice);
+}
+.enc-location b {
+  color: #adc3d3;
+}
+.enc-location strong,
+.enc-location small {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.enc-location strong {
+  font-size: calc(clamp(15px, 1.42vw, 26px) * var(--scale));
+  margin-top: 3px;
+  font-weight: 550;
+  text-shadow: 0 2px 4px #030d1d;
+}
+.enc-head .combat-badge,
+.enc-head .combat-log {
+  position: static;
+  transform: none;
+  max-width: none;
+  text-align: center;
+}
+.enc-head .combat-badge {
+  padding: 3px 6px 6px;
+  border: 0;
+  color: #e7faff;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(90deg, transparent, var(--ice), transparent) bottom / 100% 1px no-repeat;
+}
+.enc-head .combat-badge i {
+  width: 6px;
+  height: 6px;
+  background: var(--ice);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px var(--ice);
+}
+.enc-head .enc-centre time {
+  color: var(--ice);
+  letter-spacing: 0.05em;
+}
+.enc-hold .enc-centre {
+  --ice: var(--gold);
+}
+.enc-head .combat-log p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: transparent;
+  margin: 0;
+  padding: 5px 0;
+  font-size: calc(clamp(12px, 0.92vw, 16px) * var(--scale));
+}
+/* Keep the combat log accessible to screen readers while the latest line is displayed. */
+.enc-head .combat-log p:not(:last-child) {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+}
+.enc-head:not([data-direction='active']) .combat-log {
+  visibility: hidden;
+}
+.enc-tools {
+  justify-content: end;
+}
+.enc-tools button,
+.enc-cut button {
+  background: #0a2136ee;
+  border: 1px solid #80c4e672;
+  color: white;
+  padding: 0 15px;
+  min-height: 42px;
+  font-size: calc(14px * var(--scale));
+  pointer-events: auto;
+}
+.enc-tools button span,
+.enc-cut button span {
+  color: var(--ice);
+  padding: 0 0.25em;
+}
+.enc-tools button .enc-pause {
+  display: inline-block;
+  width: 7px;
+  height: 0.84em;
+  border-inline: 2px solid currentColor;
+  margin-right: 0.25em;
+  padding: 0;
+  vertical-align: -0.04em;
+}
+body:has(.enc-head) #battle-ui .gamepad-command-hint {
+  margin-top: 4px;
+  line-height: 1.15;
+}
+body:has(.enc-head) #battle-ui .enc-cut ~ .gamepad-command-hint {
+  display: none;
+}
+.enc-tools button:hover,
+.enc-cut button:hover {
+  background: #143751;
+  border-color: var(--ice);
+}
+.enc-head button:focus-visible,
+.enc-cut button:focus-visible,
+.enc-report button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.enc-cut {
+  padding: 7dvh max(5vw, env(safe-area-inset-right)) max(6dvh, env(safe-area-inset-bottom))
+    max(5vw, env(safe-area-inset-left));
+  background: linear-gradient(transparent, #031222ea 50%, #020c19);
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1em;
+  position: relative;
+}
+.enc-cut > div {
+  padding-left: 15px;
+  border-left: 3px solid var(--ice);
+}
+.enc-cut[data-shot='defeat'] {
+  --ice: #ffa899;
+}
+.enc-cut[data-shot='entry'] small {
+  color: var(--gold);
+}
+.enc-cut strong {
+  display: block;
+  font-weight: 470;
+  letter-spacing: -0.02em;
+  font-size: calc(clamp(17px, 2.35vw, 42px) * var(--scale));
+  margin-top: 5px;
+  text-wrap: balance;
+}
+.enc-cut button {
+  flex: none;
+}
+.enc-cut i {
+  position: absolute;
+  left: 5vw;
+  right: 5vw;
+  bottom: 2.4dvh;
+  height: 2px;
+  background: var(--edge);
+}
+.enc-cut i::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ice);
+  transform-origin: left;
+  transform: scaleX(var(--enc-progress, 0));
+}
+.enc-report {
+  margin-top: 1.5em;
+  padding: 1em 1.2em;
+  border: 1px solid var(--edge);
+  background: #041523bc;
+  line-height: 1.4;
+  font-size: calc(14px * var(--scale));
+}
+.enc-report ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.7em;
+}
+.enc-report li {
+  padding: 0.5em 0;
+  border-top: 1px solid var(--edge);
+  flex-wrap: wrap;
+}
+.enc-report li span {
+  color: #c9d9e8;
+  margin-left: auto;
+}
+.enc-report b {
+  color: var(--ice);
+}
+.enc-report li b {
+  min-width: 5em;
+  text-align: right;
+}
+.enc-report p {
+  color: var(--gold);
+  margin-top: 0.8em;
+}
+body:has(.enc-head) #battle-ui {
+  --cs: var(--completion-text-scale, 1);
+  --fh: clamp(12px, 0.93vw, 16px);
+  --edge: #9ccde442;
+  --rail: clamp(5px, 1.3vw, 27px);
+  --ice: #8fe9ff;
+  background: linear-gradient(transparent, #02111f 60%);
+  scrollbar-width: thin;
+  pointer-events: auto;
+}
+body:has(.enc-head) #battle-ui .tactical-toolbar {
+  margin: 0 var(--rail);
+  border: 1px solid var(--edge);
+  background: #041422f2;
+}
+body:has(.enc-head) #battle-ui .tactical-toolbar button {
+  border-color: var(--edge);
+}
+body:has(.enc-head) #battle-ui .tactical-toolbar .boss-phase {
+  width: auto;
+  min-width: 0;
+}
+body:has(.enc-head) #battle-ui .battle-shell {
+  padding: 6px var(--rail) max(8px, env(safe-area-inset-bottom));
+  gap: 7px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.68fr) minmax(0, 1fr);
+  background: none;
+}
+body:has(.enc-head) #battle-ui :is(.target-list, .party-list) {
+  gap: 4px;
+  grid-column: auto;
+  max-height: none;
+}
+body:has(.enc-head) #battle-ui :is(.battle-member, .target, .actions-panel) {
+  padding: clamp(5px, 0.86dvh, 10px) clamp(6px, 0.85vw, 15px);
+  background: linear-gradient(110deg, #102d40f5, #061322f7);
+  border: 1px solid var(--edge);
+  text-align: left;
+  color: #e4f4ff;
+}
+body:has(.enc-head) #battle-ui :is(.target, .action-button, .battle-status h3, .member-title) {
+  font-size: calc(var(--fh) * var(--cs));
+  line-height: 1.2;
+}
+body:has(.enc-head) #battle-ui :is(.battle-member.active, .action-button.selected) {
+  border-color: var(--ice);
+  background: linear-gradient(105deg, #194961fa, #0b2a3efa);
+  box-shadow: inset 3px 0 0 var(--ice);
+}
+body:has(.enc-head) #battle-ui .battle-member:not(.active) {
+  grid-template-columns: 24px minmax(0, 1fr);
+}
+body:has(.enc-head) #battle-ui .battle-member.ready .member-key {
+  color: #040e1c;
+  background: #ffcf80;
+}
+body:has(.enc-head) #battle-ui .target {
+  border-right: 3px solid #a66756;
+  opacity: 1;
+}
+body:has(.enc-head) #battle-ui .target.selected {
+  border-color: #ffb593;
+  background: linear-gradient(260deg, #3f2730fa, #101d2afa);
+}
+body:has(.enc-head) #battle-ui .target:enabled:hover {
+  border-color: #fff;
+}
+body:has(.enc-head) #battle-ui .target:disabled {
+  color: #c9d6e1;
+}
+body:has(.enc-head) #battle-ui .bar {
+  height: 3px;
+  margin-top: 3px;
+}
+body:has(.enc-head) #battle-ui :is(.member-title, .battle-status) {
+  margin-bottom: 4px;
+}
+body:has(.enc-head)
+  #battle-ui
+  :is(.member-title small, .member-heat, .battle-status span, .range-status, .target small) {
+  font-size: calc(clamp(10px, 0.81vw, 13px) * var(--cs));
+  line-height: 1.2;
+}
+body:has(.enc-head) #battle-ui .range-status {
+  margin-top: 3px;
+}
+body:has(.enc-head) #battle-ui .actions-panel > .bar {
+  margin-bottom: 6px !important;
+}
+body:has(.enc-head) #battle-ui .action-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  max-height: clamp(80px, 19dvh, 212px);
+  scrollbar-width: thin;
+}
+body:has(.enc-head) #battle-ui .action-button {
+  min-height: clamp(34px, 4.6dvh, 48px);
+  padding: 5px 8px;
+  background: #112c40;
+  border-color: var(--edge);
+}
+body:has(.enc-head) #battle-ui .action-button:disabled {
+  opacity: 1;
+  color: #a3b9cc;
+  background: #0d2032;
+}
+body:has(.enc-head) #battle-ui .action-button small {
+  display: inline;
+  margin-left: 0.5em;
+}
+body:has(.enc-head) #battle-ui .action-help {
+  min-height: 0;
+  margin-top: 6px;
+  font-size: calc(var(--fh) * var(--cs));
+  line-height: 1.28;
+  color: #c7dbe8;
+}
+@media (max-height: 620px), (max-width: 960px) {
+  body:has(.enc-head) #battle-ui .battle-shell {
+    gap: 5px;
+    padding-block: 4px;
+  }
+  body:has(.enc-head) #battle-ui .battle-member {
+    display: block;
+    padding-block: 4px;
+  }
+  body:has(.enc-head) #battle-ui :is(.member-key, .member-heat) {
+    display: none;
+  }
+  body:has(.enc-head) #battle-ui .action-grid {
+    max-height: 14dvh;
+  }
+  body:has(.enc-head) #battle-ui .target {
+    padding-block: 4px;
+  }
+  .enc-tools small {
+    display: none;
+  }
+  .enc-head {
+    gap: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .enc-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 8px 12px 25px;
+    gap: 6px;
+  }
+  .enc-centre {
+    grid-row: 2;
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .enc-head .combat-badge {
+    flex: none;
+    gap: 6px;
+    background: none;
+    letter-spacing: 0.05em;
+    padding: 0;
+  }
+  .enc-head .combat-log {
+    min-width: 0;
+  }
+  .enc-head .combat-log p {
+    font-size: calc(11px * var(--scale));
+    padding: 0;
+  }
+  .enc-location {
+    gap: 8px;
+  }
+  .enc-tools button,
+  .enc-cut button {
+    font-size: calc(12px * var(--scale));
+    padding-inline: 9px;
+    min-height: 38px;
+  }
+  .enc-cut {
+    gap: 7px;
+  }
+  .enc-cut > div {
+    padding-left: 8px;
+  }
+  body:has(.enc-head) #battle-ui .tactical-toolbar {
+    gap: 3px !important;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  body:has(.enc-head) #battle-ui .tactical-toolbar:has(details[open]),
+  body:has(.enc-head) #battle-ui .tactical-toolbar[data-coordinated-draft] {
+    flex-wrap: wrap;
+  }
+  body:has(.enc-head) #battle-ui .battle-shell {
+    grid-template-columns: 1fr;
+  }
+  body:has(.enc-head) #battle-ui :is(.party-list, .target-list) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 95px), 1fr));
+  }
+  body:has(.enc-head) #battle-ui .target-list {
+    grid-row: 2;
+  }
+  body:has(.enc-head) #battle-ui .action-grid {
+    max-height: 14dvh;
+  }
+  body:has(.enc-head) #battle-ui .member-title small {
+    display: block;
+  }
+  body:has(.enc-head) #battle-ui .battle-status {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 530px) and (max-height: 440px) {
+  .enc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 6px 14px;
+  }
+  .enc-head .enc-centre {
+    display: block;
+    min-width: 0;
+    max-width: 40vw;
+  }
+  .enc-head .enc-location {
+    min-width: 0;
+  }
+  .enc-location small {
+    display: none;
+  }
+  .enc-head .combat-log p {
+    font-size: 10px;
+  }
+  .enc-tools button {
+    min-height: 34px;
+  }
+  .enc-cut {
+    padding-block: 18px;
+  }
+  .enc-cut strong {
+    margin-top: 2px;
+  }
+}

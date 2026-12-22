@@ -1,6 +1,7 @@
 {
   "id": "HWB",
   "title": "Mass Effect: He Who Laughs Best",
+  "generatedAt": "2026-12-15T04:32:58.467Z",
   "records": 71,
   "sheets": 28,
   "sourceCount": 2,
@@ -10,7 +11,7 @@
     "after": 1,
     "restored": "Défini"
   },
-  "dashboard": "{\"kind\":\"table\",\"sheet\":\"Dashboard\",\"address\":\"A37:M37\",\"rows\":1,\"cols\":13,\"values\":[[\"TOTAL\",71,71,0,0,0,1,13,57,0,0,0,12]]}",
+  "dashboard": "{\"kind\":\"table\",\"sheet\":\"Dashboard\",\"address\":\"A37:M37\",\"rows\":1,\"cols\":13,\"values\":[[\"TOTAL\",71,59,0,0,12,1,13,57,0,0,0,12]]}",
   "counts": {
     "characters": 1,
     "npcs": 4,
@@ -39,34 +40,483 @@
     "qa": 6,
     "continuity": 2
   },
-  "rendered": [
-    "Dashboard",
-    "Personnages",
-    "PNJ",
-    "Especes_factions",
-    "Mondes",
-    "Zones",
-    "Liaisons",
-    "Decors",
-    "Props",
-    "Ennemis_boss",
-    "Missions",
-    "Secondaires_DLC",
-    "Choix_relations",
-    "Dialogues",
-    "Cinematiques",
-    "Armes",
-    "Armures_equipement",
-    "Pouvoirs",
-    "Movesets_allies",
-    "Movesets_ennemis",
-    "Animations",
-    "Sprites",
-    "VFX",
-    "Audio",
-    "UI_systemes",
-    "QA",
-    "Continuite",
-    "Guide"
-  ]
+  "statusCounts": {
+    "Défini": 59,
+    "Prototype": 0,
+    "Intégré": 0,
+    "Validé": 12
+  },
+  "implementationProofs": [
+    {
+      "id": "HWB-REF-SCOPE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "HWB-REF-PILOT",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "HWB-REF-SR1",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuation-catalogue.js",
+          "sha256": "b07dd49b19f3a54b23c79383c42b8cca8ca4b9b5d7acde59ecb19acc5ccf4ed0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-source-citations.json",
+          "sha256": "f2f8a353a808e9a336c7e63a11bf0814a0b909dd496f86fea7c36392f257b79d"
+        },
+        {
+          "path": "scripts/p0-source-citations-browser.mjs",
+          "sha256": "b4fb0c5d2431620a76f1ab49ad94409261a1429e7b1ed2420aad77f9f88c7d5e"
+        },
+        {
+          "path": "scripts/p0-source-citation-cases.mjs",
+          "sha256": "29884d2c7c207bd05f702471b089d8580330ece939bd7b4c5c5e7d701a5e6c12"
+        }
+      ]
+    },
+    {
+      "id": "HWB-SC-ARRIVAL-REF",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library-markers.js",
+          "sha256": "565dcf05ef4a5ad2af1434ad138d03e393ea150ea6d76e78e296f214ee8d8eda"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "94cdfb63ec459ed315e69b50f0f3ddfc929056773c789ef3fc64a366d10294b1"
+        },
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "e14f9d9535de610ab21d4d20046d67f70c31cb3797544e53d8bdc9ef638b9e6f"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/lot31/qa/reperes.json",
+          "sha256": "d02720a9bde51eee8cca66ae30f45bf44c855015b68a6a885e4cff9581f85a76"
+        },
+        {
+          "path": "docs/lot31/qa/sources-reperes.json",
+          "sha256": "dffea2fdae128fac64e663a4dc644fea9cf595b1579a23e7c935e6d3ec499635"
+        },
+        {
+          "path": "scripts/lot31-reperes-browser.mjs",
+          "sha256": "fe159391f796fa45911b444c2ceddfc7efa7a331a49aee3f2615a5adca1f4f80"
+        },
+        {
+          "path": "tests/lot31-reperes.test.js",
+          "sha256": "a2da796e162d8c1b67d2e86d89333ab5a4702c2cc57a9807e548422f1eb2af86"
+        },
+        {
+          "path": "docs/qa/lot31-reperes.json",
+          "sha256": "d7a0c7cd45b0148b8f829138531107b8a6d45ad5e666149f1db7f2a4c2bd96b7"
+        }
+      ]
+    },
+    {
+      "id": "HWB-SC-FLIGHT-REF",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-short-briefings.js",
+          "sha256": "fb7e3a1b62c2f85a4aeb707f3e01d992603aa6832ff910506852d6aec408dc76"
+        },
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        },
+        {
+          "path": "tests/comic-short-briefings.test.js",
+          "sha256": "0e145eaae03dca3b311062c268074b6f86e465945140db516f6ac5b59ec19a30"
+        }
+      ]
+    },
+    {
+      "id": "HWB-SC-DECISION-REF",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-library-markers.js",
+          "sha256": "565dcf05ef4a5ad2af1434ad138d03e393ea150ea6d76e78e296f214ee8d8eda"
+        },
+        {
+          "path": "src/library-directory.js",
+          "sha256": "94cdfb63ec459ed315e69b50f0f3ddfc929056773c789ef3fc64a366d10294b1"
+        },
+        {
+          "path": "src/library-directory-data.js",
+          "sha256": "e14f9d9535de610ab21d4d20046d67f70c31cb3797544e53d8bdc9ef638b9e6f"
+        },
+        {
+          "path": "src/library-directory.css",
+          "sha256": "a42a8556dc430d97c76ff3ad5e4572d17f11262179360bd434b7f71aa8e195d9"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot30-archives.test.js",
+          "sha256": "e3bf83e198c540f53f822f90d330281ec991d5c4e5d9d147bbf37cb7d806a1bb"
+        },
+        {
+          "path": "scripts/lot30-archives-browser.mjs",
+          "sha256": "4bed548376585a34a0d629435f3835c9f1bf075febe0c9134614fee000f3613f"
+        },
+        {
+          "path": "docs/lot30/qa/archives.json",
+          "sha256": "91dd3b498b070b57144be7693556e1cb4a24875daab26b96b3215038f6b0583d"
+        },
+        {
+          "path": "docs/lot30/qa/sources-archives.json",
+          "sha256": "d21eeb0669bf78332c9422d5ac6f081cf59e0d1b7fda4b29b574b20a79abd44e"
+        },
+        {
+          "path": "docs/qa/lot30-archives.json",
+          "sha256": "662789316f83f7acf3b7cfc8857b7422f8f4ca84428a569c4fd70f515517237a"
+        }
+      ]
+    },
+    {
+      "id": "HWB-SYS-CANON",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "7c9d1ed1fc6eeebad2b31f8a3db9a6da1e238af91c13bf375a9e61ff9b785295"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        }
+      ]
+    },
+    {
+      "id": "HWB-SYS-GROUP",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-atb-roster.js",
+          "sha256": "a92ade79821f4bbfea28499db5ce3d9e72e1b54c18fc70e1f5ff675c0bcee854"
+        },
+        {
+          "path": "src/comic-atb.js",
+          "sha256": "3dbc18a17c8297584b00afbfcf8af4fe6089aa5da03a87911aebe750b13f8b40"
+        },
+        {
+          "path": "src/comic-atb-ui.js",
+          "sha256": "a622977d049e4126ba281833113392830672b4cd2d90480a740266f19b6b6a64"
+        },
+        {
+          "path": "src/comic-atb.css",
+          "sha256": "3f81391d0d7ca1280588b16e83cfbdd8807373c255349c6306feadba66c99ebb"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "caae695f944ff11efd40160a955ca9b52656204ea09712f968b9f72b16f4082c"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "7c9d1ed1fc6eeebad2b31f8a3db9a6da1e238af91c13bf375a9e61ff9b785295"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/lot31/qa/coordination.json",
+          "sha256": "3fb15b3d2781a4a3e12dcd93124e8ae6953d406ac6c591e97e0fb30e3c4519df"
+        },
+        {
+          "path": "scripts/lot31-coordination-browser.mjs",
+          "sha256": "5a97db87721217c5cb371b70ffae6c1ef2085bf8b0ab8866acc09f124ee539dd"
+        },
+        {
+          "path": "tests/lot31-coordination.test.js",
+          "sha256": "fc47a7cb16db8fbba34adc0f222904defa6c4d99e4bc8817c8cdb9e9246257d5"
+        },
+        {
+          "path": "docs/qa/lot31-coordination.json",
+          "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+        }
+      ]
+    },
+    {
+      "id": "HWB-SYS-ATB",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-atb-roster.js",
+          "sha256": "a92ade79821f4bbfea28499db5ce3d9e72e1b54c18fc70e1f5ff675c0bcee854"
+        },
+        {
+          "path": "src/comic-atb.js",
+          "sha256": "3dbc18a17c8297584b00afbfcf8af4fe6089aa5da03a87911aebe750b13f8b40"
+        },
+        {
+          "path": "src/comic-atb-ui.js",
+          "sha256": "a622977d049e4126ba281833113392830672b4cd2d90480a740266f19b6b6a64"
+        },
+        {
+          "path": "src/comic-atb.css",
+          "sha256": "3f81391d0d7ca1280588b16e83cfbdd8807373c255349c6306feadba66c99ebb"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "caae695f944ff11efd40160a955ca9b52656204ea09712f968b9f72b16f4082c"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "7c9d1ed1fc6eeebad2b31f8a3db9a6da1e238af91c13bf375a9e61ff9b785295"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/lot31/qa/coordination.json",
+          "sha256": "3fb15b3d2781a4a3e12dcd93124e8ae6953d406ac6c591e97e0fb30e3c4519df"
+        },
+        {
+          "path": "scripts/lot31-coordination-browser.mjs",
+          "sha256": "5a97db87721217c5cb371b70ffae6c1ef2085bf8b0ab8866acc09f124ee539dd"
+        },
+        {
+          "path": "tests/lot31-coordination.test.js",
+          "sha256": "fc47a7cb16db8fbba34adc0f222904defa6c4d99e4bc8817c8cdb9e9246257d5"
+        },
+        {
+          "path": "docs/qa/lot31-coordination.json",
+          "sha256": "58f175931be13b9b653567cd7537771ff2d03c416659ee3cd8af742bc7bc832e"
+        }
+      ]
+    },
+    {
+      "id": "HWB-SYS-SAVE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-briefings.js",
+          "sha256": "5bdadc451aad455bbb68670a0e73076a4e3a487b18a04c1ae29c0e4450829041"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/chronicles.js",
+          "sha256": "e6daeb4125380b21fe6001bb7fb1588980d80e7faf1ef4f81378adaeb6afb84e"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "7c9d1ed1fc6eeebad2b31f8a3db9a6da1e238af91c13bf375a9e61ff9b785295"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        }
+      ]
+    },
+    {
+      "id": "HWB-CNT-PLACE",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        },
+        {
+          "path": "src/continuity.js",
+          "sha256": "7c9d1ed1fc6eeebad2b31f8a3db9a6da1e238af91c13bf375a9e61ff9b785295"
+        },
+        {
+          "path": "src/universe-ui.js",
+          "sha256": "9e080b36d9f7a5dfea733be2c1a30564143ac0dbc9db48db78592acb5f504b89"
+        },
+        {
+          "path": "src/comic-briefing-ui.js",
+          "sha256": "4a5f12a85810ca60ec3596d5f08198e02feff2f32c85df75e8cd7fc017d072de"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/qa/p0-comics-runtime.json",
+          "sha256": "5a7d94453dd84e02b8fe961c08c88f56c0968c03883a5f516af773d80bdd5b02"
+        },
+        {
+          "path": "scripts/p0-comics-browser.mjs",
+          "sha256": "43508e2d7c269c712061c79f3f58f9de92b496de28de058254a84b3a1c4308af"
+        },
+        {
+          "path": "docs/qa/p0-comics-runtime-raw.json",
+          "sha256": "791efb30d6d1c686502670267594778e772c963b6ae13d39e91329e4d7ecc5f9"
+        }
+      ]
+    },
+    {
+      "id": "HWB-CNT-NO-CUT",
+      "status": "Validé",
+      "implementationPaths": [
+        {
+          "path": "src/comic-integrity.js",
+          "sha256": "f1bf64d173c6456e08744021e284d4bbf7df5a66448c668b97d03d2f9b481620"
+        },
+        {
+          "path": "src/continuity-data.js",
+          "sha256": "ac9f14d5892bf9a8d88ade581b1b07e75d0fae9d8b8216f42ac226e111f63f09"
+        },
+        {
+          "path": "scripts/build-universe-runtime.mjs",
+          "sha256": "bed844c8599043cad2df1a94281bacc62c776cb28b1c04258b2b6dcc9112699b"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/lot33-continuite.test.js",
+          "sha256": "6f63bd870799cfd4df528a7870bfd4e6ccf6b66c7c972df283c8e09246dc46a0"
+        },
+        {
+          "path": "docs/lot33/continuite.md",
+          "sha256": "8a3be7f967952899631bcee85d84b9ca32cb40218ec0cb8861050116ff04af79"
+        },
+        {
+          "path": "docs/qa/lot33-continuite.json",
+          "sha256": "0520de9ab0bf9c9b654f4c2ef9b70943390eb07853479759fa6b090b4698a343"
+        }
+      ]
+    }
+  ],
+  "renderOptions": {
+    "ids": [
+      "BLA",
+      "CON",
+      "HWB"
+    ],
+    "renderSheets": null,
+    "focusStatus": null,
+    "focusIds": null,
+    "noRender": true,
+    "planPreviews": false,
+    "help": false
+  },
+  "previewPlan": [],
+  "rendered": [],
+  "renderedImages": [],
+  "xlsxSha256": "f2f4b86a6f6fcd5c4bdd7895b75f7231377270442675edad9bcd970c689c7047",
+  "catalogSha256": "eaee916a39f41c92c3ffb645b25d302e4b9ddc77cb276fc52a6f9829c512e318",
+  "builderSha256": "8d8c13274f7011eb9024421611082b6072f47422cdcd4a6cbded187fb5b128df"
 }
