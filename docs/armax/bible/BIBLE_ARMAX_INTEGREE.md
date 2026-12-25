@@ -453,3 +453,10 @@ Les références Street Fighter 6, Guilty Gear Isuka, Mortal Kombat X/11/1 et In
 **Neutral** : recherche d'ouverture par position et menace. **Hitbox/hurtbox** : volumes de frappe/vulnérabilité. **Frame data** : durées de simulation. **Cancel** : transition autorisée entre actions. **Amorçage/détonation** : états et interactions explicitement définis. **Neutralisation décisive** : famille de finishers créée pour ce projet. **Route** : histoire individuelle. **Campagne globale** : progression commune distincte. **Master** : image source ; il ne prouve ni calques, ni collisions, ni stage jouable.
 
 Les règles chiffrées, scènes, titres et liaisons nouvellement proposés sont des créations de conception. Les six routes pilotes, les sous-zones, les nouveaux plans, les animations et le runtime restent soumis à leurs prochains livrables et validations.
+
+
+## Audit de production — décembre 2026
+
+Consulter [l’index central de production](./INDEX_AUDIT_PRODUCTION.md), [le registre consolidé de recherche V5](./registre-recherche-consolide-v5.json), [la matrice catalogue lot 32](./matrice-production-integration-lot32.json), [les dossiers des 34 manquants](./lot-a5-b-c-dossiers-manquants.json) et [la feuille de route runtime](./feuille-route-production-runtime.json).
+
+Ces documents complètent la bible sans modifier les règles de jeu. Les 1 139 pistes ne sont pas un inventaire canonique certifié. Le lot 32 recense 326 fiches, 292 illustrations candidates et 34 manquants; 50 profils de combattants et rencontres sont rapprochés par ID. Les archives restent consultatives; aucune validation 1:1 ni exécution de tests n’est attestée par cet audit.
